@@ -105,6 +105,38 @@ const SYNERGY_MAP: Record<string, SynergyItem[]> = {
       cta: "Convert to 300 DPI →",
     },
   ],
+  "/pixel-art-upscaler": [
+    {
+      href: "/image-to-svg",
+      badge: "Infinite Vector",
+      title: "SVG Vectorizer & Tracer",
+      desc: "Want mathematical scalability for retro icons and logos? Convert raster sprites into clean SVG vector paths.",
+      cta: "Convert Sprite to SVG →",
+    },
+    {
+      href: "/upscaler",
+      badge: "Photo Upscaler",
+      title: "4K Non-AI Image Upscaler",
+      desc: "Working with photographic images rather than retro sprites? Use our 4K bicubic enhancer for smooth photo enlargement.",
+      cta: "Upscale Photos to 4K →",
+    },
+  ],
+  "/image-to-svg": [
+    {
+      href: "/pixel-art-upscaler",
+      badge: "Retro Sprites",
+      title: "Pixel Art & Sprite Upscaler",
+      desc: "Want to keep 8-bit retro pixel blocks instead of curved Bezier vectors? Enlarge with pure nearest-neighbor scaling.",
+      cta: "Open Pixel Art Upscaler →",
+    },
+    {
+      href: "/converter",
+      badge: "Format Converter",
+      title: "Image Format Converter",
+      desc: "Need to convert raster images between PNG, JPG, WebP, or ICO favicons before vectorizing?",
+      cta: "Open Format Converter →",
+    },
+  ],
 };
 
 export function ToolSynergyBanner({ current }: { current: string }) {

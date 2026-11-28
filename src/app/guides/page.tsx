@@ -66,6 +66,20 @@ const GUIDES = [
     readTime: "6 min",
   },
   {
+    href: "/guides/how-to-upscale-pixel-art",
+    title: "How to Upscale Pixel Art Without Blur or Distortion",
+    desc: "Learn how to upscale retro pixel art, 8-bit game sprites, and Minecraft textures without blur using nearest-neighbor scaling.",
+    category: "Photo Editing",
+    readTime: "5 min",
+  },
+  {
+    href: "/guides/how-to-vectorize-image-to-svg",
+    title: "How to Vectorize an Image to Scalable SVG Curves",
+    desc: "Complete guide to vectorizing PNG, JPG, and raster logos into scalable SVG paths using client-side Potrace edge tracing.",
+    category: "Photo Editing",
+    readTime: "6 min",
+  },
+  {
     href: "/guides/make-image-square-without-cropping",
     title: "How to Make an Image Square Without Cropping",
     desc: "Learn how to make an image square without cropping. Follow photo examples, compare blur and solid padding, calculate borders and choose PNG, JPG or WebP export.",

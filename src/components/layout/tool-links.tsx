@@ -56,6 +56,18 @@ export const TOOLS = [
     desc: "Fit 4K, Ultrawide & mobile screen",
     icon: "M2 3h20v14H2zM8 21h8M12 17v4",
   },
+  {
+    href: "/pixel-art-upscaler",
+    label: "Pixel Art Upscaler",
+    desc: "Nearest-neighbor 2x, 4x, 8x, 16x",
+    icon: "M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z",
+  },
+  {
+    href: "/image-to-svg",
+    label: "SVG Vectorizer",
+    desc: "Raster PNG to scalable SVG curves",
+    icon: "M3 3h6v6H3zm12 0h6v6h-6zm0 12h6v6h-6zM3 15h6v6H3zm6-9h6m-9 12h6M6 9v6m12-6v6",
+  },
 ];
 
 

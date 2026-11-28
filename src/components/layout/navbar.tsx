@@ -15,6 +15,8 @@ const TOOLS = [
   { href: "/sharpen-image", label: "Sharpen & Deblur" },
   { href: "/dpi-converter", label: "300 DPI Converter" },
   { href: "/4k-wallpaper-resizer", label: "4K Wallpaper Resizer" },
+  { href: "/pixel-art-upscaler", label: "Pixel Art Upscaler" },
+  { href: "/image-to-svg", label: "SVG Vectorizer" },
   { href: "/compressor", label: "Image Compressor" },
   { href: "/cropper", label: "Image Cropper" },
   { href: "/image-size-calculator", label: "Image Size Calculator" },
