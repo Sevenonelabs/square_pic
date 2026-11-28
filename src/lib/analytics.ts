@@ -14,7 +14,12 @@ export function trackEvent(action: string, label?: string, value?: number) {
 }
 
 // Fixed tool/format labels only. Never include image names, URLs or pixel content.
-export function trackToolEvent(action: "upload_accepted" | "processing_success" | "processing_error" | "download", tool: "square" | "resizer" | "converter" | "compressor" | "cropper" | "upscaler" | "calculator", format?: string, context?: { mode: "blur" | "solid" | "transparent" | "crop"; source?: "upload" | "sample" }) {
+export function trackToolEvent(
+  action: "upload_accepted" | "processing_success" | "processing_error" | "download" | "download_zip",
+  tool: "square" | "resizer" | "converter" | "compressor" | "cropper" | "upscaler" | "calculator" | "photo-enhancer" | "batch-upscaler" | "sharpen-image",
+  format?: string,
+  context?: { mode: "blur" | "solid" | "transparent" | "crop"; source?: "upload" | "sample" }
+) {
   if (typeof window === "undefined") return;
   const win = window as GtagWindow;
   try { win.gtag?.("event", `tool_${action}`, {

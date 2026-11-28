@@ -22,9 +22,27 @@ export const TOOLS = [
   },
   {
     href: "/upscaler",
-    label: "HD Image Upscaler",
-    desc: "2x, 3x, 4x magnification",
+    label: "4K Image Upscaler",
+    desc: "Enlarge 2x, 4x, 4K without AI",
     icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7",
+  },
+  {
+    href: "/photo-enhancer",
+    label: "Photo Enhancer",
+    desc: "Non-AI clarity & dynamic range",
+    icon: "M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83",
+  },
+  {
+    href: "/batch-upscaler",
+    label: "Batch Upscaler",
+    desc: "Bulk 4K upscale & ZIP export",
+    icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
+  },
+  {
+    href: "/sharpen-image",
+    label: "Sharpen & Deblur",
+    desc: "Fix blurry & soft-focus photos",
+    icon: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-18v16m-8-8h16",
   },
 ];
 
@@ -68,25 +86,22 @@ export function ToolLinks({ current }: { current?: string }) {
             <a
               key={tool.href}
               href={tool.href}
-              className={`group flex items-center gap-3 rounded-xl px-4 py-4 no-underline transition-all duration-300 ${
-                isCurrent
+              className={`group flex items-center gap-3 rounded-xl px-4 py-4 no-underline transition-all duration-300 ${isCurrent
                   ? "bg-[var(--accent)]/8 border border-[var(--accent)]/15 cursor-default"
                   : "bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.10)] hover:-translate-y-0.5"
-              }`}
+                }`}
             >
-              <div className={`w-10 h-10 shrink-0 flex items-center justify-center rounded-lg border transition-colors ${
-                isCurrent
+              <div className={`w-10 h-10 shrink-0 flex items-center justify-center rounded-lg border transition-colors ${isCurrent
                   ? "bg-[var(--accent)]/12 border-[var(--accent)]/20"
                   : "bg-[rgba(255,255,255,0.04)] border-[rgba(255,255,255,0.06)] group-hover:border-[var(--accent)]"
-              }`}>
+                }`}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d={tool.icon} />
                 </svg>
               </div>
               <div className="min-w-0">
-                <h3 className={`text-base font-extrabold m-0 transition-colors ${
-                  isCurrent ? "text-[var(--accent)]" : "text-[#e6edf5] group-hover:text-[var(--accent)]"
-                }`}>
+                <h3 className={`text-base font-extrabold m-0 transition-colors ${isCurrent ? "text-[var(--accent)]" : "text-[#e6edf5] group-hover:text-[var(--accent)]"
+                  }`}>
                   {tool.label}
                 </h3>
                 <p className="text-sm text-[#abb8c7] m-0 leading-relaxed">

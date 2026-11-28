@@ -16,7 +16,10 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [WebP to PNG converter](https://www.squarepic.io/converter/webp-to-png): Convert WebP to PNG for desktop and print compatibility.
 - [PNG to ICO converter](https://www.squarepic.io/converter/png-to-ico): Generate standards-compliant 256x256 website favicons.
 - [Photo cropper](https://www.squarepic.io/cropper): Crop with aspect ratio presets, zoom, and pan.
-- [Image upscaler](https://www.squarepic.io/upscaler): Enlarge photos with bicubic interpolation and sharpening.
+- [4K Image upscaler](https://www.squarepic.io/upscaler): Enlarge and enhance photos to 4K UHD without AI using bicubic interpolation and unsharp masking.
+- [Batch Image upscaler](https://www.squarepic.io/batch-upscaler): Upscale multiple images to 2x, 4x, or 4K simultaneously with bulk ZIP export.
+- [Non-AI Photo enhancer](https://www.squarepic.io/photo-enhancer): Enhance image quality, clarity, and dynamic range without AI hallucinations.
+- [Image sharpen & deblur](https://www.squarepic.io/sharpen-image): Fix blurry and soft-focus photos with unsharp masking and noise threshold control.
 - [Image size calculator](https://www.squarepic.io/image-size-calculator): Browse platform dimensions and aspect ratios.
 
 ## Social media dimensions
@@ -52,6 +55,9 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [Square image sizes and padding calculator](https://www.squarepic.io/guides/square-image-size)
 - [How to make an image square without cropping](https://www.squarepic.io/guides/make-image-square-without-cropping)
 - [How to enlarge a photo for screens and printing](https://www.squarepic.io/guides/how-to-enlarge-a-photo)
+- [How to enhance photo quality without AI](https://www.squarepic.io/guides/how-to-enhance-photo-without-ai)
+- [How to sharpen blurry photos and deblur images](https://www.squarepic.io/guides/how-to-sharpen-blurry-photos)
+- [How to bulk upscale multiple images to 4K](https://www.squarepic.io/guides/how-to-bulk-upscale-images)
 - [Social media image sizes 2026](https://www.squarepic.io/guides/social-media-image-sizes-2026)
 - [Instagram feed and profile sizes](https://www.squarepic.io/guides/instagram-feed-sizes-2026)
 - [Instagram Reels and Stories](https://www.squarepic.io/guides/instagram-reels-stories-guide)

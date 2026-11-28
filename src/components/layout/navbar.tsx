@@ -9,7 +9,10 @@ import { PlatformIcon } from "@/components/platform-icon";
 
 const TOOLS = [
   { href: "/", label: "Square Image" },
-  { href: "/upscaler", label: "HD Image Upscaler" },
+  { href: "/upscaler", label: "4K Image Upscaler" },
+  { href: "/batch-upscaler", label: "Batch Image Upscaler" },
+  { href: "/photo-enhancer", label: "Non-AI Photo Enhancer" },
+  { href: "/sharpen-image", label: "Sharpen & Deblur" },
   { href: "/compressor", label: "Image Compressor" },
   { href: "/cropper", label: "Image Cropper" },
   { href: "/image-size-calculator", label: "Image Size Calculator" },

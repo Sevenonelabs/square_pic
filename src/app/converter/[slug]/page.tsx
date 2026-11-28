@@ -55,13 +55,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? `${fromName} to ${toName} Converter Online Free`
         : `${fromName} to ${toName}: Export Unavailable`,
       description: p.supported
-        ? `Convert ${fromName} to ${toName} online free, with no signup or server uploads. ${
-            p.to === "ico"
-              ? "Create a clean icon fitting within 256x256 pixels."
-              : p.to === "jpg"
-              ? "Reduce file size; transparent areas seamlessly fill with white."
-              : "Keep source dimensions and alpha transparency."
-          } Fast, secure in-browser processing.`
+        ? `Convert ${fromName} to ${toName} online free, with no signup or server uploads. ${p.to === "ico"
+          ? "Create a clean icon fitting within 256x256 pixels."
+          : p.to === "jpg"
+            ? "Reduce file size; transparent areas fill with white."
+            : "Keep source dimensions and alpha transparency."
+        } Fast, secure in-browser processing.`
         : `${fromName} to ${toName} export is currently unavailable. Use PNG, JPEG, WebP or ICO output instead. Supported conversions run locally in your browser, with no signup.`,
       path: `/converter/${slug}`,
       image: "/og/og-converter.png",

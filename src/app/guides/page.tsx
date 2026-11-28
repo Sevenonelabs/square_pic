@@ -31,6 +31,27 @@ const GUIDES = [
     readTime: "5 min",
   },
   {
+    href: "/guides/how-to-enhance-photo-without-ai",
+    title: "How to Enhance Photo Quality Without AI",
+    desc: "Learn how to improve photo clarity, dynamic range, and colors without AI hallucinations or waxy skin. Practical guide to non-AI image enhancement.",
+    category: "Photo Editing",
+    readTime: "6 min",
+  },
+  {
+    href: "/guides/how-to-sharpen-blurry-photos",
+    title: "How to Sharpen Blurry Photos and Deblur Images",
+    desc: "Fix soft-focus photos, camera shake, and blurry text scans using precision unsharp masking and noise threshold control.",
+    category: "Photo Editing",
+    readTime: "6 min",
+  },
+  {
+    href: "/guides/how-to-bulk-upscale-images",
+    title: "How to Bulk Upscale Multiple Images to 4K Resolution",
+    desc: "Batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps.",
+    category: "Photo Editing",
+    readTime: "7 min",
+  },
+  {
     href: "/guides/make-image-square-without-cropping",
     title: "How to Make an Image Square Without Cropping",
     desc: "Learn how to make an image square without cropping. Follow photo examples, compare blur and solid padding, calculate borders and choose PNG, JPG or WebP export.",
