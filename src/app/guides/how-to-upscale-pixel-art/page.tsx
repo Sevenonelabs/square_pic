@@ -6,10 +6,11 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-upscale-pixel-art";
-const TITLE = "How to Upscale Pixel Art Without Blur";
-const DESCRIPTION = "Learn how to upscale retro pixel art, 8-bit game sprites, and Minecraft textures without blur. Nearest-neighbor integer scaling guide for Unity and Godot.";
+const TITLE = "How to Upscale Pixel Art Without Blur (Integer Scaling Guide)";
+const DESCRIPTION = "Learn how to upscale retro pixel art, 8-bit game sprites, and Minecraft textures without blur. Complete nearest-neighbor integer scaling guide for Unity, Godot, and Web.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -52,10 +53,10 @@ export default function UpscalePixelArtGuide() {
         </p>
 
         <p className="mb-6">
-          Whether you are developing an indie 2D retro game in Unity or Godot, designing Minecraft skin textures, or converting classic 16×16 sprites into high-resolution avatars, enlarging pixel art with traditional photo tools creates an unpleasant blurry smudge.
+          Whether you are developing an indie 2D retro game in Unity or Godot, designing custom Minecraft textures, or converting classic 16×16 sprites into high-resolution avatars, enlarging pixel art with traditional photo tools creates an unpleasant blurry smudge.
         </p>
         <p className="mb-6">
-          In this guide, you will learn why normal upscalers fail on pixel art, what <strong>nearest-neighbor point sampling</strong> does, and how to scale your sprites by 2x, 4x, 8x, or 16x while keeping razor-sharp pixel edges.
+          In this guide, you will learn why standard upscalers fail on pixel art, what <strong>nearest-neighbor point sampling</strong> does under the hood, and how to scale your sprites by 2x, 4x, 8x, or 16x while keeping razor-sharp pixel edges.
         </p>
 
         <TableOfContents
@@ -64,6 +65,7 @@ export default function UpscalePixelArtGuide() {
             { id: "nearest-neighbor-magic", label: "The Solution: Nearest-Neighbor Point Sampling", level: 2 },
             { id: "integer-scaling-rule", label: "The Golden Rule of Integer Scaling", level: 2 },
             { id: "game-engine-import", label: "Preparing Sprites for Unity, Godot & Web", level: 2 },
+            { id: "palette-inspection", label: "Inspecting Sprite Palettes & Asset Packs", level: 2 },
             { id: "step-by-step-upscale", label: "How to Upscale Pixel Art Free with SquarePic", level: 2 },
           ]}
         />
@@ -99,11 +101,43 @@ export default function UpscalePixelArtGuide() {
         <p className="mb-4">
           When importing pixel art spritesheets into game engines, verify these project settings:
         </p>
-        <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>Unity:</strong> In Texture Import Settings, change <em>Filter Mode</em> from <code>Bilinear</code> to <code>Point (no filter)</code>, and set <em>Compression</em> to <code>None</code>.</li>
-          <li><strong>Godot:</strong> In the Texture Import tab, set <em>Filter</em> to <code>Nearest</code> (Texture2D Filter: Nearest).</li>
-          <li><strong>CSS / Web:</strong> Add <code>image-rendering: pixelated;</code> and <code>image-rendering: crisp-edges;</code> to your image elements.</li>
-        </ul>
+        <div className="space-y-4 my-4">
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎮 Unity Settings</h3>
+            <div className={codeBlock}>
+              Texture Type: Sprite (2D and UI)<br />
+              Filter Mode: Point (no filter)<br />
+              Compression: None
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🚀 Godot 4 Settings</h3>
+            <div className={codeBlock}>
+              FileSystem &gt; Select Texture &gt; Import Tab<br />
+              Texture Filter: Nearest<br />
+              Compress &gt; Mode: Lossless
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🌐 CSS Image Rendering</h3>
+            <div className={codeBlock}>
+              img.sprite &#123;<br />
+              &nbsp;&nbsp;image-rendering: pixelated;<br />
+              &nbsp;&nbsp;image-rendering: crisp-edges;<br />
+              &#125;
+            </div>
+          </div>
+        </div>
+
+        <h2 id="palette-inspection" className={heading}>Inspecting Sprite Palettes & Asset Packs</h2>
+        <p className="mb-4">
+          Pixel art masters work with restricted color palettes (e.g., Pico-8 16 colors, Game Boy 4 shades, or NES 54 colors). When upscaling sprites for game production, use SquarePic&apos;s <strong>Palette Inspector</strong> to verify color counts and copy exact hex codes.
+        </p>
+        <p className="mb-4">
+          Furthermore, using the <em>Asset Pack (ZIP)</em> button exports your sprite in 1x, 2x, 4x, 8x, and 16x sizes simultaneously, saving hours of manual asset prep.
+        </p>
 
         <h2 id="step-by-step-upscale" className={heading}>How to Upscale Pixel Art Free with SquarePic</h2>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
@@ -111,7 +145,7 @@ export default function UpscalePixelArtGuide() {
           <li>Upload your PNG, WebP, or GIF sprite (or click <em>Try With Sample Sprite</em>).</li>
           <li>Select your target magnification preset (2x, 4x, 8x, or 16x).</li>
           <li>Use the split-screen comparison slider to verify that no pixel blur has occurred.</li>
-          <li>Click <em>Download Upscaled Sprite</em> to export a crisp, lossless PNG preserving full alpha transparency.</li>
+          <li>Click <em>Download Upscaled Sprite</em> or export an <em>Asset Pack (ZIP)</em> preserving full alpha transparency.</li>
         </ol>
 
         <RelatedGuides current={PATH} />

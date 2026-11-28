@@ -10,8 +10,13 @@ import {
   PIXEL_SCALE_PRESETS,
   renderPixelArtCanvas,
   renderBicubicCanvas,
+  extractSpritePalette,
+  generateAssetPackZip,
   createSamplePixelArtSprite,
+  createKnightSampleSprite,
+  createCoinSampleSprite,
   type PixelArtOptions,
+  type ExtractedColor,
 } from "@/lib/pixel-art-utils";
 
 export function PixelArtTool() {
@@ -29,14 +34,32 @@ export function PixelArtTool() {
   const [gridOpacity, setGridOpacity] = useState<number>(0.25);
   const [background, setBackground] = useState<PixelArtOptions["background"]>("transparent");
 
+  // Retro Effects & Transforms
+  const [scanlines, setScanlines] = useState<boolean>(false);
+  const [scanlineOpacity, setScanlineOpacity] = useState<number>(0.25);
+  const [outline, setOutline] = useState<boolean>(false);
+  const [outlineColor, setOutlineColor] = useState<string>("#000000");
+  const [flipH, setFlipH] = useState<boolean>(false);
+  const [flipV, setFlipV] = useState<boolean>(false);
+  const [rotation, setRotation] = useState<number>(0);
+
+  // Palette Inspector
+  const [palette, setPalette] = useState<ExtractedColor[]>([]);
+  const [copiedHex, setCopiedHex] = useState<string>("");
+
   // Comparison mode: "split" (slider) or "single"
   const [compareMode, setCompareMode] = useState<"single" | "split">("split");
-  const [splitPos, setSplitPos] = useState<number>(50); // percentage 0-100
+  const [splitPos, setSplitPos] = useState<number>(50);
   const isDraggingSplit = useRef(false);
+
+  // Zoom level in viewport
+  const [viewportZoom, setViewportZoom] = useState<number>(1);
 
   // Export
   const [exportFormat, setExportFormat] = useState<"png" | "webp">("png");
   const [rendering, setRendering] = useState(false);
+  const [zipping, setZipping] = useState(false);
+  const [clipboardCopied, setClipboardCopied] = useState(false);
   const [error, setError] = useState("");
 
   // Canvas refs
@@ -57,6 +80,7 @@ export function PixelArtTool() {
         file,
         (img) => {
           setImage(img);
+          setPalette(extractSpritePalette(img));
           trackToolEvent("upload_accepted", "pixel-art-upscaler", file.type);
         },
         () => {
@@ -81,38 +105,57 @@ export function PixelArtTool() {
     setImage(null);
     setFileName("");
     setFileSize(0);
+    setPalette([]);
+    setRotation(0);
+    setFlipH(false);
+    setFlipV(false);
     setError("");
   }, [clearImage]);
 
-  // Demo sample
-  const handleSample = useCallback(() => {
-    setError("");
-    const sample = createSamplePixelArtSprite();
-    const dataUrl = sample.toDataURL("image/png");
-    const img = new Image();
-    img.onload = () => {
-      setImage(img);
-      setFileName("retro-potion-32x32.png");
-      setFileSize(1024);
-      trackToolEvent("upload_accepted", "pixel-art-upscaler", "image/png", {
-        mode: "transparent",
-        source: "sample",
-      });
-    };
-    img.src = dataUrl;
-  }, []);
+  // Load sample sprites
+  const loadSample = useCallback(
+    (
+      sampleFn: () => HTMLCanvasElement,
+      name: string
+    ) => {
+      setError("");
+      const sample = sampleFn();
+      const dataUrl = sample.toDataURL("image/png");
+      const img = new Image();
+      img.onload = () => {
+        setImage(img);
+        setFileName(name);
+        setFileSize(1024);
+        setPalette(extractSpritePalette(sample));
+        trackToolEvent("upload_accepted", "pixel-art-upscaler", "image/png", {
+          mode: "transparent",
+          source: "sample",
+        });
+      };
+      img.src = dataUrl;
+    },
+    []
+  );
 
-  // Update canvases whenever image, scale, grid, or background changes
+  // Update canvases whenever options change
   useEffect(() => {
     if (!image) return;
 
-    // Render nearest-neighbor sharp canvas
-    const sharp = renderPixelArtCanvas(image, {
+    const opts: PixelArtOptions = {
       scale,
       showGrid,
       gridOpacity,
       background,
-    });
+      scanlines,
+      scanlineOpacity,
+      outline,
+      outlineColor,
+      flipH,
+      flipV,
+      rotation,
+    };
+
+    const sharp = renderPixelArtCanvas(image, opts);
 
     if (sharpCanvasRef.current) {
       const c = sharpCanvasRef.current;
@@ -125,7 +168,6 @@ export function PixelArtTool() {
       }
     }
 
-    // Render bicubic comparison canvas
     if (compareMode === "split") {
       const blur = renderBicubicCanvas(image, scale, background);
       if (blurCanvasRef.current) {
@@ -139,7 +181,21 @@ export function PixelArtTool() {
         }
       }
     }
-  }, [image, scale, showGrid, gridOpacity, background, compareMode]);
+  }, [
+    image,
+    scale,
+    showGrid,
+    gridOpacity,
+    background,
+    scanlines,
+    scanlineOpacity,
+    outline,
+    outlineColor,
+    flipH,
+    flipV,
+    rotation,
+    compareMode,
+  ]);
 
   // Handle split slider interaction
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -166,10 +222,13 @@ export function PixelArtTool() {
   };
 
   // Dimensions
-  const targetWidth = image ? Math.round(image.naturalWidth * scale) : 0;
-  const targetHeight = image ? Math.round(image.naturalHeight * scale) : 0;
+  const isRot90 = rotation === 90 || rotation === 270;
+  const origW = image ? (isRot90 ? image.naturalHeight : image.naturalWidth) : 0;
+  const origH = image ? (isRot90 ? image.naturalWidth : image.naturalHeight) : 0;
+  const targetWidth = Math.round(origW * scale);
+  const targetHeight = Math.round(origH * scale);
 
-  // Download export
+  // Download Single Sprite
   const handleDownload = useCallback(async () => {
     if (!image) return;
     setRendering(true);
@@ -181,6 +240,13 @@ export function PixelArtTool() {
         showGrid,
         gridOpacity,
         background,
+        scanlines,
+        scanlineOpacity,
+        outline,
+        outlineColor,
+        flipH,
+        flipV,
+        rotation,
       });
 
       const mimeType = exportFormat === "webp" ? "image/webp" : "image/png";
@@ -200,25 +266,76 @@ export function PixelArtTool() {
     } finally {
       setRendering(false);
     }
-  }, [image, scale, showGrid, gridOpacity, background, exportFormat, fileName]);
+  }, [
+    image,
+    scale,
+    showGrid,
+    gridOpacity,
+    background,
+    scanlines,
+    scanlineOpacity,
+    outline,
+    outlineColor,
+    flipH,
+    flipV,
+    rotation,
+    exportFormat,
+    fileName,
+  ]);
+
+  // Download Game Asset Pack ZIP
+  const handleDownloadAssetPack = useCallback(async () => {
+    if (!image) return;
+    setZipping(true);
+    setError("");
+
+    try {
+      const baseName = fileName.replace(/\.[^/.]+$/, "") || "sprite";
+      const zipBlob = await generateAssetPackZip(image, baseName, exportFormat);
+      downloadBlob(zipBlob, `${baseName}-asset-pack.zip`);
+      trackToolEvent("download_zip", "pixel-art-upscaler", "zip");
+    } catch {
+      setError("Failed to create ZIP asset pack.");
+    } finally {
+      setZipping(false);
+    }
+  }, [image, fileName, exportFormat]);
+
+  // Copy Image Blob to Clipboard
+  const handleCopyClipboard = useCallback(async () => {
+    if (!sharpCanvasRef.current) return;
+    try {
+      const blob = await new Promise<Blob | null>((resolve) =>
+        sharpCanvasRef.current?.toBlob(resolve, "image/png")
+      );
+      if (!blob) throw new Error("Failed to capture canvas");
+
+      await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob }),
+      ]);
+      setClipboardCopied(true);
+      setTimeout(() => setClipboardCopied(false), 2000);
+    } catch {
+      setError("Clipboard write permission denied. Use Download instead.");
+    }
+  }, []);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 py-8">
+    <div className="max-w-[1240px] mx-auto px-4 py-8">
       {/* Tool Header */}
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-3">
-          <span>👾</span> Nearest-Neighbor Scaling
+          <span>👾</span> Nearest-Neighbor Engine & Palette Inspector
         </div>
         <h1 className="text-3xl md:text-4xl font-extrabold text-[#e6edf5] tracking-tight">
           Pixel Art & Sprite Upscaler
         </h1>
         <p className="mt-2 text-sm md:text-base text-[#8d9aaa] max-w-2xl mx-auto">
-          Enlarge retro game sprites, Minecraft textures, and 8-bit/16-bit pixel art without blur.
+          Enlarge retro game sprites, Minecraft skins, and 8-bit/16-bit pixel icons without blur.
           Pure nearest-neighbor integer scaling produces razor-sharp edges every time.
         </p>
       </div>
 
-      {/* Main Workspace */}
       {!image ? (
         <div
           onDragOver={(e) => e.preventDefault()}
@@ -238,25 +355,60 @@ export function PixelArtTool() {
           </div>
 
           <h3 className="text-lg font-bold text-[#e6edf5] mb-1">
-            Drag & drop your pixel art or sprite
+            Drag & drop your pixel art or game sprite
           </h3>
-          <p className="text-xs text-[#8d9aaa] mb-5">
-            Supports PNG, WebP, JPG & GIF • 100% client-side privacy
+          <p className="text-xs text-[#8d9aaa] mb-6">
+            Supports PNG, WebP, JPG & GIF • 100% private client-side processing
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
             <button
               onClick={() => fileInputRef.current?.click()}
               className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-sm bg-[var(--accent)] text-black hover:opacity-90 transition-opacity"
             >
               Choose Image File
             </button>
-            <button
-              onClick={handleSample}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-semibold text-sm bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
-            >
-              Try With Sample Sprite
-            </button>
+          </div>
+
+          <div className="pt-4 border-t border-white/10">
+            <span className="text-xs text-[#8d9aaa] block mb-2.5 font-semibold">
+              Or test with retro pixel samples:
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                onClick={() =>
+                  loadSample(
+                    createSamplePixelArtSprite,
+                    "retro-potion-32x32.png"
+                  )
+                }
+                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
+              >
+                🧪 Magic Potion (32×32)
+              </button>
+              <button
+                onClick={() =>
+                  loadSample(
+                    createKnightSampleSprite,
+                    "retro-knight-24x24.png"
+                  )
+                }
+                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
+              >
+                ⚔️ RPG Knight (24×24)
+              </button>
+              <button
+                onClick={() =>
+                  loadSample(
+                    createCoinSampleSprite,
+                    "gold-coin-16x16.png"
+                  )
+                }
+                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
+              >
+                🪙 Gold Coin (16×16)
+              </button>
+            </div>
           </div>
         </div>
       ) : (
@@ -280,7 +432,7 @@ export function PixelArtTool() {
               </button>
             </div>
 
-            {/* Presets */}
+            {/* Magnification Presets */}
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa] block mb-2.5">
                 Magnification Presets
@@ -321,7 +473,7 @@ export function PixelArtTool() {
                 className="w-full accent-[var(--accent)] cursor-pointer"
               />
               <div className="flex justify-between text-[0.7rem] text-[#8d9aaa] mt-1">
-                <span>1x (Original)</span>
+                <span>1x (1:1)</span>
                 <span>8x</span>
                 <span>16x</span>
                 <span>32x (Giant)</span>
@@ -336,15 +488,55 @@ export function PixelArtTool() {
               </span>
             </div>
 
-            {/* Pixel Grid Toggle */}
+            {/* Transforms & Orientation */}
             <div className="pt-2 border-t border-white/10 space-y-3">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa] block">
+                Transforms & Orientation
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  onClick={() => setFlipH(!flipH)}
+                  className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-colors ${
+                    flipH
+                      ? "bg-[var(--accent)]/20 text-[var(--accent)] border-[var(--accent)]/40"
+                      : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                  }`}
+                >
+                  Flip H ⇄
+                </button>
+                <button
+                  onClick={() => setFlipV(!flipV)}
+                  className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-colors ${
+                    flipV
+                      ? "bg-[var(--accent)]/20 text-[var(--accent)] border-[var(--accent)]/40"
+                      : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                  }`}
+                >
+                  Flip V ⇅
+                </button>
+                <button
+                  onClick={() => setRotation((r) => (r + 90) % 360)}
+                  className="py-1.5 px-2 rounded-lg border text-xs font-semibold bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10 transition-colors"
+                >
+                  Rotate ↻ {rotation !== 0 && `(${rotation}°)`}
+                </button>
+              </div>
+            </div>
+
+            {/* Retro Effects & Filters */}
+            <div className="pt-2 border-t border-white/10 space-y-3">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa] block">
+                Retro Overlays & Styling
+              </label>
+
+              {/* Grid Toggle */}
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-[#e6edf5] block">
                     Pixel Grid Overlay
                   </span>
                   <span className="text-[0.7rem] text-[#8d9aaa]">
-                    Highlight individual pixel boundaries
+                    Highlight 1px cell boundaries
                   </span>
                 </div>
                 <input
@@ -355,23 +547,52 @@ export function PixelArtTool() {
                 />
               </div>
 
-              {showGrid && (
+              {/* Scanlines Toggle */}
+              <div className="flex items-center justify-between">
                 <div>
-                  <div className="flex justify-between text-[0.7rem] text-[#8d9aaa] mb-1">
-                    <span>Grid Line Opacity</span>
-                    <span>{Math.round(gridOpacity * 100)}%</span>
-                  </div>
+                  <span className="text-xs font-bold text-[#e6edf5] block">
+                    CRT Arcade Scanlines
+                  </span>
+                  <span className="text-[0.7rem] text-[#8d9aaa]">
+                    Subtle retro monitor lines
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={scanlines}
+                  onChange={(e) => setScanlines(e.target.checked)}
+                  className="w-4 h-4 accent-[var(--accent)] rounded cursor-pointer"
+                />
+              </div>
+
+              {/* Outline Toggle */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-xs font-bold text-[#e6edf5] block">
+                    Pixel Contour Outline
+                  </span>
+                  <span className="text-[0.7rem] text-[#8d9aaa]">
+                    Bold 1px sprite boundary
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  {outline && (
+                    <input
+                      type="color"
+                      value={outlineColor}
+                      onChange={(e) => setOutlineColor(e.target.value)}
+                      className="w-6 h-6 rounded border border-white/20 bg-transparent cursor-pointer"
+                      title="Outline color"
+                    />
+                  )}
                   <input
-                    type="range"
-                    min="0.05"
-                    max="0.8"
-                    step="0.05"
-                    value={gridOpacity}
-                    onChange={(e) => setGridOpacity(parseFloat(e.target.value))}
-                    className="w-full accent-[var(--accent)] cursor-pointer"
+                    type="checkbox"
+                    checked={outline}
+                    onChange={(e) => setOutline(e.target.checked)}
+                    className="w-4 h-4 accent-[var(--accent)] rounded cursor-pointer"
                   />
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Background Canvas Mode */}
@@ -382,9 +603,9 @@ export function PixelArtTool() {
               <div className="grid grid-cols-3 gap-2 text-xs">
                 {(
                   [
-                    { key: "transparent", label: "Checkerboard" },
-                    { key: "dark", label: "Dark (#0c1017)" },
-                    { key: "light", label: "White (#ffffff)" },
+                    { key: "transparent", label: "Transparent" },
+                    { key: "dark", label: "Dark" },
+                    { key: "light", label: "White" },
                   ] as const
                 ).map((b) => (
                   <button
@@ -402,7 +623,7 @@ export function PixelArtTool() {
               </div>
             </div>
 
-            {/* Export & Download */}
+            {/* Export & Actions */}
             <div className="pt-4 border-t border-white/10 space-y-3">
               <div className="flex items-center justify-between text-xs mb-1">
                 <span className="font-semibold text-[#8d9aaa]">Export Format</span>
@@ -434,8 +655,27 @@ export function PixelArtTool() {
                 disabled={rendering}
                 className="w-full py-3.5 px-4 rounded-xl font-black text-sm bg-[var(--accent)] text-black hover:opacity-95 transition-all shadow-lg shadow-[var(--accent)]/10 disabled:opacity-50"
               >
-                {rendering ? "Upscaling..." : `Download Upscaled Sprite (${targetWidth}×${targetHeight})`}
+                {rendering
+                  ? "Upscaling..."
+                  : `Download Upscaled Sprite (${targetWidth}×${targetHeight})`}
               </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={handleDownloadAssetPack}
+                  disabled={zipping}
+                  className="py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-bold text-[#c4cfdb] transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <span>📦</span> {zipping ? "Packaging ZIP..." : "Asset Pack (ZIP)"}
+                </button>
+
+                <button
+                  onClick={handleCopyClipboard}
+                  className="py-2.5 px-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-bold text-[#c4cfdb] transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <span>📋</span> {clipboardCopied ? "✓ Copied!" : "Copy PNG"}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -447,30 +687,50 @@ export function PixelArtTool() {
                   Preview Comparison
                 </span>
                 <span className="text-[0.7rem] px-2 py-0.5 rounded-full bg-white/10 text-[#c4cfdb] font-semibold">
-                  {scale}x Zoom
+                  {scale}x Magnification
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-lg border border-white/5 text-xs">
-                <button
-                  onClick={() => setCompareMode("split")}
-                  className={`px-2.5 py-1 rounded font-semibold transition-colors ${
-                    compareMode === "split"
-                      ? "bg-white/10 text-[#e6edf5]"
-                      : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                  }`}
-                >
-                  Split Slider
-                </button>
-                <button
-                  onClick={() => setCompareMode("single")}
-                  className={`px-2.5 py-1 rounded font-semibold transition-colors ${
-                    compareMode === "single"
-                      ? "bg-white/10 text-[#e6edf5]"
-                      : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                  }`}
-                >
-                  Sharp Only
-                </button>
+
+              <div className="flex items-center gap-2">
+                {/* Viewport Zoom */}
+                <div className="flex items-center bg-white/5 rounded-lg border border-white/5 text-xs text-[#8d9aaa]">
+                  <button
+                    onClick={() => setViewportZoom((z) => Math.max(0.5, z - 0.25))}
+                    className="px-2 py-1 hover:text-white"
+                  >
+                    -
+                  </button>
+                  <span className="px-1 text-[0.7rem]">{Math.round(viewportZoom * 100)}%</span>
+                  <button
+                    onClick={() => setViewportZoom((z) => Math.min(3, z + 0.25))}
+                    className="px-2 py-1 hover:text-white"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-lg border border-white/5 text-xs">
+                  <button
+                    onClick={() => setCompareMode("split")}
+                    className={`px-2.5 py-1 rounded font-semibold transition-colors ${
+                      compareMode === "split"
+                        ? "bg-white/10 text-[#e6edf5]"
+                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                    }`}
+                  >
+                    Split Slider
+                  </button>
+                  <button
+                    onClick={() => setCompareMode("single")}
+                    className={`px-2.5 py-1 rounded font-semibold transition-colors ${
+                      compareMode === "single"
+                        ? "bg-white/10 text-[#e6edf5]"
+                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                    }`}
+                  >
+                    Sharp Only
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -480,7 +740,7 @@ export function PixelArtTool() {
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              className={`relative overflow-hidden rounded-2xl border border-white/10 min-h-[420px] max-h-[640px] flex items-center justify-center select-none ${
+              className={`relative overflow-hidden rounded-2xl border border-white/10 min-h-[440px] max-h-[640px] flex items-center justify-center select-none ${
                 background === "transparent"
                   ? "bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-[#0c1017]"
                   : background === "dark"
@@ -489,10 +749,13 @@ export function PixelArtTool() {
               }`}
             >
               {/* Main Nearest-Neighbor Canvas */}
-              <div className="max-w-full max-h-full p-4 flex items-center justify-center">
+              <div
+                className="max-w-full max-h-full p-4 flex items-center justify-center transition-transform"
+                style={{ transform: `scale(${viewportZoom})` }}
+              >
                 <canvas
                   ref={sharpCanvasRef}
-                  className="max-w-full max-h-[580px] object-contain shadow-2xl rounded"
+                  className="max-w-full max-h-[560px] object-contain shadow-2xl rounded"
                   style={{ imageRendering: "pixelated" }}
                 />
               </div>
@@ -506,7 +769,8 @@ export function PixelArtTool() {
                   >
                     <canvas
                       ref={blurCanvasRef}
-                      className="max-w-full max-h-[580px] object-contain shadow-2xl rounded"
+                      className="max-w-full max-h-[560px] object-contain shadow-2xl rounded"
+                      style={{ transform: `scale(${viewportZoom})` }}
                     />
                   </div>
 
@@ -536,11 +800,40 @@ export function PixelArtTool() {
               )}
             </div>
 
-            <p className="text-[0.75rem] text-center text-[#8d9aaa]">
-              {compareMode === "split"
-                ? "Drag the center slider to inspect nearest-neighbor pixel preservation vs blurry bicubic scaling."
-                : "Rendering at 100% nearest-neighbor pixel precision without bilinear filtering."}
-            </p>
+            {/* Palette Inspector */}
+            {palette.length > 0 && (
+              <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-[#e6edf5]">Sprite Color Palette</span>
+                    <span className="text-[0.7rem] px-2 py-0.5 rounded-full bg-white/5 text-[#8d9aaa]">
+                      {palette.length} unique colors
+                    </span>
+                  </div>
+                  {copiedHex && (
+                    <span className="text-[0.7rem] text-[var(--accent)] font-mono font-bold animate-pulse">
+                      Copied {copiedHex}!
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {palette.map((c) => (
+                    <button
+                      key={c.hex}
+                      onClick={() => {
+                        navigator.clipboard.writeText(c.hex);
+                        setCopiedHex(c.hex);
+                        setTimeout(() => setCopiedHex(""), 1500);
+                      }}
+                      className="w-7 h-7 rounded-md border border-white/20 hover:scale-110 transition-transform relative group"
+                      style={{ backgroundColor: c.hex }}
+                      title={`${c.hex} • ${c.count}px (${c.percent}%) - Click to copy hex`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

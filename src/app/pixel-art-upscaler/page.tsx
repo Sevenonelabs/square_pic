@@ -6,38 +6,43 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Pixel Art Upscaler: Upscale Retro Sprites",
-  description: "Upscale pixel art, retro 8-bit game sprites, and Minecraft textures without blur. Nearest-neighbor integer scaling with 2x, 4x, 8x, and 16x presets.",
+  title: "Pixel Art Upscaler: Upscale Retro Sprites Without Blur",
+  description: "Upscale pixel art, retro 8-bit game sprites, and Minecraft textures without blur. Pure nearest-neighbor integer scaling with 2x, 4x, 8x, 16x presets and asset pack ZIP export.",
   path: "/pixel-art-upscaler",
   image: "/og/og-home.png",
 });
 
 const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
+const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 const questions = [
   {
     question: "Why do standard image upscalers blur pixel art and game sprites?",
-    answer: "Standard upscalers (and normal photo editors) use bilinear or bicubic interpolation to blend adjacent pixels into smooth photographic gradients. For pixel art, sprites, and retro game textures, this blending destroys intentional block boundaries, creating smudgy, muddy, or blurry edges.",
+    answer: "Standard upscalers (and typical photo editors) apply bilinear or bicubic filtering to blend adjacent pixels into smooth photographic gradients. For pixel art, retro sprites, and Minecraft textures, this blending erases deliberate block boundaries, producing muddy, smeared colors and blurry halos.",
   },
   {
     question: "What is nearest-neighbor scaling?",
-    answer: "Nearest-neighbor scaling is a point-sampling algorithm that maps each output pixel to the closest single pixel in the original sprite. Because it never calculates color averages between adjacent pixels, every pixel block scales up into a razor-sharp square with 100% color integrity.",
+    answer: "Nearest-neighbor scaling is a point-sampling algorithm that maps each output pixel to the single closest pixel in the original source graphic. Because it never computes color averages between adjacent pixels, every original pixel expands into a crisp, razor-sharp square with 100% color integrity.",
   },
   {
     question: "What scaling presets are best for retro game sprites?",
-    answer: "Integer multiples like 2x, 4x, 8x, and 16x are optimal. For instance, scaling a classic 16×16 NES sprite by 16x creates an exact 256×256 px graphic where each original pixel becomes a crisp 16×16 pixel block without uneven distortion.",
+    answer: "Whole integer multiples like 2x, 4x, 8x, and 16x are required. Non-integer scaling (such as 1.5x or 2.7x) causes pixel shimmering, where some pixel columns render 2px wide while neighboring columns render 3px wide. Integer multiples ensure every pixel remains identical in proportion.",
   },
   {
     question: "Does this upscaler preserve transparent PNG backgrounds?",
-    answer: "Yes. Alpha transparency channels are preserved losslessly. When you upscale a transparent character sprite, weapon icon, or tile, the output PNG retains its clean transparent background for game engines like Unity, Godot, or Unreal.",
+    answer: "Yes. Alpha transparency channels are preserved losslessly. When you upscale a character sprite, item icon, or tileset with a transparent background, the output retains crisp alpha cutouts without edge bleeding.",
   },
   {
-    question: "What is the Pixel Grid Overlay feature?",
-    answer: "The pixel grid overlay draws subtle 1px boundary lines around every original source pixel block. It helps game developers, pixel artists, and modders audit sprite resolution, check tile alignment, and verify collision boxes.",
+    question: "What is the Multi-Size Asset Pack (ZIP) export?",
+    answer: "The Asset Pack feature exports all standard game engine and web icon resolutions (1x, 2x, 4x, 8x, 16x) packed into a single zip file. This allows indie developers to immediately populate mipmaps, high-DPI retina displays, and web favicons without manual resizing.",
   },
   {
-    question: "Are my pixel art assets uploaded to any server?",
-    answer: "No. All scaling algorithms execute client-side inside your browser canvas using JavaScript. Your game sprites, artwork, and private assets never leave your computer.",
+    question: "What does the Palette Inspector do?",
+    answer: "The palette inspector analyzes the uploaded sprite, detects every unique color in the graphic, calculates pixel frequency percentages, and allows one-click copying of exact hexadecimal color codes directly to your clipboard.",
+  },
+  {
+    question: "Are my game sprites uploaded to any remote server?",
+    answer: "No. All scaling algorithms, palette extraction, and ZIP compression execute locally in your web browser using HTML5 Canvas and JavaScript. Your intellectual property, game prototypes, and unreleased sprites never leave your machine.",
   },
 ];
 
@@ -53,7 +58,7 @@ export default function PixelArtUpscalerPage() {
       <WebAppSchema
         name="SquarePic - Pixel Art & Sprite Upscaler"
         url={`${SITE}/pixel-art-upscaler`}
-        description="Upscale pixel art, game sprites, and retro textures using nearest-neighbor scaling with 2x, 4x, 8x, and 16x integer presets."
+        description="Upscale pixel art, game sprites, and retro textures using nearest-neighbor scaling with 2x, 4x, 8x, and 16x integer presets and ZIP asset pack export."
         dateModified="2026-11-28"
       />
       <FAQPageSchema questions={questions} />
@@ -67,12 +72,13 @@ export default function PixelArtUpscalerPage() {
       <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
         <h2 className={heading}>Why Nearest-Neighbor is Critical for Pixel Art & Game Sprites</h2>
         <p>
-          In modern photographic enlargement, machine learning models and bicubic filters calculate weighted averages between neighboring color values to eliminate sharp pixelation. However, in pixel art, <strong>the pixel grid is the art form itself</strong>. Every individual colored square represents an intentional artistic choice.
+          In photographic enlargement, algorithms calculate weighted color averages between neighboring pixels to eliminate harsh jagged edges. In pixel art, however, <strong>the pixel grid is the art form itself</strong>. Every individual colored square represents an intentional creative choice.
         </p>
         <p className="mt-3">
-          When a 32×32 pixel character or 16×16 tile is processed through standard photo resizing software, the algorithm attempts to smooth out the steps, producing muddy smears, color bleeding, and soft halos. SquarePic's Pixel Art Upscaler disables image smoothing (`imageSmoothingEnabled = false`) and executes true nearest-neighbor point sampling, ensuring that your retro aesthetic remains crisp at any display resolution.
+          When a 16×16 retro sprite or 32×32 Minecraft texture is resized through standard photo tools, the algorithm attempts to smooth out the steps, producing muddy smears, color bleeding, and soft halos. SquarePic's Pixel Art Upscaler disables image smoothing (`imageSmoothingEnabled = false`) and executes true nearest-neighbor point sampling, ensuring that your retro aesthetic remains crisp at any display resolution.
         </p>
 
+        {/* Comparison Table */}
         <h2 className={heading}>Pixel Art Integer Scaling Reference Table</h2>
         <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
@@ -131,12 +137,65 @@ export default function PixelArtUpscalerPage() {
           </table>
         </div>
 
+        {/* Engine Snippets */}
+        <h2 className={heading}>Game Engine & Web Import Settings</h2>
+        <p>
+          To ensure your upscaled sprites remain razor-sharp in your game projects and web apps, apply these configuration settings:
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎮 Unity Engine</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Select your sprite in the Project window and set Inspector properties:</p>
+            <div className={codeBlock}>
+              Texture Type: Sprite (2D and UI)<br />
+              Sprite Mode: Single / Multiple<br />
+              Filter Mode: Point (no filter)<br />
+              Compression: None
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🚀 Godot Engine 4</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Select the imported texture file in the FileSystem tab:</p>
+            <div className={codeBlock}>
+              Import Tab &gt; Default Texture Filter<br />
+              Texture Filter: Nearest<br />
+              Compress &gt; Mode: Lossless<br />
+              Reimport
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🌐 CSS / Web Frontends</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Prevent browser bilinear smoothing on HTML img or canvas elements:</p>
+            <div className={codeBlock}>
+              img.pixel-art &#123;<br />
+              &nbsp;&nbsp;image-rendering: pixelated;<br />
+              &nbsp;&nbsp;image-rendering: crisp-edges;<br />
+              &#125;
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🐍 Pygame / SDL</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Scale surfaces using pygame.transform without bilinear filtering:</p>
+            <div className={codeBlock}>
+              # Use scale instead of smoothscale<br />
+              scaled_sprite = pygame.transform.scale(<br />
+              &nbsp;&nbsp;sprite, (w * 8, h * 8)<br />
+              )
+            </div>
+          </div>
+        </div>
+
         <h2 className={heading}>Step-by-Step: How to Upscale Pixel Art</h2>
         <ol className="list-decimal pl-5 space-y-2 mt-3">
-          <li><strong>Upload your sprite:</strong> Drop any PNG, WebP, GIF, or JPG pixel art image into the canvas area.</li>
-          <li><strong>Select integer multiplier:</strong> Choose 2x, 4x, 8x, or 16x. Integer multiples ensure every pixel becomes a perfect square block without pixel distortion.</li>
-          <li><strong>Compare with Split Slider:</strong> Drag the comparison slider to verify how nearest-neighbor maintains razor-sharp edges compared to blurry bicubic filtering.</li>
-          <li><strong>Download Lossless PNG:</strong> Click <em>Download Upscaled Sprite</em> to export your enlarged asset with full alpha transparency preserved.</li>
+          <li><strong>Upload your sprite:</strong> Drop any PNG, WebP, GIF, or JPG pixel art image into the canvas area (or try one of the 3 built-in demo sprites).</li>
+          <li><strong>Select integer multiplier:</strong> Choose 2x, 4x, 8x, or 16x. Integer multiples prevent pixel distortion and irregular line widths.</li>
+          <li><strong>Inspect Palette & Grid:</strong> Review the extracted sprite color palette or toggle the 1px cell grid overlay to verify sprite geometry.</li>
+          <li><strong>Compare with Split Slider:</strong> Drag the interactive comparison slider to verify how nearest-neighbor maintains razor-sharp edges compared to blurry bicubic filtering.</li>
+          <li><strong>Download Lossless PNG or Asset Pack:</strong> Click <em>Download Upscaled Sprite</em> or click <em>Asset Pack (ZIP)</em> to export a multi-resolution package for your game engine.</li>
         </ol>
       </section>
     </>

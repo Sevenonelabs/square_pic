@@ -6,13 +6,14 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "SVG Vectorizer: Convert Image to SVG Vector",
-  description: "Convert PNG, JPG, and raster images into clean scalable SVG vector graphics free online. Pure client-side Potrace curve tracing with zero server uploads.",
+  title: "SVG Vectorizer: Convert Image to SVG Vector Online",
+  description: "Convert PNG, JPG, and raster images into clean scalable SVG vector graphics free online. Pure client-side Potrace curve tracing with multi-color layers and zero server uploads.",
   path: "/image-to-svg",
   image: "/og/og-home.png",
 });
 
 const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
+const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 const questions = [
   {
@@ -28,16 +29,20 @@ const questions = [
     answer: "Potrace is the industry-standard vectorization algorithm developed by Peter Selinger. It analyzes a binary bitmap, extracts polygonal path boundaries, and optimizes them into minimal, smooth Bezier curves with adjustable corner smoothness and speckle suppression.",
   },
   {
-    question: "How do I choose between Silhouette and Posterized Color modes?",
-    answer: "Use Silhouette / Monochrome for single-color logos, signatures, stencils, laser engraving, and vinyl cutting. Use Posterized Color when your artwork contains multiple distinct color layers (such as 4 to 16 shade illustrations or comic art).",
+    question: "How does multi-color vectorization work?",
+    answer: "SquarePic applies Median-Cut color quantization to segment the image into 2, 4, 8, or 16 dominant palette colors. Each color layer is traced independently into smooth SVG paths with its true hexadecimal color, producing multi-layered vector graphics.",
   },
   {
     question: "Can I open the exported SVG in Adobe Illustrator, Figma, or Inkscape?",
     answer: "Yes. SquarePic outputs 100% standard W3C compliant SVG files containing `<path>` and `viewBox` coordinates. You can import them directly into Adobe Illustrator, Figma, CorelDRAW, Inkscape, or embed them into HTML/CSS web code.",
   },
   {
+    question: "Can I export high-res PNG rasters from the vector?",
+    answer: "Yes. In addition to downloading standard SVG files, you can export a 4K (3840px) high-resolution PNG rasterized directly from the clean vector curves for print and presentation needs.",
+  },
+  {
     question: "Is my artwork uploaded to any remote server or cloud?",
-    answer: "Never. All edge tracing, Otsu thresholding, and Bezier curve fitting occur entirely inside your browser using client-side JavaScript. Your intellectual property, proprietary logos, and private sketches never leave your machine.",
+    answer: "Never. All edge tracing, Otsu thresholding, color quantization, and Bezier curve fitting occur entirely inside your browser using client-side JavaScript. Your intellectual property, proprietary logos, and private sketches never leave your machine.",
   },
 ];
 
@@ -53,7 +58,7 @@ export default function ImageToSvgPage() {
       <WebAppSchema
         name="SquarePic - SVG Vectorizer & Image to Vector"
         url={`${SITE}/image-to-svg`}
-        description="Convert raster PNG and JPG images into scalable SVG vectors using the Potrace algorithm with customizable threshold, smoothing, and color layers."
+        description="Convert raster PNG and JPG images into scalable SVG vectors using the Potrace algorithm with customizable threshold, smoothing, and multi-color palette layers."
         dateModified="2026-11-28"
       />
       <FAQPageSchema questions={questions} />
@@ -67,12 +72,13 @@ export default function ImageToSvgPage() {
       <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
         <h2 className={heading}>Why Convert Raster Images to Scalable SVG Vectors?</h2>
         <p>
-          Raster images (JPEG, PNG, GIF) store graphics as a fixed rectangular grid of colored pixels. When you zoom in or print a low-resolution raster logo on a large poster or merchandise, those pixels stretch into blurry blocks and jagged edges.
+          Raster images (JPEG, PNG, WebP) store graphics as a fixed rectangular grid of colored pixels. When you zoom in or print a low-resolution raster logo on a large poster or merchandise, those pixels stretch into blurry blocks and jagged edges.
         </p>
         <p className="mt-3">
           In contrast, <strong>Scalable Vector Graphics (SVG)</strong> store artwork as mathematical formulas describing points, lines, and cubic Bezier curves (`C x1 y1, x2 y2, x y`). Because vectors are calculated mathematically by the renderer, they can scale to any resolution—from a tiny 16px favicon to a 100-foot stadium billboard—without ever losing crispness, while maintaining tiny file sizes under 20 KB.
         </p>
 
+        {/* Raster vs Vector Table */}
         <h2 className={heading}>Raster vs. Vector Graphics: Key Differences</h2>
         <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
@@ -119,12 +125,42 @@ export default function ImageToSvgPage() {
           </table>
         </div>
 
+        {/* Integration Code Snippets */}
+        <h2 className={heading}>How to Use Exported SVGs in Modern Tech Stacks</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">⚛️ React & Next.js Component</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Use the Copy React JSX button to paste directly into your icon library:</p>
+            <div className={codeBlock}>
+              export function LogoIcon(props) &#123;<br />
+              &nbsp;&nbsp;return (<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&lt;svg viewBox=&quot;0 0 512 512&quot; &#123;...props&#125;&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;path fill=&quot;currentColor&quot; d=&quot;...&quot; /&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&lt;/svg&gt;<br />
+              &nbsp;&nbsp;);<br />
+              &#125;
+            </div>
+          </div>
+
+          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
+            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎨 Figma & Adobe Illustrator</h3>
+            <p className="text-xs text-[#8d9aaa] mb-2">Seamless vector import into design systems:</p>
+            <div className={codeBlock}>
+              1. Download .svg or click &apos;Copy SVG Code&apos;<br />
+              2. Open Figma or Illustrator canvas<br />
+              3. Press Cmd+V / Ctrl+V to paste vector paths<br />
+              4. Edit individual Bezier anchor handles
+            </div>
+          </div>
+        </div>
+
         <h2 className={heading}>Step-by-Step: How to Vectorize Any Image to SVG</h2>
         <ol className="list-decimal pl-5 space-y-2 mt-3">
           <li><strong>Upload your image:</strong> Drag and drop any logo, icon, sketch, or drawing (PNG, JPG, WebP).</li>
-          <li><strong>Select Tracing Mode:</strong> Choose <em>Silhouette / B&W</em> for crisp single-color vectorization, or <em>Posterized Color</em> for multi-shade artwork.</li>
+          <li><strong>Select a Tracing Preset:</strong> Choose <em>Logo & Badge</em> for standard marks, <em>Clean Silhouette</em> for vinyl cutting, or <em>Vibrant Illustration</em> for multi-color layers.</li>
           <li><strong>Tune Contrast & Smoothness:</strong> Adjust the brightness threshold and corner smoothness slider to capture fine details while filtering stray compression artifacts.</li>
-          <li><strong>Download or Copy:</strong> Click <em>Download SVG Vector File</em> to save the standard SVG, or click <em>Copy SVG Code</em> to paste directly into Figma or React.</li>
+          <li><strong>Inspect Paths & Layers:</strong> Review the path node counts and individual color layers in the specs bar.</li>
+          <li><strong>Download or Copy:</strong> Click <em>Download SVG Vector File</em>, export a <em>4K High-Res PNG</em>, or click <em>Copy SVG Code</em> / <em>React JSX</em> to paste directly into your workflow.</li>
         </ol>
       </section>
     </>

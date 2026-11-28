@@ -6,10 +6,11 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-vectorize-image-to-svg";
-const TITLE = "How to Vectorize an Image to SVG Curves";
-const DESCRIPTION = "Complete guide to vectorizing PNG, JPG, and raster logos into scalable SVG paths using Potrace client-side edge tracing and Bezier curve optimization.";
+const TITLE = "How to Vectorize an Image to SVG Curves (Potrace Guide)";
+const DESCRIPTION = "Complete guide to vectorizing PNG, JPG, and raster logos into scalable SVG paths using Potrace client-side edge tracing, color quantization, and Bezier curve optimization.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -62,6 +63,7 @@ export default function VectorizeImageGuide() {
           items={[
             { id: "what-is-vectorization", label: "What Is Vectorization (Raster to Vector)?", level: 2 },
             { id: "how-potrace-works", label: "How the Potrace Algorithm Traces Curves", level: 2 },
+            { id: "monochrome-vs-color", label: "Silhouette vs Multi-Color Quantization", level: 2 },
             { id: "best-image-types", label: "Which Images Vectorize Best?", level: 2 },
             { id: "fine-tuning-parameters", label: "Fine-Tuning Thresholds and Curve Smoothness", level: 2 },
             { id: "how-to-vectorize", label: "How to Vectorize an Image Free with SquarePic", level: 2 },
@@ -73,7 +75,7 @@ export default function VectorizeImageGuide() {
           A raster image (JPEG, PNG, WebP) is a grid of colored pixels. When enlarged, individual pixels become visible as jagged squares (pixelation).
         </p>
         <p className="mb-4">
-          An SVG vector file contains mathematical coordinate instructions: <em>"Start at point (10, 20), draw a cubic Bezier curve to (50, 80) with control handles at (30, 40), then fill with black."</em> Because the computer calculates the curves dynamically on render, an SVG looks razor-sharp whether viewed at 16×16 pixels or printed across a 50-foot billboard.
+          An SVG vector file contains mathematical coordinate instructions: <em>&quot;Start at point (10, 20), draw a cubic Bezier curve to (50, 80) with control handles at (30, 40), then fill with black.&quot;</em> Because the computer calculates the curves dynamically on render, an SVG looks razor-sharp whether viewed at 16×16 pixels or printed across a 50-foot billboard.
         </p>
 
         <h2 id="how-potrace-works" className={heading}>How the Potrace Algorithm Traces Curves</h2>
@@ -81,15 +83,24 @@ export default function VectorizeImageGuide() {
           Potrace, developed by mathematician Peter Selinger, is the gold standard for bitmap vector tracing. The process occurs in four phases:
         </p>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
-          <li><strong>Binarization (Otsu Threshold):</strong> Converts colored pixels into pure black foreground and white background.</li>
+          <li><strong>Binarization (Otsu Threshold):</strong> Converts colored pixels into pure foreground and background layers.</li>
           <li><strong>Polygon Boundary Detection:</strong> Traverses pixel edges to discover closed loop paths and interior holes.</li>
           <li><strong>Polygon Optimization:</strong> Reduces thousands of jagged pixel steps into clean polygon vertices.</li>
           <li><strong>Bezier Curve Fitting:</strong> Calculates optimal smooth cubic splines and corners with minimal anchor points.</li>
         </ol>
 
+        <h2 id="monochrome-vs-color" className={heading}>Silhouette vs Multi-Color Quantization</h2>
+        <p className="mb-4">
+          Standard Potrace is binary (monochrome). However, SquarePic integrates <strong>Median-Cut Color Quantization</strong> to extend vector tracing to multi-color illustrations:
+        </p>
+        <ul className="list-disc pl-5 space-y-2 mb-6">
+          <li><strong>Silhouette / B&W Mode:</strong> Best for signatures, vinyl cutter decals, laser engraving, stamps, and high-contrast logos.</li>
+          <li><strong>Multi-Color Mode:</strong> Segments the raster image into 2, 4, 8, or 16 dominant palette colors. Each color layer is independently traced into a dedicated SVG path preserving its true hue.</li>
+        </ul>
+
         <h2 id="best-image-types" className={heading}>Which Images Vectorize Best?</h2>
         <p className="mb-4">
-          Vectorization delivers extraordinary results for high-contrast graphics with defined edges:
+          Vectorization delivers extraordinary results for graphics with defined edges:
         </p>
         <ul className="list-disc pl-5 space-y-2 mb-6">
           <li><strong>Logos and Brand Marks:</strong> Perfect for recreating lost vector assets from raster scans.</li>
@@ -100,21 +111,21 @@ export default function VectorizeImageGuide() {
 
         <h2 id="fine-tuning-parameters" className={heading}>Fine-Tuning Thresholds and Curve Smoothness</h2>
         <p className="mb-4">
-          In SquarePic's SVG Vectorizer, you can fine-tune several key parameters:
+          In SquarePic&apos;s SVG Vectorizer, you can fine-tune several key parameters:
         </p>
         <ul className="list-disc pl-5 space-y-2 mb-6">
           <li><strong>Brightness Threshold:</strong> Controls where the cutoff between foreground and background lies. Lower values produce thinner lines; higher values produce bolder silhouettes.</li>
           <li><strong>Despeckle / Turdsize:</strong> Suppresses stray dust and compression artifacts smaller than the specified pixel radius.</li>
-          <li><strong>Corner Smoothness (Alphamax):</strong> Controls whether sharp corners are preserved or rounded into flowing arcs.</li>
+          <li><strong>Corner Smoothness (Alphamax):</strong> Controls whether sharp corners are preserved (0.1) or rounded into flowing arcs (1.3).</li>
         </ul>
 
         <h2 id="how-to-vectorize" className={heading}>How to Vectorize an Image Free with SquarePic</h2>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
           <li>Open the free <Link href="/image-to-svg" className={link}>SVG Vectorizer</Link>.</li>
           <li>Upload your PNG, JPG, or WebP image.</li>
-          <li>Select <em>Silhouette / B&W</em> for logos or <em>Posterized Color</em> for multi-shade artwork.</li>
+          <li>Select a preset like <em>Logo & Badge</em> or switch to <em>Multi-Color Palette</em>.</li>
           <li>Adjust the threshold slider while inspecting the live vector preview.</li>
-          <li>Click <em>Download SVG Vector File</em> to save the asset, or <em>Copy SVG Code</em> to paste directly into Figma or HTML code.</li>
+          <li>Click <em>Download SVG Vector File</em>, export a <em>4K PNG</em>, or click <em>Copy SVG Code</em> / <em>React JSX</em> to paste directly into your workflow.</li>
         </ol>
 
         <RelatedGuides current={PATH} />
