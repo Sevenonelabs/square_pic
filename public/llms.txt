@@ -20,6 +20,8 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [Batch Image upscaler](https://www.squarepic.io/batch-upscaler): Upscale multiple images to 2x, 4x, or 4K simultaneously with bulk ZIP export.
 - [Non-AI Photo enhancer](https://www.squarepic.io/photo-enhancer): Enhance image quality, clarity, and dynamic range without AI hallucinations.
 - [Image sharpen & deblur](https://www.squarepic.io/sharpen-image): Fix blurry and soft-focus photos with unsharp masking and noise threshold control.
+- [300 DPI Converter](https://www.squarepic.io/dpi-converter): Convert 72 DPI web images into 300 DPI print-ready metadata and calculate exact physical frame print sizes.
+- [4K Wallpaper resizer & cropper](https://www.squarepic.io/4k-wallpaper-resizer): One-click crop & scale presets for 4K UHD, Ultrawide, and mobile wallpapers with ambient blur background fill.
 - [Image size calculator](https://www.squarepic.io/image-size-calculator): Browse platform dimensions and aspect ratios.
 
 ## Social media dimensions
@@ -58,6 +60,8 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [How to enhance photo quality without AI](https://www.squarepic.io/guides/how-to-enhance-photo-without-ai)
 - [How to sharpen blurry photos and deblur images](https://www.squarepic.io/guides/how-to-sharpen-blurry-photos)
 - [How to bulk upscale multiple images to 4K](https://www.squarepic.io/guides/how-to-bulk-upscale-images)
+- [How to convert image to 300 DPI for printing](https://www.squarepic.io/guides/how-to-convert-image-to-300-dpi)
+- [How to make a 4K wallpaper from any photo](https://www.squarepic.io/guides/how-to-make-4k-wallpaper)
 - [Social media image sizes 2026](https://www.squarepic.io/guides/social-media-image-sizes-2026)
 - [Instagram feed and profile sizes](https://www.squarepic.io/guides/instagram-feed-sizes-2026)
 - [Instagram Reels and Stories](https://www.squarepic.io/guides/instagram-reels-stories-guide)

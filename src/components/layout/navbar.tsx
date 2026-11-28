@@ -13,6 +13,8 @@ const TOOLS = [
   { href: "/batch-upscaler", label: "Batch Image Upscaler" },
   { href: "/photo-enhancer", label: "Non-AI Photo Enhancer" },
   { href: "/sharpen-image", label: "Sharpen & Deblur" },
+  { href: "/dpi-converter", label: "300 DPI Converter" },
+  { href: "/4k-wallpaper-resizer", label: "4K Wallpaper Resizer" },
   { href: "/compressor", label: "Image Compressor" },
   { href: "/cropper", label: "Image Cropper" },
   { href: "/image-size-calculator", label: "Image Size Calculator" },

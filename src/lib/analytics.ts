@@ -16,7 +16,7 @@ export function trackEvent(action: string, label?: string, value?: number) {
 // Fixed tool/format labels only. Never include image names, URLs or pixel content.
 export function trackToolEvent(
   action: "upload_accepted" | "processing_success" | "processing_error" | "download" | "download_zip",
-  tool: "square" | "resizer" | "converter" | "compressor" | "cropper" | "upscaler" | "calculator" | "photo-enhancer" | "batch-upscaler" | "sharpen-image",
+  tool: "square" | "resizer" | "converter" | "compressor" | "cropper" | "upscaler" | "calculator" | "photo-enhancer" | "batch-upscaler" | "sharpen-image" | "dpi-converter" | "wallpaper-resizer",
   format?: string,
   context?: { mode: "blur" | "solid" | "transparent" | "crop"; source?: "upload" | "sample" }
 ) {

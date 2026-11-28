@@ -6,8 +6,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Image Sharpen & Deblur Tool: Fix Blurry Photos Online Free",
-  description: "Sharpen blurry photos and fix soft-focus images online free without AI. Restore edge clarity with unsharp masking and noise threshold control. 100% private, no watermarks.",
+  title: "Image Sharpen & Deblur Tool: Fix Blur Free",
+  description: "Sharpen blurry photos and fix soft-focus images online free without AI. Restore edge clarity with unsharp masking and noise threshold control. 100% private.",
   path: "/sharpen-image",
   image: "/og/og-photo-enhancer.png",
 });

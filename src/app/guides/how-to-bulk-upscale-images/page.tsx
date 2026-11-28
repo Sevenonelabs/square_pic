@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-bulk-upscale-images";
-const TITLE = "How to Bulk Upscale Multiple Images to 4K Resolution";
+const TITLE = "How to Bulk Upscale Images to 4K Online";
 const DESCRIPTION = "Learn how to batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps or cloud queues.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";

@@ -44,6 +44,18 @@ export const TOOLS = [
     desc: "Fix blurry & soft-focus photos",
     icon: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-18v16m-8-8h16",
   },
+  {
+    href: "/dpi-converter",
+    label: "300 DPI Converter",
+    desc: "Print size calculator & DPI metadata",
+    icon: "M6 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M6 9h12M6 14h12v8H6z",
+  },
+  {
+    href: "/4k-wallpaper-resizer",
+    label: "4K Wallpaper Resizer",
+    desc: "Fit 4K, Ultrawide & mobile screen",
+    icon: "M2 3h20v14H2zM8 21h8M12 17v4",
+  },
 ];
 
 

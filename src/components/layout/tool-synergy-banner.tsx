@@ -73,6 +73,38 @@ const SYNERGY_MAP: Record<string, SynergyItem[]> = {
       cta: "Upscale to 4K →",
     },
   ],
+  "/dpi-converter": [
+    {
+      href: "/upscaler",
+      badge: "Print Resolution",
+      title: "4K Image Upscaler",
+      desc: "Need more pixels for large 16x20\" or 24x36\" poster prints? Upscale your image up to 4K or 4x without AI blur.",
+      cta: "Upscale for Large Print →",
+    },
+    {
+      href: "/4k-wallpaper-resizer",
+      badge: "Display Setup",
+      title: "4K Wallpaper Resizer",
+      desc: "Formatting for screens instead of paper? Fit and crop your artwork for 4K desktop or 21:9 Ultrawide displays.",
+      cta: "Make 4K Wallpaper →",
+    },
+  ],
+  "/4k-wallpaper-resizer": [
+    {
+      href: "/upscaler",
+      badge: "Resolution Boost",
+      title: "4K Image Upscaler",
+      desc: "Low-res image looking soft on your 4K display? Enlarge it with our 4K Image Upscaler before setting as desktop wallpaper.",
+      cta: "Upscale to 4K UHD →",
+    },
+    {
+      href: "/dpi-converter",
+      badge: "Physical Print",
+      title: "300 DPI Converter & Print Size Calculator",
+      desc: "Also want to frame your wallpaper art physically? Calculate exact frame dimensions and embed 300 DPI metadata.",
+      cta: "Convert to 300 DPI →",
+    },
+  ],
 };
 
 export function ToolSynergyBanner({ current }: { current: string }) {

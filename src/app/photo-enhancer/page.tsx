@@ -6,8 +6,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Non-AI Photo Enhancer: Enhance Image Quality Free Without AI",
-  description: "Enhance photo quality online free without AI. Fix contrast, clarity, colors, and sharpness in your browser with zero AI hallucinations, no watermarks, and no cloud uploads.",
+  title: "Non-AI Photo Enhancer: Enhance Quality Free",
+  description: "Enhance photo clarity, contrast, and colors online free without AI. Improve image quality locally in your browser with zero hallucinations and no watermarks.",
   path: "/photo-enhancer",
   image: "/og/og-photo-enhancer.png",
 });

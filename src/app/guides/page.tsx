@@ -46,10 +46,24 @@ const GUIDES = [
   },
   {
     href: "/guides/how-to-bulk-upscale-images",
-    title: "How to Bulk Upscale Multiple Images to 4K Resolution",
+    title: "How to Bulk Upscale Images to 4K Online",
     desc: "Batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps.",
     category: "Photo Editing",
     readTime: "7 min",
+  },
+  {
+    href: "/guides/how-to-convert-image-to-300-dpi",
+    title: "How to Convert Image to 300 DPI for Printing",
+    desc: "Learn how to convert any 72 DPI image to 300 DPI for physical printing. Calculate exact pixels and print dimensions without Photoshop.",
+    category: "Photo Editing",
+    readTime: "5 min",
+  },
+  {
+    href: "/guides/how-to-make-4k-wallpaper",
+    title: "How to Make a 4K Wallpaper from Any Photo",
+    desc: "Turn any photo into a 4K UHD or 21:9 Ultrawide wallpaper without black bars or distorted stretching using blur background fill.",
+    category: "Photo Editing",
+    readTime: "6 min",
   },
   {
     href: "/guides/make-image-square-without-cropping",

@@ -6,8 +6,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Batch Image Upscaler: Enlarge Multiple Photos to 4K Free",
-  description: "Upscale multiple images in bulk online free without AI. Enlarge batches of PNG, JPG, and WebP photos to 2x, 4x, or 4K UHD and download in a single ZIP. Zero watermarks.",
+  title: "Batch Image Upscaler: Enlarge Photos to 4K",
+  description: "Upscale multiple images in bulk online free without AI. Enlarge batches of PNG, JPG, and WebP photos to 2x, 4x, or 4K UHD and download in a single ZIP file.",
   path: "/batch-upscaler",
   image: "/og/og-upscaler.png",
 });
