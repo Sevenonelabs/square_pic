@@ -80,6 +80,48 @@ const ORIGINAL_GUIDES: Guide[] = [
     description: "Find Discord server banner size, invite splash dimensions and server icon presets. Check Boost access and troubleshoot an image missing from your invite link.",
     date: "2026-10-07",
   },
+  {
+    path: "/guides/how-to-enhance-photo-without-ai",
+    title: "How to Enhance Photo Quality Without AI",
+    description: "Learn how to improve photo clarity, dynamic range, and colors without AI hallucinations or waxy skin. Practical guide to non-AI image enhancement.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-sharpen-blurry-photos",
+    title: "How to Sharpen Blurry Photos and Deblur Images",
+    description: "Fix soft-focus photos, camera shake, and blurry text scans using precision unsharp masking and noise threshold control.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-bulk-upscale-images",
+    title: "How to Bulk Upscale Images to 4K Online",
+    description: "Batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-convert-image-to-300-dpi",
+    title: "How to Convert Image to 300 DPI for Printing",
+    description: "Learn how to convert any 72 DPI image to 300 DPI for physical printing. Calculate exact pixels and print dimensions without Photoshop.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-make-4k-wallpaper",
+    title: "How to Make a 4K Wallpaper from Any Photo",
+    description: "Turn any photo into a 4K UHD or 21:9 Ultrawide wallpaper without black bars or distorted stretching using blur background fill.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-upscale-pixel-art",
+    title: "How to Upscale Pixel Art Without Blur or Distortion",
+    description: "Learn how to upscale retro pixel art, 8-bit game sprites, and Minecraft textures without blur using nearest-neighbor scaling.",
+    date: "2026-11-28",
+  },
+  {
+    path: "/guides/how-to-vectorize-image-to-svg",
+    title: "How to Vectorize an Image to Scalable SVG Curves",
+    description: "Complete guide to vectorizing PNG, JPG, and raster logos into scalable SVG paths using client-side Potrace edge tracing.",
+    date: "2026-11-28",
+  },
 ];
 
 export const GUIDES: Guide[] = [
@@ -91,7 +133,18 @@ export const GUIDES: Guide[] = [
 ];
 
 export const CATEGORY_KEYWORDS: Record<string, string[]> = {
-  "photo-editing": ["make-image-square", "square-image-size", "how-to-enlarge-a-photo"],
+  "photo-editing": [
+    "make-image-square",
+    "square-image-size",
+    "how-to-enlarge-a-photo",
+    "how-to-enhance-photo-without-ai",
+    "how-to-sharpen-blurry-photos",
+    "how-to-bulk-upscale-images",
+    "how-to-convert-image-to-300-dpi",
+    "how-to-make-4k-wallpaper",
+    "how-to-upscale-pixel-art",
+    "how-to-vectorize-image-to-svg",
+  ],
   instagram: ["instagram"],
   linkedin: ["linkedin"],
   youtube: ["youtube"],

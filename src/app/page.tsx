@@ -19,11 +19,11 @@ export default function Home() {
         "@type": "SoftwareApplication",
         name: "SquarePic",
         url: "https://www.squarepic.io",
-        description: "Free online image editing toolkit. Square image maker, image resizer, compressor, converter, and cropper. Privacy-first, no uploads.",
+        description: "Free online image editing toolkit. Square image maker, 4K upscaler, photo enhancer, batch upscaler, pixel art upscaler, SVG vectorizer, compressor, and converter. Privacy-first, no uploads.",
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        dateModified: "2026-10-09",
+        dateModified: "2026-11-28",
       }} />
       <SquareImageTool />
       <div className="w-full max-w-[1200px] mx-auto px-4 pt-5">

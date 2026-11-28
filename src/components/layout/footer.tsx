@@ -9,6 +9,19 @@ const NAV = [
   { href: "/terms", label: "Terms" },
 ];
 
+const POPULAR_TOOLS = [
+  { href: "/", label: "Square Image" },
+  { href: "/upscaler", label: "4K Upscaler" },
+  { href: "/batch-upscaler", label: "Batch Upscaler" },
+  { href: "/photo-enhancer", label: "Photo Enhancer" },
+  { href: "/pixel-art-upscaler", label: "Pixel Art Upscaler" },
+  { href: "/image-to-svg", label: "SVG Vectorizer" },
+  { href: "/dpi-converter", label: "300 DPI Converter" },
+  { href: "/compressor", label: "Compressor" },
+  { href: "/cropper", label: "Cropper" },
+  { href: "/guides", label: "Guides" },
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-[rgba(255,255,255,0.06)] mt-auto px-6 py-8 max-md:px-4">
@@ -42,6 +55,20 @@ export function Footer() {
             </svg>
             Secure Local Processing
           </div>
+        </div>
+      </div>
+
+      <div className="max-w-[1100px] mx-auto mt-6 pt-5 border-t border-[rgba(255,255,255,0.04)]">
+        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-[0.8125rem] text-[#718096]">
+          <span className="font-semibold text-[#8d9aaa]">Tools:</span>
+          {POPULAR_TOOLS.map((t, idx) => (
+            <span key={t.href} className="inline-flex items-center">
+              <Link href={t.href} className="hover:text-[var(--accent)] text-[#8d9aaa] no-underline transition-colors">
+                {t.label}
+              </Link>
+              {idx < POPULAR_TOOLS.length - 1 && <span className="ml-4 text-white/10">·</span>}
+            </span>
+          ))}
         </div>
       </div>
 
