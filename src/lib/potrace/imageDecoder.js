@@ -2,8 +2,7 @@
  * Image decoding and auto-threshold utilities for potrace-ts.
  * Works in Web Workers - no DOM APIs required.
  */
-import UPNG from 'upng-js';
-import * as jpeg from 'jpeg-js';
+
 /**
  * Calculate luminance from RGB values.
  * Uses standard formula: 0.2126*R + 0.7152*G + 0.0722*B
@@ -63,51 +62,13 @@ export function decodeImageDataUrl(dataUrl) {
 }
 /**
  * Decode raw image bytes to RGBA pixel data.
- * Supports PNG and JPEG formats.
  *
  * @param bytes - Raw image file bytes
  * @param mimeType - MIME type (e.g., "image/png", "image/jpeg")
  * @returns ImageData-like object with width, height, and RGBA data
  */
 export function decodeImageBytes(bytes, mimeType) {
-    // Auto-detect format from magic bytes if mimeType not provided
-    const detectedType = mimeType?.toLowerCase() || detectImageFormat(bytes);
-    if (detectedType === "image/png") {
-        // Create a proper ArrayBuffer from Uint8Array to satisfy UPNG's type requirements
-        const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-        const pngData = UPNG.decode(buffer);
-        const rgba = UPNG.toRGBA8(pngData)[0]; // First frame for static PNG
-        return {
-            width: pngData.width,
-            height: pngData.height,
-            data: new Uint8ClampedArray(rgba)
-        };
-    }
-    else if (detectedType === "image/jpeg" || detectedType === "image/jpg") {
-        const jpegData = jpeg.decode(bytes, { useTArray: true });
-        return {
-            width: jpegData.width,
-            height: jpegData.height,
-            data: new Uint8ClampedArray(jpegData.data)
-        };
-    }
-    else {
-        throw new Error(`Unsupported image format: ${detectedType}. Supported formats: PNG, JPEG`);
-    }
-}
-/**
- * Detect image format from magic bytes
- */
-function detectImageFormat(bytes) {
-    // PNG magic bytes: 89 50 4E 47
-    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
-        return "image/png";
-    }
-    // JPEG magic bytes: FF D8 FF
-    if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
-        return "image/jpeg";
-    }
-    return "unknown";
+    throw new Error("Direct byte decoding is not supported in the browser vectorizer. Use HTML canvas or image element to decode.");
 }
 /**
  * Calculate histogram from luminance data.
