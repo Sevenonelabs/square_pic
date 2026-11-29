@@ -12,6 +12,7 @@ const CSP = [
 ].join("; ");
 
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -20,7 +21,7 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   turbopack: {
-    root: __dirname,
+    root: path.resolve(process.cwd()),
   },
   async headers() {
     return [
