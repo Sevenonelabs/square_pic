@@ -246,58 +246,61 @@ export function DpiConverterTool() {
   };
 
   return (
-    <div className="w-full max-w-[1240px] mx-auto px-4 py-8">
+    <div className="w-full max-w-[1240px] mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       {/* Hero Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-xs font-bold uppercase tracking-wider mb-3">
+      <div className="text-center mb-3 sm:mb-4 shrink-0">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider mb-1.5">
           100% Client-Side • Embedded Metadata • Zero Cloud Uploads
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#e6edf5] tracking-tight">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-[#e6edf5] tracking-tight leading-snug">
           300 DPI Converter & Print Size Calculator
         </h1>
-        <p className="mt-3 text-base md:text-lg text-[#8d9aaa] max-w-2xl mx-auto">
+        <p className="mt-1 text-xs sm:text-sm text-[#8d9aaa] max-w-xl mx-auto line-clamp-2 sm:line-clamp-none">
           Convert 72 DPI web images into 300 DPI print-ready metadata. Calculate exact physical dimensions for photos, posters, and canvas prints.
         </p>
       </div>
 
       {!image ? (
-        /* Upload Area */
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-          className="group relative cursor-pointer rounded-2xl border-2 border-dashed border-white/15 bg-white/[0.02] hover:bg-white/[0.04] hover:border-[var(--accent)]/50 transition-all duration-200 p-8 md:p-14 text-center max-w-2xl mx-auto"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) handleFileUpload(file);
-            }}
-          />
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          {/* Upload Area */}
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+            className="group relative cursor-pointer rounded-xl border-2 border-dashed border-white/15 bg-white/[0.02] hover:bg-white/[0.04] hover:border-[var(--accent)]/50 transition-all duration-200 py-3 px-4 text-center max-w-[380px] mx-auto w-full flex flex-col items-center justify-center gap-1.5"
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleFileUpload(file);
+              }}
+            />
 
-          <div className="size-16 mx-auto mb-4 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:scale-105 transition-transform">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
-              <path d="M6 9h12" />
-              <rect x="6" y="14" width="12" height="8" rx="1" />
-            </svg>
+            <div className="size-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:scale-105 transition-transform">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                <path d="M6 9h12" />
+                <rect x="6" y="14" width="12" height="8" rx="1" />
+              </svg>
+            </div>
+
+            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
+              Drop image or <span className="text-[var(--accent)] underline">browse</span>
+            </p>
+            <p className="text-[0.7rem] text-[#8d9aaa] mb-0 max-w-[300px]">
+              Convert to 300 DPI • JPG, PNG, WebP
+            </p>
           </div>
 
-          <h3 className="text-xl font-bold text-[#e6edf5] mb-2">
-            Drop your image here to calculate print size & convert to 300 DPI
-          </h3>
-          <p className="text-sm text-[#8d9aaa] mb-6">
-            Supports JPG, PNG, and WebP up to 50 MB. Processed securely in your browser.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              className="px-5 py-2.5 rounded-lg bg-[var(--accent)] text-black font-bold text-sm hover:opacity-90 transition-opacity"
+              onClick={() => fileInputRef.current?.click()}
+              className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-black font-bold text-xs hover:opacity-90 transition-opacity"
             >
               Choose Image File
             </button>
@@ -307,7 +310,7 @@ export function DpiConverterTool() {
                 e.stopPropagation();
                 handleSample();
               }}
-              className="px-4 py-2.5 rounded-lg border border-white/10 bg-white/5 text-sm font-semibold text-[#c4cfdb] hover:bg-white/10 transition-colors"
+              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-xs font-semibold text-[#c4cfdb] hover:bg-white/10 transition-colors"
             >
               Try with Demo Photo
             </button>
@@ -315,9 +318,9 @@ export function DpiConverterTool() {
         </div>
       ) : (
         /* Workspace Editor */
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Visual Mockup & Print Preview */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
+          {/* Left Column: Visual Mockup & Print Preview - STICKY */}
+          <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start flex flex-col gap-4">
             <div className="flex items-center justify-between border border-white/10 bg-[#0c0d12] rounded-xl px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-400" />

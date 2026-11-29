@@ -275,60 +275,60 @@ export function VectorizerTool() {
   }, [result]);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 py-8">
+    <div className="max-w-[1240px] mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       {/* Tool Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-3">
+      <div className="text-center mb-3 sm:mb-4 shrink-0">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-semibold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-1.5">
           <span>⚡</span> Potrace Vector Engine & Multi-Color Tracing
         </div>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-[#e6edf5] tracking-tight">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e6edf5] tracking-tight leading-snug">
           SVG Vectorizer: Image to Vector
         </h1>
-        <p className="mt-2 text-sm md:text-base text-[#8d9aaa] max-w-2xl mx-auto">
+        <p className="mt-1 text-xs sm:text-sm text-[#8d9aaa] max-w-xl mx-auto line-clamp-2 sm:line-clamp-none">
           Convert raster PNG, JPG, and WebP logos, icons, and sketches into clean, infinitely scalable
           SVG vectors with full multi-color layer support. 100% private in-browser Potrace tracing.
         </p>
       </div>
 
       {!image ? (
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={handleDrop}
-          className="border-2 border-dashed border-white/15 rounded-2xl p-10 md:p-16 text-center bg-white/[0.015] hover:border-[var(--accent)]/50 transition-all max-w-2xl mx-auto"
-        >
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0])}
-            accept="image/png,image/jpeg,image/webp"
-            className="hidden"
-          />
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+            className="border-2 border-dashed border-white/15 rounded-xl py-3 px-4 text-center bg-white/[0.015] hover:border-[var(--accent)]/50 transition-all max-w-[380px] mx-auto w-full flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0])}
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+            />
 
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl">
-            📐
+            <div className="w-8 h-8 mx-auto rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-base">
+              📐
+            </div>
+
+            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
+              Drop image to vectorize or <span className="text-[var(--accent)] underline">browse</span>
+            </p>
+            <p className="text-[0.7rem] text-[#8d9aaa] mb-0 max-w-[300px]">
+              Logos, signatures, line art • Client-side SVG
+            </p>
           </div>
 
-          <h3 className="text-lg font-bold text-[#e6edf5] mb-1">
-            Drag & drop an image to vectorize
-          </h3>
-          <p className="text-xs text-[#8d9aaa] mb-6">
-            Logos, signatures, line art, icons & silhouettes • 100% client-side Bezier curve fitting
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+          <div className="flex flex-col items-center gap-1.5">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-sm bg-[var(--accent)] text-black hover:opacity-90 transition-opacity"
+              className="px-3.5 py-1.5 rounded-lg font-bold text-xs bg-[var(--accent)] text-black hover:opacity-90 transition-opacity"
             >
               Choose Image File
             </button>
-          </div>
-
-          <div className="pt-4 border-t border-white/10">
-            <span className="text-xs text-[#8d9aaa] block mb-2.5 font-semibold">
-              Or test with vector sample graphics:
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
+              <span className="text-[0.68rem] text-[#8d9aaa] font-semibold mr-1">
+                Samples:
+              </span>
               <button
                 onClick={() =>
                   loadSample(
@@ -337,9 +337,9 @@ export function VectorizerTool() {
                     "monochrome"
                   )
                 }
-                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
+                className="px-2.5 py-0.5 rounded-md font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
               >
-                🏔️ Mountain Emblem (B&W)
+                Mountain (B&W)
               </button>
               <button
                 onClick={() =>
@@ -349,27 +349,15 @@ export function VectorizerTool() {
                     "monochrome"
                   )
                 }
-                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
+                className="px-2.5 py-0.5 rounded-md font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
               >
-                🦅 Falcon Crest (Line Art)
-              </button>
-              <button
-                onClick={() =>
-                  loadSample(
-                    createRetroSunsetSample,
-                    "retro-arcade-sunset.png",
-                    "color"
-                  )
-                }
-                className="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
-              >
-                🌴 Arcade Sunset (Multi-Color)
+                Falcon (Line Art)
               </button>
             </div>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
           {/* Controls Column */}
           <div className="lg:col-span-5 bg-white/[0.025] border border-white/10 rounded-2xl p-6 space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -677,7 +665,7 @@ export function VectorizerTool() {
           </div>
 
           {/* Interactive Preview Viewport */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa]">

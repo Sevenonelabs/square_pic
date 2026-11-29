@@ -15,7 +15,15 @@ const COLOR_SWATCHES = [
   "#F055C8", "#782328", "#B4B928", "#1E2382",
 ];
 
-export function ResizeTool({ platform }: { platform: string }) {
+export function ResizeTool({
+  platform,
+  title,
+  description,
+}: {
+  platform: string;
+  title?: string;
+  description?: string;
+}) {
   const presets = PRESETS as Record<string, { label: string; types: Record<string, { w: number; h: number }> }>;
   const config = presets[platform];
   const defaultPreset = Object.keys(config.types)[0];
@@ -71,9 +79,10 @@ export function ResizeTool({ platform }: { platform: string }) {
     <ToolAsHeroLayout
       state={state}
       onStateChange={update}
-      headline={`${config.label} image resizer`}
+      headline={title || `${config.label} image resizer`}
+      microcopy={description}
       initialPlatform={platform}
-      showHeading={false}
+      showHeading={true}
       highlightWord="Social Media Resizer"
       badge="100% Free · No Signup · Privacy-First"
       colorSwatches={COLOR_SWATCHES}

@@ -218,55 +218,55 @@ export function UpscalerTool() {
   const originalMP = image ? ((image.naturalWidth * image.naturalHeight) / 1_000_000).toFixed(2) : "0";
 
   return (
-    <div className="max-w-[1200px] w-full mx-auto px-5 py-6">
+    <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.75rem] font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
+        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             100% Non-AI Resolution Enhancer
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             4K UHD Ready
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             Private & Client-Side
           </span>
         </div>
-        <h1 className="text-[1.65rem] font-extrabold tracking-tight mb-1 text-[#e6edf5]">
+        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 text-[#e6edf5] leading-snug">
           Free 4K Image Upscaler & Non-AI Photo Enhancer
         </h1>
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[680px] leading-relaxed">
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[680px] leading-relaxed line-clamp-2 sm:line-clamp-none">
           Enlarge PNG, JPG, or WebP images to 2x, 3x, 4x or true 4K resolution using high-precision browser resampling and smart unsharp masking. No AI hallucinations, waxy skin artifacts, cloud uploads, or subscriptions.
         </p>
 
         {/* Feature Highlights Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-white/[0.05] text-[0.8rem] text-[#8d9aaa]">
-          <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="hidden sm:grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-2 border-t border-white/[0.05] text-[0.75rem] text-[#8d9aaa]">
+          <div className="flex items-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             <span>No AI Hallucinations</span>
           </div>
-          <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="flex items-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
             <span>Instant Client-Side</span>
           </div>
-          <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="flex items-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span>Preserves Transparency</span>
           </div>
-          <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="flex items-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>100% Free & Unlimited</span>
@@ -275,67 +275,67 @@ export function UpscalerTool() {
       </motion.div>
 
       {error && (
-        <p role="alert" className="text-[0.875rem] text-[#f43f5e] border border-[#f43f5e]/20 rounded-lg p-3 mb-4">
+        <p role="alert" className="text-[0.875rem] text-[#f43f5e] border border-[#f43f5e]/20 rounded-lg p-3 mb-2 shrink-0">
           {error}
         </p>
       )}
 
       {!image ? (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          onClick={() => fileInputRef.current?.click()}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            handleFile(e.dataTransfer.files[0]);
-          }}
-          className="border-2 border-dashed border-[rgba(255,255,255,0.10)] bg-[rgba(255,255,255,0.015)] rounded-xl p-6 sm:p-20 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 min-h-[320px] flex flex-col items-center justify-center"
-        >
-          <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-            <svg
-              aria-hidden="true"
-              className="w-6 h-6 text-[var(--accent)] opacity-80"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-            </svg>
-          </div>
-          <p className="text-[1.3rem] font-bold mb-2 text-[#e6edf5]">Drop an image or click to browse</p>
-          <p className="text-[0.875rem] text-[#8d9aaa] max-w-[420px] mb-3">
-            Upscale photos, illustrations, and logos to 2x, 3x, 4x, or 4K UHD. PNG, JPEG and WebP supported up to 30 MB.
-          </p>
-          <div className="mb-2">
-            <button
-              type="button"
-              onClick={handleTrySample}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
-            >
-              <span>🖼</span> Try with sample photo
-            </button>
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            hidden
-            accept="image/*"
-            onChange={(e) => e.target.files && handleFile(e.target.files[0])}
-          />
-        </motion.div>
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            onClick={() => fileInputRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              handleFile(e.dataTransfer.files[0]);
+            }}
+            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] rounded-xl py-3 px-4 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 flex flex-col items-center justify-center gap-1.5"
+          >
+            <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+              <svg
+                aria-hidden="true"
+                className="w-4 h-4 text-[var(--accent)] opacity-80"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+              </svg>
+            </div>
+            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></p>
+            <p className="text-[0.7rem] text-[#8d9aaa] mb-0">
+              Upscale to 2x, 4x, 4K • PNG, JPG, WebP
+            </p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              hidden
+              accept="image/*"
+              onChange={(e) => e.target.files && handleFile(e.target.files[0])}
+            />
+          </motion.div>
+          <button
+            type="button"
+            onClick={handleTrySample}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
+          >
+            <span>🖼</span> Try with sample photo
+          </button>
+        </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-4 items-start">
+        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:max-w-[720px] flex-1"
+            className="w-full lg:max-w-[720px] flex-1 flex flex-col justify-center lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start"
           >
-            <div className="relative bg-[#0a0c12] border border-[rgba(255,255,255,0.10)] rounded-xl overflow-hidden p-1 shadow-2xl">
+            <div className="relative bg-[#0a0c12] border border-[rgba(255,255,255,0.10)] rounded-xl overflow-hidden p-1 shadow-2xl flex-1 min-h-0 flex items-center justify-center">
               {processing ? (
                 <div className="flex items-center justify-center h-[360px]">
                   <div className="flex flex-col items-center gap-3">

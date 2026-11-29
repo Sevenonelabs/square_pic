@@ -71,12 +71,12 @@ export function Navbar() {
   }, [open]);
 
   const close = () => setOpen(null);
-  const palette = <div className="flex items-center gap-1" role="group" aria-label="Accent color">
+  const palette = <div className="flex items-center gap-1.5 bg-white/[0.04] border border-white/10 px-2.5 py-1.5 rounded-full" role="group" aria-label="Accent color">
     {Object.entries(THEMES).map(([name, color]) => <button key={name} type="button"
       onClick={() => apply(color.accent, color.glow)} aria-label={`${name} theme`}
       aria-pressed={current.accent === color.accent} title={`${name.charAt(0).toUpperCase() + name.slice(1)} theme`}
-      className="flex size-11 items-center justify-center rounded-md hover:bg-white/10 aria-pressed:bg-white/10"
-    ><span data-theme-swatch={name} className="theme-swatch size-[18px] rounded-sm" /></button>)}
+      className="flex size-6 items-center justify-center rounded-full transition-transform hover:scale-125 aria-pressed:scale-110"
+    ><span data-theme-swatch={name} className="theme-swatch size-3.5 rounded-full" /></button>)}
   </div>;
 
   return <header ref={headerRef} className="site-navbar fixed left-3 right-3 z-50 flex h-16 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[rgba(5,5,7,0.94)] px-4 shadow-lg backdrop-blur-2xl max-md:left-2 max-md:right-2 max-md:px-3">
@@ -117,7 +117,7 @@ export function Navbar() {
     </nav>
     <div className="flex items-center gap-2 max-lg:hidden">
       {palette}
-      <Link href="/image-size-calculator" onClick={close} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-[var(--accent)] px-3 text-sm font-bold text-black hover:brightness-110 max-xl:hidden">Calculate image dimensions</Link>
+      <Link href="/image-size-calculator" onClick={close} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 text-xs font-bold text-[#e6edf5] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-all max-xl:hidden">Calculate dimensions</Link>
     </div>
     <button type="button" ref={(element) => { triggerRefs.current.mobile = element; }} onClick={() => setOpen(open === "mobile" ? null : "mobile")}
       className="hidden min-h-11 items-center gap-2 rounded-md border border-white/10 px-3 text-base font-semibold max-lg:flex"

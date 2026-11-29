@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import presets from "@/data/social-presets.json";
+import { PlatformIcon } from "@/components/platform-icon";
 import { PLATFORM_ICONS } from "@/data/social-icons";
 import { pageMetadata } from "@/lib/seo";
 import { PLATFORM_SEO } from "@/data/platform-seo";
@@ -212,25 +213,16 @@ export default async function PlatformPage({ params }: Props) {
       <BreadcrumbSchema items={[{ name: "Home", url: siteUrl }, { name: `${p.label} Image Sizes`, url: pageUrl }]} />
       <WebAppSchema name={`SquarePic - ${p.label} Image Sizes`} url={pageUrl} description={`Resize still images with ${p.label} presets, preview and download on this page.`} dateModified={["instagram", "linkedin", "discord", "twitch"].includes(key) ? "2026-10-08" : "2026-07-13"} />
       <FAQPageSchema questions={faqQuestions} />
-      <div className="max-w-[920px] w-full mx-auto px-5 py-6">
-      <div className="text-center mb-8 p-8 bg-gradient-to-br from-[rgba(6,182,212,0.04)] to-[rgba(139,92,246,0.04)] border border-[rgba(6,182,212,0.08)] rounded-lg">
-        <h1 className="text-[1.5rem] font-extrabold tracking-tight mb-2 flex items-center justify-center gap-3">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 text-[var(--accent)]">
-            <path d={PLATFORM_ICONS[key] || "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"} />
-          </svg>
-          {PLATFORM_SEO[key].h1}
-        </h1>
-        <p className="text-base text-[#8d9aaa] max-w-[600px] mx-auto leading-relaxed">{PLATFORM_SEO[key].description}</p>
-        <div className="flex justify-center gap-2 flex-wrap mt-5">
-          {types.map(([k, t]: [string, PresetType]) => (
-            <span key={k} className="text-[0.875rem] font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-sm bg-[rgba(6,182,212,0.08)] border border-[rgba(6,182,212,0.15)] text-[var(--accent)]">
-              {t.w}x{t.h}
-            </span>
-          ))}
-        </div>
+      <div id="resizer">
+        <ResizeTool
+          key={key}
+          platform={key}
+          title={PLATFORM_SEO[key].h1}
+          description={PLATFORM_SEO[key].description}
+        />
       </div>
 
-      <div id="resizer"><ResizeTool key={key} platform={key} /></div>
+      <div className="max-w-[920px] w-full mx-auto px-5 py-8">
 
       {key === "discord" && (
         <section className="mb-8 text-[0.9rem] text-[#8d9aaa] leading-relaxed">

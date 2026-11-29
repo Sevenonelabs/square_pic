@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { isImageFile, matchesImageFormat } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
 
@@ -66,7 +67,21 @@ async function convertFile(item: FileItem): Promise<Blob> {
 
 const MAX_CONCURRENCY = 4;
 
-export function ConverterTool({ initialFormat = "webp", inputFormat, showHeading = true }: { initialFormat?: Format; inputFormat?: string; showHeading?: boolean }) {
+export function ConverterTool({
+  initialFormat = "webp",
+  inputFormat,
+  showHeading = true,
+  title,
+  subtitle,
+  backLink,
+}: {
+  initialFormat?: Format;
+  inputFormat?: string;
+  showHeading?: boolean;
+  title?: string;
+  subtitle?: string;
+  backLink?: { href: string; label: string };
+}) {
   const { create: createUrl, revoke: revokeUrl, clear: clearUrls, has: hasUrl } = useObjectUrls();
   const versions = useRef(new Map<string, number>());
   const running = useRef(false);
@@ -159,50 +174,61 @@ export function ConverterTool({ initialFormat = "webp", inputFormat, showHeading
   const anyDone = files.some((f) => f.status === "done");
 
   return (
-    <div className="max-w-[960px] w-full mx-auto px-5 py-6">
+    <div className="max-w-[960px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        {showHeading && <h1 className="text-[1.65rem] font-extrabold tracking-tight mb-1">Free Image Converter for JPG, PNG, WebP & ICO</h1>}
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[600px] leading-relaxed">
-          Export JPEG, PNG, WebP or a single-size ICO. JPEG fills transparency with white. ICO fits within 256 pixels without stretching. Other exports keep source dimensions.
+        {backLink && (
+          <Link href={backLink.href} className="text-[var(--accent)] underline inline-flex items-center gap-1 text-xs sm:text-sm mb-1.5 font-semibold hover:opacity-90">
+            {backLink.label}
+          </Link>
+        )}
+        {showHeading && (
+          <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">
+            {title || "Free Image Converter for JPG, PNG, WebP & ICO"}
+          </h1>
+        )}
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[650px] leading-relaxed line-clamp-2 sm:line-clamp-none">
+          {subtitle || "Export JPEG, PNG, WebP or a single-size ICO. JPEG fills transparency with white. ICO fits within 256 pixels without stretching. Other exports keep source dimensions."}
         </p>
       </motion.div>
 
-      <p className="text-sm text-[#8d9aaa] mb-4" role="status">AVIF, BMP, GIF and TIFF output are unavailable while their encoders are being repaired. Animated inputs export their first frame. {notice}</p>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-        onClick={() => inputRef.current?.click()}
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-xl p-6 sm:p-16 text-center cursor-pointer transition-all mb-4 min-h-[280px] flex flex-col items-center justify-center ${
-          files.length > 0
-            ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
-            : "border-[rgba(255,255,255,0.10)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
-        }`}
-      >
-        <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-          <svg aria-hidden="true" className="w-6 h-6 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-          </svg>
-        </div>
-        <p className="text-[1.3rem] font-bold mb-2">Drop images here or click to browse</p>
-        <p className="text-[0.9rem] text-[#8d9aaa] mb-0">Supports all common image formats</p>
-        <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
-      </motion.div>
+      <p className="text-xs text-[#8d9aaa] mb-2 shrink-0 line-clamp-2" role="status">AVIF, BMP, GIF and TIFF output are unavailable while their encoders are being repaired. Animated inputs export their first frame. {notice}</p>
+      <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : ""}>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          onClick={() => inputRef.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
+          className={`border-2 border-dashed rounded-xl py-3 px-4 text-center cursor-pointer transition-all mb-2 w-full max-w-[380px] mx-auto flex flex-col items-center justify-center gap-1.5 ${
+            files.length > 0
+              ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
+              : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
+          }`}
+        >
+          <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+            <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p className="text-xs sm:text-sm font-bold mb-0">Drop images or <span className="text-[var(--accent)] underline">browse</span></p>
+          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">Supports all formats • 100% In-Browser Privacy</p>
+          <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+        </motion.div>
+      </div>
 
       {files.length > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="space-y-2"
+          className="space-y-2 flex-1 min-h-0 overflow-y-auto"
         >
           {files.map((item, i) => (
             <motion.div

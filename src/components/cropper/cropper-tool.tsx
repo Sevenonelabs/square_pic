@@ -495,44 +495,47 @@ export function CropperTool() {
   }, [expFormat, expQuality]);
 
   return (
-    <div className="max-w-[1200px] w-full mx-auto px-5 py-6">
+    <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <h1 className="text-[1.65rem] font-extrabold tracking-tight mb-1">Free Online Photo Cropper</h1>
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[600px] leading-relaxed">Select a region and export its original pixels. Cropping does not enlarge the image. PNG and WebP preserve transparency; JPEG adds white.</p>
+        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Online Photo Cropper</h1>
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[600px] leading-relaxed line-clamp-2 sm:line-clamp-none">Select a region and export its original pixels. Cropping does not enlarge the image. PNG and WebP preserve transparency; JPEG adds white.</p>
       </motion.div>
 
-      {error && <p role="alert" className="text-sm text-[#f43f5e] mb-4">{error}</p>}
+      {error && <p role="alert" className="text-xs sm:text-sm text-[#f43f5e] mb-2 shrink-0">{error}</p>}
       {!image ? (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          onClick={() => fileInputRef.current?.click()}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); }}
-          className="border-2 border-dashed border-[rgba(255,255,255,0.10)] bg-[rgba(255,255,255,0.015)] rounded-xl p-6 sm:p-20 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 min-h-[320px] flex flex-col items-center justify-center"
-        >
-          <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-            <svg aria-hidden="true" className="w-6 h-6 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.58-4.58a1 1 0 011.41 0L11 12m0 0l2.59-2.59a1 1 0 011.41 0L20 16m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <p className="text-[1.3rem] font-bold mb-2">Drop an image or click to browse</p>
-          <input ref={fileInputRef} type="file" hidden accept="image/*" onChange={(e) => e.target.files && handleFile(e.target.files[0])} />
-        </motion.div>
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            onClick={() => fileInputRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); }}
+            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] rounded-xl py-3 px-4 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 flex flex-col items-center justify-center gap-1.5"
+          >
+            <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+              <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.58-4.58a1 1 0 011.41 0L11 12m0 0l2.59-2.59a1 1 0 011.41 0L20 16m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p className="text-xs sm:text-sm font-bold mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></p>
+            <p className="text-[0.7rem] text-[#8d9aaa] mb-0">100% Client-Side • JPG, PNG, WebP</p>
+            <input ref={fileInputRef} type="file" hidden accept="image/*" onChange={(e) => e.target.files && handleFile(e.target.files[0])} />
+          </motion.div>
+        </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-3 items-start">
+        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:max-w-[700px]"
+            className="w-full lg:max-w-[700px] flex-1 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start"
           >
             <div
               ref={containerRef}

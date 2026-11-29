@@ -153,25 +153,92 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-6">
+        <div className="border-t border-white/10 mt-12 pt-8">
           <SquareOutputExample kind="product" />
-          <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-4">Questions about making a photo square</h2>
-          <div className="space-y-4 text-[0.875rem] text-[#8d9aaa] leading-relaxed">
-            <div><h3 className="font-bold text-[#e6edf5]">How do I make a picture square without cropping?</h3><p>Select Blur, Solid or Transparent, leave Zoom at 100%, and choose a square size. Padding fills the empty space around your photo. Increasing Zoom can move its edges outside the canvas.</p></div>
-            <div><h3 className="font-bold text-[#e6edf5]">Will a square photo look stretched?</h3><p>SquarePic preserves the original proportions. Padding adds space; cropping removes edges. Neither method needs to stretch the photo to make its width and height equal.</p></div>
-            <div><h3 className="font-bold text-[#e6edf5]">Should I export PNG or JPEG?</h3><p>Use JPEG for photos when file size matters. Use PNG for text, logos, and lossless output. A lossless export does not recover detail missing from the source image.</p></div>
-            <div><h3 className="font-bold text-[#e6edf5]">How do I make a square logo with a transparent background?</h3><p>Choose Transparent. SquarePic fits your logo inside the square and selects PNG to preserve transparent padding and any transparency in the source. It does not remove a background already present in the source image.</p></div>
-            <div><h3 className="font-bold text-[#e6edf5]">What size will my square image be?</h3><p>Choose 1080 × 1080, 1200 × 1200 or enter a custom square edge from 1 to 4096 pixels and select Apply. Original size uses the source&apos;s longest side, up to 4096 pixels. Larger canvases are reduced proportionally with a limit notice. The editor shows the actual export dimensions. Animated inputs become one still frame, and source metadata is not copied.</p></div>
+          
+          <div className="text-center my-8">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#e6edf5] tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-sm text-[#8d9aaa] mt-1.5 max-w-[500px] mx-auto">
+              Everything you need to know about making photos square and exporting without cropping.
+            </p>
           </div>
-          <p className="text-base text-[#8d9aaa] mt-5">See the worked examples in our <Link href="/guides/make-image-square-without-cropping" className="text-[var(--accent)] hover:underline">guide to making an image square without cropping</Link>.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              {
+                q: "How do I make a picture square without cropping?",
+                a: "Select Blur, Solid or Transparent, leave Zoom at 100%, and choose a square size. Padding fills the empty space around your photo so the entire subject stays in frame.",
+              },
+              {
+                q: "Will a square photo look stretched?",
+                a: "No. SquarePic preserves original proportions. Padding adds space; cropping removes edges. Neither method ever distorts or stretches your photo.",
+              },
+              {
+                q: "Should I export PNG or JPEG?",
+                a: "Use JPEG for photos when file size matters. Use PNG for text, logos, transparency, and lossless output.",
+              },
+              {
+                q: "How do I make a square logo with a transparent background?",
+                a: "Choose Transparent. SquarePic fits your logo inside the square and automatically selects PNG to preserve transparent padding.",
+              },
+              {
+                q: "What size will my square image be?",
+                a: "Choose 1080 × 1080 (standard social), 1200 × 1200, or enter a custom square edge from 1 to 4096 pixels. The editor shows actual live export dimensions.",
+              },
+              {
+                q: "Are my photos uploaded to a server?",
+                a: "Never. All processing is 100% local inside your browser using HTML5 Canvas. Your photos never leave your device.",
+              },
+            ].map((faq, i) => (
+              <div
+                key={i}
+                className="rounded-xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-white/20 hover:bg-white/[0.035]"
+              >
+                <h3 className="font-bold text-base text-[#e6edf5] mb-2">{faq.q}</h3>
+                <p className="text-sm text-[#8d9aaa] leading-relaxed m-0">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm text-[#8d9aaa] text-center mt-6">
+            Looking for photo tutorials? Read our{" "}
+            <Link href="/guides/make-image-square-without-cropping" className="text-[var(--accent)] hover:underline font-semibold">
+              guide to making an image square without cropping
+            </Link>.
+          </p>
         </div>
 
-        <p className="text-base text-[#8d9aaa] text-center mt-8">Last updated: October 9, 2026</p>
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
+            <div>
+              <h3 className="text-base font-bold text-[#e6edf5] m-0">Popular Social Media Resizers & Guides</h3>
+              <p className="text-xs text-[#8d9aaa] mt-0.5 m-0">Recommended dimensions and presets for 2026–2027</p>
+            </div>
+            <span className="text-xs text-[#8d9aaa] font-medium shrink-0 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+              Updated: October 2026
+            </span>
+          </div>
 
-        <div className="mt-8 pt-6 border-t border-[rgba(255,255,255,0.06)]">
-          <p className="text-base text-[#8d9aaa] text-center">
-            Learn more: <Link href="/guides/social-media-image-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">Social Media Image Sizes 2027</Link> · <Link href="/resize/instagram" className="text-[var(--accent)] no-underline hover:underline">Instagram Square Image Maker</Link> · <Link href="/resize/whatsapp" className="text-[var(--accent)] no-underline hover:underline">WhatsApp Image Resizer</Link> · <Link href="/resize/linkedin" className="text-[var(--accent)] no-underline hover:underline">LinkedIn Image Resizer</Link> · <Link href="/guides/instagram-reels-stories-guide" className="text-[var(--accent)] no-underline hover:underline">Reels & Stories Guide</Link>
-          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            {[
+              { href: "/guides/social-media-image-sizes-2027", label: "Image Sizes 2027", badge: "Guide" },
+              { href: "/resize/instagram", label: "Instagram Square", badge: "Tool" },
+              { href: "/resize/whatsapp", label: "WhatsApp Resizer", badge: "Tool" },
+              { href: "/resize/linkedin", label: "LinkedIn Resizer", badge: "Tool" },
+              { href: "/guides/instagram-reels-stories-guide", label: "Reels & Stories", badge: "Guide" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col gap-1 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-left transition-all hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/5 hover:-translate-y-0.5"
+              >
+                <span className="text-[0.7rem] font-bold uppercase tracking-wider text-[var(--accent)]">{item.badge}</span>
+                <span className="text-sm font-bold text-[#e6edf5] group-hover:text-white transition-colors">{item.label}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </>

@@ -119,56 +119,59 @@ export function CompressorTool() {
   const anyDone = files.some((f) => f.status === "done");
 
   return (
-    <div className="max-w-[960px] w-full mx-auto px-5 py-6">
-      {notice && <p role="alert" className="text-sm text-[#f43f5e] mb-4">{notice}</p>}
+    <div className="max-w-[960px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
+      {notice && <p role="alert" className="text-xs sm:text-sm text-[#f43f5e] mb-2 shrink-0">{notice}</p>}
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <h1 className="text-[1.65rem] font-extrabold tracking-tight mb-1">Free Image Compressor for JPG, PNG & WebP</h1>
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[600px] leading-relaxed">
+        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Image Compressor for JPG, PNG & WebP</h1>
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[600px] leading-relaxed line-clamp-2 sm:line-clamp-none">
           Reduce JPG, PNG or WebP inputs to lossy JPEG or WebP. JPEG fills transparent pixels with white; WebP preserves alpha. Target size may reduce dimensions. PNG input is transcoded, not compressed losslessly.
         </p>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-        onClick={() => inputRef.current?.click()}
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-xl p-6 sm:p-16 text-center cursor-pointer transition-all mb-4 min-h-[280px] flex flex-col items-center justify-center ${
-          files.length > 0
-            ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
-            : "border-[rgba(255,255,255,0.10)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
-        }`}
-      >
-        <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-          <svg aria-hidden="true" className="w-6 h-6 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-          </svg>
-        </div>
-        <p className="text-[1.3rem] font-bold mb-2">Drop images here or click to browse</p>
-        <p className="text-[0.9rem] text-[#8d9aaa] mb-0">Max {MAX_SIZE_MB}MB per file</p>
-        <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
-      </motion.div>
+      <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : "mb-4"}>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          onClick={() => inputRef.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
+          className={`border-2 border-dashed rounded-xl py-3 px-4 text-center cursor-pointer transition-all mb-2 w-full max-w-[380px] mx-auto flex flex-col items-center justify-center gap-1.5 ${
+            files.length > 0
+              ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
+              : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
+          }`}
+        >
+          <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+            <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <p className="text-xs sm:text-sm font-bold mb-0">Drop images or <span className="text-[var(--accent)] underline">browse</span></p>
+          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">Max {MAX_SIZE_MB}MB • 100% In-Browser Privacy</p>
+          <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+        </motion.div>
+      </div>
 
       {files.length > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
+          className="w-full"
         >
-          <div className="grid grid-cols-[280px_1fr] gap-4 mb-4 max-md:grid-cols-1">
+          <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 items-start pt-2 pb-12">
             <motion.div
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4"
+              className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4 md:sticky md:top-[calc(var(--site-header)+12px)] self-start"
             >
               <div className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-3">Settings</div>
 

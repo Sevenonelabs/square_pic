@@ -267,9 +267,8 @@ export function ToolAsHeroLayout({
     return (
       <>
         {nl(before)}
-        <span className="relative inline-block">
+        <span className="text-[var(--accent)] font-black">
           {highlightWord}
-          <span className="absolute left-0 bottom-1 w-full h-1.5 bg-[var(--accent)] opacity-15 rounded-sm" />
         </span>
         {nl(after)}
       </>
@@ -291,9 +290,9 @@ export function ToolAsHeroLayout({
           </div>
         )}
         <div className="editor-stage flex flex-row gap-2 md:gap-3 w-full max-md:flex-col max-md:gap-2">
-          <div className="editor-preview flex-1 flex items-center justify-center p-2 md:p-3 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0%,transparent_75%),#030406] rounded-lg border border-[rgba(255,255,255,0.10)] relative overflow-hidden min-w-0 min-h-[420px] max-md:min-h-[380px]">
+          <div className="editor-preview flex-1 flex items-center justify-center p-2 md:p-3 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0%,transparent_75%),#030406] rounded-lg border border-[rgba(255,255,255,0.10)] relative overflow-hidden min-w-0 min-h-0">
             {!hasImage ? (
-              <div className="flex flex-col items-center justify-center gap-5 max-md:gap-2 w-full h-full text-center relative">
+              <div className="flex flex-col items-center justify-center gap-2 sm:gap-3 md:gap-3.5 w-full h-full text-center relative py-1">
                 {uploading && (
                   <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[rgba(3,4,6,0.85)]">
                     <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
@@ -301,25 +300,71 @@ export function ToolAsHeroLayout({
                   </div>
                 )}
                 <div
-                  className="flex flex-col items-center gap-4 max-md:gap-2"
+                  className="flex flex-col items-center gap-1.5 sm:gap-2"
                 >
-                  <Heading className="text-[clamp(1.6rem,3vw,2.5rem)] font-black tracking-[-0.025em] leading-[1.15] text-[#e6edf5] max-w-[600px]">
-                    {initialPlatform && <><PlatformIcon platform={initialPlatform} />{" "}</>}{renderHeadline()}
+                  <Heading className="text-[clamp(1.3rem,2.5vw,2.1rem)] font-black tracking-[-0.03em] leading-[1.15] text-[#f0f4f8] max-w-[680px]">
+                    {initialPlatform && <><PlatformIcon platform={initialPlatform} className="size-[1.15em] align-middle mr-2" />{" "}</>}{renderHeadline()}
                   </Heading>
                   {microcopy && (
-                    <p className="text-base text-[#abb8c7] max-w-[480px] font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#abb8c7] max-w-[560px] font-normal leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {microcopy}
                     </p>
                   )}
+                  {activeTypes && (
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-[640px] pt-0.5">
+                      {Object.entries(activeTypes).map(([tk, tv]) => {
+                        const isSelected = state.targetWidth === tv.w && state.targetHeight === tv.h;
+                        return (
+                          <button
+                            key={tk}
+                            type="button"
+                            onClick={() => onStateChange({ targetWidth: tv.w, targetHeight: tv.h })}
+                            className={`text-[0.72rem] sm:text-xs font-bold uppercase tracking-[0.05em] px-2.5 py-1 rounded-sm border transition-all cursor-pointer ${
+                              isSelected
+                                ? "bg-[var(--accent)] text-black border-[var(--accent)] shadow-sm font-extrabold"
+                                : "bg-[rgba(6,182,212,0.08)] border-[rgba(6,182,212,0.18)] text-[var(--accent)] hover:bg-[rgba(6,182,212,0.15)]"
+                            }`}
+                          >
+                            {tv.w}×{tv.h}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-                <div className="w-full max-w-[520px]">
+
+                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[0.7rem] sm:text-xs text-[#8d9aaa] font-semibold bg-white/[0.03] border border-white/5 py-0.5 sm:py-1 px-2.5 sm:px-3.5 rounded-full">
+                  <span className="text-[#e6edf5]">✨ Blur Background</span>
+                  <span className="opacity-30">•</span>
+                  <span className="text-[#e6edf5]">🎨 Solid Colors</span>
+                  <span className="opacity-30">•</span>
+                  <span className="text-[#e6edf5]">🔲 Transparent PNG</span>
+                  <span className="opacity-30">•</span>
+                  <span className="text-[#e6edf5]">✂️ Center Crop</span>
+                </div>
+
+                <div className="w-full max-w-[270px]">
                   <DropZone onFile={handleFile} compact />
                 </div>
-                <button onClick={handleTrySample} disabled={uploading} className="min-h-11 px-3 text-sm text-[var(--accent)] underline underline-offset-4 disabled:opacity-50">Try sample image</button>
-                <p className="text-sm text-[#abb8c7] max-w-[420px]">Choose an image to open style, size and download controls.</p>
-                <p className="text-sm text-[#8d9aaa] max-w-[420px]">Your image stays in your browser. Website analytics make network requests. <a href="/privacy" className="underline">Privacy details</a>.</p>
+
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={handleTrySample}
+                    disabled={uploading}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent)] hover:underline underline-offset-4 disabled:opacity-50 transition-colors"
+                  >
+                    <span>Try with sample image →</span>
+                  </button>
+                  <span className="text-white/20">•</span>
+                  <span className="text-[0.7rem] sm:text-xs text-[#8d9aaa] inline-flex items-center gap-1">
+                    <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    100% Private (Runs locally in browser)
+                  </span>
+                </div>
+
                 {badge && (
-                  <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-bold tracking-[0.08em] uppercase text-[var(--accent)] bg-[var(--accent)]/8 border border-[var(--accent)]/15 px-3 py-1 rounded-sm">
+                  <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold tracking-[0.08em] uppercase text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/20 px-3 py-1 rounded-full">
                     {badge}
                   </span>
                 )}
@@ -468,19 +513,20 @@ export function ToolAsHeroLayout({
                   </button>
                 </div>
               )}
-              <div className="flex flex-wrap gap-1 mb-1.5">
+              <div className="flex flex-wrap gap-1.5 mb-2">
                 {Object.entries(presets).map(([key, val]) => (
                   <button
                     key={key}
                     aria-pressed={socialPlatform === key}
                     onClick={() => setSocialPlatform(socialPlatform === key ? null : key)}
-                    className={`text-[0.875rem] font-bold px-1.5 py-0.5 rounded-sm border transition-all ${
+                    className={`inline-flex items-center gap-1.5 text-[0.8125rem] font-bold px-2 py-1 rounded-md border transition-all cursor-pointer ${
                       socialPlatform === key
-                        ? "bg-[var(--accent)]/10 text-[var(--accent)] border-[var(--accent)]/20"
-                        : "bg-transparent text-[#8d9aaa] border-[rgba(255,255,255,0.06)] hover:text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
+                        ? "bg-[var(--accent)]/15 text-white border-[var(--accent)]/40 shadow-sm"
+                        : "bg-white/[0.02] text-[#8d9aaa] border-[rgba(255,255,255,0.06)] hover:text-white hover:border-[rgba(255,255,255,0.15)] hover:bg-white/[0.05]"
                     }`}
                   >
-                    {val.label}
+                    <PlatformIcon platform={key} className="size-3.5 shrink-0" />
+                    <span>{val.label}</span>
                   </button>
                 ))}
               </div>

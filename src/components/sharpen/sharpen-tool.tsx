@@ -228,33 +228,33 @@ export function SharpenTool() {
   }, [clearImage]);
 
   return (
-    <div className="max-w-[1200px] w-full mx-auto px-5 py-6">
+    <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.75rem] font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
+        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             Adaptive Unsharp Mask Deblur
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             Noise Gate Protection
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             Non-AI Geometric Truth
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             100% In-Browser Privacy
           </span>
         </div>
-        <h1 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold text-[#e6edf5] tracking-tight leading-tight mb-2">
+        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
           Image Sharpen & Deblur Tool
         </h1>
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0">
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
           Fix soft-focus camera shots, blurry document scans, and out-of-focus graphics using precision unsharp masking with kernel noise suppression.
           No generative hallucinations and zero cloud uploads.
         </p>
@@ -262,61 +262,65 @@ export function SharpenTool() {
 
       {/* Main workspace */}
       {!image ? (
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-          }}
-          onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.01)] hover:bg-[rgba(255,255,255,0.02)] rounded-2xl p-12 text-center cursor-pointer transition-all duration-200"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            className="hidden"
-            onChange={(e) => {
-              if (e.target.files?.[0]) handleFile(e.target.files[0]);
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
             }}
-          />
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
-              <line x1="9.69" y1="8" x2="21.17" y2="8" />
-              <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
-              <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
-              <line x1="14.31" y1="16" x2="2.83" y2="16" />
-              <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
-            </svg>
+            onClick={() => fileInputRef.current?.click()}
+            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.015)] hover:bg-[var(--accent)]/[0.03] rounded-xl py-3 px-4 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-1.5"
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files?.[0]) handleFile(e.target.files[0]);
+              }}
+            />
+            <div className="w-8 h-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
+                <line x1="9.69" y1="8" x2="21.17" y2="8" />
+                <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
+                <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
+                <line x1="14.31" y1="16" x2="2.83" y2="16" />
+                <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
+              </svg>
+            </div>
+            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
+              Drop blurry photo or <span className="text-[var(--accent)] underline">browse</span>
+            </p>
+            <p className="text-[0.7rem] text-[#8d9aaa] m-0">
+              PNG, JPG, WebP • Zero cloud uploads
+            </p>
           </div>
-          <p className="text-lg font-bold text-[#e6edf5] mb-1">
-            Drop blurry photo here, or <span className="text-[var(--accent)] underline">browse</span>
-          </p>
-          <p className="text-sm text-[#8d9aaa] mb-3">
-            Supports PNG, JPG, and WebP up to 30 MB. Zero cloud uploads.
-          </p>
-          <div className="mb-4">
+          <div className="flex flex-col items-center gap-1.5">
             <button
               type="button"
               onClick={handleTrySample}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
             >
               <span>🖼</span> Try with sample photo
             </button>
-          </div>
-          <div className="inline-flex items-center gap-4 text-[0.8rem] text-[#abb8c7]">
-            <span>✓ Adjustable Kernel Strength</span>
-            <span>✓ Anti-Noise Threshold Gate</span>
-            <span>✓ Interactive Split Comparison</span>
+            <div className="inline-flex items-center gap-2.5 text-[0.7rem] text-[#8d9aaa]">
+              <span>✓ Adjustable Strength</span>
+              <span>•</span>
+              <span>✓ Anti-Noise Gate</span>
+              <span>•</span>
+              <span>✓ Split Comparison</span>
+            </div>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
           {/* Preview Panel */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <div className="flex items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-4 py-2.5 rounded-xl">
+          <div className="lg:col-span-2 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
+            <div className="flex items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
               <div className="flex items-center gap-2 text-sm text-[#e6edf5] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>
                 <span className="text-xs text-[#8d9aaa] shrink-0">

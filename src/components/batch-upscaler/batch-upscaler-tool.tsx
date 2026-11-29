@@ -284,46 +284,46 @@ export function BatchUpscalerTool() {
   const anyDone = doneCount > 0;
 
   return (
-    <div className="max-w-[1200px] w-full mx-auto px-5 py-6">
+    <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0.99 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-6 mb-6"
+        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.75rem] font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
+        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             Batch Non-AI Upscaler
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             4K UHD Presets
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             One-Click ZIP Export
           </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             100% In-Browser Privacy
           </span>
         </div>
-        <h1 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold text-[#e6edf5] tracking-tight leading-tight mb-2">
+        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
           Batch Image Upscaler
         </h1>
-        <p className="text-[0.95rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0">
+        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
           Enlarge multiple photos, product listings, and digital graphics to 2x, 4x, or 4K Ultra HD simultaneously.
           Zero server queues, no per-image credits, and fast ZIP archiving.
         </p>
       </motion.div>
 
       {/* Global Configuration Bar */}
-      <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-2.5 sm:p-3 mb-2 sm:mb-2.5 shrink-0 flex flex-wrap items-center justify-between gap-3">
         {/* Scale Selector */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
+        <div className="flex flex-col gap-1">
+          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
             Target Scale
           </label>
-          <div className="flex gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
             {(
               [
                 { key: 2, label: "2x HD" },
@@ -335,7 +335,7 @@ export function BatchUpscalerTool() {
               <button
                 key={opt.key}
                 onClick={() => handleScaleChange(opt.key)}
-                className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${
+                className={`px-2.5 py-1 rounded text-xs font-bold transition-all ${
                   scaleOption === opt.key
                     ? "bg-[var(--accent)] text-black"
                     : "text-[#8d9aaa] hover:text-[#e6edf5]"
@@ -348,16 +348,16 @@ export function BatchUpscalerTool() {
         </div>
 
         {/* Sharpening Level */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
+        <div className="flex flex-col gap-1">
+          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
             Clarity / Sharpen
           </label>
-          <div className="flex gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
             {(["off", "subtle", "crisp", "ultra"] as const).map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSharpenLevel(lvl)}
-                className={`px-2.5 py-1.5 rounded text-xs font-semibold capitalize transition-all ${
+                className={`px-2 py-1 rounded text-xs font-semibold capitalize transition-all ${
                   sharpenLevel === lvl
                     ? "bg-[var(--accent)]/15 border border-[var(--accent)] text-[var(--accent)]"
                     : "text-[#8d9aaa] hover:text-[#e6edf5]"
@@ -370,16 +370,16 @@ export function BatchUpscalerTool() {
         </div>
 
         {/* Export Format */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
+        <div className="flex flex-col gap-1">
+          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
             Output Format
           </label>
-          <div className="flex gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
             {(["png", "jpeg", "webp"] as const).map((fmt) => (
               <button
                 key={fmt}
                 onClick={() => setFormat(fmt)}
-                className={`px-3 py-1.5 rounded text-xs font-bold uppercase transition-all ${
+                className={`px-2.5 py-1 rounded text-xs font-bold uppercase transition-all ${
                   format === fmt
                     ? "bg-[var(--accent)] text-black"
                     : "text-[#8d9aaa] hover:text-[#e6edf5]"
@@ -393,60 +393,65 @@ export function BatchUpscalerTool() {
       </div>
 
       {notice && (
-        <div className="mb-4 p-3 rounded-lg bg-[#f43f5e]/10 border border-[#f43f5e]/20 text-[#f43f5e] text-xs">
+        <div className="mb-2 p-2.5 rounded-lg bg-[#f43f5e]/10 border border-[#f43f5e]/20 text-[#f43f5e] text-xs shrink-0">
           {notice}
         </div>
       )}
 
       {/* Dropzone / Upload area */}
       {items.length === 0 ? (
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
-          }}
-          onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.01)] hover:bg-[rgba(255,255,255,0.02)] rounded-2xl p-12 text-center cursor-pointer transition-all duration-200"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept="image/png,image/jpeg,image/webp"
-            className="hidden"
-            onChange={(e) => {
-              if (e.target.files && e.target.files.length > 0) addFiles(e.target.files);
+        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
             }}
-          />
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-            </svg>
+            onClick={() => fileInputRef.current?.click()}
+            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.015)] hover:bg-[var(--accent)]/[0.03] rounded-xl py-3 px-4 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-1.5"
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files && e.target.files.length > 0) addFiles(e.target.files);
+              }}
+            />
+            <div className="w-8 h-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+            </div>
+            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
+              Drop multiple images or <span className="text-[var(--accent)] underline">browse</span>
+            </p>
+            <p className="text-[0.7rem] text-[#8d9aaa] m-0">
+              Up to 50 photos • PNG, JPG, WebP
+            </p>
           </div>
-          <p className="text-lg font-bold text-[#e6edf5] mb-1">
-            Drop multiple images here, or <span className="text-[var(--accent)] underline">browse files</span>
-          </p>
-          <p className="text-sm text-[#8d9aaa] mb-3">
-            Upload up to 50 photos (PNG, JPG, WebP up to 30 MB each).
-          </p>
-          <div className="mb-4">
+
+          <div className="flex flex-col items-center gap-1.5">
             <button
               type="button"
               onClick={handleTrySamples}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
             >
               <span>🖼</span> Try with sample batch (2 photos)
             </button>
-          </div>
-          <div className="inline-flex items-center gap-4 text-[0.8rem] text-[#abb8c7]">
-            <span>✓ Multi-Image Processing</span>
-            <span>✓ Shared Presets</span>
-            <span>✓ ZIP Archiving</span>
+            <div className="inline-flex items-center gap-2.5 text-[0.7rem] text-[#8d9aaa]">
+              <span>✓ Multi-Image Processing</span>
+              <span>•</span>
+              <span>✓ Shared Presets</span>
+              <span>•</span>
+              <span>✓ ZIP Archiving</span>
+            </div>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-6">
+        <div className="w-full flex flex-col gap-4 pt-2 pb-12">
           {/* Action Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-5 py-4 rounded-xl">
             <div className="flex items-center gap-3">

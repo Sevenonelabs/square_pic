@@ -87,10 +87,17 @@ export function ToolLinks({ current }: { current?: string }) {
         <div id="resize-images" className="border border-white/10 bg-white/[0.025] p-5 md:p-6 rounded-lg">
           <h3 className="text-xl font-extrabold mb-2">Resize Images for Every Platform</h3>
           <p className="text-base text-[#abb8c7] mb-5">Choose a platform, then a size for your post, profile or banner.</p>
-          <div className="flex flex-wrap gap-2">
-            {RESIZE_LINKS.map((platform) => <a key={platform.href} href={platform.href} className="inline-flex min-h-12 items-center gap-2.5 rounded-md border border-white/10 bg-white/[0.025] px-4 py-2 text-base font-semibold text-[#c4cfdb] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/5">
-              <PlatformIcon platform={platform.key} />{platform.label}
-            </a>)}
+          <div className="flex flex-wrap gap-2.5">
+            {RESIZE_LINKS.map((platform) => (
+              <a
+                key={platform.href}
+                href={platform.href}
+                className="group inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-4 py-2.5 text-sm md:text-base font-semibold text-[#e1e7ef] shadow-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <PlatformIcon platform={platform.key} className="size-5 shrink-0 transition-transform group-hover:scale-110" />
+                <span>{platform.label}</span>
+              </a>
+            ))}
           </div>
         </div>
         <div id="convert-images" className="border border-white/10 bg-white/[0.025] p-5 md:p-6 rounded-lg">

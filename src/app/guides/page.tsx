@@ -194,29 +194,31 @@ export default async function GuidesPage(props: { searchParams?: Promise<{ categ
         url: `${SITE}/guides`,
         about: { "@type": "Thing", name: "Image Editing Guides" },
       }} />
-      <div className="max-w-[1120px] w-full mx-auto px-4 py-8">
-        <h1 className="text-center text-[clamp(2rem,4vw,3rem)] font-extrabold tracking-tight mb-2">Social Media Image Size Guides & Photo Tutorials</h1>
-        <p className="text-center text-[1rem] text-[#8d9aaa] max-w-[680px] mx-auto mb-8 leading-relaxed">
-          Plan your 2027 social media images with dimension guides and a free PDF cheat sheet. The 2026 editions and photo tutorials are also available.
-        </p>
+      <section className="max-w-[1120px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+        <div className="shrink-0 text-center mb-2 sm:mb-3">
+          <h1 className="text-[clamp(1.5rem,3.2vw,2.4rem)] font-extrabold tracking-tight mb-1 sm:mb-2">Social Media Image Size Guides & Photo Tutorials</h1>
+          <p className="text-[0.875rem] sm:text-[0.95rem] text-[#8d9aaa] max-w-[660px] mx-auto mb-2 sm:mb-3 leading-relaxed">
+            Plan your 2027 social media images with dimension guides and a free PDF cheat sheet. The 2026 editions and photo tutorials are also available.
+          </p>
+          <nav aria-label="Guide editions" className="flex justify-center gap-4 sm:gap-6">
+            {([2027, 2026] as const).map((edition) => <Link key={edition} href={`/guides?year=${edition}${searchParams.category ? `&category=${encodeURIComponent(searchParams.category)}` : ""}`} aria-current={year === edition ? "page" : undefined} className={`inline-flex min-h-9 sm:min-h-11 items-center text-sm sm:text-base font-bold hover:underline ${year === edition ? "text-[var(--accent)]" : "text-[#abb8c7]"}`}>{edition} guides</Link>)}
+          </nav>
+        </div>
 
-        <nav aria-label="Guide editions" className="flex justify-center gap-6 mb-6">
-          {([2027, 2026] as const).map((edition) => <Link key={edition} href={`/guides?year=${edition}${searchParams.category ? `&category=${encodeURIComponent(searchParams.category)}` : ""}`} aria-current={year === edition ? "page" : undefined} className={`inline-flex min-h-11 items-center font-bold hover:underline ${year === edition ? "text-[var(--accent)]" : "text-[#abb8c7]"}`}>{edition} guides</Link>)}
-        </nav>
-
-        <div className="grid sm:grid-cols-2 gap-4 mb-8">
-          <Link href={`/guides/social-media-image-sizes-${year}`} className="border border-[var(--accent)]/25 bg-[var(--accent)]/5 p-5 rounded-lg hover:bg-[var(--accent)]/10">
-            <span className="text-sm font-semibold text-[var(--accent)]">Find your image size</span>
-            <h2 className="text-xl font-bold mt-1 mb-2">{year} image sizes and free PDF</h2>
-            <p className="text-base text-[#abb8c7]">13 platforms, source links and an update date.</p>
+        <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3.5 mb-2.5 sm:mb-3.5 shrink-0">
+          <Link href={`/guides/social-media-image-sizes-${year}`} className="border border-[var(--accent)]/25 bg-[var(--accent)]/5 p-3.5 sm:p-4 rounded-lg hover:bg-[var(--accent)]/10 transition-colors">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Find your image size</span>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">{year} image sizes and free PDF</h2>
+            <p className="text-xs sm:text-sm text-[#abb8c7]">13 platforms, source links and an update date.</p>
           </Link>
-          <Link href="/guides/make-image-square-without-cropping" className="border border-white/10 bg-white/[0.025] p-5 rounded-lg hover:bg-white/5">
-            <span className="text-sm font-semibold text-[var(--accent)]">Start with a photo</span>
-            <h2 className="text-xl font-bold mt-1 mb-2">Make a square without losing the edges</h2>
-            <p className="text-base text-[#abb8c7]">Follow visual examples and choose fit or crop.</p>
+          <Link href="/guides/make-image-square-without-cropping" className="border border-white/10 bg-white/[0.025] p-3.5 sm:p-4 rounded-lg hover:bg-white/5 transition-colors">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Start with a photo</span>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Make a square without losing the edges</h2>
+            <p className="text-xs sm:text-sm text-[#abb8c7]">Follow visual examples and choose fit or crop.</p>
           </Link>
         </div>
-        <nav aria-label="Guide categories" className="flex flex-wrap justify-center gap-2 mb-8">
+
+        <nav aria-label="Guide categories" className="flex flex-wrap justify-center gap-1.5 sm:gap-2 shrink-0">
           {ALL_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
             const slug = cat === "All" ? "" : categorySlug(cat);
@@ -225,7 +227,7 @@ export default async function GuidesPage(props: { searchParams?: Promise<{ categ
                 key={cat}
                 aria-current={isActive ? "page" : undefined}
                 href={slug ? `/guides?year=${year}&category=${encodeURIComponent(slug)}` : `/guides?year=${year}`}
-                className={`inline-flex items-center gap-2 min-h-11 text-[1rem] font-semibold px-4 py-2 rounded-md no-underline transition-all duration-200 ${
+                className={`inline-flex items-center gap-1.5 min-h-8 sm:min-h-9 text-[0.8rem] sm:text-[0.875rem] font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md no-underline transition-all duration-200 ${
                   isActive
                     ? "bg-[var(--accent)] text-black"
                     : "text-[#8d9aaa] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] hover:text-[#e6edf5] hover:border-[rgba(255,255,255,0.12)]"
@@ -236,6 +238,9 @@ export default async function GuidesPage(props: { searchParams?: Promise<{ categ
             );
           })}
         </nav>
+      </section>
+
+      <div className="max-w-[1120px] w-full mx-auto px-4 py-8">
 
         <p className="text-sm text-[#abb8c7] mb-4">{filtered.length} {filtered.length === 1 ? "guide" : "guides"}{activeCategory !== "All" ? ` for ${activeCategory}` : " to explore"}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">

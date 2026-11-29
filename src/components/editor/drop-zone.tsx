@@ -25,28 +25,27 @@ export function DropZone({ onFile, compact }: Props) {
 
   return (
     <div
-      className={`w-full max-w-[520px] mx-auto ${compact ? "py-4" : "py-10"} px-6 flex flex-col items-center justify-center gap-3 cursor-pointer bg-[rgba(255,255,255,0.04)] border-2 border-dashed border-[rgba(255,255,255,0.15)] rounded-xl transition-all duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)]/8 group`}
+      className={`w-full ${compact ? "max-w-[280px] py-1.5 px-3" : "max-w-[380px] py-3.5 px-4"} mx-auto flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),rgba(255,255,255,0.015))] border-2 border-dashed border-white/15 rounded-xl transition-all duration-300 hover:border-[var(--accent)]/70 hover:bg-[var(--accent)]/[0.03] hover:shadow-[0_0_24px_rgba(0,0,0,0.5)] group`}
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
+      onClick={() => inputRef.current?.click()}
     >
-      <div className="flex flex-col items-center justify-center gap-3 cursor-pointer w-full h-full">
-        {!compact && (
-          <>
-            <p className="text-[1.1rem] font-bold text-[#e6edf5]">Free Online Image Resizer & Square Image Maker</p>
-            <p className="text-[0.875rem] text-[#8d9aaa] max-w-[90%] text-center leading-relaxed">SquarePic is your free image cropper and online image resizer. Easily resize images for social media without losing quality.</p>
-          </>
-        )}
+      <div className="flex flex-col items-center justify-center gap-1 cursor-pointer w-full">
         <button
           type="button"
-          onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center min-h-11 gap-2 bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/20 px-5 py-2 font-extrabold text-sm cursor-pointer transition-all duration-300 hover:bg-[var(--accent)]/20 shadow-none rounded-md"
+          onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
+          className={`inline-flex items-center ${compact ? "min-h-7 sm:min-h-8 px-3.5 py-1 text-xs" : "min-h-8 sm:min-h-9 px-4 py-1.5 text-xs sm:text-sm"} gap-1.5 bg-[var(--accent)] text-black font-black tracking-wide uppercase rounded-md cursor-pointer transition-all duration-200 hover:brightness-110 active:scale-95 shadow-[0_2px_12px_var(--accent-glow)]`}
         >
-          <svg aria-hidden="true" className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+          <svg aria-hidden="true" className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
-          Upload Your Image
+          Upload Image
         </button>
-        <span className="text-[0.875rem] text-[#8d9aaa] font-semibold tracking-wide">or drag & drop</span>
+        <div className="flex items-center justify-center gap-1 text-[0.68rem] text-[#8d9aaa] font-medium leading-none">
+          <span>drop photo or browse</span>
+          <span className="opacity-40">•</span>
+          <span>up to 20MB</span>
+        </div>
       </div>
       <input
         ref={inputRef}

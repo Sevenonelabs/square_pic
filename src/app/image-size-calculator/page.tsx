@@ -1,6 +1,7 @@
 "use client";
 
 import PRESETS from "@/data/social-presets.json";
+import { PlatformIcon } from "@/components/platform-icon";
 import { useRef, useState } from "react";
 import { trackToolEvent } from "@/lib/analytics";
 import Link from "next/link";
@@ -75,115 +76,121 @@ export default function ImageSizeCalculatorPage() {
         { name: "Image Size Calculator", url: `${SITE}/image-size-calculator` },
       ]} />
       <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-10-08" />
-      <div className="max-w-[800px] w-full mx-auto px-4 py-8">
-      <h1 className="text-[1.8rem] font-extrabold tracking-tight mb-2">Image Size Calculator & Aspect Ratios</h1>
-      <p className="text-[0.9rem] text-[#8d9aaa] mb-6 leading-relaxed">
-        Enter width and height in pixels to calculate aspect ratio and megapixels. Set a new width to find
-        the proportional height, then open a matching image preset. This calculates dimensions, not compressed file size.
-      </p>
-
-      <div className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 mb-6">
-        <h2 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-3">Search by Dimensions</h2>
-        <div className="flex items-end gap-3 mb-2">
-          <div className="flex-1">
-            <label htmlFor="image-width" className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[#8d9aaa] mb-1 block">Width (px)</label>
-            <input
-              id="image-width" type="number" min="1" max="10000" step="1" value={searchW}
-              onChange={(e) => setSearchW(e.target.value)}
-              onBlur={recordCalculation}
-              placeholder="e.g. 1080"
-              className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)] transition-colors"
-            />
-          </div>
-          <span className="text-[1.2rem] text-[#8d9aaa] pb-2">×</span>
-          <div className="flex-1">
-            <label htmlFor="image-height" className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[#8d9aaa] mb-1 block">Height (px)</label>
-            <input
-              id="image-height" type="number" min="1" max="10000" step="1" value={searchH}
-              onChange={(e) => setSearchH(e.target.value)}
-              onBlur={recordCalculation}
-              placeholder="e.g. 1080"
-              className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)] transition-colors"
-            />
-          </div>
+      <section className="max-w-[800px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+        <div className="shrink-0 mb-3 text-center sm:text-left">
+          <h1 className="text-[1.6rem] sm:text-[1.8rem] font-extrabold tracking-tight mb-1.5">Image Size Calculator & Aspect Ratios</h1>
+          <p className="text-[0.85rem] sm:text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+            Enter width and height in pixels to calculate aspect ratio and megapixels. Set a new width to find
+            the proportional height, then open a matching image preset. This calculates dimensions, not compressed file size.
+          </p>
         </div>
 
-        {(searchW !== "" || searchH !== "") && !hasValidInput && (
-          <p className="text-base text-[#8d9aaa] mt-3" role="status">Enter whole pixel dimensions from 1 to 10,000 for both fields.</p>
-        )}
-
-        {hasValidInput && (
-          <div className="mt-4 border-t border-white/10 pt-4">
-            <div className="text-[0.875rem] text-[#e6edf5] leading-relaxed" aria-live="polite" aria-atomic="true">
-              <p>Aspect ratio: <strong>{w / divisor}:{h / divisor}</strong> ({(w / h).toFixed(3)}:1)</p>
-              <p>Resolution: <strong>{(w * h / 1000000).toFixed(2)} megapixels</strong></p>
+        <div className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-4 sm:p-5">
+          <h2 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-3">Search by Dimensions</h2>
+          <div className="flex items-end gap-3 mb-2">
+            <div className="flex-1">
+              <label htmlFor="image-width" className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[#8d9aaa] mb-1 block">Width (px)</label>
+              <input
+                id="image-width" type="number" min="1" max="10000" step="1" value={searchW}
+                onChange={(e) => setSearchW(e.target.value)}
+                onBlur={recordCalculation}
+                placeholder="e.g. 1080"
+                className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)] transition-colors"
+              />
             </div>
-            <label htmlFor="target-width" className="text-[0.875rem] text-[#8d9aaa] block mt-4 mb-2">New width (px), keeping the same proportions</label>
-            <input id="target-width" type="number" min="1" max="10000" step="1" value={targetWidth}
-              onChange={(e) => setTargetWidth(e.target.value)}
-              onBlur={recordCalculation}
-              className="w-full max-w-[200px] bg-white/5 border border-white/10 rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)]" />
-            <p className="text-base text-[#8d9aaa] mt-2" aria-live="polite" aria-atomic="true">
-              {canResize ? <>Resize dimensions: <strong className="text-[#e6edf5]">{resizeWidth} × {resizeHeight} px</strong>. Height is rounded to the nearest pixel.</>
-                : "Choose a width that keeps both output dimensions between 1 and 10,000 pixels."}
-            </p>
-            {ratioMatches.length > 0 && (
-              <div className="mt-4">
-                <h3 className="text-[0.875rem] text-[#e6edf5] font-bold mb-2">Presets with the same aspect ratio</h3>
-                <div className="flex flex-wrap gap-2">
-                  {ratioMatches.slice(0, 8).map((t) => (
-                    <Link key={`${t.platform}-${t.key}`} href={`/resize/${t.platform}?preset=${t.key}#resizer`}
-                      className="text-[0.875rem] text-[var(--accent)] hover:underline">
-                      {PLATFORMS.find((p) => p.key === t.platform)?.label} {t.label}: {t.w} × {t.h}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <span className="text-[1.2rem] text-[#8d9aaa] pb-2">×</span>
+            <div className="flex-1">
+              <label htmlFor="image-height" className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[#8d9aaa] mb-1 block">Height (px)</label>
+              <input
+                id="image-height" type="number" min="1" max="10000" step="1" value={searchH}
+                onChange={(e) => setSearchH(e.target.value)}
+                onBlur={recordCalculation}
+                placeholder="e.g. 1080"
+                className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)] transition-colors"
+              />
+            </div>
           </div>
-        )}
 
-        {matches.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 p-3 bg-[var(--accent)]/8 border border-[var(--accent)]/15 rounded-md">
-            <p className="text-base text-[#e6edf5] font-semibold m-0">
-              {w}×{h} matches:
+          {(searchW !== "" || searchH !== "") && !hasValidInput && (
+            <p className="text-base text-[#8d9aaa] mt-3" role="status">Enter whole pixel dimensions from 1 to 10,000 for both fields.</p>
+          )}
+
+          {hasValidInput && (
+            <div className="mt-4 border-t border-white/10 pt-4">
+              <div className="text-[0.875rem] text-[#e6edf5] leading-relaxed" aria-live="polite" aria-atomic="true">
+                <p>Aspect ratio: <strong>{w / divisor}:{h / divisor}</strong> ({(w / h).toFixed(3)}:1)</p>
+                <p>Resolution: <strong>{(w * h / 1000000).toFixed(2)} megapixels</strong></p>
+              </div>
+              <label htmlFor="target-width" className="text-[0.875rem] text-[#8d9aaa] block mt-4 mb-2">New width (px), keeping the same proportions</label>
+              <input id="target-width" type="number" min="1" max="10000" step="1" value={targetWidth}
+                onChange={(e) => setTargetWidth(e.target.value)}
+                onBlur={recordCalculation}
+                className="w-full max-w-[200px] bg-white/5 border border-white/10 rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)]" />
+              <p className="text-base text-[#8d9aaa] mt-2" aria-live="polite" aria-atomic="true">
+                {canResize ? <>Resize dimensions: <strong className="text-[#e6edf5]">{resizeWidth} × {resizeHeight} px</strong>. Height is rounded to the nearest pixel.</>
+                  : "Choose a width that keeps both output dimensions between 1 and 10,000 pixels."}
+              </p>
+              {ratioMatches.length > 0 && (
+                <div className="mt-4">
+                  <h3 className="text-[0.875rem] text-[#e6edf5] font-bold mb-2">Presets with the same aspect ratio</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {ratioMatches.slice(0, 8).map((t) => (
+                      <Link key={`${t.platform}-${t.key}`} href={`/resize/${t.platform}?preset=${t.key}#resizer`}
+                        className="text-[0.875rem] text-[var(--accent)] hover:underline">
+                        {PLATFORMS.find((p) => p.key === t.platform)?.label} {t.label}: {t.w} × {t.h}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {matches.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 p-3 bg-[var(--accent)]/8 border border-[var(--accent)]/15 rounded-md">
+              <p className="text-base text-[#e6edf5] font-semibold m-0">
+                {w}×{h} matches:
+              </p>
+              {matches.map((m) => {
+                const plat = PLATFORMS.find((p) => p.key === m.platform);
+                return (
+                  <Link
+                    key={`${m.platform}-${m.key}`}
+                    href={`/resize/${m.platform}?preset=${m.key}#resizer`}
+                    className="block text-[0.875rem] text-[var(--accent)] no-underline hover:underline mt-1"
+                  >
+                    {plat?.label || m.platform}: {m.label}, {m.w}×{m.h}
+                  </Link>
+                );
+              })}
+            </motion.div>
+          )}
+
+          {hasValidInput && matches.length === 0 && (
+            <p className="text-base text-[#8d9aaa] mt-2">
+              No exact match found for {w}×{h}. Try common sizes like 1080×1080, 1080×1920, or 1200×1200.
             </p>
-            {matches.map((m) => {
-              const plat = PLATFORMS.find((p) => p.key === m.platform);
-              return (
-                <Link
-                  key={`${m.platform}-${m.key}`}
-                  href={`/resize/${m.platform}?preset=${m.key}#resizer`}
-                  className="block text-[0.875rem] text-[var(--accent)] no-underline hover:underline mt-1"
-                >
-                  {plat?.label || m.platform}: {m.label}, {m.w}×{m.h}
-                </Link>
-              );
-            })}
-          </motion.div>
-        )}
+          )}
+        </div>
+      </section>
 
-        {hasValidInput && matches.length === 0 && (
-          <p className="text-base text-[#8d9aaa] mt-2">
-            No exact match found for {w}×{h}. Try common sizes like 1080×1080, 1080×1920, or 1200×1200.
-          </p>
-        )}
-      </div>
+      <div className="max-w-[800px] w-full mx-auto px-4 py-8">
 
       <div className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 mb-6">
         <h2 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-3">Browse by Platform</h2>
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-2 mb-4">
           {PLATFORMS.map((p) => (
             <button
               key={p.key}
               onClick={() => setSelectedPlatform(selectedPlatform === p.key ? null : p.key)}
-              className={`text-[0.875rem] font-bold px-2.5 py-1 rounded-sm border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 text-[0.875rem] font-bold px-3 py-1.5 rounded-md border transition-all cursor-pointer ${
                 selectedPlatform === p.key
-                  ? "bg-[var(--accent)]/10 text-[var(--accent)] border-[var(--accent)]/20"
-                  : "bg-transparent text-[#8d9aaa] border-[rgba(255,255,255,0.06)] hover:text-[#8d9aaa]"
+                  ? "bg-[var(--accent)]/15 text-white border-[var(--accent)]/40 shadow-sm"
+                  : "bg-white/[0.02] text-[#c4cfdb] border-[rgba(255,255,255,0.08)] hover:text-white hover:border-white/20 hover:bg-white/[0.05]"
               }`}
             >
-              {p.label}
+              <PlatformIcon platform={p.key} className="size-4 shrink-0" />
+              <span>{p.label}</span>
             </button>
           ))}
         </div>

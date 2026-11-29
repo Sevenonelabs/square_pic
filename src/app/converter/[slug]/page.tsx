@@ -120,28 +120,33 @@ export default async function FormatToFormatPage({ params }: Props) {
       )}
       {p.supported && <FAQPageSchema questions={pairData.faqs} />}
 
-      <div className="max-w-[960px] w-full mx-auto px-5 pt-6">
-        <Link href="/converter" className="text-[var(--accent)] underline inline-flex items-center gap-1 text-sm mb-2">
-          &larr; All image conversions
-        </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight my-2 text-[#e6edf5]">
-          {title}
-          {p.supported ? " Converter" : " Export is Currently Unavailable"}
-        </h1>
-        <p className="text-[#8d9aaa] leading-relaxed mb-4 max-w-[760px]">
-          {p.supported
-            ? `Convert ${fromName} images into ${toName} format directly on your device. Adjust compression quality, preserve visual clarity, and download your converted files instantly — 100% private with no server uploads or signups required.`
-            : `${toName} output is temporarily disabled until a reliable encoder is available. Choose a supported alternative on our converter page.`}
-        </p>
-      </div>
-
-      {p.supported && (
+      {p.supported ? (
         <ConverterTool
           key={slug}
           initialFormat={p.output as OutputFormat}
           inputFormat={p.from}
-          showHeading={false}
+          title={`${title} Converter`}
+          subtitle={`Convert ${fromName} images into ${toName} format directly on your device. Adjust compression quality, preserve visual clarity, and download your converted files instantly — 100% private.`}
+          backLink={{ href: "/converter", label: "← All image conversions" }}
+          showHeading={true}
         />
+      ) : (
+        <div className="max-w-[800px] w-full mx-auto px-4 py-8 text-center">
+          <Link href="/converter" className="text-[var(--accent)] underline inline-flex items-center gap-1 text-sm mb-4 justify-center">
+            &larr; All image conversions
+          </Link>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3 text-[#e6edf5]">
+            {title} Export is Currently Unavailable
+          </h1>
+          <p className="text-[#8d9aaa] leading-relaxed max-w-[600px] mx-auto mb-6">
+            {toName} output is temporarily disabled until a reliable encoder is available. Choose a supported alternative on our converter page.
+          </p>
+          <div>
+            <Link href="/converter" className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[var(--accent)] text-black font-bold text-sm">
+              Browse Supported Formats
+            </Link>
+          </div>
+        </div>
       )}
 
       <ToolLinks current="/converter" />
