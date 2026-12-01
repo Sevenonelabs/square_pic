@@ -3,6 +3,7 @@ import { SITE_URL } from "./constants";
 
 type PageMetadata = {
   title: string;
+  appendBrand?: boolean;
   description: string;
   path: string;
   image?: string;
@@ -15,6 +16,7 @@ type PageMetadata = {
 // Give each page complete social metadata so root images are never lost.
 export function pageMetadata({
   title,
+  appendBrand = true,
   description,
   path,
   image = "/og/og-home.png",
@@ -22,10 +24,10 @@ export function pageMetadata({
   publishedTime,
   modifiedTime,
 }: PageMetadata): Metadata {
-  const socialTitle = `${title} | SquarePic`;
+  const socialTitle = appendBrand ? `${title} | SquarePic` : title;
   const url = path === "/" ? new URL(SITE_URL).origin : new URL(path, SITE_URL).href;
   return {
-    title,
+    title: appendBrand ? title : { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {

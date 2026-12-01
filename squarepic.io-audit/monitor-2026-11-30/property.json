@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "data": {
+    "siteUrl": "sc-domain:squarepic.io",
+    "permissionLevel": "siteOwner"
+  },
+  "meta": {
+    "command": "sites get",
+    "durationMs": 6046
+  }
+}

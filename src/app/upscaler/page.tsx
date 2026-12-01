@@ -57,7 +57,7 @@ export default function UpscalerPage() {
         name="SquarePic - 4K Image Upscaler & Non-AI Enhancer"
         url={`${SITE}/upscaler`}
         description="Upscale PNG and JPG images to 4K resolution online free without AI. Enlarge 2x, 3x, 4x with bicubic smoothing and unsharp mask clarity."
-        dateModified="2026-11-28"
+        dateModified="2026-12-01"
       />
       <FAQPageSchema questions={questions} />
       <UpscalerTool />
@@ -76,6 +76,10 @@ export default function UpscalerPage() {
           <li><strong>Tune the Non-AI Detail Enhancer:</strong> Choose between <em>Subtle</em> (natural photographic sharpness), <em>Crisp</em> (balanced edge clarity), or <em>Ultra</em> (maximum contrast for text and diagrams).</li>
           <li><strong>Preview & Export:</strong> Compare the before-and-after with the interactive split slider, then download as lossless PNG, high-res JPEG, or lightweight WebP.</li>
         </ol>
+        <p className="mt-4">
+          To sharpen details or adjust contrast at the original dimensions, use the{" "}
+          <Link href="/photo-enhancer" className={linkStyle}>non-AI photo enhancer</Link>.
+        </p>
 
         <h2 className={heading}>Non-AI photo enhancer vs generative AI upscalers</h2>
         <p>

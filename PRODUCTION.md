@@ -92,6 +92,35 @@ impressions, CTR, and weighted average position for `/resize/`, converter
 pairs, tools, guides, and information pages. Keep a separate dimensionless
 query for site totals; query rows omit some anonymized traffic.
 
+### Square image title tests and upscaler downloads
+
+Release the square-size guide first. Use URL Inspection to confirm Google has
+crawled `/guides/square-image-size` since release. Compare 14 full, finalized
+days after that crawl with the 14 days before the release. In Search Console,
+use Web search and the exact canonical page filter. Compare page totals and
+the same exact query, `square size`, for clicks, impressions, CTR, and average
+position. Release the homepage title change in `src/app/layout.tsx` after the
+guide review. Repeat the comparison for the homepage using `square image`
+and `make image square` with a fresh pre-release baseline.
+
+Search Console baseline for November 16–29, 2026:
+
+| Page or exact query | Clicks | Impressions | CTR | Avg. position |
+| --- | ---: | ---: | ---: | ---: |
+| Square-size guide | 4 | 2,142 | 0.19% | 8.06 |
+| `square size` on the guide | 1 | 289 | 0.35% | 7.44 |
+| `square image` on the homepage | 7 | 1,240 | 0.56% | 8.63 |
+| `make image square` on the homepage | 5 | 510 | 0.98% | 7.29 |
+| Upscaler | 673 | 4,858 | 13.85% | 7.05 |
+
+For the same date ranges, use a GA4 session segment for `google / organic`
+sessions that landed on `/upscaler`. Count sessions with at least one
+`tool_download` on `/upscaler` and divide by all sessions in the segment for
+the export rate. Report total download events separately to capture repeat
+exports. The event also sends `tool_name=upscaler` for properties that expose
+that parameter as a custom dimension. Use Search Console clicks as a separate
+traffic count alongside those GA4 metrics.
+
 The [October 8 page keyword report](docs/gsc-keywords-2026-10-08/REPORT.md)
 maps all 50 sitemap pages to reviewed titles, H1s, descriptions and slug decisions.
 It includes refreshed GSC evidence, before/after rendered copy and seven permanent

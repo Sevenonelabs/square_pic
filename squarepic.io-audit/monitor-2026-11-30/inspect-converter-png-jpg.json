@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "data": {
+    "url": "https://www.squarepic.io/converter/png-to-jpg",
+    "verdict": "PASS",
+    "indexed": true,
+    "indexStatus": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-19T13:58:23Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://www.squarepic.io/converter/png-to-jpg",
+      "userCanonical": "https://www.squarepic.io/converter/png-to-jpg",
+      "referringUrls": [
+        "https://www.squarepic.io/converter/png-to-gif",
+        "https://www.squarepic.io/converter/jpg-to-gif"
+      ],
+      "crawledAs": "MOBILE"
+    },
+    "mobileUsability": {
+      "verdict": "VERDICT_UNSPECIFIED"
+    },
+    "richResults": {
+      "verdict": "PASS",
+      "detectedItems": [
+        {
+          "richResultType": "Breadcrumbs",
+          "items": [
+            {
+              "name": "Unnamed item"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "meta": {
+    "command": "inspect",
+    "durationMs": 11655
+  }
+}

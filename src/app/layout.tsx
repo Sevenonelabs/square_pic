@@ -10,14 +10,16 @@ import { OrgSchema } from "@/components/schema-scripts";
 import { SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
+const HOME_TITLE = "Make an Image Square Without Cropping";
+
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Square Image Maker: Make an Image Square",
+    title: HOME_TITLE,
     description: "Make any image square online with blur or a solid background. Keep the full photo without cropping, or crop to fill. Free PNG, JPG and WebP downloads.",
     path: "/",
   }),
   title: {
-    default: "Square Image Maker: Make an Image Square | SquarePic",
+    default: `${HOME_TITLE} | SquarePic`,
     template: "%s | SquarePic",
   },
   icons: {
