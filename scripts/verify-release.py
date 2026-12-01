@@ -48,8 +48,14 @@ with sync_playwright() as p:
    with Image.open(io.BytesIO(response.body())) as image:
     image.load();assert image.size==(dimensions if variant=="source" else (max(dimensions),max(dimensions)))
  page.goto(BASE,wait_until="networkidle")
- assert page.get_by_text("Portrait photo",exact=True).count()==1
- assert page.get_by_text("Product photo",exact=True).count()==1
+ expect(page.get_by_text("Portrait photo comparison",exact=True)).to_be_visible()
+ expect(page.get_by_text("Product photo comparison",exact=True)).to_be_visible()
+ badge_name="Add SquarePic as a preferred source on Google"
+ expect(page.locator("footer").get_by_role("link",name=badge_name)).to_be_visible()
+ bookmark_popup=page.get_by_role("complementary",name="Add to bookmarks")
+ expect(bookmark_popup.get_by_role("link",name=badge_name)).to_be_visible(timeout=15000)
+ bookmark_popup.get_by_role("button",name="Dismiss bookmark popup").click()
+ expect(bookmark_popup).to_be_hidden()
  page.goto(BASE,wait_until="networkidle")
  page.locator('input[type=file]').first.set_input_files("public/examples/square-source.png")
  page.get_by_role("button",name="Download & Share",exact=True).click()
@@ -69,4 +75,4 @@ with sync_playwright() as p:
  assert not violations,violations
  c.close();b.close()
 (OUT/"smoke.json").write_text(json.dumps({"urls":rows,"responses":responses,"failed_requests":failures,"csp_violations":violations},indent=2),encoding="utf8")
-print("Production redirects, canonical/indexing controls, examples and analytics collection passed")
+print("Production redirects, canonical/indexing controls, examples, bookmark widgets and analytics collection passed")
