@@ -6,8 +6,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Pixel Art Upscaler: Upscale Retro Sprites Without Blur",
-  description: "Upscale pixel art, retro 8-bit game sprites, and Minecraft textures without blur. Pure nearest-neighbor integer scaling with 2x, 4x, 8x, 16x presets and asset pack ZIP export.",
+  title: "Pixel Art Upscaler Without Blur",
+  description: "Upscale pixel art, retro sprites, and Minecraft textures without blur. Use nearest-neighbor scaling at 2x, 4x, 8x, or 16x and export an asset ZIP.",
   path: "/pixel-art-upscaler",
   image: "/og/og-home.png",
 });
@@ -75,7 +75,7 @@ export default function PixelArtUpscalerPage() {
           In photographic enlargement, algorithms calculate weighted color averages between neighboring pixels to eliminate harsh jagged edges. In pixel art, however, <strong>the pixel grid is the art form itself</strong>. Every individual colored square represents an intentional creative choice.
         </p>
         <p className="mt-3">
-          When a 16×16 retro sprite or 32×32 Minecraft texture is resized through standard photo tools, the algorithm attempts to smooth out the steps, producing muddy smears, color bleeding, and soft halos. SquarePic's Pixel Art Upscaler disables image smoothing (`imageSmoothingEnabled = false`) and executes true nearest-neighbor point sampling, ensuring that your retro aesthetic remains crisp at any display resolution.
+          When a 16×16 retro sprite or 32×32 Minecraft texture is resized through standard photo tools, the algorithm attempts to smooth out the steps, producing muddy smears, color bleeding, and soft halos. SquarePic&apos;s Pixel Art Upscaler disables image smoothing (`imageSmoothingEnabled = false`) and executes true nearest-neighbor point sampling, ensuring that your retro aesthetic remains crisp at any display resolution.
         </p>
 
         {/* Comparison Table */}

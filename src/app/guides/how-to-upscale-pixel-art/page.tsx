@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-upscale-pixel-art";
 const TITLE = "How to Upscale Pixel Art Without Blur (Integer Scaling Guide)";
-const DESCRIPTION = "Learn how to upscale retro pixel art, 8-bit game sprites, and Minecraft textures without blur. Complete nearest-neighbor integer scaling guide for Unity, Godot, and Web.";
+const DESCRIPTION = "Upscale pixel art, 8-bit sprites, and Minecraft textures without blur using nearest-neighbor integer scaling for Unity, Godot, and the web.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
 const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
-  title: TITLE,
+  title: "How to Upscale Pixel Art Without Blur",
   description: DESCRIPTION,
   path: PATH,
   image: "/og/og-home.png",

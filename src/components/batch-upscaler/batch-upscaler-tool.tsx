@@ -572,7 +572,7 @@ export function BatchUpscalerTool() {
                   <div className="flex justify-between">
                     <span>Target:</span>
                     <span className="text-[var(--accent)] font-mono font-semibold">
-                      {item.targetWidth} × {item.targetHeight}px ({item.targetScale}x)
+                      {item.targetWidth} × {item.targetHeight}px ({Number(item.targetScale.toFixed(2))}x)
                     </span>
                   </div>
                 </div>

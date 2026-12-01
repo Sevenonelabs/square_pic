@@ -6,8 +6,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "SVG Vectorizer: Convert Image to SVG Vector Online",
-  description: "Convert PNG, JPG, and raster images into clean scalable SVG vector graphics free online. Pure client-side Potrace curve tracing with multi-color layers and zero server uploads.",
+  title: "SVG Vectorizer: Convert Images to SVG Online",
+  description: "Convert PNG, JPG, and other raster images to scalable SVGs with Potrace curve tracing and multicolor layers. Files stay in your browser.",
   path: "/image-to-svg",
   image: "/og/og-home.png",
 });

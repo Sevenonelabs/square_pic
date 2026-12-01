@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-vectorize-image-to-svg";
 const TITLE = "How to Vectorize an Image to SVG Curves (Potrace Guide)";
-const DESCRIPTION = "Complete guide to vectorizing PNG, JPG, and raster logos into scalable SVG paths using Potrace client-side edge tracing, color quantization, and Bezier curve optimization.";
+const DESCRIPTION = "Turn PNGs, JPGs, and raster logos into scalable SVG paths with Potrace edge tracing, color quantization, and Bézier curve optimization.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
 const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
-  title: TITLE,
+  title: "How to Vectorize an Image to SVG With Potrace",
   description: DESCRIPTION,
   path: PATH,
   image: "/og/og-home.png",

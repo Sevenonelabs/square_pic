@@ -282,7 +282,8 @@ export function UpscalerTool() {
 
       {!image ? (
         <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <motion.div
+          <motion.button
+            type="button"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
@@ -294,7 +295,7 @@ export function UpscalerTool() {
             }}
             className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] rounded-xl py-3 px-4 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 flex flex-col items-center justify-center gap-1.5"
           >
-            <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+            <span className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
               <svg
                 aria-hidden="true"
                 className="w-4 h-4 text-[var(--accent)] opacity-80"
@@ -306,19 +307,19 @@ export function UpscalerTool() {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
               </svg>
-            </div>
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></p>
-            <p className="text-[0.7rem] text-[#8d9aaa] mb-0">
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></span>
+            <span className="text-[0.7rem] text-[#8d9aaa] mb-0">
               Upscale to 2x, 4x, 4K • PNG, JPG, WebP
-            </p>
-            <input
-              ref={fileInputRef}
-              type="file"
-              hidden
-              accept="image/*"
-              onChange={(e) => e.target.files && handleFile(e.target.files[0])}
-            />
-          </motion.div>
+            </span>
+          </motion.button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            hidden
+            accept="image/*"
+            onChange={(e) => e.target.files && handleFile(e.target.files[0])}
+          />
           <button
             type="button"
             onClick={handleTrySample}
@@ -517,7 +518,7 @@ export function UpscalerTool() {
                 <div className="flex justify-between">
                   <span>Pixel count:</span>
                   <span className="text-[var(--accent)] font-medium">
-                    {targetMP} MP ({is4KTarget ? `${effectiveScale}× scale` : `${Math.round(effectiveScale * effectiveScale)}× pixels`})
+                    {targetMP} MP ({is4KTarget ? `${Number(effectiveScale.toFixed(2))}× scale` : `${Math.round(effectiveScale * effectiveScale)}× pixels`})
                   </span>
                 </div>
               </div>

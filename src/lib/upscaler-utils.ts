@@ -21,8 +21,7 @@ export function calculate4KScale(ow: number, oh: number): { scale: number; width
   if (maxDim >= 3840) {
     return { scale: 1, width: ow, height: oh, isAlready4K: true };
   }
-  const rawScale = 3840 / maxDim;
-  const scale = Number(rawScale.toFixed(2));
+  const scale = 3840 / maxDim;
   return {
     scale,
     width: Math.round(ow * scale),
