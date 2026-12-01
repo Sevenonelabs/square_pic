@@ -18,7 +18,7 @@ const ALL_CATEGORIES = ["All", "Photo Editing", "Social Media", "Instagram", "Fa
 const GUIDES = [
   {
     href: "/guides/square-image-size",
-    title: "Square Image Size: Pixels, Ratios and Printing",
+    title: "Square Image Sizes in Pixels: 1080×1080, 1200×1200 & More",
     desc: "Calculate square padding, crop loss and enlargement for your photo. Compare pixel dimensions and print sizes.",
     category: "Photo Editing",
     readTime: "5 min",
