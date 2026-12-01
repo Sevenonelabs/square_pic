@@ -248,13 +248,15 @@ input, select, textarea { min-width: 0; max-width: 100%; }
   section, article { max-width: 100%; overflow-wrap: break-word; }
 }
 
-/* The optional referral bar only reserves space after a visitor enables it. */
 :root { --site-header: 88px; --navbar-top: 12px; }
-:root[data-startupbar="enabled"] { --site-header: 124px; --navbar-top: 48px; }
 body { padding-top: var(--site-header) !important; }
 html { scroll-padding-top: var(--site-header) !important; }
 .site-navbar { top: var(--navbar-top); }
-iframe[data-startupbar-frame][style*="position: static"] { position: fixed !important; top: 0 !important; left: 0 !important; }
+
+/* The active square editor keeps its export controls at the viewport edge. */
+#main-content:has(.image-editor-workspace[data-loaded="true"]) ~ .bookmark-popup {
+  display: none;
+}
 
 /* Preview pixels follow the available workspace; export pixels stay independent. */
 .image-editor-workspace { --editor-header: var(--site-header); scroll-margin-top: 8px; }

@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           Analytics
         </h2>
         <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          We use Google Analytics 4, Vercel Analytics and Vercel Speed Insights to measure page visits, device and browser information, performance, and tool events such as successful processing or a download. Google Analytics loads after you interact with the page and may use cookies and identifiers. Google advertising signals and advertising personalization are disabled. Tool events send the tool name and output format, never your image content or file name. If you select Show startup recommendations in the footer, the StartupBar widget loads and contacts startupbar.co with page and session information. It does not load until you enable it.
+          We use Google Analytics 4, Vercel Analytics and Vercel Speed Insights to measure page visits, device and browser information, performance, and tool events such as successful processing or a download. Google Analytics loads after you interact with the page and may use cookies and identifiers. Google advertising signals and advertising personalization are disabled. Tool events send the tool name and output format, never your image content or file name.
         </p>
       </section>
 

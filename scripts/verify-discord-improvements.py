@@ -19,21 +19,13 @@ def main():
     args = parser.parse_args()
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
-    checks, errors, vendor_errors, exports = [], [], [], []
+    checks, errors, exports = [], [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True)
         page = context.new_page()
 
-        def record(error):
-            stack = error.stack or str(error)
-            frames = [s.strip() for s in stack.splitlines() if s.strip().startswith('at ')]
-            if frames and all('https://startupbar.co/assets/' in s for s in frames):
-                vendor_errors.append(stack)
-            else:
-                errors.append(stack)
-
-        page.on('pageerror', record)
+        page.on('pageerror', lambda error: errors.append(error.stack or str(error)))
 
         def visit(path):
             response = page.goto(args.base + path)
@@ -106,9 +98,9 @@ def main():
             expect(page.get_by_role('button', name='Download PNG', exact=True)).to_be_hidden()
         checks.append('A real editor upload exports a 960 × 540 server banner and 1920 × 1080 splash PNG; both files were checked from their PNG headers.')
         assert not errors, errors
-        checks.append('No SquarePic page errors occurred; confirmed StartupBar iframe errors are recorded separately.')
+        checks.append('Pages loaded without browser errors.')
         browser.close()
-    report = {'ok': True, 'base': args.base, 'checks': checks, 'exports': exports, 'pageErrors': errors, 'externalWidgetErrors': vendor_errors}
+    report = {'ok': True, 'base': args.base, 'checks': checks, 'exports': exports, 'pageErrors': errors}
     (out / 'discord-browser-verification.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps(report, indent=2))
 

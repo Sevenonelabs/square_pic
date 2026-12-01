@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { StartupRecommendations } from "@/components/layout/startup-recommendations";
+import { GooglePreferredSourceBadge } from "@/components/layout/google-preferred-source-badge";
 
 const NAV = [
   { href: "/about", label: "About" },
@@ -35,19 +34,7 @@ export function Footer() {
           <p className="text-[0.875rem] text-[#8d9aaa] m-0 leading-relaxed max-w-xs max-md:max-w-none">
             Free online square image maker and image editor. Fast, private, and watermark-free.
           </p>
-          <a
-            href="https://www.google.com/preferences/source?q=www.squarepic.io"
-            className="mt-2 inline-flex w-fit rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-          >
-            <Image
-              src="/images/google-preferred-source-dark.png"
-              alt="Add SquarePic as a preferred source on Google"
-              width={338}
-              height={107}
-              className="h-auto w-[169px]"
-              unoptimized
-            />
-          </a>
+          <GooglePreferredSourceBadge className="mt-2" />
         </div>
 
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3 max-md:gap-x-4">
@@ -91,7 +78,6 @@ export function Footer() {
         <span className="mx-2">&middot;</span>
         <Link href="/support#contact-form" className="inline-flex min-h-11 items-center text-[var(--accent)] no-underline hover:underline">Contact the SquarePic team</Link>
       </p>
-      <StartupRecommendations />
     </footer>
   );
 }

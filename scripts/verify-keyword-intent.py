@@ -2,7 +2,7 @@
 
 python scripts/verify-keyword-intent.py http://localhost:3100
 Requires the same Pillow, Playwright and Chromium as verify-tools.py.
-Analytics and the referral widget are blocked for this controlled local run.
+External requests are blocked for this controlled local run.
 """
 import io
 import json

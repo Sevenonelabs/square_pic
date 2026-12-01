@@ -108,8 +108,8 @@ def main():
     if browser_result.exists():
         verification = json.loads(browser_result.read_text(encoding="utf-8"))
         lines += ["", "### Browser checks", ""] + ["- " + check for check in verification["checks"]]
-        if verification.get("externalWidgetErrors"):
-            lines += ["", verification["limitation"], "Stack traces point exclusively to `https://startupbar.co/assets/` scripts and are retained in `browser-verification.json`. This external issue remains unresolved."]
+        if limitation := verification.get("limitation"):
+            lines += ["", limitation]
     if (args.directory / "DISCORD.md").exists():
         lines += ["", "## Discord continuation", "",
                   "The Discord priority above has now been implemented locally. See [the Discord keyword mapping, verified specifications, and measurement baseline](DISCORD.md) for refreshed authenticated GSC data and separate validation evidence. The original snapshots and earlier source improvements are preserved. Deployment remains pending."]

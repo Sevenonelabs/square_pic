@@ -18,7 +18,7 @@ with sync_playwright() as p:
    page.wait_for_timeout(500)
    slug=route.strip("/").replace("/","-") or "home"
    page.screenshot(path=str(out/f"{slug}-{width}.png"))
-   r=page.evaluate("""() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,cls:shifts.reduce((a,b)=>a+b,0),overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,60)})),widget:performance.getEntriesByType('resource').filter(e=>e.name.includes('startupbar')).map(e=>({url:e.name,duration:e.duration,bytes:e.transferSize}))})""")
+   r=page.evaluate("""() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,cls:shifts.reduce((a,b)=>a+b,0),overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,60)}))})""")
    rows.append({"route":route,"run":0,"lcp_ms":page.evaluate("window.lcp"),**r})
    print(width,route,r["scrollWidth"],r["cls"],flush=True)
   if width in [375,1366] and "--repeat" in sys.argv:

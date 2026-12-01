@@ -16,7 +16,7 @@ with sync_playwright() as p:
  page=c.new_page()
  def observe(response):
   u=urlsplit(response.url)
-  if any(s in u.netloc for s in ["google","startupbar"]) or u.path.startswith("/_vercel") or re.match(r"/[0-9a-f]{16}/",u.path):
+  if "google" in u.netloc or u.path.startswith("/_vercel") or re.match(r"/[0-9a-f]{16}/",u.path):
    params=parse_qs(u.query)
    events=list(params.get("en",[]))
    for line in (response.request.post_data or "").splitlines():events.extend(parse_qs(line).get("en",[]))
@@ -66,8 +66,7 @@ with sync_playwright() as p:
  analytics_script=next(s for s in sdk_scripts if s["sdk"].startswith("@vercel/analytics"))
  assert any(r["path"]==analytics_script["path"] and r["status"]==200 for r in responses),analytics_script
  (OUT/"vercel-sdk.json").write_text(json.dumps(sdk_scripts,indent=2))
- assert any("startupbar" in r["host"] and r["status"]==200 for r in responses),responses
  assert not violations,violations
  c.close();b.close()
 (OUT/"smoke.json").write_text(json.dumps({"urls":rows,"responses":responses,"failed_requests":failures,"csp_violations":violations},indent=2),encoding="utf8")
-print("Production redirects, canonical/indexing controls, examples, analytics collection and referral widget passed")
+print("Production redirects, canonical/indexing controls, examples and analytics collection passed")

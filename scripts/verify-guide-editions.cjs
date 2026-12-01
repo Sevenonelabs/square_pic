@@ -16,7 +16,7 @@ const out = 'tmp/pdfs';
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
-    await context.route(/google-analytics|googletagmanager|startupbar/, route => route.abort());
+    await context.route(/google-analytics|googletagmanager/, route => route.abort());
     const page = await context.newPage();
     const internalLinks = new Set();
     const sitemap = await (await context.request.get(`${base}/sitemap.xml`)).text();

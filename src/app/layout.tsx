@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { BookmarkPopup } from "@/components/layout/bookmark-popup";
 import { DeferredGoogleAnalytics } from "@/components/layout/deferred-google-analytics";
 import { OrgSchema } from "@/components/schema-scripts";
 import { SITE_URL } from "@/lib/constants";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <BookmarkPopup />
         {process.env.VERCEL === "1" && <Analytics />}
         {process.env.VERCEL === "1" && <SpeedInsights />}
       </body>

@@ -22,21 +22,12 @@ def main():
     args = parser.parse_args()
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
-    results, errors, widget_errors = [], [], []
+    results, errors = [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
         page = context.new_page()
-        def record_error(error):
-            stack = error.stack or str(error)
-            # Playwright pageerror includes cross-origin child-frame errors.
-            # Retain confirmed vendor failures separately; fail on all others.
-            frames = [line.strip() for line in stack.splitlines() if line.strip().startswith("at ")]
-            if frames and all("https://startupbar.co/assets/" in line for line in frames):
-                widget_errors.append(stack)
-            else:
-                errors.append(stack)
-        page.on("pageerror", record_error)
+        page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
 
         def visit(path):
             response = page.goto(args.base + path)
@@ -128,13 +119,10 @@ def main():
         assert content[:8] == b"\x89PNG\r\n\x1a\n", "Upscaler export is not PNG"
         assert struct.unpack(">II", content[16:24]) == (240, 160)
         results.append("Upscaler upload, 2x processing, and actual 240 × 160 PNG download passed.")
-        expect(page.locator('iframe[data-startupbar-frame="1"]')).to_have_count(1)
         assert not errors, errors
-        results.append("Repeated page loads passed without SquarePic page errors; StartupBar remained enabled.")
+        results.append("Pages loaded without browser errors.")
         browser.close()
-    report = {"ok": True, "checks": results, "pageErrors": errors,
-              "externalWidgetErrors": widget_errors,
-              "limitation": "StartupBar's hosted iframe reports its own React hydration errors. Confirmed vendor stack traces are recorded separately; the integration is unchanged." if widget_errors else None}
+    report = {"ok": True, "checks": results, "pageErrors": errors}
     (out / "browser-verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 

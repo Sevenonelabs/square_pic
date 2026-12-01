@@ -66,7 +66,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path="C:/Users/shiva/plugins/claude-seo/ms-playwright/chromium-1243/chrome-win64/chrome.exe", headless=True)
     for width, height in [(320, 568), (390, 844), (768, 1024), (1024, 768), (1366, 768)]:
         context = browser.new_context(viewport={"width": width, "height": height}, accept_downloads=True)
-        for host in ["**googletagmanager.com/**", "**google-analytics.com/**", "**startupbar.co/**", "**/_vercel/**"]:
+        for host in ["**googletagmanager.com/**", "**google-analytics.com/**", "**/_vercel/**"]:
             context.route(host, lambda route: route.abort())
         page = context.new_page()
         errors = []
@@ -74,7 +74,6 @@ with sync_playwright() as p:
         page.goto(BASE, wait_until="networkidle")
         expect(page.get_by_role("heading", level=1)).to_be_visible()
         expect(page.get_by_role("link", name="Share on Facebook", exact=True)).to_be_visible()
-        assert page.locator('script[src*="startupbar.co"]').count() == 0
         assert page.locator('script[src*="googletagmanager.com"]').count() == 0
         assert not page.evaluate("performance.getEntriesByType('resource').some(r=>/\\.(woff2?|ttf)(?:\\?|$)/.test(r.name))")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
@@ -152,36 +151,8 @@ with sync_playwright() as p:
         assert len(analytics) == 1
         context.close()
 
-    # Optional recommendations load only after interaction; failures restore spacing.
-    for success in [True, False]:
-        context = browser.new_context()
-        requests = []
-        context.route("**googletagmanager.com/**", lambda route: route.abort())
-        context.route("**google-analytics.com/**", lambda route: route.abort())
-        def widget(route):
-            requests.append(route.request.url)
-            if success:
-                route.fulfill(status=200, content_type="application/javascript", body="window.widgetRequested=true;")
-            else:
-                route.abort()
-        context.route("**startupbar.co/widget/loader.js", widget)
-        page = context.new_page()
-        page.goto(BASE, wait_until="networkidle")
-        assert not requests
-        assert page.locator('html').get_attribute('data-startupbar') is None
-        page.get_by_role("button", name="Show startup recommendations", exact=True).click()
-        if success:
-            page.wait_for_function("window.widgetRequested===true")
-            expect(page.locator('html')).to_have_attribute('data-startupbar', 'enabled')
-            expect(page.get_by_role("status").filter(has_text="Startup recommendations enabled")).to_be_visible()
-        else:
-            expect(page.get_by_role("status").filter(has_text="Recommendations could not load.")).to_be_visible()
-            assert page.locator('html').get_attribute('data-startupbar') is None
-        assert len(requests) == 1
-        context.close()
-
     context = browser.new_context()
-    for host in ["**googletagmanager.com/**", "**google-analytics.com/**", "**startupbar.co/**", "**/_vercel/**"]:
+    for host in ["**googletagmanager.com/**", "**google-analytics.com/**", "**/_vercel/**"]:
         context.route(host, lambda route: route.abort())
     page = context.new_page()
     for source, target in [("/", "/"), ("/free-image-compressor", "/compressor"),
@@ -211,5 +182,5 @@ with sync_playwright() as p:
     context.close()
     browser.close()
 
-(OUT / "functional-checks.json").write_text(json.dumps({"html": html_checks, "browser": browsers, "analytics": "deferred until interaction; event queue and idle fallback checked", "recommendations": "on demand only; load and failure checked", "contact_form": "validated; email draft URL encoded"}, indent=2), encoding="utf-8")
+(OUT / "functional-checks.json").write_text(json.dumps({"html": html_checks, "browser": browsers, "analytics": "deferred until interaction; event queue and idle fallback checked", "contact_form": "validated; email draft URL encoded"}, indent=2), encoding="utf-8")
 print(f"Report fixes passed: {len(html_checks)} HTML pages, {len(browsers)} viewports, contact form validation and draft URL.")

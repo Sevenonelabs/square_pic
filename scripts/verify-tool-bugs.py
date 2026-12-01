@@ -29,8 +29,6 @@ with sync_playwright() as p:
     context = browser.new_context(viewport={"width": 1366, "height": 900}, accept_downloads=True)
     context.route("**/google-analytics.com/**", lambda route: route.abort())
     context.route("**/googletagmanager.com/**", lambda route: route.abort())
-    # The external widget's iframe runs its own app and can emit page errors.
-    context.route("**/startupbar.co/**", lambda route: route.abort())
     context.add_init_script("""window.sourceUrls = new Set();
       const createUrl = URL.createObjectURL.bind(URL);
       const revokeUrl = URL.revokeObjectURL.bind(URL);

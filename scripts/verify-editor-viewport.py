@@ -24,7 +24,7 @@ MEASURE = '''() => {
 
 def fit(page, name):
     expect(page.locator('canvas')).to_be_visible()
-    page.wait_for_timeout(400) # Let ResizeObserver and StartupBar settle before measuring.
+    page.wait_for_timeout(400) # Let ResizeObserver settle before measuring.
     m = page.evaluate(MEASURE)
     c, p, e = m['canvas'], m['preview'], m['export']
     assert c['w'] > 0 and c['h'] > 0, (name, m)
