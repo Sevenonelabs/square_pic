@@ -1,6 +1,10 @@
 # SquarePic production
 
 Production is this Next.js application on Vercel at https://www.squarepic.io.
+GitHub's `master` branch is the source of truth for production. Vercel's
+`squarepic-next` project tracks `master` and deploys it on push. Commit and
+push release changes to `master` so each production deployment can be traced
+to its Git commit.
 The sibling `Phase_3 - Copy` Vite/Hostinger application is a legacy checkout.
 Its FTP workflow is manual only and must not serve the production domain.
 Apache `.htaccess` changes do not apply to Vercel.
@@ -13,22 +17,21 @@ Next also redirects apex requests for all paths to the www host.
 ## Release checks
 
 ```sh
-npm ci
-npx tsc --noEmit
-npm run build
-npm run check:seo -- --start-server --output seo-validation.json
+pnpm install --frozen-lockfile
+pnpm build
+pnpm check:seo --start-server --output seo-validation.json
 ```
 
 The SEO checker requires Python 3. It validates both declared XML sitemaps,
 every main-sitemap page, canonical URLs, title and description lengths,
 social images and their dimensions, JSON-LD, and llms.txt links. The GitHub
-SEO workflow runs it on pull requests and pushes to main. Configure the
+SEO workflow runs it on pull requests and pushes to `master`. Configure the
 `validate` check as required in branch protection if release gating is needed.
 
 After a Vercel release, run:
 
 ```sh
-npm run check:seo -- --base https://www.squarepic.io --output seo-validation.json
+pnpm check:seo --base https://www.squarepic.io --output seo-validation.json
 ```
 
 Check HTTP, apex, and www redirects for the home page and a nested page.
@@ -82,10 +85,8 @@ Set `BROWSER_ENGINE=firefox` or `BROWSER_ENGINE=webkit` to run the complete tool
 regression suite in another engine. WebKit on Windows is a lab check; an actual
 iPhone/Safari device pass remains separate.
 
-`.vercelignore` excludes audit traces, local documentation and environment files
-from deployment uploads. Configure production secrets through Vercel's environment
-settings. The release source manifest records uncommitted file hashes alongside
-the base commit because this release includes reviewed local changes.
+Configure production secrets through Vercel's environment settings. Record the
+Git commit SHA when reporting which release is live.
 
 Compare finalized 28-day periods before and after release. Record clicks,
 impressions, CTR, and weighted average position for `/resize/`, converter
@@ -94,14 +95,13 @@ query for site totals; query rows omit some anonymized traffic.
 
 ### Square image title tests and upscaler downloads
 
-Release the square-size guide first. Use URL Inspection to confirm Google has
-crawled `/guides/square-image-size` since release. Compare 14 full, finalized
-days after that crawl with the 14 days before the release. In Search Console,
-use Web search and the exact canonical page filter. Compare page totals and
-the same exact query, `square size`, for clicks, impressions, CTR, and average
-position. Release the homepage title change in `src/app/layout.tsx` after the
-guide review. Repeat the comparison for the homepage using `square image`
-and `make image square` with a fresh pre-release baseline.
+Use URL Inspection to confirm Google has crawled `/guides/square-image-size`
+and the homepage since their title changes. For each page, compare 14 full,
+finalized days after that crawl with the 14 days before its release. In Search
+Console, use Web search and the exact canonical page filter. Compare page totals
+and the exact query `square size` for the guide, and `square image` and
+`make image square` for the homepage. Track clicks, impressions, CTR, and
+average position.
 
 Search Console baseline for November 16–29, 2026:
 
