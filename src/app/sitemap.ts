@@ -35,7 +35,7 @@ const STATIC_PAGES = [
   { path: "/guides/facebook-image-sizes-2026", priority: 0.8, freq: "weekly" as const, modified: "2026-10-09" },
   { path: "/guides/pinterest-image-sizes-2026", priority: 0.8, freq: "weekly" as const, modified: "2026-10-09" },
   { path: "/guides/discord-image-sizes-2026", priority: 0.8, freq: "weekly" as const, modified: "2026-10-09" },
-  { path: "/image-size-calculator", priority: 0.7, freq: "weekly" as const, modified: "2026-10-09" },
+  { path: "/image-size-calculator", priority: 0.7, freq: "weekly" as const, modified: "2026-12-01" },
   { path: "/about", priority: 0.5, freq: "monthly" as const, modified: "2026-10-07" },
   { path: "/author/sevenonelabs", priority: 0.4, freq: "monthly" as const, modified: "2026-10-07" },
   { path: "/faq", priority: 0.5, freq: "monthly" as const, modified: "2026-10-08" },

@@ -75,7 +75,7 @@ export default function ImageSizeCalculatorPage() {
         { name: "Home", url: SITE },
         { name: "Image Size Calculator", url: `${SITE}/image-size-calculator` },
       ]} />
-      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-10-08" />
+      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-01" />
       <section className="max-w-[800px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
         <div className="shrink-0 mb-3 text-center sm:text-left">
           <h1 className="text-[1.6rem] sm:text-[1.8rem] font-extrabold tracking-tight mb-1.5">Image Size Calculator & Aspect Ratios</h1>
@@ -109,6 +109,23 @@ export default function ImageSizeCalculatorPage() {
                 className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] rounded-md px-3 py-2 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)] transition-colors"
               />
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchW("1200");
+                setSearchH("800");
+                setTargetWidth("1080");
+              }}
+              className="inline-flex min-h-11 items-center rounded-md border border-white/10 px-3 text-sm font-semibold text-[var(--accent)] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              Try 1200 × 800 px
+            </button>
+            <p className="text-sm text-[#8d9aaa]">
+              A 3:2 image at 0.96 MP resizes to 1080 × 720 px.
+            </p>
           </div>
 
           {(searchW !== "" || searchH !== "") && !hasValidInput && (
@@ -259,7 +276,6 @@ export default function ImageSizeCalculatorPage() {
             <li><strong className="text-[#e6edf5]">Browse by platform:</strong> Select a platform from the buttons above to see all supported image sizes for that platform, from profile pictures to cover photos and post dimensions.</li>
             <li><strong className="text-[#e6edf5]">Calculate a resize:</strong> Enter a new width to see the proportional height. These are calculations; your image is not modified here.</li>
             <li><strong className="text-[#e6edf5]">Use a preset:</strong> Click a result to open its platform editor with that preset already selected.</li>
-            <li><strong className="text-[#e6edf5]">Check the calculation:</strong> 1200 × 800 simplifies to 3:2 and contains 960,000 pixels, or 0.96 MP. At a new width of 1080 pixels, the proportional height is 720.</li>
           </ol>
         </div>
       </section>

@@ -73,6 +73,7 @@ export default function SquareImageSizeGuide() {
         </figure>
         <p>A centered square crop of the same source keeps only an 800 × 800 region. Exporting that crop at 1200 × 1200 enlarges the retained region by 1.5x. This is why choosing a large square export can soften a cropped photo even when the original width looks sufficient.</p>
         <p className="mt-3">Check both source dimensions in the <Link href="/image-size-calculator" className={link}>image size calculator</Link>. For fit mode, compare your target edge with the longer source edge. For an edge-to-edge square crop, compare it with the shorter source edge. Extra border and zoom change how much of the canvas the photo occupies.</p>
+        <p className="mt-3">If you need a larger export, try the <Link href="/upscaler" className={link}>non-AI image upscaler</Link> on the source photo before framing it. Preview the enlarged image at its intended size to check for softness.</p>
 
         <h2 id="print" className={heading}>Convert square pixels to print inches</h2>
         <p>Print edge in inches equals pixel edge divided by pixels per inch. A 1200-pixel square is 4 inches at 300 PPI or 6 inches at 200 PPI. These are calculations, not a promise that either print will look sharp. Ask your print provider which resolution, file format and margins it needs.</p>
