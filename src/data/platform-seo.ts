@@ -17,9 +17,9 @@ export const PLATFORM_SEO: Record<string, { title: string; description: string; 
     description: "Resize an image for a Twitch panel with a 320-pixel-wide preset. Create profile and offline banners too. Free PNG, JPG or WebP export in your browser.",
   },
   twitter: {
-    title: "Twitter Image Resizer: Posts, Headers & Profiles",
-    h1: "X / Twitter Image Resizer for Posts, Headers & Profiles",
-    description: "Resize images for X / Twitter posts, headers and profile pictures. Choose landscape or square presets, fit with a background, and download for free.",
+    title: "Twitter Profile Picture Size & Image Resizer",
+    h1: "X (Twitter) Image Resizer for Profile Pictures, Banners & Posts",
+    description: "Set your X (Twitter) profile picture to 400 × 400 px or your banner to 1500 × 500 px. Resize, preview and download your image free in your browser.",
   },
   discord: {
     title: "Discord Banner & Invite Splash Image Resizer",

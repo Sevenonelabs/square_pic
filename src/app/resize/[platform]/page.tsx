@@ -78,9 +78,9 @@ const TIPS: Record<string, string> = {
   "twitch-panel": "A 320-pixel-wide working canvas for an information panel. The 160-pixel height is our preset, not a required height.",
   "twitch-banner": "Profile banner artwork at the top of the channel page. Check how the header scales at different window widths.",
   "twitch-offlineBanner": "A separate still image for the video player when the channel is offline. This 1920 × 1080 canvas is a working preset.",
-  "twitter-cover": "Desktop shows full 1500x500. Mobile crops vertically.",
-  "twitter-profile": "The profile photo is circular. Keep your subject centered in the square frame.",
-  "twitter-landscape": "Images in tweets display at 1600x900. Horizontal images perform better than vertical on X.",
+  "twitter-cover": "X recommends 1500 × 500 px for the profile banner. Keep text away from the edges and check the uploaded preview.",
+  "twitter-profile": "Keep your face or logo centered in the square so it fits the circular profile preview.",
+  "twitter-landscape": "Use this 16:9 preset for a wide post image and check the preview in X before posting.",
   "tiktok-profile": "TikTok profile photos are circular. Use a clear headshot or brand icon.",
   "tiktok-portrait": "Vertical 9:16 video covers drive the most engagement on TikTok.",
   "whatsapp-profile": "WhatsApp profile pictures appear very small on chat lists. Use high contrast.",
@@ -117,10 +117,10 @@ const PLATFORM_BEST_PRACTICES: Record<string, { formats: string; tips: string; w
     stats: "Facebook applies its own compression to photos after upload. A clean, correctly sized source image prevents avoidable quality loss on feed posts and cover photos.",
   },
   twitter: {
-    formats: "JPEG and PNG both work well. Twitter recommends JPEG for photos and PNG for graphics with text. GIFs are supported for animated content.",
-    tips: "Twitter's card previews use 1200x600 for summary cards. Use 1600x900 for in-feed images. Profile photos display at 400x400 but the visible area is circular - keep your subject centered.",
-    whyMatters: "X (Twitter) uses lazy image loading, so incorrect dimensions can cause layout shifts. The platform also generates multiple thumbnails, so starting with the right size ensures quality across all display contexts.",
-    stats: "X generates multiple previews from every upload and loads images lazily. Correct dimensions keep page layouts stable and image quality consistent across previews.",
+    formats: "Export a JPG for a photo or a PNG for a logo or illustration. X accepts both for profile pictures and banners.",
+    tips: "In X, open your profile and choose Edit profile. Use the camera icon on the photo or banner you want to replace, then save your changes.",
+    whyMatters: "The profile preview is circular, so details near the corners of the square may be clipped. Leave space around faces, logos and text.",
+    stats: "X recommends a 400 × 400 px profile picture and a 1500 × 500 px banner.",
   },
   linkedin: {
     formats: "JPEG is a practical choice for photographs; PNG preserves sharp text and logos. Check LinkedIn's upload requirements for your selected placement before choosing another export format.",
@@ -203,8 +203,10 @@ export default async function PlatformPage({ params }: Props) {
       answer: key === "discord" ? "Use JPG or PNG for a Discord invite background. JPEG is useful for photos; PNG preserves sharp text and edges. SquarePic exports still images, so animated banners need a separate workflow." : `For ${p.label}, JPEG is best for photos with smooth gradients, PNG is ideal for graphics with text or sharp edges, and WebP offers excellent quality at smaller file sizes. SquarePic supports all three formats for export.`,
     },
     {
-      question: `Can I create a ${p.label} profile picture with SquarePic?`,
-      answer: `Yes. Upload your photo to SquarePic and use our free editor to make it perfectly square. Choose the ${p.label} preset size and export a high-quality profile picture in seconds.`,
+      question: key === "twitter" ? "What is the recommended Twitter profile picture size?" : `Can I create a ${p.label} profile picture with SquarePic?`,
+      answer: key === "twitter"
+        ? "X recommends 400 × 400 pixels for a profile picture. Choose the Profile Picture preset in SquarePic, center your subject for the circular preview, then download a JPG or PNG."
+        : `Yes. Upload your photo to SquarePic and use our free editor to make it perfectly square. Choose the ${p.label} preset size and export a high-quality profile picture in seconds.`,
     },
   ];
 
@@ -335,9 +337,10 @@ export default async function PlatformPage({ params }: Props) {
           </p>
         </div>
         <div className="faq-item">
-          <h3 className="text-[var(--accent)] mb-1 text-[1rem] font-bold">Can I create a {p.label} profile picture with SquarePic?</h3>
+          <h3 className="text-[var(--accent)] mb-1 text-[1rem] font-bold">{faqQuestions[4].question}</h3>
           <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed">
-            Yes. Upload your photo to SquarePic and use our free editor to make it perfectly square. Choose the {p.label} preset size and export a high-quality profile picture in seconds.
+            {faqQuestions[4].answer}
+            {key === "twitter" && <> See <a href="https://help.x.com/en/managing-your-account/how-to-customize-your-profile" className="text-[var(--accent)] hover:underline">X’s official profile image recommendations</a>.</>}
           </p>
         </div>
       </div>

@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const platformEntries = Object.entries(SLUG_MAP).map(([slug]) => ({
     url: `${siteUrl}/resize/${slug}`,
-    lastModified: "2026-10-08",
+    lastModified: slug === "x-twitter" ? "2026-12-02" : "2026-10-08",
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
