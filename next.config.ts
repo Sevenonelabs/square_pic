@@ -1,18 +1,24 @@
+import type { NextConfig } from "next";
+import path from "path";
+import { getGuideAdSettings } from "./src/lib/adsense";
+
+// Client-side navigation keeps the original document's policy.
+const adHosts = getGuideAdSettings()
+  ? " https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://fundingchoicesmessages.google.com"
+  : "";
+
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com${adHosts}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net https://*.googleusercontent.com",
-  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net",
-  "frame-src 'none'",
+  `img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net https://*.googleusercontent.com${adHosts}`,
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net${adHosts}`,
+  adHosts ? `frame-src${adHosts}` : "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
-
-import type { NextConfig } from "next";
-import path from "path";
 
 const nextConfig: NextConfig = {
   experimental: {

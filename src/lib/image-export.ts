@@ -24,9 +24,11 @@ export async function verifyImageBlob(blob: Blob, mime: string): Promise<Blob> {
   return blob;
 }
 
+export class CanvasEncodingError extends Error {}
+
 export async function canvasBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
   const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((value) => value ? resolve(value) : reject(new Error("Image export failed. Try a smaller image.")), mime, quality);
+    canvas.toBlob((value) => value ? resolve(value) : reject(new CanvasEncodingError("Image export failed. Try a smaller image.")), mime, quality);
   });
   return verifyImageBlob(blob, mime);
 }

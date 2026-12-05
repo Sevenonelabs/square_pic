@@ -1,4 +1,4 @@
-import { canvasBlob } from "./image-export";
+import { CanvasEncodingError, canvasBlob } from "./image-export";
 
 export function formatBytes(bytes: number, decimals = 2) {
   if (bytes <= 0) return "0 Bytes";
@@ -38,53 +38,86 @@ async function searchQuality(canvas: HTMLCanvasElement, mime: string, target: nu
 }
 
 export interface FileItem {
-  id: string; file: File; name: string; size: number; src: string;
-  imgElement: HTMLImageElement | null;
+  id: string; name: string; size: number; src: string;
+  previewSrc?: string | null;
+  isExample?: boolean;
   status: "ready" | "compressing" | "done" | "error";
   compressedBlob: Blob | null; newSize: number | null;
   width?: number; height?: number; error?: string;
 }
 
+export type CompressionSettings = {
+  mode: "slider" | "size";
+  sliderQuality: number;
+  targetFormat: "jpeg" | "webp";
+  targetSizeValue: number;
+  targetSizeUnit: "KB" | "MB";
+};
+
+function drawImage(canvas: HTMLCanvasElement, img: HTMLImageElement, width: number, height: number, whiteBackground = false) {
+  // Release the previous backing store before allocating at new dimensions.
+  canvas.width = 0;
+  canvas.height = height;
+  canvas.width = width;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new CanvasEncodingError("Image is too large for this browser.");
+  if (whiteBackground) {
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.drawImage(img, 0, 0, width, height);
+}
+
+export async function createCompressorPreview(src: string): Promise<string | null> {
+  const img = await loadImage(src);
+  const canvas = document.createElement("canvas");
+  try {
+    const scale = Math.min(1, 384 / Math.max(img.naturalWidth, img.naturalHeight));
+    const width = Math.max(1, Math.round(img.naturalWidth * scale));
+    const height = Math.max(1, Math.round(img.naturalHeight * scale));
+    drawImage(canvas, img, width, height);
+    const preview = canvas.toDataURL("image/webp", 0.8);
+    return preview === "data:," ? null : preview;
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+    img.removeAttribute("src");
+  }
+}
+
 export async function compressFile(
-  item: FileItem, mode: "slider" | "size", sliderQuality: number,
-  targetFormat: "jpeg" | "webp", targetSizeValue: number, targetSizeUnit: "KB" | "MB"
+  src: string, { mode, sliderQuality, targetFormat, targetSizeValue, targetSizeUnit }: CompressionSettings
 ): Promise<{ blob: Blob; size: number; width: number; height: number }> {
-  const img = item.imgElement ?? await loadImage(item.src);
+  const target = targetSizeValue * (targetSizeUnit === "MB" ? 1048576 : 1024);
+  if (mode === "size" && (!Number.isFinite(target) || target <= 0)) {
+    throw new Error("Enter a target size greater than zero.");
+  }
+  const img = await loadImage(src);
   const mime = `image/${targetFormat}`;
   const canvas = document.createElement("canvas");
-  canvas.width = img.naturalWidth;
-  canvas.height = img.naturalHeight;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Image is too large for this browser.");
-  if (targetFormat === "jpeg") { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-  ctx.drawImage(img, 0, 0);
-  if (mode === "slider") {
-    const blob = await canvasBlob(canvas, mime, sliderQuality / 100);
-    return { blob, size: blob.size, width: canvas.width, height: canvas.height };
+  let width = img.naturalWidth;
+  let height = img.naturalHeight;
+  try {
+    while (true) {
+      try {
+        drawImage(canvas, img, width, height, targetFormat === "jpeg");
+        const blob = mode === "slider"
+          ? await canvasBlob(canvas, mime, sliderQuality / 100)
+          : await searchQuality(canvas, mime, target);
+        if (blob) return { blob, size: blob.size, width, height };
+      } catch (error) {
+        // Target size mode can retry when the browser cannot encode this canvas size.
+        if (mode === "slider" || !(error instanceof CanvasEncodingError) || (width === 1 && height === 1)) throw error;
+      }
+      if (width === 1 && height === 1) {
+        throw new Error("This target is too small for a valid image. Choose a larger size.");
+      }
+      width = Math.max(1, Math.floor(width * 0.8));
+      height = Math.max(1, Math.floor(height * 0.8));
+    }
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+    img.removeAttribute("src");
   }
-  const target = targetSizeValue * (targetSizeUnit === "MB" ? 1048576 : 1024);
-  if (!Number.isFinite(target) || target <= 0) throw new Error("Enter a target size greater than zero.");
-  let blob = await searchQuality(canvas, mime, target);
-  if (blob) return { blob, size: blob.size, width: canvas.width, height: canvas.height };
-  const smallest = document.createElement("canvas");
-  smallest.width = 1;
-  smallest.height = 1;
-  const smallestCtx = smallest.getContext("2d");
-  if (!smallestCtx) throw new Error("Image resizing failed.");
-  smallestCtx.drawImage(canvas, 0, 0, 1, 1);
-  const smallestBlob = await searchQuality(smallest, mime, target);
-  if (!smallestBlob) throw new Error("This target is too small for a valid image. Choose a larger size.");
-  let width = canvas.width, height = canvas.height;
-  while (width > 1 || height > 1) {
-    width = Math.max(1, Math.floor(width * 0.8));
-    height = Math.max(1, Math.floor(height * 0.8));
-    const resized = document.createElement("canvas");
-    resized.width = width; resized.height = height;
-    const resizedCtx = resized.getContext("2d");
-    if (!resizedCtx) throw new Error("Image resizing failed.");
-    resizedCtx.drawImage(canvas, 0, 0, width, height);
-    blob = await searchQuality(resized, mime, target);
-    if (blob) return { blob, size: blob.size, width, height };
-  }
-  throw new Error("This target is too small for a valid image. Choose a larger size.");
 }

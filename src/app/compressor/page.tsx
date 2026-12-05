@@ -1,10 +1,11 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CompressorTool } from "@/components/compressor/compressor-tool";
+import { CompressorTool, TryCompressionExample } from "@/components/compressor/compressor-tool";
 import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
+import { OutputExample } from "@/components/guides/output-example";
 export const metadata: Metadata = pageMetadata({
   "title": "Free Image Compressor: JPG, PNG & WebP",
   "description": "Compress JPG, PNG and WebP images online free. Set a target file size or adjust quality, then export JPEG or WebP. Batch ZIP downloads, with no server uploads.",
@@ -12,13 +13,28 @@ export const metadata: Metadata = pageMetadata({
   "image": "/og/og-compressor.png"
 });
 
+const exampleFiles = [
+  { src: "/examples/compression-photo-source.jpg", label: "Source JPEG", width: 900, height: 1350, size: "200.9 KB", alt: "Original portrait of a man in a white shirt against a gray background" },
+  { src: "/examples/compression-photo-100kb.webp", label: "Exported WebP", width: 900, height: 1350, size: "99.2 KB", alt: "The same portrait after WebP compression" },
+];
+
 export default function CompressorPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "Image Compressor", url: `${SITE}/compressor` }]} />
       <WebAppSchema name="SquarePic - Image Compressor" url={SITE + "/compressor"} description="Compress JPG, PNG, and WebP images online with quality slider or target size mode. Batch compress and download as ZIP." />
-      <CompressorTool />
-      <ToolLinks current="/compressor" />
+      <CompressorTool exampleSrc={exampleFiles[0].src}>
+        <ToolLinks current="/compressor" />
+        <section className="w-full min-w-0 max-w-[900px] mx-auto px-4">
+          <h2 className="text-lg font-extrabold text-[#e6edf5]">Compress a photo to under 100 KB</h2>
+          <OutputExample files={exampleFiles}>
+            In Chrome, <strong>Target Size</strong> set to <strong>100 KB</strong> with <strong>WebP</strong> output reduced this JPEG to 99.2 KB and kept its 900 × 1350 px dimensions.
+            Use Target Size for an upload limit, or use the Quality Slider when you want to compare image quality at several settings. Results vary by photo and browser.
+            <span className="mt-2 block">Photo by <a href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg" className="underline hover:text-[var(--accent)]">Joseph Gonzalez on Unsplash</a>.</span>
+            <TryCompressionExample />
+          </OutputExample>
+        </section>
+      </CompressorTool>
 
       <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16">
         <div className="max-w-[680px] mx-auto text-center mb-10">
@@ -33,7 +49,7 @@ export default function CompressorPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
           {[
-            { title: "Quality vs File Size", desc: "Higher quality retains more detail but creates larger files. For web use, quality 70-85% is ideal - images look nearly identical to originals but are 50–80% smaller. For thumbnails, quality 40-60% works well." },
+            { title: "Quality vs File Size", desc: "A higher quality setting usually keeps more detail and produces a larger file. Compare your export at its intended display size and check fine texture, text, and gradients before choosing a lower setting." },
             { title: "Target Size Mode", desc: "Need an image under 100 KB? Enable target size mode and set your goal. The compressor automatically adjusts the quality slider to produce a file at or below the target, reducing dimensions if needed. Impossible targets show an error." },
             { title: "Batch Compression", desc: "Compress multiple images at once to save time. Upload several files, set your quality or target size, and download them all as a ZIP archive. Each image is compressed individually for optimal results." },
             { title: "Lossy vs Lossless", desc: "JPEG compression is lossy -- some data is discarded to reduce size. PNG inputs are transcoded to lossy JPEG or WebP here. Choose WebP to retain transparency." },
@@ -54,19 +70,17 @@ export default function CompressorPage() {
                   <th className="text-left font-bold text-[#e6edf5] py-2 pr-4">Format</th>
                   <th className="text-left font-bold text-[#e6edf5] py-2 px-3">Compression</th>
                   <th className="text-left font-bold text-[#e6edf5] py-2 px-3">Best For</th>
-                  <th className="text-left font-bold text-[#e6edf5] py-2 pl-3">Typical Savings</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  { fmt: "JPEG", comp: "Lossy", best: "Photos, web images", saving: "50–80%" },
-                  { fmt: "WebP", comp: "Lossy", best: "Web performance, modern sites", saving: "25-35% vs JPEG" },
+                  { fmt: "JPEG", comp: "Lossy", best: "Photos and forms that require JPEG" },
+                  { fmt: "WebP", comp: "Lossy", best: "Web images and graphics with transparency" },
                 ].map((r) => (
                   <tr key={r.fmt} className="border-b border-[rgba(255,255,255,0.03)]">
                     <td className="font-semibold text-[#e6edf5] py-2.5 pr-4">{r.fmt}</td>
                     <td className="text-[#8d9aaa] py-2.5 px-3">{r.comp}</td>
                     <td className="text-[#8d9aaa] py-2.5 px-3">{r.best}</td>
-                    <td className="text-[#8d9aaa] py-2.5 pl-3">{r.saving}</td>
                   </tr>
                 ))}
               </tbody>
@@ -104,7 +118,7 @@ export default function CompressorPage() {
           <div className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5">
             <h3 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-2">Common Compression Myths</h3>
             <ul className="text-base text-[#8d9aaa] leading-relaxed m-0 pl-4 space-y-1">
-              <li><strong className="text-[#e6edf5]">Myth: Compression always ruins quality.</strong> Modern compression algorithms preserve visual quality down to 70-80% quality. The difference is often invisible to the human eye while cutting file sizes by more than half.</li>
+              <li><strong className="text-[#e6edf5]">Myth: Compression always ruins quality.</strong> Lossy compression can look good at the intended display size. Check small text and fine detail against the original before exporting.</li>
               <li><strong className="text-[#e6edf5]">Myth: You should never compress PNG.</strong> PNG inputs are converted to JPEG or WebP. Use WebP for transparency; JPEG adds a white background.</li>
               <li><strong className="text-[#e6edf5]">Myth: WebP always beats JPEG.</strong> WebP offers better compression at equivalent quality, but JPEG still wins for compatibility and is better for photographs with subtle gradients at high quality settings.</li>
               <li><strong className="text-[#e6edf5]">Myth: Compressing once is enough.</strong> Different platforms and use cases need different file sizes. An image for email should be smaller than one for print. Always compress for the specific medium.</li>
@@ -136,7 +150,7 @@ export default function CompressorPage() {
             <h3 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-2">Quality Settings Guide</h3>
             <ul className="text-base text-[#8d9aaa] leading-relaxed m-0 pl-4 space-y-1">
               <li><strong className="text-[#e6edf5]">90-100%:</strong> Higher quality, with larger files. Keep the original for archival use.</li>
-              <li><strong className="text-[#e6edf5]">75-90%:</strong> Excellent quality for web. Images look identical to originals but 50-70% smaller. Best for hero images and product photos.</li>
+              <li><strong className="text-[#e6edf5]">75-90%:</strong> A starting range for hero images and product photos. Check the file size and preview the export before publishing.</li>
               <li><strong className="text-[#e6edf5]">60-75%:</strong> Good quality for general web use. Visible only in side-by-side comparisons. Ideal for blog content and galleries.</li>
               <li><strong className="text-[#e6edf5]">40-60%:</strong> Acceptable for thumbnails and previews. Some artifacts visible in gradients and skies.</li>
               <li><strong className="text-[#e6edf5]">Below 40%:</strong> Heavy compression for extreme size reduction. Suitable for placeholder images, small thumbnails, and low-bandwidth scenarios.</li>
@@ -150,7 +164,7 @@ export default function CompressorPage() {
             All image compression happens locally in your browser using the Canvas API. Your files are never uploaded to any server.
           </p>
         </div>
-        <p className="text-base text-[#8d9aaa] text-center mt-8">Last updated: August 2026</p>
+        <p className="text-base text-[#8d9aaa] text-center mt-8">Last updated: December 2026</p>
         <div className="mt-8 pt-6 border-t border-[rgba(255,255,255,0.06)]">
           <p className="text-base text-[#8d9aaa] text-center">
             Learn more: <Link href="/guides/social-media-image-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">Social Media Image Sizes 2027</Link> · <Link href="/guides/instagram-feed-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">Instagram Image Sizes</Link> · <Link href="/guides/linkedin-image-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">LinkedIn Image Sizes</Link>

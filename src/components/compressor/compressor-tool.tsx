@@ -3,25 +3,48 @@ import { isImageFile } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
 import { downloadBlob, downloadImage } from "@/lib/image-export";
 
-import { useState, useRef, useCallback } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { trackToolEvent } from "@/lib/analytics";
 import JSZip from "jszip";
-import { formatBytes, truncateMiddle, compressFile, type FileItem } from "@/lib/compressor-utils";
-import { runConcurrent } from "@/lib/async-utils";
+import { formatBytes, truncateMiddle, compressFile, createCompressorPreview, type CompressionSettings, type FileItem } from "@/lib/compressor-utils";
 
 const MAX_SIZE_MB = 30;
-const MAX_CONCURRENCY = 4;
+const EXAMPLE_SIZE = 100;
 
-export function CompressorTool() {
+const ExampleContext = createContext<{ run: () => void; busy: boolean; error: string } | null>(null);
+
+export function TryCompressionExample() {
+  const example = useContext(ExampleContext);
+  if (!example) return null;
+  return (
+    <div className="mt-3">
+      <button
+        type="button"
+        onClick={example.run}
+        disabled={example.busy}
+        className="inline-flex min-h-11 items-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent)]/20 disabled:opacity-50"
+      >
+        Try this photo
+      </button>
+      {example.error && <p role="alert" className="mt-2 text-sm text-[#f43f5e]">{example.error}</p>}
+    </div>
+  );
+}
+
+export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; children: ReactNode }) {
   const { create: createUrl, revoke: revokeUrl, clear: clearUrls, has: hasUrl } = useObjectUrls();
   const running = useRef(false);
+  const previewWork = useRef<Promise<void> | null>(null);
+  const exampleRequest = useRef<AbortController | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const [notice, setNotice] = useState("");
+  const [exampleError, setExampleError] = useState("");
   const [files, setFiles] = useState<FileItem[]>([]);
   const [mode, setMode] = useState<"slider" | "size">("slider");
   const [sliderQuality, setSliderQuality] = useState(60);
   const [targetFormat, setTargetFormat] = useState<"jpeg" | "webp">("jpeg");
-  const [targetSizeValue, setTargetSizeValue] = useState(100);
+  const [targetSizeValue, setTargetSizeValue] = useState(EXAMPLE_SIZE);
   const [targetSizeUnit, setTargetSizeUnit] = useState<"KB" | "MB">("KB");
   const [compressing, setCompressing] = useState(false);
   const revision = useRef(0);
@@ -31,6 +54,18 @@ export function CompressorTool() {
   }, []);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => () => exampleRequest.current?.abort(), []);
+
+  const createFileItem = useCallback((file: Blob, name: string): FileItem => ({
+    id: Math.random().toString(36).substring(2, 11),
+    name,
+    size: file.size,
+    src: createUrl(file),
+    status: "ready",
+    compressedBlob: null,
+    newSize: null,
+  }), [createUrl]);
+
   const addFiles = useCallback((fileList: FileList) => {
     setNotice("");
     const newItems: FileItem[] = [];
@@ -39,23 +74,19 @@ export function CompressorTool() {
       if (!isImageFile(file)) { setNotice("Choose image files, such as PNG, JPEG or WebP."); continue; }
       if (file.size > MAX_SIZE_MB * 1024 * 1024) { setNotice(`Choose images no larger than ${MAX_SIZE_MB} MB per file.`); continue; }
       trackToolEvent("upload_accepted", "compressor");
-      const id = Math.random().toString(36).substring(2, 11);
-      const src = createUrl(file);
-      newItems.push({ id, file, name: file.name, size: file.size, src, imgElement: null, status: "ready", compressedBlob: null, newSize: null });
+      newItems.push(createFileItem(file, file.name));
     }
     if (newItems.length > 0) setFiles((prev) => [...prev, ...newItems]);
-  }, [createUrl]);
+  }, [createFileItem]);
 
-  const removeFile = useCallback((id: string) => {
-    setFiles((prev) => {
-      const item = prev.find((f) => f.id === id);
-      if (item) revokeUrl(item.src);
-      return prev.filter((f) => f.id !== id);
-    });
+  const removeFile = useCallback((item: FileItem) => {
+    revokeUrl(item.src);
+    setFiles((prev) => prev.filter((f) => f.id !== item.id));
   }, [revokeUrl]);
 
   const clearAll = useCallback(() => {
     revision.current++;
+    exampleRequest.current?.abort();
     clearUrls();
     setFiles([]);
   }, [clearUrls]);
@@ -64,33 +95,94 @@ export function CompressorTool() {
     setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, ...update } : f)));
   }, []);
 
-  const runCompression = useCallback(async () => {
+  useEffect(() => {
+    if (compressing || running.current || previewWork.current) return;
+    const item = files.find((file) => file.previewSrc === undefined);
+    if (!item) return;
+
+    // The grid holds small thumbnails. Decode only one original at a time.
+    previewWork.current = (async () => {
+      let previewSrc: string | null = null;
+      try {
+        previewSrc = await createCompressorPreview(item.src);
+      } catch {
+        // Compression reports decode errors when the user runs it.
+      }
+      previewWork.current = null;
+      updateItem(item.id, { previewSrc });
+    })();
+  }, [compressing, files, updateItem]);
+
+  const compressItems = async (items: FileItem[], settings: CompressionSettings) => {
+    const jobRevision = revision.current;
+    await previewWork.current;
+    for (const item of items) {
+      if (revision.current !== jobRevision) break;
+      if (!hasUrl(item.src)) continue;
+      updateItem(item.id, { status: "compressing", error: undefined });
+      try {
+        const result = await compressFile(item.src, settings);
+        if (revision.current !== jobRevision || !hasUrl(item.src)) continue;
+        trackToolEvent("processing_success", "compressor", settings.targetFormat);
+        updateItem(item.id, { status: "done", compressedBlob: result.blob, newSize: result.size, width: result.width, height: result.height });
+      } catch (error) {
+        if (revision.current !== jobRevision || !hasUrl(item.src)) continue;
+        trackToolEvent("processing_error", "compressor", settings.targetFormat);
+        updateItem(item.id, { status: "error", error: error instanceof Error ? error.message : "Compression failed." });
+      }
+    }
+  };
+
+  const runCompression = async () => {
     if (running.current) return;
     running.current = true;
     setCompressing(true);
-    const jobRevision = revision.current;
-    const pending = files.filter((f) => f.status !== "done");
-
     try {
-      await runConcurrent(pending, async (item) => {
-        try {
-          if (revision.current !== jobRevision || !hasUrl(item.src)) return;
-          updateItem(item.id, { status: "compressing", error: undefined });
-          const result = await compressFile(item, mode, sliderQuality, targetFormat, targetSizeValue, targetSizeUnit);
-          if (revision.current !== jobRevision || !hasUrl(item.src)) return;
-          trackToolEvent("processing_success", "compressor", targetFormat);
-          updateItem(item.id, { status: "done", compressedBlob: result.blob, newSize: result.size, width: result.width, height: result.height });
-        } catch (error) {
-          if (revision.current !== jobRevision || !hasUrl(item.src)) return;
-          trackToolEvent("processing_error", "compressor", targetFormat);
-          updateItem(item.id, { status: "error", error: error instanceof Error ? error.message : "Compression failed." });
-        }
-      }, MAX_CONCURRENCY);
+      await compressItems(files.filter((file) => file.status !== "done"), { mode, sliderQuality, targetFormat, targetSizeValue, targetSizeUnit });
     } finally {
       running.current = false;
       setCompressing(false);
     }
-  }, [files, mode, sliderQuality, targetFormat, targetSizeValue, targetSizeUnit, updateItem, hasUrl]);
+  };
+
+  const tryExample = async () => {
+    if (running.current) return;
+    running.current = true;
+    setCompressing(true);
+    setExampleError("");
+    const controller = new AbortController();
+    exampleRequest.current = controller;
+    const loadRevision = revision.current;
+    try {
+      let item = files.find((file) => file.isExample);
+      if (!item) {
+        const response = await fetch(exampleSrc, { signal: controller.signal });
+        if (!response.ok) throw new Error("Could not load the sample.");
+        const photo = await response.blob();
+        if (controller.signal.aborted || revision.current !== loadRevision) return;
+        item = { ...createFileItem(photo, "compression-photo-source.jpg"), isExample: true };
+        const sample = item;
+        setFiles((prev) => [...prev, sample]);
+      }
+      if (mode !== "size" || targetFormat !== "webp" || targetSizeValue !== EXAMPLE_SIZE || targetSizeUnit !== "KB") {
+        invalidateResults();
+      }
+      setMode("size");
+      setTargetFormat("webp");
+      setTargetSizeValue(EXAMPLE_SIZE);
+      setTargetSizeUnit("KB");
+      headingRef.current?.focus();
+      await compressItems([item], {
+        mode: "size", sliderQuality, targetFormat: "webp", targetSizeValue: EXAMPLE_SIZE, targetSizeUnit: "KB",
+      });
+    } catch {
+      if (!controller.signal.aborted) setExampleError("Could not load the sample photo. Try again.");
+    } finally {
+      exampleRequest.current = null;
+      running.current = false;
+      setCompressing(false);
+    }
+  };
 
   const downloadZip = useCallback(async () => {
     const done = files.filter((f) => f.status === "done" && f.compressedBlob);
@@ -118,7 +210,7 @@ export function CompressorTool() {
 
   const anyDone = files.some((f) => f.status === "done");
 
-  return (
+  const tool = (
     <div className="max-w-[960px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
       {notice && <p role="alert" className="text-xs sm:text-sm text-[#f43f5e] mb-2 shrink-0">{notice}</p>}
       <motion.div
@@ -128,14 +220,15 @@ export function CompressorTool() {
         className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Image Compressor for JPG, PNG & WebP</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="scroll-mt-[calc(var(--site-header)+16px)] text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Image Compressor for JPG, PNG & WebP</h1>
         <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[600px] leading-relaxed line-clamp-2 sm:line-clamp-none">
           Reduce JPG, PNG or WebP inputs to lossy JPEG or WebP. JPEG fills transparent pixels with white; WebP preserves alpha. Target size may reduce dimensions. PNG input is transcoded, not compressed losslessly.
         </p>
       </motion.div>
 
       <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : "mb-4"}>
-        <motion.div
+        <motion.button
+          type="button"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
@@ -148,15 +241,15 @@ export function CompressorTool() {
               : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
           }`}
         >
-          <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
+          <span className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
             <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
-          </div>
-          <p className="text-xs sm:text-sm font-bold mb-0">Drop images or <span className="text-[var(--accent)] underline">browse</span></p>
-          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">Max {MAX_SIZE_MB}MB • 100% In-Browser Privacy</p>
-          <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
-        </motion.div>
+          </span>
+          <span className="text-xs sm:text-sm font-bold">Drop images or <span className="text-[var(--accent)] underline">browse</span></span>
+          <span className="text-[0.7rem] text-[#8d9aaa]">Max {MAX_SIZE_MB}MB • 100% In-Browser Privacy</span>
+        </motion.button>
+        <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
       </div>
 
       {files.length > 0 && (
@@ -276,14 +369,16 @@ export function CompressorTool() {
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-[0.875rem] font-bold text-[#e6edf5] truncate flex-1" title={item.name}>{truncateMiddle(item.name)}</span>
                     <span className="text-[0.875rem] text-[#8d9aaa] shrink-0">{formatBytes(item.size)}</span>
-                    <button onClick={() => removeFile(item.id)}
+                    <button onClick={() => removeFile(item)}
                       className="bg-[rgba(0,0,0,0.6)] border-none text-[#8d9aaa] w-5 h-5 rounded-full flex items-center justify-center cursor-pointer transition-all hover:text-[#f43f5e] shrink-0">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                     </button>
                   </div>
                   <div className="relative w-full aspect-[16/10] rounded-md overflow-hidden bg-black border border-[rgba(255,255,255,0.05)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.src} className="w-full h-full object-cover" alt={item.name} />
+                    {item.previewSrc && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.previewSrc} className="w-full h-full object-cover" alt={item.name} loading="lazy" decoding="async" />
+                    )}
                     {item.status === "compressing" && (
                       <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                         <div className="w-5 h-5 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
@@ -350,5 +445,12 @@ export function CompressorTool() {
         </motion.div>
       )}
     </div>
+  );
+
+  return (
+    <ExampleContext.Provider value={{ run: tryExample, busy: compressing, error: exampleError }}>
+      {tool}
+      {children}
+    </ExampleContext.Provider>
   );
 }

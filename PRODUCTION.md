@@ -49,6 +49,16 @@ The image sitemap emits supported image-location tags only and XML-escapes
 URLs. Titles and captions were removed according to
 [Google's image sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps).
 
+## Guide ads
+
+AdSense is off by default. To enable the guide placements, set
+`ADSENSE_PUBLISHER_ID` to your `ca-pub-…` ID and `ADSENSE_GUIDE_SLOT_ID` to
+the numeric ID of a responsive display ad unit in Vercel, then redeploy.
+Keep Auto ads off in AdSense so the site uses the manual placement after each
+guide article. Set up your consent message in AdSense Privacy & messaging
+before enabling ads. See [display ad setup](https://support.google.com/adsense/answer/9274025)
+and [Google's consent requirements](https://support.google.com/adsense/answer/13554116).
+
 ## Search monitoring
 
 The `gsc` CLI is authenticated with read-only Search Console access and defaults

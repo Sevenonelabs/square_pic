@@ -57,7 +57,7 @@ export default function UpscalerPage() {
         name="SquarePic - 4K Image Upscaler & Non-AI Enhancer"
         url={`${SITE}/upscaler`}
         description="Upscale PNG and JPG images to 4K resolution online free without AI. Enlarge 2x, 3x, 4x with bicubic smoothing and unsharp mask clarity."
-        dateModified="2026-12-01"
+        dateModified="2026-12-05"
       />
       <FAQPageSchema questions={questions} />
       <UpscalerTool />
@@ -65,6 +65,9 @@ export default function UpscalerPage() {
       <ToolLinks current="/upscaler" />
 
       <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+        <h2 className={heading}>Compare actual 2× and 4× downloads</h2>
+        <UpscaleOutputExample />
+
         <h2 className={heading}>How to convert an image to 4K resolution without AI</h2>
         <p>
           SquarePic lets you enlarge photos, illustrations, screenshots, and logos to 2x, 3x, 4x, or standard 4K Ultra HD (3840px) directly inside your web browser. Unlike cloud AI upscalers that send your private photos to remote GPU farms and generate artificial, waxy textures, SquarePic preserves your original photographic truth using deterministic bicubic interpolation and smart unsharp masking.
@@ -160,9 +163,6 @@ export default function UpscalerPage() {
           To fit photos without unwanted letterboxing, check our{" "}
           <Link href="/guides/make-image-square-without-cropping" className={linkStyle}>square photo guide</Link>.
         </p>
-
-        <h2 className={heading}>Compare actual 2x and 4x downloads</h2>
-        <UpscaleOutputExample />
 
         <h2 className={heading}>How the Non-AI Detail Enhancer works</h2>
         <p>
