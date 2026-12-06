@@ -557,42 +557,35 @@ export function ToolAsHeroLayout({
             </div>
             <p className="text-[0.875rem] text-[#8d9aaa] max-md:hidden">Scroll settings for {initialPlatform ? "styles and platform sizes" : "padding and platform sizes"}.</p>
             {/* Export stays outside the scrolling settings. */}
-            <div className="editor-export shrink-0 bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5"
-            >
-              <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Export</SettingHeading>
-              {hasImage && <p className="text-sm text-[#8d9aaa] mb-2" role="status">Output: {exportWidth} x {exportHeight} px. <span className="export-mode-description">{state.mode === "crop" ? "Crop trims the edges." : state.imageScale > 100 ? "Zoom above 100% may trim edges." : "Full image fits inside the background."}</span></p>}
-              {hasImage && exportLimited && <p className="text-sm text-amber-200 mb-2">Output reduced to the 4096 px limit per side.</p>}
-              <div className="flex gap-1 mb-1.5">
-                {FORMATS.map((fmt) => (
-                  <button
-                    key={fmt.value}
-                    aria-pressed={exportFormat === fmt.value}
-                    disabled={state.mode === "transparent" && fmt.value !== "png"}
-                    onClick={() => setExportFormat(fmt.value)}
-                    className={`flex-1 text-[0.875rem] font-bold px-1 py-1 rounded-sm border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                      exportFormat === fmt.value
-                        ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                        : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
-                    }`}
-                  >
-                    {fmt.label}
-                  </button>
-                ))}
+            <div className="editor-export shrink-0 rounded-lg border border-white/10 bg-white/[0.02] p-2">
+              <p className="mb-1.5 text-sm leading-tight text-[#abb8c7]" role="status">
+                Output: {exportWidth} x {exportHeight} px
+                {exportLimited && <span className="text-amber-200"> · {MAX_EXPORT_EDGE} px limit per side</span>}
+              </p>
+              <div className="flex gap-1.5">
+                <select
+                  aria-label="Export format"
+                  value={exportFormat}
+                  disabled={state.mode === "transparent"}
+                  onChange={(event) => setExportFormat(event.target.value as ExportFormat)}
+                  className="shrink-0 rounded-md border border-white/15 bg-[#0d1117] px-1.5 font-semibold text-[#e6edf5] disabled:opacity-60"
+                >
+                  {FORMATS.map((fmt) => <option key={fmt.value} value={fmt.value}>{fmt.label}</option>)}
+                </select>
+                <button
+                  ref={exportButtonRef}
+                  onClick={handleOpenExportModal}
+                  disabled={modalLoading}
+                  className="min-w-0 flex-1 rounded-md bg-[var(--accent)] px-2 py-1.5 text-sm leading-tight font-extrabold text-black cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {modalLoading ? (
+                    <span className="flex items-center justify-center gap-1.5">
+                      <svg aria-hidden="true" className="animate-spin size-3.5 shrink-0" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+                      Exporting...
+                    </span>
+                  ) : "Download & Share"}
+                </button>
               </div>
-
-              <button
-                ref={exportButtonRef}
-                onClick={handleOpenExportModal}
-                disabled={!hasImage || modalLoading}
-                className="w-full bg-[var(--accent)] text-black border-none py-2 rounded-lg font-extrabold text-sm cursor-pointer transition-all duration-200 hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 shadow-[0_4px_20px_var(--accent-glow)]"
-              >
-                {modalLoading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-                    Exporting...
-                  </span>
-                ) : "Download & Share"}
-              </button>
             </div>
           </aside>}
         </div>

@@ -165,7 +165,7 @@ with sync_playwright() as p:
         nav(route)
         upload("transparent.png")
         page.get_by_role("button", name="Crop", exact=True).click()
-        page.get_by_role("button", name="JPEG", exact=True).click()
+        page.get_by_label("Export format", exact=True).select_option("jpeg")
         page.get_by_role("button", name="Download & Share", exact=True).click()
         path = download(page.get_by_role("button", name="Download JPEG", exact=True), "white-" + ("square" if route == "/" else "resizer") + ".jpg")
         with Image.open(path) as image:

@@ -81,7 +81,7 @@ def main():
         page.locator('input[type="range"]').first.focus()
         page.locator('input[type="range"]').first.press('Home')
         page.get_by_role('button', name='Discord', exact=True).click()
-        page.get_by_role('button', name='PNG', exact=True).click()
+        page.get_by_label('Export format', exact=True).select_option('png')
         for label, dimensions in [('Server Banner', (960, 540)), ('Server Splash', (1920, 1080))]:
             page.get_by_role('button', name=label, exact=False).click()
             page.get_by_role('button', name='Download & Share', exact=True).click()

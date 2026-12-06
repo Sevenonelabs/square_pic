@@ -23,6 +23,7 @@ draw.rectangle((0, 50, 79, 149), fill=(255, 0, 0, 255))
 draw.rectangle((320, 50, 399, 149), fill=(0, 0, 255, 255))
 logo.save(SOURCE)
 rows = []
+TOOL_EVENTS = "window.dataLayer.filter(event => event[0] === 'event' && event[1].startsWith('tool_')).map(event => Array.from(event))"
 
 
 def download(page, fmt, name):
@@ -61,11 +62,10 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE, wait_until="networkidle")
-        page.evaluate("() => { window.events=[]; window.gtag=(...args)=>events.push(args); }")
         # The comparison remains visible content, independent of sharing layout.
         expect(page.get_by_role('heading', name='Keep the whole photo or crop the edges', exact=True)).to_be_visible()
         initial = page.evaluate("""() => ({docWidth:document.documentElement.scrollWidth,width:innerWidth,
-          uploadBottom:[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Upload Your Image').getBoundingClientRect().bottom})""")
+          uploadBottom:[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Upload Image').getBoundingClientRect().bottom})""")
         expect(page.locator('.editor-controls')).to_have_count(0)
         assert initial['docWidth'] <= width, initial
         if height >= 700 and width >= 768:
@@ -73,8 +73,9 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT / f"initial-{width}.png"))
         page.locator('input[type="file"]').first.set_input_files(str(SOURCE.resolve()))
         page.get_by_role("button", name="Transparent", exact=True).click()
-        expect(page.get_by_role("button", name="PNG", exact=True)).to_have_attribute("aria-pressed", "true")
-        expect(page.get_by_role("button", name="JPEG", exact=True)).to_be_disabled()
+        export_format = page.get_by_label("Export format", exact=True)
+        expect(export_format).to_have_value("png")
+        expect(export_format).to_be_disabled()
         expect(page.locator("canvas")).to_have_class(re.compile("transparency-grid"))
         edge = page.get_by_label("Custom square edge in pixels", exact=True)
         edge.fill("800")
@@ -98,7 +99,7 @@ with sync_playwright() as p:
         # Selecting a color restores an opaque background and other formats.
         page.get_by_role("button", name="Solid", exact=True).click()
         page.get_by_label("Background color", exact=True).fill("#00ff00")
-        page.get_by_role("button", name="PNG", exact=True).click()
+        export_format.select_option("png")
         with download(page, "PNG", f"solid-{width}.png") as image:
             assert image.convert("RGBA").getpixel((400, 20)) == (0, 255, 0, 255)
             assert image.convert("RGBA").getpixel((400, 400)) == (0, 255, 0, 255)
@@ -107,13 +108,13 @@ with sync_playwright() as p:
             with download(page, "PNG", f"preset-{preset}-{width}.png") as image:
                 assert image.size == (preset, preset)
         page.get_by_role("button", name="Crop", exact=True).click()
-        page.get_by_role("button", name="WebP", exact=True).click()
+        export_format.select_option("webp")
         with download(page, "WEBP", f"crop-{width}.webp") as image:
             assert image.format == "WEBP" and image.size == (1200, 1200)
         # Platform presets still support other shapes.
         page.get_by_role("button", name="Instagram", exact=True).click()
         page.get_by_role("button", name="Stories/Reels", exact=False).click()
-        page.get_by_role("button", name="JPEG", exact=True).click()
+        export_format.select_option("jpeg")
         with download(page, "JPEG", f"story-{width}.jpg") as image:
             assert image.size == (1080, 1920) and image.format == "JPEG"
         # Original dimensions larger than the limit display the actual capped output.
@@ -125,19 +126,19 @@ with sync_playwright() as p:
         expect(page.locator('.editor-export [role="status"]')).to_contain_text("4096 x 4096")
         expect(page.locator('.editor-export')).to_contain_text("4096 px limit")
         if width == 1366:
-            page.get_by_role("button", name="PNG", exact=True).click()
+            export_format.select_option("png")
             with download(page, "PNG", "large-capped.png") as image:
                 assert image.size == (4096, 4096)
         # Check event dimensions without sending events to an analytics service.
-        events = page.evaluate("events")
+        events = page.evaluate(TOOL_EVENTS)
         downloads = [event[2] for event in events if event[1] == "tool_download"]
         assert any(event.get("editor_mode") == "transparent" for event in downloads), events
         assert all(event["device_layout"] == ("mobile" if width < 768 else "desktop") for event in downloads)
         assert all(set(event) <= {"tool_name", "device_layout", "editor_mode", "output_format", "input_source"} for _, _, event in events)
         page.get_by_role("button", name="New Image", exact=True).click()
-        page.get_by_role("button", name="Try sample image", exact=True).click()
+        page.get_by_role("button", name="Try with sample image", exact=False).click()
         expect(page.locator("canvas")).to_be_visible()
-        assert any(event[2].get("input_source") == "sample" for event in page.evaluate("events"))
+        assert any(event[2].get("input_source") == "sample" for event in page.evaluate(TOOL_EVENTS))
         page.screenshot(path=str(OUT / f"editor-{width}.png"))
         assert not errors, errors
         rows.append({"viewport": [width, height], "initial": initial, "transparent": transparent_metrics, "downloads": downloads, "page_errors": errors})

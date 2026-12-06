@@ -265,6 +265,7 @@ html { scroll-padding-top: var(--site-header) !important; }
   display: flex;
   flex-direction: column;
 }
+.image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 13rem; }
 .image-editor-workspace .editor-stage { flex: 1; min-height: 0; }
 .image-editor-workspace .editor-preview { min-height: 0; }
 .image-editor-workspace .editor-controls { height: 100%; min-height: 0; }
@@ -287,10 +288,10 @@ html { scroll-padding-top: var(--site-header) !important; }
 }
 
 @media (max-width: 767px) {
-  .editor-settings { max-height: 220px; overflow-y: auto; overscroll-behavior: contain; }
-  .image-editor-workspace .editor-stage {
+  .image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 22rem; }
+  .image-editor-workspace[data-loaded="true"] .editor-stage {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, clamp(260px, 42dvh, 340px));
+    grid-template-rows: minmax(0, 1fr) clamp(250px, 48dvh, 380px);
   }
   .image-editor-workspace[data-loaded="false"] .editor-stage {
     display: flex;
@@ -303,18 +304,17 @@ html { scroll-padding-top: var(--site-header) !important; }
     flex: 1;
     padding: 12px 8px;
   }
-  .image-editor-workspace[data-loaded="true"] .editor-settings { max-height: none; }
-  .editor-export p { font-size: 0.875rem; line-height: 1.5; }
   .editor-controls button { min-height: 44px; }
   .editor-controls input[type="color"] { min-height: 44px; }
   .editor-controls input[type="range"] { min-height: 24px; }
 }
 
 
-/* Phone rotation needs side-by-side controls to leave room for the picture. */
-@media (max-width: 767px) and (max-height: 500px) {
+/* Short landscape screens share the same height between preview and controls. */
+@media (min-width: 440px) and (max-width: 767px) and (max-height: 599px) and (orientation: landscape) {
+  .image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 13rem; }
   .image-editor-workspace[data-loaded="true"] .editor-stage { display: flex; flex-direction: row; }
-  .image-editor-workspace[data-loaded="true"] .editor-controls { width: 200px; max-width: 48%; }
+  .image-editor-workspace[data-loaded="true"] .editor-controls { width: 240px; max-width: 48%; }
 }
 
 /* Readable controls and content, with space for fingers and keyboard focus. */
@@ -361,30 +361,4 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) {
   .image-editor-workspace[data-loaded="false"] .editor-preview { min-height: 0; }
   .image-editor-workspace[data-loaded="false"] .editor-preview h1 { font-size: clamp(1.4rem, 5vw, 1.85rem); }
-}
-
-/* Keep export actions reachable when a phone rotates or a window is short. */
-@media (max-height: 599px) {
-  .image-editor-workspace[data-loaded="true"] .editor-shell {
-    height: calc(100dvh - var(--editor-header) - 24px - env(safe-area-inset-bottom));
-  }
-  .image-editor-workspace[data-loaded="true"] .editor-stage { min-height: 0; }
-  .image-editor-workspace[data-loaded="true"] .editor-preview { min-height: 0; }
-  .image-editor-workspace[data-loaded="true"] .editor-controls { height: 100%; }
-  .image-editor-workspace[data-loaded="true"] .editor-settings { flex: 1; max-height: none; }
-}
-@media (max-width: 767px) and (max-height: 599px) and (orientation: portrait) {
-  .image-editor-workspace[data-loaded="true"] .editor-stage {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 250px);
-  }
-}
-@media (max-width: 767px) and (max-height: 599px) and (orientation: landscape) {
-  .image-editor-workspace[data-loaded="true"] .editor-stage { display: flex; flex-direction: row; }
-  .image-editor-workspace[data-loaded="true"] .editor-controls { width: 240px; max-width: 48%; }
-}
-@media (max-width: 767px) and (max-height: 400px) and (orientation: landscape) {
-  .image-editor-workspace[data-loaded="true"] .editor-export { padding: 6px; }
-  .image-editor-workspace[data-loaded="true"] .editor-export p { line-height: 1.35; margin-bottom: 4px; }
-  .image-editor-workspace[data-loaded="true"] .export-mode-description { display: none; }
 }

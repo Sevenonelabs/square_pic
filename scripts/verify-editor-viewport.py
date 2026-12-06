@@ -16,6 +16,7 @@ MEASURE = '''() => {
  const box = e => { const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}; };
  return { canvas:box(document.querySelector('canvas')), preview:box(document.querySelector('.editor-canvas-container')),
   export:box([...document.querySelectorAll('button')].find(b=>b.textContent==='Download & Share')),
+  exportBar:box(document.querySelector('.editor-export')), format:box(document.querySelector('.editor-export select')),
   buffer:{width:document.querySelector('canvas').width,height:document.querySelector('canvas').height},dpr:devicePixelRatio,
   settings:box(document.querySelector('.editor-settings')), header:box(document.querySelector('header')), height:innerHeight,width:innerWidth,
   docWidth:document.documentElement.scrollWidth,settingsScroll:document.querySelector('.editor-settings').scrollHeight,
@@ -32,6 +33,8 @@ def fit(page, name):
     assert c['x'] >= p['x']-1 and c['right'] <= p['right']+1, (name, m)
     assert p['y'] >= m['header']['bottom']-1, (name,m)
     assert m['settings']['y'] >= m['header']['bottom']-1, (name,m)
+    assert m['settingsHeight'] >= 88 and m['settings']['bottom'] <= m['exportBar']['y']+1, (name,m)
+    assert abs(m['format']['y'] - e['y']) <= 1 and m['format']['right'] <= e['x'], (name,m)
     assert c['y'] >= p['y']-1 and c['bottom'] <= p['bottom']+1, (name, m)
     assert e['y'] >= 0 and e['bottom'] <= m['height']+1, (name, m)
     assert m['docWidth'] <= m['width'], (name, m) # WebKit reserves space for its scrollbar.
@@ -47,7 +50,7 @@ with sync_playwright() as p:
         opts = {'headless':True}
         if engine == 'chromium':opts['executable_path']='C:/Users/shiva/plugins/claude-seo/ms-playwright/chromium-1243/chrome-win64/chrome.exe'
         browser = getattr(p,engine).launch(**opts)
-        for w,h,touch in [(2878,1614,False),(1366,768,False),(1024,600,False),(375,667,True),(390,844,True),(320,568,True),(844,390,True)]:
+        for w,h,touch in [(2878,1614,False),(1366,768,False),(1024,600,False),(498,600,False),(375,667,True),(390,844,True),(320,568,True),(844,390,True)]:
             context=browser.new_context(viewport={'width':w,'height':h},has_touch=touch,device_scale_factor=2 if touch else 1,accept_downloads=True)
             # Development regressions do not become production analytics traffic.
             context.route('**google-analytics.com/**',lambda route:route.abort())
@@ -68,7 +71,6 @@ with sync_playwright() as p:
                 page.screenshot(path=str(OUT/f'{engine}-{w}-portrait.png'))
                 page.get_by_role('button',name='Download & Share',exact=True).click()
                 expect(page.get_by_role('dialog')).to_be_visible()
-                expect(page.get_by_role('button',name='Share image',exact=True)).to_be_visible()
                 with page.expect_download() as pending:
                     page.get_by_role('button',name='Download PNG',exact=True).click()
                 dest=OUT/f'{engine}-{w}-portrait-export.png';pending.value.save_as(str(dest))
@@ -107,7 +109,7 @@ with sync_playwright() as p:
                 page.get_by_label('Padding',exact=True).fill('0')
                 page.get_by_role('button',name='Solid',exact=True).click()
                 page.get_by_label('Background color',exact=True).fill(background)
-                page.get_by_role('button',name='WebP',exact=True).click()
+                page.get_by_label('Export format',exact=True).select_option('webp')
                 for mode in ['fit','crop']:
                     if mode=='crop':page.get_by_role('button',name='Crop',exact=True).click()
                     page.get_by_role('button',name='Download & Share',exact=True).click()

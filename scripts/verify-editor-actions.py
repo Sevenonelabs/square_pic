@@ -6,6 +6,9 @@ from playwright.sync_api import sync_playwright,expect
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000'
 OUT=Path('squarepic.io-audit/release')/(sys.argv[2] if len(sys.argv)>2 else 'editor-actions')
 OUT.mkdir(parents=True,exist_ok=True)
+oversized=OUT/'big.png'
+with oversized.open('wb') as file:
+ file.truncate(20*1024*1024+1)
 rows=[]
 with sync_playwright() as p:
  for engine in ['chromium','firefox','webkit']:
@@ -17,7 +20,7 @@ with sync_playwright() as p:
   context.route('**googletagmanager.com/**',lambda route:route.abort())
   page=context.new_page();page.goto(BASE+'/',wait_until='networkidle')
   page.locator('input[type=file]').first.set_input_files(str(Path('public/examples/portrait-source.webp').resolve()))
-  page.get_by_role('button',name='WebP',exact=True).click()
+  page.get_by_label('Export format',exact=True).select_option('webp')
   page.evaluate('''() => {
    window.shares=[];window.clipboardTypes=[];
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
@@ -66,7 +69,7 @@ with sync_playwright() as p:
   page.get_by_role('button',name='New Image',exact=True).click()
   page.locator('input[type=file]').first.set_input_files({'name':'notes.txt','mimeType':'text/plain','buffer':b'notes'})
   expect(page.locator('.editor-error')).to_contain_text('Choose an image file')
-  page.locator('input[type=file]').first.set_input_files({'name':'big.png','mimeType':'image/png','buffer':b'0'*(20*1024*1024+1)})
+  page.locator('input[type=file]').first.set_input_files(str(oversized.resolve()))
   expect(page.locator('.editor-error')).to_contain_text('exceeds 20 MB')
   page.locator('input[type=file]').first.set_input_files(str(Path('public/examples/portrait-source.webp').resolve()))
   expect(page.locator('.editor-error')).to_have_count(0)
