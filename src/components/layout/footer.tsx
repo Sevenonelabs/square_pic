@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GooglePreferredSourceBadge } from "@/components/layout/google-preferred-source-badge";
+import { GoogleFavoritesBadge } from "@/components/layout/google-favorites-badge";
 
 const NAV = [
   { href: "/about", label: "About" },
@@ -34,7 +34,7 @@ export function Footer() {
           <p className="text-[0.875rem] text-[#8d9aaa] m-0 leading-relaxed max-w-xs max-md:max-w-none">
             Free online square image maker and image editor. Fast, private, and watermark-free.
           </p>
-          <GooglePreferredSourceBadge className="mt-2" />
+          <GoogleFavoritesBadge className="mt-2" />
         </div>
 
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3 max-md:gap-x-4">

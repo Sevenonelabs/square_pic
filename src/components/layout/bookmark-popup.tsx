@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BookmarkSimpleIcon, XIcon } from "@phosphor-icons/react";
-import { GooglePreferredSourceBadge } from "@/components/layout/google-preferred-source-badge";
+import { GoogleFavoritesBadge } from "@/components/layout/google-favorites-badge";
 
 const DISMISSED_KEY = "squarepic-bookmark-popup-dismissed";
 const SHOW_DELAY_MS = 6_000;
@@ -80,7 +80,7 @@ export function BookmarkPopup() {
         )}
       </p>
       <div className="mt-3 flex border-t border-white/10 pt-3">
-        <GooglePreferredSourceBadge className="hover:brightness-125" openInNewTab />
+        <GoogleFavoritesBadge className="hover:brightness-125" openInNewTab />
       </div>
     </aside>
   );
