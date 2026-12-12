@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
 });
 
 export default function ConvertTo300DpiGuide() {
@@ -36,7 +37,7 @@ export default function ConvertTo300DpiGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -48,7 +49,7 @@ export default function ConvertTo300DpiGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -97,7 +98,7 @@ export default function ConvertTo300DpiGuide() {
 
         <h2 id="how-to-convert" className={heading}>How to Convert Images to 300 DPI Free</h2>
         <p className="mb-4">
-          You do not need expensive software like Adobe Photoshop to change an image's DPI metadata:
+          You do not need expensive software like Adobe Photoshop to change an image&apos;s DPI metadata:
         </p>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
           <li>
@@ -109,12 +110,13 @@ export default function ConvertTo300DpiGuide() {
           <li>Click <strong>Download 300 DPI Print Image</strong> to save your print-ready file.</li>
         </ol>
 
-        <h2 id="what-if-too-small" className={heading}>What if My Image Doesn't Have Enough Pixels?</h2>
+        <h2 id="what-if-too-small" className={heading}>What if My Image Doesn&apos;t Have Enough Pixels?</h2>
         <p className="mb-6">
           If your original photo is only 1920 × 1080 pixels, printing it at 8 × 10 inches gives an effective resolution of only 192 DPI, which may look soft.
           Before converting the DPI, use our free <Link href="/upscaler" className={link}>4K Image Upscaler</Link> to enlarge your photo to 2x or 4x resolution using optical bicubic sampling.
         </p>
 
+        <WorkedExample tool="dpi-converter" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

@@ -4,7 +4,7 @@ import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/sche
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
-import { OutputExample } from "@/components/guides/output-example";
+import { VectorExample } from "@/components/guides/vector-example";
 
 export const metadata = pageMetadata({
   title: "SVG Vectorizer: Convert Images to SVG Online",
@@ -16,10 +16,6 @@ export const metadata = pageMetadata({
 const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
 const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
-const exampleFiles = [
-  { src: "/examples/vector-mountain-source.png", label: "Source PNG", width: 512, height: 512, size: "34.1 KB", alt: "Original black-and-white mountain logo made of raster pixels" },
-  { src: "/examples/vector-mountain-traced.svg", label: "Traced SVG", width: 512, height: 512, size: "4.3 KB", alt: "The same mountain logo traced as an SVG path" },
-];
 
 const questions = [
   {
@@ -65,7 +61,7 @@ export default function ImageToSvgPage() {
         name="SquarePic - SVG Vectorizer & Image to Vector"
         url={`${SITE}/image-to-svg`}
         description="Convert raster PNG and JPG images into scalable SVG vectors using the Potrace algorithm with customizable threshold, smoothing, and multi-color palette layers."
-        dateModified="2026-12-05"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
@@ -77,11 +73,7 @@ export default function ImageToSvgPage() {
 
       <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
         <h2 className={heading}>Compare a PNG logo and its traced SVG</h2>
-        <OutputExample files={exampleFiles} showTransparency>
-          Select <strong>Mountain (B&amp;W)</strong> in the tool to reproduce this export with <strong>Monochrome</strong> and the default <strong>Auto</strong> threshold.
-          The export represents the logo with one editable SVG path. The checkerboard shows where the trace left the background transparent. Zoom in on the ridgeline in both files to compare the edges.
-          Use this approach for high-contrast logos and line art. Keep photos as raster images to preserve smooth gradients and fine texture.
-        </OutputExample>
+        <VectorExample />
 
         <h2 className={heading}>Why Convert Raster Images to Scalable SVG Vectors?</h2>
         <p>

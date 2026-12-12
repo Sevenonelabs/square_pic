@@ -30,6 +30,19 @@ export function calculate4KScale(ow: number, oh: number): { scale: number; width
   };
 }
 
+export function upscaleLimit(width: number, height: number, scale: number) {
+  if (width < 1 || height < 1) return "This image has no decoded pixels.";
+  if (!Number.isFinite(scale) || scale < 1 || scale > 8) {
+    return "The maximum enlargement is 8×. For 4K, start with a long edge of at least 480 px or choose 2×, 3× or 4× instead.";
+  }
+  const w = Math.round(width * scale);
+  const h = Math.round(height * scale);
+  if (w * h > 40_000_000 || w > 16_384 || h > 16_384) {
+    return "Output exceeds 40 million pixels or 16,384 px per side. Choose a lower scale or start with a smaller image.";
+  }
+  return null;
+}
+
 function sharpenCanvas(canvas: HTMLCanvasElement, amount: number) {
   if (amount <= 0) return;
   const ctx = canvas.getContext("2d")!;
@@ -76,10 +89,8 @@ export async function upscaleImage(
   const nw = Math.round(ow * scale);
   const nh = Math.round(oh * scale);
 
-  if (ow < 1 || oh < 1) throw new Error("This image has no decoded pixels.");
-  if (scale < 1 || scale > 8 || nw * nh > 40000000 || nw > 16384 || nh > 16384) {
-    throw new Error("Output exceeds browser memory limits (max 40 MP or 16,384px per side).");
-  }
+  const limit = upscaleLimit(ow, oh, scale);
+  if (limit) throw new Error(limit);
   const canvas = document.createElement("canvas");
   canvas.width = nw;
   canvas.height = nh;

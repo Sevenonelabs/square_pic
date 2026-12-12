@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { BatchUpscalerTool } from "@/components/batch-upscaler/batch-upscaler-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -30,7 +31,7 @@ const questions = [
   },
   {
     question: "What happens if images in the batch have different aspect ratios?",
-    answer: "Each image is scaled independently while strictly preserving its original aspect ratio. In 4K UHD mode, the system calculates the exact ratio for each image so its longest side reaches 3840 pixels.",
+    answer: "Each photo keeps its proportions. The 4K UHD preset targets a 3840 px long edge for sources from 480 to 3839 px. Larger photos keep their dimensions within the output limits. Smaller photos exceed the 8× limit.",
   },
   {
     question: "Can I download individual upscaled images without extracting the ZIP?",
@@ -50,11 +51,12 @@ export default function BatchUpscalerPage() {
         name="SquarePic - Batch Image Upscaler"
         url={`${SITE}/batch-upscaler`}
         description="Upscale multiple images to 4K resolution online free without AI. Multi-file batch processing with one-click ZIP download."
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <BatchUpscalerTool />
+      <WorkedExample tool="batch-upscaler" />
 
       <ToolSynergyBanner current="/batch-upscaler" />
 
@@ -103,7 +105,7 @@ export default function BatchUpscalerPage() {
 
         <h3 className={subHeading}>Scanned Document & Artwork Archives</h3>
         <p>
-          Enlarge scanned family photos, historical documents, and illustrations to 4K resolution while preserving every authentic paper texture and hand-drawn line.
+          Enlarge scanned family photos, historical documents, and illustrations to 4K resolution and inspect the paper texture and fine lines before printing.
         </p>
       </section>
     </>

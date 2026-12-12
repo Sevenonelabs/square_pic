@@ -24,7 +24,6 @@ export function PhotoEnhancerTool() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [originalDataUrl, setOriginalDataUrl] = useState("");
   const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
 
   const [preset, setPreset] = useState<PresetKey>("auto");
   const [options, setOptions] = useState<EnhanceOptions>(ENHANCE_PRESETS.auto);
@@ -110,7 +109,6 @@ export function PhotoEnhancerTool() {
       }
 
       setFileName(file.name);
-      setFileSize(file.size);
       setResult(null);
       setResultDataUrl("");
       setError("");
@@ -142,7 +140,6 @@ export function PhotoEnhancerTool() {
       "/examples/portrait-source.webp",
       (img) => {
         setFileName("sample-portrait.webp");
-        setFileSize(98014);
         setImage(img);
         setOriginalDataUrl(img.src);
         runEnhancement(img, options);
@@ -224,7 +221,6 @@ export function PhotoEnhancerTool() {
     setOriginalDataUrl("");
     setResultDataUrl("");
     setFileName("");
-    setFileSize(0);
     setError("");
     setCopied(false);
   }, [clearImage]);
@@ -316,7 +312,7 @@ export function PhotoEnhancerTool() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
           {/* Preview Panel (2 columns on lg) */}
           <div className="lg:col-span-2 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
-            <div className="flex items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
+            <div className="flex flex-wrap gap-2 items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
               <div className="flex items-center gap-2 text-sm text-[#e6edf5] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>
                 <span className="text-xs text-[#8d9aaa] shrink-0">
@@ -360,7 +356,7 @@ export function PhotoEnhancerTool() {
             </div>
 
             {/* Canvas / Split Slider View */}
-            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl overflow-hidden border border-[rgba(255,255,255,0.08)] flex items-center justify-center select-none ${isZoomed ? "overflow-auto cursor-grab" : ""}`}>
+            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[rgba(255,255,255,0.08)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
               {processing && (
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-2">
@@ -374,10 +370,9 @@ export function PhotoEnhancerTool() {
                 <div
                   ref={sliderRef}
                   onMouseDown={startDrag}
-                  onTouchStart={startDrag}
-                  className={`relative w-full h-full cursor-ew-resize flex items-center justify-center overflow-hidden touch-none ${
-                    isZoomed ? "min-w-[1200px] min-h-[900px]" : ""
-                  }`}
+                  onTouchStart={isZoomed ? undefined : startDrag}
+                  className={`relative m-auto w-full h-full shrink-0 cursor-ew-resize overflow-hidden ${isZoomed ? "" : "touch-none"}`}
+                  style={isZoomed ? { width: image.naturalWidth, height: image.naturalHeight } : undefined}
                 >
                   {/* Full Enhanced Image underneath */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -387,29 +382,20 @@ export function PhotoEnhancerTool() {
                     className="absolute inset-0 w-full h-full object-contain pointer-events-none"
                   />
 
-                  {/* Original image clipped on left side */}
-                  <div
-                    className="absolute inset-y-0 left-0 overflow-hidden"
-                    style={{ width: `${sliderPos}%` }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={originalDataUrl}
-                      alt="Original"
-                      className="absolute inset-0 w-full h-full object-contain pointer-events-none max-w-none"
-                      style={{
-                        width: sliderRef.current?.clientWidth || "100%",
-                        height: sliderRef.current?.clientHeight || "100%",
-                      }}
-                    />
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={originalDataUrl}
+                    alt="Original"
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  />
 
                   {/* Split divider line */}
                   <div
                     className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.8)] z-20 pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
+                    <div onTouchStart={isZoomed ? startDrag : undefined} className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
                       ↔
                     </div>
                   </div>
@@ -427,14 +413,14 @@ export function PhotoEnhancerTool() {
                 <img
                   src={resultDataUrl}
                   alt="Enhanced output"
-                  className="w-full h-full object-contain"
+                  className={isZoomed ? "m-auto max-w-none shrink-0" : "w-full h-full object-contain"}
                 />
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={originalDataUrl}
                   alt="Original input"
-                  className="w-full h-full object-contain"
+                  className={isZoomed ? "m-auto max-w-none shrink-0" : "w-full h-full object-contain"}
                 />
               )}
             </div>

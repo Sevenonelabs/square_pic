@@ -1,3 +1,4 @@
+import { SquareOutputExample } from "@/components/guides/square-output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -24,7 +25,7 @@ export default function SquareImageSizeGuide() {
       <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>&larr; All guides</Link>
         <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">{TITLE}</h1>
-        <p className="mb-6">Published October 9, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
+        <p className="mb-6">Published October 9, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
         <p className="mb-6">A square image size has equal width and height. Both 400 × 400 and 1200 × 1200 pixels are square because they have a 1:1 aspect ratio. There is no single standard pixel size for every square photo. Choose the dimensions your destination asks for, then check whether your original has enough detail.</p>
 
         <h2 id="pixels" className={heading}>Square sizes in pixels</h2>
@@ -41,7 +42,7 @@ export default function SquareImageSizeGuide() {
             ].map(([size, pixels, inches]) => <tr key={size} className="border-b border-white/10"><th scope="row" className="py-3 pr-4 font-semibold text-[#e6edf5]">{size}</th><td className="pr-4">{pixels}</td><td>{inches}</td></tr>)}</tbody>
           </table>
         </div>
-        <p>Doubling the width and height of a square gives you four times as many pixels. For platform-specific upload sizes, check the <Link href="/guides/social-media-image-sizes-2026" className={link}>social media dimensions guide</Link> and the destination&apos;s current instructions. A square source file can still appear inside a circular avatar or a differently shaped preview.</p>
+        <p>Doubling the width and height of a square gives you four times as many pixels. For platform-specific upload sizes, check the <Link href="/guides/social-media-image-sizes-2027" className={link}>social media dimensions guide</Link> and the destination&apos;s current instructions. A square source file can still appear inside a circular avatar or a differently shaped preview.</p>
 
         <a href="#planner" className={`inline-flex min-h-11 items-center my-4 font-semibold ${link}`}>Calculate padding and crop loss for my photo &darr;</a>
         <TableOfContents items={[
@@ -97,6 +98,7 @@ export default function SquareImageSizeGuide() {
         <p>Use the dimensions requested by your destination. A 1200-pixel square has about 23% more pixels than a 1080-pixel square, but enlarging a small photo to reach it adds no captured detail. The planner above shows whether your chosen edge enlarges the photo or its cropped region.</p>
         <p className="mt-6 text-sm">Calculation method: the fit scale uses the longer source edge; the centered crop uses the shorter edge. These match SquarePic&apos;s framing behavior at the stated settings. Print sizes use pixels divided by PPI. Reviewed October 9, 2026.</p>
         <Link href="/" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--accent)] text-black font-bold">Choose your square size</Link>
+        <SquareOutputExample kind="product" />
         <RelatedGuides current="square-image-size" />
       </article>
     </>

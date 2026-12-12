@@ -214,7 +214,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
             <div>
               <h3 className="text-base font-bold text-[#e6edf5] m-0">Popular Social Media Resizers & Guides</h3>
-              <p className="text-xs text-[#8d9aaa] mt-0.5 m-0">Recommended dimensions and presets for 2026–2027</p>
+              <p className="text-xs text-[#8d9aaa] mt-0.5 m-0">Compare working sizes and check crops before posting</p>
             </div>
             <span className="text-xs text-[#8d9aaa] font-medium shrink-0 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
               Updated: October 2026

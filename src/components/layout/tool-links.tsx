@@ -40,8 +40,8 @@ export const TOOLS = [
   },
   {
     href: "/sharpen-image",
-    label: "Sharpen & Deblur",
-    desc: "Fix blurry & soft-focus photos",
+    label: "Sharpen Image",
+    desc: "Adjust edge contrast in photos and scans",
     icon: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-18v16m-8-8h16",
   },
   {

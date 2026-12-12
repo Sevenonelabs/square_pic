@@ -206,7 +206,7 @@ function embedPngDpi(bytes: Uint8Array, dpi: number, mimeType: string): Blob {
   // Type: "pHYs"
   physChunk[4] = 0x70; // 'p'
   physChunk[5] = 0x48; // 'H'
-  physChunk[6] = 0x79; // 'y'
+  physChunk[6] = 0x59; // 'Y'
   physChunk[7] = 0x73; // 's'
   // Data: ppmX (4 bytes), ppmY (4 bytes), unit (1 byte, 1 = meter)
   view.setUint32(8, ppm, false);
@@ -238,7 +238,9 @@ function embedPngDpi(bytes: Uint8Array, dpi: number, mimeType: string): Blob {
 
     const chunkTotalSize = 12 + chunkLen;
 
-    if (chunkType === "pHYs") {
+    if (chunkLen < 0 || offset + chunkTotalSize > bytes.length) throw new Error("Invalid PNG chunk length.");
+    // Also replace the misspelled density chunk from older SquarePic exports.
+    if (chunkType === "pHYs" || (chunkType === "pHys" && chunkLen === 9)) {
       existingPhysStart = offset;
       existingPhysEnd = offset + chunkTotalSize;
       break;
@@ -274,7 +276,7 @@ function embedPngDpi(bytes: Uint8Array, dpi: number, mimeType: string): Blob {
 function embedJpegDpi(bytes: Uint8Array, dpi: number, mimeType: string): Blob {
   // Check if JFIF APP0 is present at offset 2
   if (
-    bytes.length >= 18 &&
+    bytes.length >= 20 &&
     bytes[0] === 0xff &&
     bytes[1] === 0xd8 &&
     bytes[2] === 0xff &&
@@ -287,11 +289,11 @@ function embedJpegDpi(bytes: Uint8Array, dpi: number, mimeType: string): Blob {
   ) {
     // Overwrite existing JFIF APP0 density
     const cloned = new Uint8Array(bytes);
-    cloned[11] = 1; // 1 = dots per inch (DPI)
-    cloned[12] = (dpi >> 8) & 0xff; // Xdensity high
-    cloned[13] = dpi & 0xff; // Xdensity low
-    cloned[14] = (dpi >> 8) & 0xff; // Ydensity high
-    cloned[15] = dpi & 0xff; // Ydensity low
+    // Bytes 11 and 12 identify the JFIF version. Density follows the version.
+    cloned[13] = 1;
+    const view = new DataView(cloned.buffer);
+    view.setUint16(14, dpi, false);
+    view.setUint16(16, dpi, false);
     return new Blob([cloned as unknown as BlobPart], { type: mimeType });
   }
 

@@ -1,5 +1,5 @@
 import { SITE_URL as SITE } from "@/lib/constants";
-import { edition2027ForPath } from "@/lib/guide-editions";
+import socialGuides from "@/data/guide-editions-2027.json";
 
 function escapeXml(value: string) {
   return value.replace(/[<>&"']/g, (char) => ({
@@ -8,6 +8,9 @@ function escapeXml(value: string) {
 }
 
 const IMAGE_ENTRIES = [
+  ...Object.entries(socialGuides).map(([slug, guide]) => ({
+    page: `/guides/${slug}-2027`, image: guide.image,
+  })),
   { page: "/guides/square-image-size", image: "/og/og-home.png" },
   { page: "/guides/how-to-enlarge-a-photo", image: "/og/og-upscaler.png" },
   { page: "", image: "/og/og-home.png" },
@@ -30,14 +33,6 @@ const IMAGE_ENTRIES = [
   { page: "/guides/how-to-upscale-pixel-art", image: "/og/og-upscaler.png" },
   { page: "/guides/how-to-vectorize-image-to-svg", image: "/og/og-converter.png" },
   { page: "/about", image: "/images/logo-256.png" },
-  { page: "/guides/social-media-image-sizes-2026", image: "/og/og-social-media-image-sizes.png" },
-  { page: "/guides/instagram-feed-sizes-2026", image: "/og/og-instagram-feed-sizes.png" },
-  { page: "/guides/facebook-image-sizes-2026", image: "/og/og-facebook-image-sizes.png" },
-  { page: "/guides/pinterest-image-sizes-2026", image: "/og/og-pinterest-image-sizes.png" },
-  { page: "/guides/discord-image-sizes-2026", image: "/og/og-discord-image-sizes.png" },
-  { page: "/guides/linkedin-image-sizes-2026", image: "/og/og-linkedin-image-sizes.png" },
-  { page: "/guides/youtube-banner-thumbnail-sizes-2026", image: "/og/og-youtube-banner-thumbnail.png" },
-  { page: "/guides/tiktok-image-sizes-2026", image: "/og/og-tiktok-image-sizes.png" },
   { page: "/guides/instagram-reels-stories-guide", image: "/og/og-instagram-reels-stories.png" },
 ];
 
@@ -45,7 +40,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[...IMAGE_ENTRIES, ...IMAGE_ENTRIES.filter((entry) => entry.page.endsWith("-2026")).map((entry) => ({ image: edition2027ForPath(entry.page).image, page: entry.page.replace(/-2026$/, "-2027") }))].map(
+${IMAGE_ENTRIES.map(
   (e) => `  <url>
     <loc>${escapeXml(e.page ? new URL(e.page, SITE).href : new URL(SITE).origin)}</loc>
     <image:image>

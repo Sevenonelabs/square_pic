@@ -65,7 +65,10 @@ def verify(base, output):
     sitemap = ET.fromstring(fetch("/sitemap.xml"))
     paths = {urlsplit(node.text).path or "/" for node in sitemap.findall(".//{*}loc")}
     guide_paths = sorted(path for path in paths if path.startswith("/guides/"))
-    assert len(guide_paths) >= 20, "Guide coverage unexpectedly decreased"
+    routes = Path(__file__).resolve().parents[1] / "src/app/guides"
+    expected = {f"/guides/{page.parent.name}" for page in routes.glob("*/page.tsx")}
+    assert set(guide_paths) == expected, ("Guide routes differ from sitemap", set(guide_paths) ^ expected)
+    assert not any(path.endswith("-2026") for path in guide_paths), "Duplicate edition in sitemap"
 
     def parse(path):
         page = Page()
@@ -84,17 +87,16 @@ def verify(base, output):
 
     platform_slugs = ["instagram-feed-sizes", "linkedin-image-sizes", "youtube-banner-thumbnail-sizes", "tiktok-image-sizes", "facebook-image-sizes", "pinterest-image-sizes", "discord-image-sizes"]
     hub_checks = []
-    for year in (2026, 2027):
-        hub = f"/guides/social-media-image-sizes-{year}"
-        spokes = {f"/guides/{slug}-{year}" for slug in platform_slugs} | {"/guides/instagram-reels-stories-guide"}
-        for spoke in spokes:
-            assert spoke in pages[hub].contextual_links, (hub, "Missing spoke link", spoke)
-            assert hub in pages[spoke].contextual_links, (spoke, "Missing contextual hub link", hub)
-        lists = [schema for schema in pages[hub].schemas if schema.get("@type") == "ItemList"]
-        assert len(lists) == 1, (hub, "Missing or duplicate ItemList")
-        listed = {urlsplit(item["url"]).path for item in lists[0]["itemListElement"]}
-        assert listed == spokes, (hub, "ItemList does not match spokes", listed ^ spokes)
-        hub_checks.append({"hub": hub, "spokes": len(spokes), "bidirectional_contextual_links": len(spokes) * 2})
+    hub = "/guides/social-media-image-sizes-2027"
+    spokes = {f"/guides/{slug}-2027" for slug in platform_slugs} | {"/guides/instagram-reels-stories-guide"}
+    for spoke in spokes:
+        assert spoke in pages[hub].contextual_links, (hub, "Missing spoke link", spoke)
+        assert hub in pages[spoke].contextual_links, (spoke, "Missing contextual hub link", hub)
+    lists = [schema for schema in pages[hub].schemas if schema.get("@type") == "ItemList"]
+    assert len(lists) == 1, (hub, "Missing or duplicate ItemList")
+    listed = {urlsplit(item["url"]).path for item in lists[0]["itemListElement"]}
+    assert listed == spokes, (hub, "ItemList does not match spokes", listed ^ spokes)
+    hub_checks.append({"hub": hub, "spokes": len(spokes), "bidirectional_contextual_links": len(spokes) * 2})
 
     excluded = [f"/converter/{source}-to-{target}" for source in ("png", "jpg", "webp") for target in ("gif", "avif")]
     for path in excluded:

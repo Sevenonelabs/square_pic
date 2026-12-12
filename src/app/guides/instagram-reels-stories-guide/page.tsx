@@ -1,3 +1,4 @@
+import { ResizeExample } from "@/components/guides/worked-example";
 import { PlatformTitle } from "@/components/platform-icon";
 import { TableOfContents } from "@/components/guides/table-of-contents";
 import { PlatformIcon } from "@/components/platform-icon";
@@ -20,7 +21,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-instagram-reels-stories.png",
   article: true,
-  publishedTime: "2026-07-19",
+  publishedTime: "2026-07-19", modifiedTime: "2026-12-12",
 });
 
 const FAQ_QUESTIONS = [
@@ -36,14 +37,13 @@ export default function InstagramReelsStoriesPage() {
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "Guides", url: `${SITE}/guides` }, { name: "Instagram Reels & Stories", url: `${SITE}${PATH}` }]} />
       <ArticleSchema type="BlogPosting" title={TITLE} description="Compare Instagram Reels and Stories dimensions, 9:16 format and safe-zone checks. Plan 1080x1920 artwork, review cover crops and keep text clear of controls."
-        url={`${SITE}${PATH}`} imageUrl={`${SITE}/og/og-instagram-reels-stories.png`} datePublished="2026-07-19" dateModified="2026-10-08"
+        url={`${SITE}${PATH}`} imageUrl={`${SITE}/og/og-instagram-reels-stories.png`} datePublished="2026-07-19" dateModified="2026-12-12"
         authorName="SevenOneLabs" authorUrl={`${SITE}/author/sevenonelabs`} />
       <FAQPageSchema questions={FAQ_QUESTIONS} />
       <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-[1rem] text-[#8d9aaa] leading-relaxed">
         <Link href="/guides" className="inline-flex min-h-11 items-center mb-4 text-base font-semibold text-[var(--accent)] hover:underline">&larr; All guides</Link>
-        <Link href="/guides" className={linkStyle}>All image guides</Link>
         <h1 className="text-[1.8rem] font-extrabold tracking-tight text-[#e6edf5] mt-3 mb-3"><PlatformIcon platform="instagram" />{" "}{TITLE}</h1>
-        <p className="text-[1rem] mb-6">Published July 19, 2026 · Updated October 8, 2026 · By <Link href="/author/sevenonelabs" className={linkStyle}>SevenOneLabs</Link></p>
+        <p className="text-[1rem] mb-6">Published July 19, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={linkStyle}>SevenOneLabs</Link></p>
         <p className="text-[1rem] mb-4">Review method: compare SquarePic&apos;s exported still-image dimensions with its presets and separate artwork advice from platform requirements. Meta&apos;s ad reference required sign-in when checked October 8, 2026; the canvases below are practical recommendations, not verified organic upload limits.</p>
         <TableOfContents items={[
   {
@@ -84,7 +84,7 @@ export default function InstagramReelsStoriesPage() {
 ]} />
         <h2 className={heading} id="are-instagram-reels-and-stories-the-same-size"><PlatformTitle title={"Are Instagram Reels and Stories the same size?"} /></h2>
         <p><strong className="text-[#e6edf5]">Yes, they can use the same 9:16 canvas.</strong> A 1080 × 1920 image is a practical starting size for vertical artwork in both formats. Matching dimensions do not guarantee the same visible area: account controls, captions, stickers, and cover previews can cover or crop different parts of the design.</p>
-        <p className="mt-3">This guide covers still Story images and Reel cover artwork. SquarePic exports images, not edited video files. For the feed, use the separate <Link href="/guides/instagram-feed-sizes-2026" className={linkStyle}>Instagram feed dimensions guide</Link>.</p>
+        <p className="mt-3">This guide covers still Story images and Reel cover artwork. SquarePic exports images, not edited video files. For the feed, use the separate <Link href="/guides/instagram-feed-sizes-2027" className={linkStyle}>Instagram feed dimensions guide</Link>.</p>
         <h2 className={heading} id="dimensions-and-formats-at-a-glance">Dimensions and formats at a glance</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-[1rem] border-collapse">
@@ -130,6 +130,7 @@ export default function InstagramReelsStoriesPage() {
         <h2 className={heading} id="frequently-asked-questions">Frequently asked questions</h2>
         <div className="space-y-5">{FAQ_QUESTIONS.map((q) => <div key={q.question}><h3 className="font-extrabold text-[#e6edf5] mb-1">{q.question}</h3><p>{q.answer}</p></div>)}</div>
         <div className="mt-8"><ShareButtons path={PATH} title={TITLE} /></div>
+        <ResizeExample platform="reels" tutorial />
         <RelatedGuides current="instagram-reels-stories-guide" />
       </article>
     </>

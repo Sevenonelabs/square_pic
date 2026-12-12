@@ -184,10 +184,10 @@
         "aspect": "1:1"
       },
       "stories": {
-        "label": "Stories/Reels",
+        "label": "Story artwork",
         "w": 1080,
-        "h": 1080,
-        "aspect": "1:1"
+        "h": 1920,
+        "aspect": "9:16"
       }
     }
   },
@@ -214,7 +214,7 @@
         "aspect": "1:1"
       },
       "cover": {
-        "label": "Banner Display",
+        "label": "Banner display reference",
         "w": 1546,
         "h": 423,
         "aspect": "3.65:1"

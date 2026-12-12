@@ -22,45 +22,58 @@ const out = 'tmp/pdfs';
     const sitemap = await (await context.request.get(`${base}/sitemap.xml`)).text();
     const imageSitemap = await (await context.request.get(`${base}/sitemap-images`)).text();
     const feed = await (await context.request.get(`${base}/feed.xml`)).text();
-    for (const year of [2026, 2027]) {
-      for (const slug of slugs) {
-        const path = `/guides/${slug}-${year}`;
-        const response = await page.goto(`${base}${path}`);
-        assert.equal(response.status(), 200, path);
-        await page.locator('h1').waitFor({ state: 'visible' });
-        assert.equal(await page.locator('h1').count(), 1, path);
-        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `${origin}${path}`, path);
-        if (year === 2027) {
-          assert.equal(await page.title(), `${editions2027[slug].title} | SquarePic`, path);
-          assert.match(await page.locator('h1').innerText(), /2027/, path);
-          assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), `${origin}${editions2027[slug].image}`, path);
-          assert.equal(await page.locator('meta[property="article:modified_time"]').getAttribute('content'), reference.updated, path);
-          assert.ok(imageSitemap.includes(`${origin}${editions2027[slug].image}`), path);
-        }
-        const editions = page.getByRole('navigation', { name: 'Choose guide year' });
-        assert.equal(await editions.locator('a').count(), 2, path);
-        assert.equal(await editions.locator('[aria-current="page"]').getAttribute('href'), path, path);
-        const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(elements => elements.map(el => JSON.parse(el.textContent)));
-        const article = schemas.find(schema => ['Article', 'BlogPosting'].includes(schema['@type']));
-        assert.ok(article, path);
-        assert.equal(article.url, `${origin}${path}`);
-        assert.ok(article.datePublished.slice(0, 10) <= reference.updated, path);
-        assert.ok(article.dateModified.slice(0, 10) <= reference.updated, path);
-        assert.ok(sitemap.includes(`${origin}${path}`), path);
-        assert.ok(feed.includes(`${origin}${path}`), path);
-        for (const href of await page.locator('article a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')))) {
-          if (href.startsWith('/') && !href.startsWith('//')) internalLinks.add(href);
-          if (href.startsWith('#')) assert.equal(await page.locator(`[id="${href.slice(1)}"]`).count(), 1, `${path}: missing anchor ${href}`);
-        }
-      }
-      await page.goto(`${base}/guides/social-media-image-sizes-${year}`);
+    for (const slug of slugs) {
+      const path = `/guides/${slug}-2027`;
+      const old = `/guides/${slug}-2026`;
+      const redirect = await context.request.get(`${base}${old}`, { maxRedirects: 0 });
+      assert.equal(redirect.status(), 308, old);
+      assert.equal(new URL(redirect.headers().location, base).pathname, path);
+      for (const xml of [sitemap, imageSitemap, feed]) assert.ok(!xml.includes(old), old);
+      const response = await page.goto(`${base}${path}`);
+      assert.equal(response.status(), 200, path);
       await page.locator('h1').waitFor({ state: 'visible' });
-      for (const platform of reference.platforms) {
-        const section = page.locator(`section#${platform.id}`);
-        assert.equal(await section.locator('tbody tr').count(), platform.rows.length);
-        for (const source of platform.sources) assert.equal(await section.locator(`a[href="${source.url}"]`).count(), 1);
+      assert.equal(await page.locator('h1').count(), 1, path);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `${origin}${path}`, path);
+      assert.equal(await page.title(), `${editions2027[slug].title} | SquarePic`, path);
+      assert.match(await page.locator('h1').innerText(), /2027/, path);
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), `${origin}${editions2027[slug].image}`, path);
+      assert.equal(await page.locator('meta[property="article:modified_time"]').getAttribute('content'), "2026-12-12", path);
+      assert.ok(imageSitemap.includes(`${origin}${editions2027[slug].image}`), path);
+      assert.equal(await page.getByLabel('Photo framing calculator').count(), 1, path);
+      assert.equal(await page.locator('article a[href$="-2026"]').count(), 0, path);
+      const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(elements => elements.map(el => JSON.parse(el.textContent)));
+      const article = schemas.find(schema => ['Article', 'BlogPosting'].includes(schema['@type']));
+      assert.ok(article, path);
+      assert.equal(article.url, `${origin}${path}`);
+      assert.ok(article.datePublished.slice(0, 10) <= reference.updated, path);
+      assert.equal(article.dateModified.slice(0, 10), "2026-12-12", path);
+      assert.ok(sitemap.includes(`${origin}${path}`), path);
+      assert.ok(feed.includes(`${origin}${path}`), path);
+      for (const href of await page.locator('article a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')))) {
+        if (href.startsWith('/') && !href.startsWith('//')) internalLinks.add(href);
+        if (href.startsWith('#')) assert.equal(await page.locator(`[id="${href.slice(1)}"]`).count(), 1, `${path}: missing anchor ${href}`);
       }
-      const link = page.getByRole('link', { name: `Download ${year} cheat sheet (PDF)`, exact: true });
+    }
+    await page.goto(`${base}/guides/social-media-image-sizes-2027`);
+    await page.locator('h1').waitFor({ state: 'visible' });
+    for (const platform of reference.platforms) {
+      const section = page.locator(`section#${platform.id}`);
+      assert.equal(await section.locator('tbody tr').count(), platform.rows.length);
+      for (const source of platform.sources) assert.equal(await section.locator(`a[href="${source.url}"]`).count(), 1);
+    }
+    const planner = page.getByRole('region', { name: 'Photo framing calculator' });
+    await planner.getByLabel('Original width').fill('0');
+    await planner.getByRole('alert').waitFor();
+    await planner.getByLabel('Original width').fill('1600');
+    await planner.getByLabel('Original height').fill('900');
+    await planner.getByLabel('Platform').selectOption('youtube');
+    assert.match(await planner.getByRole('listitem').first().innerText(), /keeps every edge/);
+    await planner.getByLabel('Platform').selectOption('twitter');
+    assert.match(await planner.getByRole('listitem').first().innerText(), /removes 350 px from each side/);
+    assert.equal(await planner.getByRole('link').first().getAttribute('href'), '/resize/x-twitter?preset=profile#resizer');
+    for (const year of [2026, 2027]) {
+      const name = year === 2026 ? 'Download the archived 2026 PDF' : 'Download 2027 cheat sheet (PDF)';
+      const link = page.getByRole('link', { name, exact: true });
       const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
       assert.equal(download.suggestedFilename(), `squarepic-social-media-image-sizes-${year}-cheat-sheet.pdf`);
       await download.saveAs(`${out}/download-${year}.pdf`);
@@ -75,16 +88,13 @@ const out = 'tmp/pdfs';
     for (const year of [2026, 2027]) {
       await page.goto(`${base}/guides?year=${year}&category=linkedin`);
       await page.locator('h1').waitFor({ state: 'visible' });
-      assert.equal(await page.locator(`a[href="/guides/linkedin-image-sizes-${year}"]`).count(), 1);
-      assert.equal(await page.locator(`a[href="/guides/linkedin-image-sizes-${year === 2027 ? 2026 : 2027}"]`).count(), 0);
-      await page.getByRole('navigation', { name: 'Guide editions', exact: true }).getByRole('link', { name: `${year === 2027 ? 2026 : 2027} guides` }).click();
-      await page.waitForURL(`**/guides?year=${year === 2027 ? 2026 : 2027}&category=linkedin`);
-      await page.getByRole('navigation', { name: 'Guide categories', exact: true }).getByRole('link', { name: 'Instagram', exact: true }).click();
-      await page.waitForURL(`**/guides?year=${year === 2027 ? 2026 : 2027}&category=instagram`);
+      assert.equal(await page.locator('a[href="/guides/linkedin-image-sizes-2027"]').count(), 1);
+      assert.equal(await page.locator('a[href$="-2026"]').count(), 0);
+      await page.getByRole('navigation', { name: 'Guide categories' }).getByRole('link', { name: 'Instagram', exact: true }).click();
+      await page.waitForURL('**/guides?category=instagram');
     }
     await page.goto(`${base}/guides`);
     await page.locator('h1').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('nav[aria-label="Guide editions"] [aria-current="page"]').innerText(), '2027 guides');
     await page.screenshot({ path: `${out}/guides-desktop.png` });
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -99,7 +109,7 @@ const out = 'tmp/pdfs';
       const response = await context.request.get(`${base}${href.split('#')[0]}`);
       assert.equal(response.status(), 200, `Broken internal link: ${href}`);
     }
-    console.log(`Passed: 16 edition routes, titles, canonicals, article dates, preview images, sitemaps, RSS editions, source tables, both PDF downloads, year/category navigation, ${internalLinks.size} internal links and mobile/desktop layouts.`);
+    console.log(`Passed: 8 current guides, 8 permanent redirects, crop calculator, titles, canonicals, article dates, preview images, sitemaps, RSS editions, source tables, both PDF downloads, category navigation, ${internalLinks.size} internal links and mobile/desktop layouts.`);
   } finally {
     await browser.close();
   }

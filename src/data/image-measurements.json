@@ -1,0 +1,547 @@
+{
+  "browser": "Chrome/159.0.0.0",
+  "info": {
+    "coffee.png": {
+      "width": 600,
+      "height": 400,
+      "bytes": 466706
+    },
+    "coffee-export.png": {
+      "width": 600,
+      "height": 400,
+      "bytes": 594831
+    },
+    "coffee-export.jpg": {
+      "width": 600,
+      "height": 400,
+      "bytes": 47757
+    },
+    "coffee-export.webp": {
+      "width": 600,
+      "height": 400,
+      "bytes": 38422
+    },
+    "chelsea.png": {
+      "width": 451,
+      "height": 300,
+      "bytes": 240512
+    },
+    "chelsea-export.png": {
+      "width": 451,
+      "height": 300,
+      "bytes": 300991
+    },
+    "chelsea-export.jpg": {
+      "width": 451,
+      "height": 300,
+      "bytes": 23625
+    },
+    "chelsea-export.webp": {
+      "width": 451,
+      "height": 300,
+      "bytes": 17370
+    },
+    "rocket.jpg": {
+      "width": 640,
+      "height": 427,
+      "bytes": 112525
+    },
+    "rocket-export.png": {
+      "width": 640,
+      "height": 427,
+      "bytes": 463511
+    },
+    "rocket-export.jpg": {
+      "width": 640,
+      "height": 427,
+      "bytes": 35103
+    },
+    "rocket-export.webp": {
+      "width": 640,
+      "height": 427,
+      "bytes": 26366
+    },
+    "hubble_deep_field.jpg": {
+      "width": 1000,
+      "height": 872,
+      "bytes": 527940
+    },
+    "hubble_deep_field-export.png": {
+      "width": 1000,
+      "height": 872,
+      "bytes": 2154247
+    },
+    "hubble_deep_field-export.jpg": {
+      "width": 1000,
+      "height": 872,
+      "bytes": 153270
+    },
+    "hubble_deep_field-export.webp": {
+      "width": 1000,
+      "height": 872,
+      "bytes": 134604
+    },
+    "astronaut.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 791555
+    },
+    "astronaut-export.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 575694
+    },
+    "astronaut-export.jpg": {
+      "width": 512,
+      "height": 512,
+      "bytes": 45813
+    },
+    "astronaut-export.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 32200
+    },
+    "camera.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 139512
+    },
+    "camera-export.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 277504
+    },
+    "camera-export.jpg": {
+      "width": 512,
+      "height": 512,
+      "bytes": 40651
+    },
+    "camera-export.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 31318
+    },
+    "brick.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 106634
+    },
+    "brick-export.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 227022
+    },
+    "brick-export.jpg": {
+      "width": 512,
+      "height": 512,
+      "bytes": 28665
+    },
+    "brick-export.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 14338
+    },
+    "grass.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 217893
+    },
+    "grass-export.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 383668
+    },
+    "grass-export.jpg": {
+      "width": 512,
+      "height": 512,
+      "bytes": 100988
+    },
+    "grass-export.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 94886
+    },
+    "gravel.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 194247
+    },
+    "gravel-export.png": {
+      "width": 512,
+      "height": 512,
+      "bytes": 362668
+    },
+    "gravel-export.jpg": {
+      "width": 512,
+      "height": 512,
+      "bytes": 78246
+    },
+    "gravel-export.webp": {
+      "width": 512,
+      "height": 512,
+      "bytes": 71828
+    },
+    "clock_motion.png": {
+      "width": 400,
+      "height": 300,
+      "bytes": 58784
+    },
+    "clock_motion-export.png": {
+      "width": 400,
+      "height": 300,
+      "bytes": 112169
+    },
+    "clock_motion-export.jpg": {
+      "width": 400,
+      "height": 300,
+      "bytes": 4190
+    },
+    "clock_motion-export.webp": {
+      "width": 400,
+      "height": 300,
+      "bytes": 1708
+    },
+    "coffee-crop.png": {
+      "width": 400,
+      "height": 400,
+      "bytes": 374478
+    },
+    "coffee-300.png": {
+      "width": 600,
+      "height": 400,
+      "bytes": 466706
+    },
+    "rocket-300.jpg": {
+      "width": 640,
+      "height": 427,
+      "bytes": 112525
+    },
+    "rocket-auto.png": {
+      "width": 640,
+      "height": 427,
+      "bytes": 567626
+    },
+    "cat-focus.png": {
+      "width": 451,
+      "height": 300,
+      "bytes": 345132
+    },
+    "cat-1x.png": {
+      "width": 451,
+      "height": 300,
+      "bytes": 338220
+    },
+    "cat-2x.png": {
+      "width": 902,
+      "height": 600,
+      "bytes": 1017266
+    },
+    "coffee-2x.png": {
+      "width": 1200,
+      "height": 800,
+      "bytes": 1975450
+    },
+    "potion.png": {
+      "width": 32,
+      "height": 32,
+      "bytes": 559
+    },
+    "potion-8x.png": {
+      "width": 256,
+      "height": 256,
+      "bytes": 2919
+    },
+    "launch-4k.webp": {
+      "width": 3840,
+      "height": 2160,
+      "bytes": 507084
+    },
+    "instagram-fit.webp": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 61984
+    },
+    "facebook-fit.webp": {
+      "width": 851,
+      "height": 315,
+      "bytes": 14582
+    },
+    "twitter-fit.webp": {
+      "width": 400,
+      "height": 400,
+      "bytes": 12328
+    },
+    "linkedin-fit.webp": {
+      "width": 1584,
+      "height": 396,
+      "bytes": 17514
+    },
+    "tiktok-fit.webp": {
+      "width": 1080,
+      "height": 1920,
+      "bytes": 44902
+    },
+    "youtube-fit.webp": {
+      "width": 2560,
+      "height": 1440,
+      "bytes": 169652
+    },
+    "pinterest-fit.webp": {
+      "width": 1000,
+      "height": 1500,
+      "bytes": 56486
+    },
+    "snapchat-fit.webp": {
+      "width": 1080,
+      "height": 1920,
+      "bytes": 44902
+    },
+    "whatsapp-fit.webp": {
+      "width": 500,
+      "height": 500,
+      "bytes": 25028
+    },
+    "twitch-fit.webp": {
+      "width": 1200,
+      "height": 480,
+      "bytes": 23694
+    },
+    "reddit-fit.webp": {
+      "width": 1200,
+      "height": 675,
+      "bytes": 60286
+    },
+    "telegram-fit.webp": {
+      "width": 500,
+      "height": 500,
+      "bytes": 15728
+    },
+    "discord-fit.webp": {
+      "width": 960,
+      "height": 540,
+      "bytes": 30702
+    },
+    "png-to-jpg.jpg": {
+      "width": 600,
+      "height": 400,
+      "bytes": 47757
+    },
+    "png-to-webp.webp": {
+      "width": 600,
+      "height": 400,
+      "bytes": 38422
+    },
+    "png-to-ico.ico": {
+      "width": 256,
+      "height": 171,
+      "bytes": 114853
+    },
+    "jpg-to-png.png": {
+      "width": 640,
+      "height": 427,
+      "bytes": 463511
+    },
+    "jpg-to-webp.webp": {
+      "width": 640,
+      "height": 427,
+      "bytes": 26366
+    },
+    "jpg-to-ico.ico": {
+      "width": 256,
+      "height": 171,
+      "bytes": 90695
+    },
+    "webp-to-png.png": {
+      "width": 600,
+      "height": 400,
+      "bytes": 473948
+    },
+    "webp-to-jpg.jpg": {
+      "width": 600,
+      "height": 400,
+      "bytes": 45986
+    }
+  },
+  "results": [
+    {
+      "file": "coffee.png",
+      "format": "png",
+      "name": "coffee-export.png",
+      "db": null
+    },
+    {
+      "file": "coffee.png",
+      "format": "jpeg",
+      "name": "coffee-export.jpg",
+      "db": 33.21
+    },
+    {
+      "file": "coffee.png",
+      "format": "webp",
+      "name": "coffee-export.webp",
+      "db": 34.53
+    },
+    {
+      "file": "chelsea.png",
+      "format": "png",
+      "name": "chelsea-export.png",
+      "db": null
+    },
+    {
+      "file": "chelsea.png",
+      "format": "jpeg",
+      "name": "chelsea-export.jpg",
+      "db": 36.76
+    },
+    {
+      "file": "chelsea.png",
+      "format": "webp",
+      "name": "chelsea-export.webp",
+      "db": 36.66
+    },
+    {
+      "file": "rocket.jpg",
+      "format": "png",
+      "name": "rocket-export.png",
+      "db": null
+    },
+    {
+      "file": "rocket.jpg",
+      "format": "jpeg",
+      "name": "rocket-export.jpg",
+      "db": 30.94
+    },
+    {
+      "file": "rocket.jpg",
+      "format": "webp",
+      "name": "rocket-export.webp",
+      "db": 31.82
+    },
+    {
+      "file": "hubble_deep_field.jpg",
+      "format": "png",
+      "name": "hubble_deep_field-export.png",
+      "db": null
+    },
+    {
+      "file": "hubble_deep_field.jpg",
+      "format": "jpeg",
+      "name": "hubble_deep_field-export.jpg",
+      "db": 32.35
+    },
+    {
+      "file": "hubble_deep_field.jpg",
+      "format": "webp",
+      "name": "hubble_deep_field-export.webp",
+      "db": 33.21
+    },
+    {
+      "file": "astronaut.png",
+      "format": "png",
+      "name": "astronaut-export.png",
+      "db": null
+    },
+    {
+      "file": "astronaut.png",
+      "format": "jpeg",
+      "name": "astronaut-export.jpg",
+      "db": 34.69
+    },
+    {
+      "file": "astronaut.png",
+      "format": "webp",
+      "name": "astronaut-export.webp",
+      "db": 35.59
+    },
+    {
+      "file": "camera.png",
+      "format": "png",
+      "name": "camera-export.png",
+      "db": null
+    },
+    {
+      "file": "camera.png",
+      "format": "jpeg",
+      "name": "camera-export.jpg",
+      "db": 36.18
+    },
+    {
+      "file": "camera.png",
+      "format": "webp",
+      "name": "camera-export.webp",
+      "db": 38.59
+    },
+    {
+      "file": "brick.png",
+      "format": "png",
+      "name": "brick-export.png",
+      "db": null
+    },
+    {
+      "file": "brick.png",
+      "format": "jpeg",
+      "name": "brick-export.jpg",
+      "db": 42.4
+    },
+    {
+      "file": "brick.png",
+      "format": "webp",
+      "name": "brick-export.webp",
+      "db": 41.24
+    },
+    {
+      "file": "grass.png",
+      "format": "png",
+      "name": "grass-export.png",
+      "db": null
+    },
+    {
+      "file": "grass.png",
+      "format": "jpeg",
+      "name": "grass-export.jpg",
+      "db": 30.26
+    },
+    {
+      "file": "grass.png",
+      "format": "webp",
+      "name": "grass-export.webp",
+      "db": 36.73
+    },
+    {
+      "file": "gravel.png",
+      "format": "png",
+      "name": "gravel-export.png",
+      "db": null
+    },
+    {
+      "file": "gravel.png",
+      "format": "jpeg",
+      "name": "gravel-export.jpg",
+      "db": 34.06
+    },
+    {
+      "file": "gravel.png",
+      "format": "webp",
+      "name": "gravel-export.webp",
+      "db": 36.87
+    },
+    {
+      "file": "clock_motion.png",
+      "format": "png",
+      "name": "clock_motion-export.png",
+      "db": null
+    },
+    {
+      "file": "clock_motion.png",
+      "format": "jpeg",
+      "name": "clock_motion-export.jpg",
+      "db": 47.54
+    },
+    {
+      "file": "clock_motion.png",
+      "format": "webp",
+      "name": "clock_motion-export.webp",
+      "db": 45.81
+    }
+  ]
+}

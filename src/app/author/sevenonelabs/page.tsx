@@ -1,3 +1,4 @@
+import { GUIDES } from "@/data/guides";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,28 +7,15 @@ import { SITE_URL as SITE } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   "title": "SevenOneLabs: The Team Behind SquarePic",
-  "description": "Meet SevenOneLabs, the team behind SquarePic. Read about the developers and browse their image editing and social media size guides.",
+  "description": "Learn how SevenOneLabs builds SquarePic, tests image exports and checks social media sizing guidance. Browse the guides and report a correction.",
   "path": "/author/sevenonelabs"
 });
-
-const AUTHORED_GUIDES = [
-  { href: "/guides/social-media-image-sizes-2027", title: "Social Media Image Sizes 2027: Cheat Sheet", desc: "Compare social media image sizes for 2027 across 13 platforms. Find post, profile, banner and Story dimensions, aspect ratios and links to free image resizers." },
-  { href: "/guides/instagram-feed-sizes-2027", title: "Instagram Post Sizes 2027: Feed, Carousel & Profile", desc: "Compare Instagram feed, carousel and profile sizes with square, portrait and landscape canvases. See fit-versus-crop examples and check placement previews." },
-  { href: "/guides/instagram-reels-stories-guide", title: "Instagram Reels & Stories Dimensions and Safe Zones", desc: "Compare Instagram Reels and Stories dimensions, 9:16 format and safe-zone checks. Plan 1080x1920 artwork, review cover crops and keep text clear of controls." },
-  { href: "/guides/facebook-image-sizes-2027", title: "Facebook Image Sizes 2027: Covers, Posts & Profiles", desc: "Compare Facebook cover photo, post and profile picture dimensions. Find image aspect ratios, mobile crop guidance and export tips for different placements." },
-  { href: "/guides/linkedin-image-sizes-2027", title: "LinkedIn Image Sizes 2027: Posts, Banners & Profiles", desc: "Find LinkedIn post, profile and banner image sizes. Compare personal covers and company Pages, check aspect ratios and follow official image specifications." },
-  { href: "/guides/youtube-banner-thumbnail-sizes-2027", title: "YouTube Banner & Thumbnail Sizes: Channel Art", desc: "Compare YouTube channel art, banner and thumbnail sizes for 2027. Find image dimensions, aspect ratios, profile sizes and guidance for device previews." },
-  { href: "/guides/tiktok-image-sizes-2027", title: "TikTok Image Sizes: Posts, Profiles & Covers", desc: "Compare TikTok image dimensions for photo posts, profiles and video-cover artwork. Find aspect ratios, vertical canvases and export tips for each placement." },
-  { href: "/guides/pinterest-image-sizes-2027", title: "Pinterest Image Sizes 2027: Pins & Board Covers", desc: "Compare Pinterest pin dimensions, 2:3 aspect ratios, board covers and profile pictures. Find working image sizes and export tips for static Pinterest artwork." },
-  { href: "/guides/discord-image-sizes-2027", title: "Discord Server Banner Size & Invite Splash", desc: "Find Discord server banner size, invite splash dimensions and server icon presets. Check Boost access and troubleshoot an image missing from your invite link." },
-];
 
 export default function AuthorPage() {
   return (
     <>
       <BreadcrumbSchema items={[
         { name: "Home", url: SITE },
-        { name: "Author", url: `${SITE}/author/sevenonelabs` },
         { name: "SevenOneLabs", url: `${SITE}/author/sevenonelabs` },
       ]} />
       <JsonLd data={{
@@ -51,28 +39,30 @@ export default function AuthorPage() {
           </span>
           <h1 className="text-[1.8rem] font-extrabold tracking-tight mt-3 mb-2">SevenOneLabs</h1>
           <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed m-0">
-            Software development lab building privacy-first web applications and browser-based image processing tools.
+            SevenOneLabs builds SquarePic and publishes its image editing guides under this shared byline.
           </p>
         </div>
 
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-6">
-          SevenOneLabs is the team behind SquarePic. We specialize in web performance optimization, computer graphics,
-          and user interface design. Every image tool processes photos in the browser without uploading them.
-          The site uses analytics and offers optional startup recommendations; see the <Link href="/privacy" className="text-[var(--accent)] hover:underline">privacy policy</Link>. Our team writes the image editing guides on SquarePic to help creators, marketers, and
-          developers prepare images correctly for every platform.
-        </p>
+        <section className="mb-8 space-y-4 leading-relaxed text-[#abb8c7] [&_a]:text-[var(--accent)] [&_a]:underline">
+          <h2 className="text-xl font-bold text-white">Development and testing</h2>
+          <p>Our work on SquarePic includes the canvas renderer, browser image encoders and preset dimensions. Browse the <a href="https://github.com/Sevenonelabs">SevenOneLabs GitHub profile</a> or follow the <a href="https://github.com/Sevenonelabs/square_pic/commits/master/">project history</a> to see changes to the tools.</p>
+          <p>For the <Link href="/converter#benchmark">format comparison</Link>, we ran SquarePic’s converter on ten public samples, reopened each export and compared its dimensions, byte count and decoded pixels with the original. The downloads let you check a result in your own browser.</p>
+          <h2 className="text-xl font-bold text-white">How we handle size recommendations</h2>
+          <p>The <Link href="/guides/social-media-image-sizes-2027">platform guide</Link> distinguishes published requirements from our working canvas sizes. We link the sources and record when they were checked. When a help page requires sign-in, we flag the gap. A successful export only verifies the file we produced.</p>
+          <p>For corrections, include the guide URL, the affected placement and a link to the current platform documentation. For export issues, include the sample name and browser. <Link href="/support#contact-form">Send a correction</Link>.</p>
+        </section>
 
         <section className="mb-8">
           <h2 className="text-[1.1rem] font-extrabold text-[#e6edf5] mb-4">Guides by SevenOneLabs</h2>
           <div className="flex flex-col gap-4">
-            {AUTHORED_GUIDES.map((g) => (
+            {GUIDES.map((g) => (
               <Link
-                key={g.href}
-                href={g.href}
+                key={g.path}
+                href={g.path}
                 className="group block bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.10)] hover:-translate-y-0.5"
               >
                 <h3 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-1 group-hover:text-[var(--accent)] transition-colors">{g.title}</h3>
-                <p className="text-base text-[#8d9aaa] leading-relaxed m-0">{g.desc}</p>
+                <p className="text-base text-[#8d9aaa] leading-relaxed m-0">{g.description}</p>
               </Link>
             ))}
           </div>

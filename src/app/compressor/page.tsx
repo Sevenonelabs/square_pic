@@ -31,6 +31,7 @@ export default function CompressorPage() {
             In Chrome, <strong>Target Size</strong> set to <strong>100 KB</strong> with <strong>WebP</strong> output reduced this JPEG to 99.2 KB and kept its 900 × 1350 px dimensions.
             Use Target Size for an upload limit, or use the Quality Slider when you want to compare image quality at several settings. Results vary by photo and browser.
             <span className="mt-2 block">Photo by <a href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg" className="underline hover:text-[var(--accent)]">Joseph Gonzalez on Unsplash</a>.</span>
+            <Link href="/converter#benchmark" className="mt-2 block text-[var(--accent)] underline">See how JPEG and WebP compare on ten photos</Link>
             <TryCompressionExample />
           </OutputExample>
         </section>

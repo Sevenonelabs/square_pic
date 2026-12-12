@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -18,7 +19,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
 });
 
 export default function UpscalePixelArtGuide() {
@@ -37,7 +38,7 @@ export default function UpscalePixelArtGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +50,7 @@ export default function UpscalePixelArtGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -148,6 +149,7 @@ export default function UpscalePixelArtGuide() {
           <li>Click <em>Download Upscaled Sprite</em> or export an <em>Asset Pack (ZIP)</em> preserving full alpha transparency.</li>
         </ol>
 
+        <WorkedExample tool="pixel-art-upscaler" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

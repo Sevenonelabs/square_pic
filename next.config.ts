@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import path from "path";
+import socialGuides from "./src/data/guide-editions-2027.json";
 import { getGuideAdSettings } from "./src/lib/adsense";
 
 // Client-side navigation keeps the original document's policy.
@@ -47,6 +48,11 @@ const nextConfig: NextConfig = {
   },
   redirects: async () => {
     const legacy = [
+      ...Object.keys(socialGuides).map((slug) => ({
+        source: `/guides/${slug}-2026`,
+        destination: `/guides/${slug}-2027`,
+        permanent: true,
+      })),
       { source: "/free-image-compressor", destination: "/compressor", permanent: true },
       { source: "/free-image-converter", destination: "/converter", permanent: true },
       { source: "/free-photo-cropper", destination: "/cropper", permanent: true },

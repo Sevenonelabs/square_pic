@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { DpiConverterTool } from "@/components/dpi-converter/dpi-converter-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -13,7 +14,6 @@ export const metadata = pageMetadata({
 });
 
 const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
 
 const questions = [
   {
@@ -55,23 +55,24 @@ export default function DpiConverterPage() {
         name="SquarePic - 300 DPI Converter & Print Size Calculator"
         url={`${SITE}/dpi-converter`}
         description="Convert 72 DPI images to 300 DPI print-ready metadata. Calculate exact print dimensions for standard photo frames and posters."
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <DpiConverterTool />
+      <WorkedExample tool="dpi-converter" />
 
       <ToolSynergyBanner current="/dpi-converter" />
 
       <ToolLinks current="/dpi-converter" />
 
       <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
-        <h2 className={heading}>Why 300 DPI is the Golden Standard for Printing</h2>
+        <h2 className={heading}>What a 300 DPI tag tells a printer</h2>
         <p>
           Most images saved from the internet, smartphones, or digital cameras default to 72 or 96 DPI metadata. While 72 DPI looks crisp on phone and laptop displays, submitting a 72 DPI file to professional print labs (such as Shutterfly, Printful, Walgreens, or art galleries) often triggers low-resolution warnings or unexpected formatting issues.
         </p>
         <p className="mt-3">
-          At 300 DPI, the human eye at standard reading distance cannot distinguish individual printed dots. Converting your image to 300 DPI embeds standard physical header metadata so print machinery correctly interprets your intended physical dimensions.
+          A 300 DPI density tag suggests a print width of one inch for every 300 image pixels. Some applications ignore this tag or prefer an existing Exif value. Check the final print dimensions and scaling in your print dialog.
         </p>
 
         <h2 className={heading}>Pixel Requirements for Standard Print Sizes at 300 DPI</h2>
@@ -89,42 +90,42 @@ export default function DpiConverterPage() {
             <tbody className="divide-y divide-white/5">
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">4 × 6</td>
-                <td className="p-3">4" × 6"</td>
+                <td className="p-3">4&quot; × 6&quot;</td>
                 <td className="p-3">10.2 × 15.2 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">1200 × 1800 px</td>
                 <td className="p-3">Standard photo prints & postcards</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">5 × 7</td>
-                <td className="p-3">5" × 7"</td>
+                <td className="p-3">5&quot; × 7&quot;</td>
                 <td className="p-3">12.7 × 17.8 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">1500 × 2100 px</td>
                 <td className="p-3">Greeting cards & tabletop frames</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">8 × 10</td>
-                <td className="p-3">8" × 10"</td>
+                <td className="p-3">8&quot; × 10&quot;</td>
                 <td className="p-3">20.3 × 25.4 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">2400 × 3000 px</td>
                 <td className="p-3">Classic portraits & wall galleries</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">A4 Paper</td>
-                <td className="p-3">8.27" × 11.69"</td>
+                <td className="p-3">8.27&quot; × 11.69&quot;</td>
                 <td className="p-3">21.0 × 29.7 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">2480 × 3508 px</td>
                 <td className="p-3">Certificates, flyers & art portfolios</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">11 × 14</td>
-                <td className="p-3">11" × 14"</td>
+                <td className="p-3">11&quot; × 14&quot;</td>
                 <td className="p-3">27.9 × 35.6 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">3300 × 4200 px</td>
                 <td className="p-3">Medium wall art & framed photos</td>
               </tr>
               <tr>
                 <td className="p-3 font-semibold text-[#e6edf5]">16 × 20</td>
-                <td className="p-3">16" × 20"</td>
+                <td className="p-3">16&quot; × 20&quot;</td>
                 <td className="p-3">40.6 × 50.8 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">4800 × 6000 px</td>
                 <td className="p-3">Exhibition posters & living room frames</td>
@@ -137,7 +138,7 @@ export default function DpiConverterPage() {
         <ol className="list-decimal pl-5 space-y-2 mt-3">
           <li><strong>Upload your image:</strong> Drag and drop any JPG, PNG, or WebP photo into the converter box.</li>
           <li><strong>Select 300 DPI:</strong> Keep 300 DPI selected (or enter 600 DPI for archival fine-art prints).</li>
-          <li><strong>Inspect Calculated Print Sizes:</strong> Review the print size evaluation grid to verify your image's effective resolution across standard picture frames.</li>
+          <li><strong>Inspect Calculated Print Sizes:</strong> Review the print size evaluation grid to verify your image&apos;s effective resolution across standard picture frames.</li>
           <li><strong>Download:</strong> Click <em>Download 300 DPI Print Image</em>. SquarePic writes the pHYs or JFIF density chunk into the file header without uploading your photo anywhere.</li>
         </ol>
       </section>

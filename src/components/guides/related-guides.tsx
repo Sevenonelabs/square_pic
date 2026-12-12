@@ -3,38 +3,42 @@ import Link from "next/link";
 import { GUIDES } from "@/data/guides";
 
 const RELATED: Record<string, string[]> = {
+  "how-to-bulk-upscale-images": ["how-to-enlarge-a-photo", "how-to-sharpen-blurry-photos", "how-to-make-4k-wallpaper"],
+  "how-to-convert-image-to-300-dpi": ["how-to-enlarge-a-photo", "how-to-vectorize-image-to-svg", "how-to-bulk-upscale-images"],
+  "how-to-enhance-photo-without-ai": ["how-to-sharpen-blurry-photos", "how-to-make-4k-wallpaper", "how-to-bulk-upscale-images"],
+  "how-to-make-4k-wallpaper": ["how-to-upscale-pixel-art", "how-to-enhance-photo-without-ai", "how-to-bulk-upscale-images"],
+  "how-to-sharpen-blurry-photos": ["how-to-enhance-photo-without-ai", "how-to-upscale-pixel-art", "how-to-convert-image-to-300-dpi"],
+  "how-to-upscale-pixel-art": ["how-to-vectorize-image-to-svg", "how-to-make-4k-wallpaper", "how-to-convert-image-to-300-dpi"],
+  "how-to-vectorize-image-to-svg": ["how-to-upscale-pixel-art", "how-to-sharpen-blurry-photos", "how-to-convert-image-to-300-dpi"],
   "square-image-size": ["make-image-square-without-cropping", "how-to-enlarge-a-photo"],
-  "how-to-enlarge-a-photo": ["square-image-size", "make-image-square-without-cropping"],
+  "how-to-enlarge-a-photo": ["square-image-size", "how-to-enhance-photo-without-ai", "how-to-vectorize-image-to-svg"],
   "make-image-square-without-cropping": ["square-image-size", "how-to-enlarge-a-photo"],
-  "instagram-feed-sizes-2026": ["instagram-reels-stories-guide", "facebook-image-sizes-2026", "pinterest-image-sizes-2026"],
-  "instagram-reels-stories-guide": ["instagram-feed-sizes-2026", "tiktok-image-sizes-2026"],
-  "linkedin-image-sizes-2026": ["facebook-image-sizes-2026", "discord-image-sizes-2026", "youtube-banner-thumbnail-sizes-2026"],
-  "youtube-banner-thumbnail-sizes-2026": ["tiktok-image-sizes-2026", "linkedin-image-sizes-2026", "discord-image-sizes-2026"],
-  "tiktok-image-sizes-2026": ["instagram-reels-stories-guide", "youtube-banner-thumbnail-sizes-2026", "pinterest-image-sizes-2026"],
-  "facebook-image-sizes-2026": ["instagram-feed-sizes-2026", "linkedin-image-sizes-2026", "pinterest-image-sizes-2026"],
-  "pinterest-image-sizes-2026": ["instagram-feed-sizes-2026", "facebook-image-sizes-2026", "tiktok-image-sizes-2026"],
-  "discord-image-sizes-2026": ["youtube-banner-thumbnail-sizes-2026", "linkedin-image-sizes-2026"],
+  "instagram-feed-sizes-2027": ["instagram-reels-stories-guide", "facebook-image-sizes-2027", "pinterest-image-sizes-2027"],
+  "instagram-reels-stories-guide": ["instagram-feed-sizes-2027", "tiktok-image-sizes-2027"],
+  "linkedin-image-sizes-2027": ["facebook-image-sizes-2027", "discord-image-sizes-2027", "youtube-banner-thumbnail-sizes-2027"],
+  "youtube-banner-thumbnail-sizes-2027": ["tiktok-image-sizes-2027", "linkedin-image-sizes-2027", "discord-image-sizes-2027"],
+  "tiktok-image-sizes-2027": ["instagram-reels-stories-guide", "youtube-banner-thumbnail-sizes-2027", "pinterest-image-sizes-2027"],
+  "facebook-image-sizes-2027": ["instagram-feed-sizes-2027", "linkedin-image-sizes-2027", "pinterest-image-sizes-2027"],
+  "pinterest-image-sizes-2027": ["instagram-feed-sizes-2027", "facebook-image-sizes-2027", "tiktok-image-sizes-2027"],
+  "discord-image-sizes-2027": ["youtube-banner-thumbnail-sizes-2027", "linkedin-image-sizes-2027"],
 };
 
 export function RelatedGuides({ current }: { current: string }) {
-  const is2027 = current.endsWith("-2027");
-  const key = is2027 ? current.replace(/-2027$/, "-2026") : current;
+  const key = current.replace(/^\/guides\//, "");
   const paths = RELATED[key];
   if (!paths) return null;
   const related = paths.flatMap((slug) => {
-    const path = `/guides/${is2027 ? slug.replace(/-2026$/, "-2027") : slug}`;
+    const path = `/guides/${slug}`;
     const guide = GUIDES.find((item) => item.path === path);
     return guide ? [guide] : [];
   });
-  const social = key.endsWith("-2026") || key === "instagram-reels-stories-guide";
-  const year = is2027 ? 2027 : 2026;
+  const social = key.endsWith("-2027") || key === "instagram-reels-stories-guide";
 
   return (
     <>
       {social && <p className="mt-6 text-base text-[#8d9aaa] leading-relaxed">
         Preparing artwork for more than one platform? Compare these dimensions with the{" "}
-        <Link href={`/guides/social-media-image-sizes-${year}`} className="text-[var(--accent)] underline">{year} social media image sizes and PDF cheat sheet</Link>.
-        {key === "instagram-reels-stories-guide" && <> For next year&apos;s artwork, use the{" "}<Link href="/guides/social-media-image-sizes-2027" className="text-[var(--accent)] underline">2027 planning reference</Link>.</>}
+        <Link href="/guides/social-media-image-sizes-2027" className="text-[var(--accent)] underline">social media image sizes and PDF cheat sheet</Link>.
       </p>}
       <section aria-label="Related guides" className="border-t border-[rgba(255,255,255,0.06)] pt-8 mt-8">
         <h2 className="text-[1.1rem] font-extrabold text-[#e6edf5] mb-4">Related guides</h2>

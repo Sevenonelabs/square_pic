@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -17,6 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-photo-enhancer.png",
   article: true,
+  modifiedTime: "2026-12-12",
   publishedTime: "2026-11-28",
 });
 
@@ -36,7 +38,7 @@ export default function EnhancePhotoGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-photo-enhancer.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -48,7 +50,7 @@ export default function EnhancePhotoGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -91,7 +93,7 @@ export default function EnhancePhotoGuide() {
 
         <h3 className="text-lg font-bold text-[#e6edf5] mt-4 mb-2">2. High-Pass Micro-Clarity</h3>
         <p>
-          Clarity targets the mid-frequency tonal transitions that define textures—foliage, fabric weaves, stone, and silhouettes. A high-pass unsharp mask sharpens edge contrast without introducing the harsh white borders characteristic of cheap sharpening filters.
+          Clarity targets the mid-frequency tonal transitions that define textures—foliage, fabric weaves, stone, and silhouettes. Check the boundary between a dark object and a bright sky. If a light band appears, reduce clarity.
         </p>
 
         <h3 className="text-lg font-bold text-[#e6edf5] mt-4 mb-2">3. Selective Noise Gating</h3>
@@ -138,13 +140,14 @@ export default function EnhancePhotoGuide() {
         </h2>
         <p className="font-bold text-[#e6edf5] mt-4 mb-1">Can non-AI enhancement recover completely lost focus?</p>
         <p>
-          No algorithm can recreate optical information that was never focused onto the sensor. However, mild softness and lens diffraction can be brought into sharp focus using targeted unsharp masking. For specialized deblurring, use our <Link href="/sharpen-image" className={link}>Image Sharpen & Deblur Tool</Link>.
+          No. If two letters have blurred into one shape, sharpening can darken that outline but cannot tell you where one letter ends. For edges that are still visible, compare a small increase in contrast with the original in the <Link href="/sharpen-image" className={link}>Image Sharpener</Link>.
         </p>
         <p className="font-bold text-[#e6edf5] mt-4 mb-1">Is client-side processing safe for private photos?</p>
         <p>
           Yes. Because the canvas code runs directly inside your browser engine via JavaScript, no image data ever traverses the internet to remote servers.
         </p>
 
+        <WorkedExample tool="photo-enhancer" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

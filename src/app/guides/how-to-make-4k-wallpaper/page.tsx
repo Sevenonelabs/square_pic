@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
 });
 
 export default function Make4kWallpaperGuide() {
@@ -36,7 +37,7 @@ export default function Make4kWallpaperGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -48,11 +49,11 @@ export default function Make4kWallpaperGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
-          Setting a custom desktop background sounds simple until you load a photo that doesn't match your monitor's aspect ratio. The result is usually disappointing: either black bars on the sides, an awkward forced stretch that distorts faces and objects, or an automatic crop that cuts off half of your picture.
+          Setting a custom desktop background sounds simple until you load a photo that doesn&apos;t match your monitor&apos;s aspect ratio. The result is usually disappointing: either black bars on the sides, an awkward forced stretch that distorts faces and objects, or an automatic crop that cuts off half of your picture.
         </p>
         <p className="mb-6">
           In this guide, you will learn standard 4K and ultrawide resolutions, and how to create clean, high-resolution wallpapers using smart cropping and ambient blur fills.
@@ -94,10 +95,11 @@ export default function Make4kWallpaperGuide() {
           <li>Upload your photo or artwork.</li>
           <li>Select your monitor preset (e.g. <em>4K UHD 3840 × 2160</em> or <em>Ultrawide 3440 × 1440</em>).</li>
           <li>Choose your framing style: <strong>Blur Fill</strong> (to keep the whole photo) or <strong>Fill & Crop</strong> (to cover the full screen).</li>
-          <li>Toggle the <em>Windows</em> or <em>macOS</em> preview overlay to ensure your desktop taskbar or dock won't obscure the subject.</li>
+          <li>Toggle the <em>Windows</em> or <em>macOS</em> preview overlay to ensure your desktop taskbar or dock won&apos;t obscure the subject.</li>
           <li>Click <strong>Download Wallpaper</strong> to save in lossless PNG or high-res JPG.</li>
         </ol>
 
+        <WorkedExample tool="4k-wallpaper-resizer" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

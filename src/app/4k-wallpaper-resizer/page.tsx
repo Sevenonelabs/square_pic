@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { WallpaperTool } from "@/components/wallpaper/wallpaper-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -50,11 +51,12 @@ export default function WallpaperResizerPage() {
         name="SquarePic - 4K Wallpaper Resizer & Cropper"
         url={`${SITE}/4k-wallpaper-resizer`}
         description="One-click crop, resize, and fit photos for 4K UHD, Ultrawide, and smartphone wallpapers with ambient blur background fill."
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <WallpaperTool />
+      <WorkedExample tool="4k-wallpaper-resizer" />
 
       <ToolSynergyBanner current="/4k-wallpaper-resizer" />
 

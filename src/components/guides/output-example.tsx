@@ -19,11 +19,12 @@ export function OutputExample({ files, children, showTransparency = false }: { f
             <div className={`aspect-[4/3] overflow-hidden rounded-lg ${showTransparency ? "bg-[#cbd5e1] [background-image:conic-gradient(#e2e8f0_25%,#cbd5e1_0_50%,#e2e8f0_0_75%,#cbd5e1_0)] [background-size:16px_16px]" : "bg-[#101720]"}`}>
               <Image
                 src={src}
+                unoptimized={src.startsWith("/examples/lab/")}
                 alt={alt}
                 width={width}
                 height={height}
                 sizes={files.length === 2 ? "(max-width: 900px) 45vw, 420px" : "(max-width: 639px) 90vw, (max-width: 900px) 30vw, 280px"}
-                className="h-full w-full object-contain"
+                className={`h-full w-full object-contain ${src.includes("potion") ? "[image-rendering:pixelated]" : ""}`}
               />
             </div>
             <p className="mt-2 text-sm font-semibold text-[#e6edf5]">{label}</p>

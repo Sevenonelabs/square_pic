@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { PhotoEnhancerTool } from "@/components/enhancer/photo-enhancer-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -50,11 +51,12 @@ export default function PhotoEnhancerPage() {
         name="SquarePic - Non-AI Photo Enhancer"
         url={`${SITE}/photo-enhancer`}
         description="Enhance photo quality, clarity, and colors free without AI. Fast, private client-side image enhancement."
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <PhotoEnhancerTool />
+      <WorkedExample tool="photo-enhancer" />
 
       <ToolSynergyBanner current="/photo-enhancer" />
 

@@ -5,9 +5,9 @@ import { useObjectUrls } from "@/lib/use-object-urls";
 
 import { useState, useRef, useCallback } from "react";
 import { motion } from "motion/react";
-import { encodeICO } from "@/lib/encoders";
+import { convertImage } from "@/lib/convert-image";
 import { formatBytes, loadImage } from "@/lib/compressor-utils";
-import { canvasBlob, downloadImage, FORMAT_MIME, OUTPUT_FORMATS, verifyImageBlob, type OutputFormat } from "@/lib/image-export";
+import { downloadImage, OUTPUT_FORMATS, type OutputFormat } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
 import { runConcurrent } from "@/lib/async-utils";
 
@@ -27,6 +27,13 @@ interface FileItem {
   error?: string;
 }
 
+function sizeChange(before: number, after: number) {
+  if (after === before) return "same size";
+  if (!before) return "larger";
+  const difference = Math.abs(after - before) * 100 / before;
+  return `${difference < 0.1 ? "<0.1" : Number(difference.toFixed(1))}% ${after < before ? "smaller" : "larger"}`;
+}
+
 const FORMAT_CATEGORIES: { label: string; formats: { value: string; label: string }[] }[] = [
   {
     label: "Image", formats: [
@@ -41,28 +48,9 @@ const FORMAT_CATEGORIES: { label: string; formats: { value: string; label: strin
   },
 ];
 
-async function convertCore(img: HTMLImageElement, format: Format, quality: number): Promise<Blob> {
-  const canvas = document.createElement("canvas");
-  if (format === "ico") {
-    const factor = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight));
-    canvas.width = Math.max(1, Math.round(img.naturalWidth * factor));
-    canvas.height = Math.max(1, Math.round(img.naturalHeight * factor));
-  } else {
-    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-  }
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Image is too large for this browser.");
-  if (format === "jpeg") { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  if (format === "ico") {
-    return verifyImageBlob(await encodeICO(await canvasBlob(canvas, "image/png"), canvas.width, canvas.height), FORMAT_MIME.ico);
-  }
-  return canvasBlob(canvas, FORMAT_MIME[format], quality);
-}
-
 async function convertFile(item: FileItem): Promise<Blob> {
   const img = item.imgElement ?? await loadImage(item.src);
-  return convertCore(img, item.targetFormat, item.quality);
+  return convertImage(img, item.targetFormat, item.quality);
 }
 
 const MAX_CONCURRENCY = 4;
@@ -197,12 +185,20 @@ export function ConverterTool({
         </p>
       </motion.div>
 
-      <p className="text-xs text-[#8d9aaa] mb-2 shrink-0 line-clamp-2" role="status">AVIF, BMP, GIF and TIFF output are unavailable while their encoders are being repaired. Animated inputs export their first frame. {notice}</p>
+      <p className="text-xs text-[#8d9aaa] mb-2 shrink-0" role="status">{notice || "Still images only. Choose Convert All to compare file sizes before downloading."}</p>
       <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : ""}>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              inputRef.current?.click();
+            }
+          }}
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
@@ -218,8 +214,8 @@ export function ConverterTool({
             </svg>
           </div>
           <p className="text-xs sm:text-sm font-bold mb-0">Drop images or <span className="text-[var(--accent)] underline">browse</span></p>
-          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">Supports all formats • 100% In-Browser Privacy</p>
-          <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">{inputFormat ? (inputFormat === "jpg" ? "JPG or JPEG" : inputFormat.toUpperCase()) : "Browser-readable images"} · Up to 30 MB each · Processed locally</p>
+          <input ref={inputRef} type="file" hidden multiple accept={inputFormat ? `image/${inputFormat === "jpg" ? "jpeg" : inputFormat}` : "image/*"} onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
         </motion.div>
       </div>
 
@@ -242,7 +238,14 @@ export function ConverterTool({
               <img src={item.src} className="w-12 h-12 rounded-md object-cover bg-black/30 border border-[rgba(255,255,255,0.06)] shrink-0" alt={item.name} />
               <div className="flex-1 min-w-0 basis-[120px]">
                 <div className="text-[0.875rem] font-bold text-[#e6edf5] truncate max-w-[200px]">{item.name}</div>
-                <div className="flex items-center gap-2 text-[0.875rem] text-[#8d9aaa]">{formatBytes(item.size)}</div>
+                <div className="text-sm text-[#abb8c7]">
+                  {formatBytes(item.size)}
+                  {item.convertedBlob && (
+                    <span role="status" className="block text-[#e6edf5]">
+                      → {formatBytes(item.convertedBlob.size)} ({sizeChange(item.size, item.convertedBlob.size)})
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="flex items-center flex-wrap gap-2">
@@ -298,12 +301,12 @@ export function ConverterTool({
                   </div>
                 )}
 
-                <button onClick={() => removeFile(item.id)} className="bg-transparent border-none text-[#8d9aaa] cursor-pointer p-1.5 rounded-sm transition-all hover:text-[#f43f5e]">
+                <button aria-label={`Remove ${item.name}`} onClick={() => removeFile(item.id)} className="bg-transparent border-none text-[#8d9aaa] cursor-pointer p-1.5 rounded-sm transition-all hover:text-[#f43f5e]">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
                 {item.status === "converting" && (
                   <div className="flex items-center gap-1.5 text-[0.875rem] font-bold text-[var(--accent)]">
                     <div className="w-3.5 h-3.5 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />

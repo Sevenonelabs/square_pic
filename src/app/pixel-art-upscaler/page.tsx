@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { PixelArtTool } from "@/components/pixel-art/pixel-art-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -59,11 +60,12 @@ export default function PixelArtUpscalerPage() {
         name="SquarePic - Pixel Art & Sprite Upscaler"
         url={`${SITE}/pixel-art-upscaler`}
         description="Upscale pixel art, game sprites, and retro textures using nearest-neighbor scaling with 2x, 4x, 8x, and 16x integer presets and ZIP asset pack export."
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <PixelArtTool />
+      <WorkedExample tool="pixel-art-upscaler" />
 
       <ToolSynergyBanner current="/pixel-art-upscaler" />
 

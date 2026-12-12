@@ -1,6 +1,5 @@
-import { PlatformReference } from "@/components/guides/platform-reference";
-import reference from "@/data/social-image-reference.json";
-import { GuideEditions } from "@/components/guides/guide-editions";
+import { ResizeExample } from "@/components/guides/worked-example";
+import { PlacementPlanner } from "@/components/guides/placement-planner";
 import { PlatformTitle } from "@/components/platform-icon";
 import { TableOfContents } from "@/components/guides/table-of-contents";
 import { PlatformIcon } from "@/components/platform-icon";
@@ -30,7 +29,7 @@ const paragraphClass = "text-[1rem] text-[#8d9aaa] leading-relaxed mb-4";
 
 export const metadata: Metadata = pageMetadata({
   title: "Discord Banner Size 2027: Server & Invite", description: DESCRIPTION, path: PATH,
-  image: "/og/og-discord-image-sizes-2027.png", article: true, publishedTime: "2026-10-09", modifiedTime: "2026-10-09",
+  image: "/og/og-discord-image-sizes-2027.png", article: true, publishedTime: "2026-10-09", modifiedTime: "2026-12-12",
 });
 
 const FAQ_QUESTIONS = [
@@ -56,16 +55,14 @@ export default function DiscordImageSizesPage() {
       { name: "Discord image sizes", url: `${SITE}${PATH}` },
     ]} />
     <ArticleSchema type="BlogPosting" title={TITLE} description={DESCRIPTION} url={`${SITE}${PATH}`}
-      imageUrl={`${SITE}/og/og-discord-image-sizes-2027.png`} datePublished="2026-10-09" dateModified="2026-10-09"
+      imageUrl={`${SITE}/og/og-discord-image-sizes-2027.png`} datePublished="2026-10-09" dateModified="2026-12-12"
       authorName="SevenOneLabs" authorUrl={`${SITE}/author/sevenonelabs`} />
     <article className="max-w-[680px] w-full mx-auto px-4 py-8">
         <Link href="/guides" className="inline-flex min-h-11 items-center mb-4 text-base font-semibold text-[var(--accent)] hover:underline">&larr; All guides</Link>
       <div className="mb-8">
         <span className="text-[1rem] font-bold tracking-[0.12em] text-[var(--accent)]">Discord</span>
         <h1 className="text-[1.8rem] font-extrabold tracking-tight mt-3 mb-2"><PlatformIcon platform="discord" />{" "}{TITLE}</h1>
-<GuideEditions slug="discord-image-sizes" year={2027} />
-<section aria-label="Source review for 2027 planning" className="my-6"><h2 className="text-xl font-bold mb-3">Source review for 2027 planning</h2><PlatformReference platform={reference.platforms.find((platform) => platform.id === "discord")!} /></section>
-        <p className="text-[1rem] text-[#8d9aaa]">Published October 9, 2026 · Updated October 9, 2026 · by <Link href="/author/sevenonelabs" className={linkClass}>SevenOneLabs</Link></p>
+        <p className="text-[1rem] text-[#8d9aaa]">Published October 9, 2026 · Updated December 12, 2026 · by <Link href="/author/sevenonelabs" className={linkClass}>SevenOneLabs</Link></p>
         <ShareButtons path={PATH} title={TITLE} />
       </div>
       <p className={paragraphClass}>A Discord server banner uses a 16:9 image of at least <strong className="text-[#e6edf5]">960 × 540 pixels</strong>.
@@ -100,6 +97,7 @@ export default function DiscordImageSizesPage() {
       <p className={paragraphClass}>A 1600 × 900 source already has the right 16:9 shape.
         A 1200 × 800 photograph is 3:2: filling a 960 × 540 frame trims its top and bottom.
         Fit it with background instead if those edges matter. Use the <Link href="/image-size-calculator" className={linkClass}>aspect ratio calculator</Link> to compare dimensions before exporting.</p>
+      <PlacementPlanner platform="discord" />
       <h2 id="invite-splash" className={headingClass}>Server invite splash size and format</h2>
       <p className={paragraphClass}>For the Server Invite Background, use 1920 × 1080 in JPG or PNG.
         The perk starts at Boost Level 1 and continues at higher levels. GIF animation is not supported here.
@@ -141,6 +139,7 @@ export default function DiscordImageSizesPage() {
         <h3 className="text-[1rem] font-bold text-[#e6edf5] mb-2">{question}</h3>
         <p className={paragraphClass}>{answer}</p>
       </section>)}
+      <ResizeExample platform="discord" tutorial />
       <RelatedGuides current="discord-image-sizes-2027" />
       <Link href="/resize/discord?preset=serverBanner#resizer" className="inline-flex bg-[var(--accent)] text-black px-6 py-3 rounded-md font-bold mt-6">Prepare a Discord server banner</Link>
     </article>

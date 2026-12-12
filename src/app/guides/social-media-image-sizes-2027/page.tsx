@@ -1,7 +1,7 @@
 import { SocialMediaGuide, socialGuideMetadata } from "@/components/guides/social-media-guide";
 
-export const metadata = socialGuideMetadata(2027);
+export const metadata = socialGuideMetadata();
 
 export default function Page() {
-  return <SocialMediaGuide year={2027} />;
+  return <SocialMediaGuide />;
 }

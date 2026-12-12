@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
   description: "Learn how to make an image square without cropping. Follow photo examples, compare blur and solid padding, calculate borders and choose PNG, JPG or WebP export.",
   path: PATH,
   article: true,
-  publishedTime: "2026-10-07",
+  publishedTime: "2026-10-07", modifiedTime: "2026-12-12",
 });
 
 export default function SquarePhotoGuide() {
@@ -25,13 +25,12 @@ export default function SquarePhotoGuide() {
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: "Make a photo square", url: `${SITE_URL}${PATH}` }]} />
       <ArticleSchema title={TITLE} description="Learn how to make an image square without cropping. Follow photo examples, compare blur and solid padding, calculate borders and choose PNG, JPG or WebP export."
-        url={`${SITE_URL}${PATH}`} imageUrl={`${SITE_URL}/og/og-home.png`} datePublished="2026-10-07" dateModified="2026-10-08"
+        url={`${SITE_URL}${PATH}`} imageUrl={`${SITE_URL}/og/og-home.png`} datePublished="2026-10-07" dateModified="2026-12-12"
         authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
       <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-[1rem] text-[#8d9aaa] leading-relaxed">
         <Link href="/guides" className="inline-flex min-h-11 items-center mb-4 text-base font-semibold text-[var(--accent)] hover:underline">&larr; All guides</Link>
-        <Link href="/guides" className={linkStyle}>All image guides</Link>
         <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">{TITLE}</h1>
-        <p className="text-[1rem] mb-6">Published October 7, 2026 · By <Link href="/author/sevenonelabs" className={linkStyle}>SevenOneLabs</Link></p>
+        <p className="text-[1rem] mb-6">Published October 7, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={linkStyle}>SevenOneLabs</Link></p>
         <p className="text-[1rem] mb-4">Review method: export the same source in Solid and Crop modes, decode the downloads, and compare their dimensions and retained edges. The examples use 0% Outer Border and 100% Zoom. Reviewed October 8, 2026.</p>
         <p>To make an image square without cropping, place the entire photo inside a 1:1 canvas and fill the unused space with a solid color or blurred background. The photo keeps its proportions; only the surrounding canvas changes shape. Use <Link href="/" className={linkStyle}>SquarePic&apos;s square image maker</Link> to try both backgrounds.</p>
         <nav aria-label="In this guide" className="my-6 p-5 border border-white/10 rounded-xl text-[1rem]">

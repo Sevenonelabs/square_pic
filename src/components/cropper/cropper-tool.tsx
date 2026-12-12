@@ -3,7 +3,8 @@ import { isImageFile } from "@/lib/image-input";
 import { useImageLoader } from "@/lib/use-image-loader";
 
 import { useRef, useState, useCallback, useEffect } from "react";
-import { canvasBlob, downloadImage } from "@/lib/image-export";
+import { cropImage } from "@/lib/crop-image";
+import { downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
 import { motion } from "motion/react";
 
@@ -478,13 +479,7 @@ export function CropperTool() {
       const img = imgRef.current;
       const bounds = getImageCanvasBounds(canvasRef.current.width, canvasRef.current.height, img.naturalWidth, img.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
       const region = sourceRegion(cropRef.current, bounds, img.naturalWidth, img.naturalHeight, zoomRef.current);
-      const out = document.createElement("canvas");
-      out.width = region.w; out.height = region.h;
-      const ctx = out.getContext("2d");
-      if (!ctx) throw new Error("Could not create the cropped image.");
-      if (expFormat === "jpeg") { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, out.width, out.height); }
-      ctx.drawImage(img, region.x, region.y, region.w, region.h, 0, 0, region.w, region.h);
-      const blob = await canvasBlob(out, `image/${expFormat}`, expQuality / 100);
+      const blob = await cropImage(img, region, expFormat, expQuality);
       trackToolEvent("processing_success", "cropper", expFormat);
       downloadImage(blob, "cropped");
       trackToolEvent("download", "cropper", expFormat);

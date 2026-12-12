@@ -24,7 +24,6 @@ export function SharpenTool() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [originalDataUrl, setOriginalDataUrl] = useState("");
   const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
 
   const [preset, setPreset] = useState<SharpenPresetKey>("camera-blur");
   const [options, setOptions] = useState<SharpenOptions>(SHARPEN_PRESETS["camera-blur"]);
@@ -109,7 +108,6 @@ export function SharpenTool() {
       }
 
       setFileName(file.name);
-      setFileSize(file.size);
       setResult(null);
       setResultDataUrl("");
       setError("");
@@ -140,7 +138,6 @@ export function SharpenTool() {
       "/examples/portrait-source.webp",
       (img) => {
         setFileName("sample-portrait.webp");
-        setFileSize(98014);
         setImage(img);
         setOriginalDataUrl(img.src);
         runSharpening(img, options);
@@ -222,7 +219,6 @@ export function SharpenTool() {
     setOriginalDataUrl("");
     setResultDataUrl("");
     setFileName("");
-    setFileSize(0);
     setError("");
     setCopied(false);
   }, [clearImage]);
@@ -239,7 +235,7 @@ export function SharpenTool() {
         <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            Adaptive Unsharp Mask Deblur
+            Unsharp masking
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             Noise Gate Protection
@@ -252,10 +248,10 @@ export function SharpenTool() {
           </span>
         </div>
         <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
-          Image Sharpen & Deblur Tool
+          Image Sharpener
         </h1>
         <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
-          Fix soft-focus camera shots, blurry document scans, and out-of-focus graphics using precision unsharp masking with kernel noise suppression.
+          Increase contrast along edges in a photo or scan. Compare the result with the original before downloading.
           No generative hallucinations and zero cloud uploads.
         </p>
       </motion.div>
@@ -319,17 +315,18 @@ export function SharpenTool() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
           {/* Preview Panel */}
-          <div className="lg:col-span-2 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
-            <div className="flex items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
+          <div className="lg:col-span-2 min-w-0 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
+            <div className="flex flex-wrap gap-2 items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
               <div className="flex items-center gap-2 text-sm text-[#e6edf5] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>
                 <span className="text-xs text-[#8d9aaa] shrink-0">
                   ({image.naturalWidth}×{image.naturalHeight}px)
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
+                  aria-pressed={isZoomed}
                   onClick={() => setIsZoomed(!isZoomed)}
                   className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     isZoomed
@@ -342,7 +339,7 @@ export function SharpenTool() {
                     <circle cx="11" cy="11" r="8" />
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                   </svg>
-                  {isZoomed ? "100% Zoom" : "Fit View"}
+                  {isZoomed ? "Fit View" : "100% Zoom"}
                 </button>
 
                 <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
@@ -364,12 +361,12 @@ export function SharpenTool() {
             </div>
 
             {/* Split Slider Preview */}
-            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl overflow-hidden border border-[rgba(255,255,255,0.08)] flex items-center justify-center select-none ${isZoomed ? "overflow-auto cursor-grab" : ""}`}>
+            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[rgba(255,255,255,0.08)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
               {processing && (
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-7 h-7 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-                    <span className="text-xs font-bold text-[#e6edf5]">Deblurring image...</span>
+                    <span className="text-xs font-bold text-[#e6edf5]">Sharpening image...</span>
                   </div>
                 </div>
               )}
@@ -378,10 +375,9 @@ export function SharpenTool() {
                 <div
                   ref={sliderRef}
                   onMouseDown={startDrag}
-                  onTouchStart={startDrag}
-                  className={`relative w-full h-full cursor-ew-resize flex items-center justify-center overflow-hidden touch-none ${
-                    isZoomed ? "min-w-[1200px] min-h-[900px]" : ""
-                  }`}
+                  onTouchStart={isZoomed ? undefined : startDrag}
+                  className={`relative m-auto h-full w-full shrink-0 cursor-ew-resize overflow-hidden ${isZoomed ? "" : "touch-none"}`}
+                  style={isZoomed ? { width: image.naturalWidth, height: image.naturalHeight } : undefined}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -390,36 +386,29 @@ export function SharpenTool() {
                     className="absolute inset-0 w-full h-full object-contain pointer-events-none"
                   />
 
-                  <div
-                    className="absolute inset-y-0 left-0 overflow-hidden"
-                    style={{ width: `${sliderPos}%` }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={originalDataUrl}
-                      alt="Original blurry"
-                      className="absolute inset-0 w-full h-full object-contain pointer-events-none max-w-none"
-                      style={{
-                        width: sliderRef.current?.clientWidth || "100%",
-                        height: sliderRef.current?.clientHeight || "100%",
-                      }}
-                    />
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={originalDataUrl}
+                    alt="Original"
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  />
 
                   <div
                     className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.8)] z-20 pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
+                    <div onTouchStart={isZoomed ? startDrag : undefined}
+                      className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
                       ↔
                     </div>
                   </div>
 
                   <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs border border-white/10 px-2 py-0.5 rounded text-[0.7rem] font-bold text-white z-10 pointer-events-none">
-                    Before (Soft / Blurry)
+                    Before
                   </div>
                   <div className="absolute top-3 right-3 bg-[var(--accent)]/90 backdrop-blur-xs border border-black/20 px-2 py-0.5 rounded text-[0.7rem] font-bold text-black z-10 pointer-events-none">
-                    After (Deblurred & Crisp)
+                    After sharpening
                   </div>
                 </div>
               ) : displayMode === "sharpened" && resultDataUrl ? (
@@ -427,14 +416,14 @@ export function SharpenTool() {
                 <img
                   src={resultDataUrl}
                   alt="Sharpened output"
-                  className="w-full h-full object-contain"
+                  className={isZoomed ? "m-auto max-w-none shrink-0" : "w-full h-full object-contain"}
                 />
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={originalDataUrl}
                   alt="Original input"
-                  className="w-full h-full object-contain"
+                  className={isZoomed ? "m-auto max-w-none shrink-0" : "w-full h-full object-contain"}
                 />
               )}
             </div>
@@ -454,12 +443,12 @@ export function SharpenTool() {
           <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 flex flex-col gap-5">
             <div>
               <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block mb-2.5">
-                Deblur Presets
+                Sharpening presets
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {(
                   [
-                    { key: "camera-blur", label: "Fix Camera Blur", desc: "For hand shake & soft focus" },
+                    { key: "camera-blur", label: "Soft Focus", desc: "For slightly soft photos" },
                     { key: "soft-scans", label: "Sharpen Scans", desc: "For photos & documents" },
                     { key: "text-clarity", label: "Text & Line Art", desc: "High edge contrast" },
                     { key: "subtle-pop", label: "Subtle Pop", desc: "Gentle natural sharpening" },

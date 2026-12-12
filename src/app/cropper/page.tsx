@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -19,6 +20,7 @@ export default function CropperPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "Image Cropper", url: `${SITE}/cropper` }]} />
       <WebAppSchema name="SquarePic - Image Cropper" url={SITE + "/cropper"} description="Select a bounded source-image region, preview its pixel dimensions and export JPEG, PNG or WebP without enlargement." dateModified="2026-10-08" />
       <CropperTool />
+      <WorkedExample tool="cropper" />
       <ToolLinks current="/cropper" />
 
       <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16">
@@ -140,7 +142,7 @@ export default function CropperPage() {
         <p className="text-base text-[#8d9aaa] text-center mt-8">Last updated: October 8, 2026</p>
         <div className="mt-8 pt-6 border-t border-[rgba(255,255,255,0.06)]">
           <p className="text-base text-[#8d9aaa] text-center">
-            Learn more: <Link href="/image-size-calculator" className="text-[var(--accent)] no-underline hover:underline">Calculate aspect ratio</Link> · <Link href="/guides/make-image-square-without-cropping" className="text-[var(--accent)] no-underline hover:underline">Fit a photo without cropping</Link> · <Link href="/guides/instagram-feed-sizes-2026" className="text-[var(--accent)] no-underline hover:underline">Instagram framing guide</Link> · <Link href="/guides/linkedin-image-sizes-2026" className="text-[var(--accent)] no-underline hover:underline">LinkedIn cover references</Link>
+            Learn more: <Link href="/image-size-calculator" className="text-[var(--accent)] no-underline hover:underline">Calculate aspect ratio</Link> · <Link href="/guides/make-image-square-without-cropping" className="text-[var(--accent)] no-underline hover:underline">Fit a photo without cropping</Link> · <Link href="/guides/instagram-feed-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">Instagram framing guide</Link> · <Link href="/guides/linkedin-image-sizes-2027" className="text-[var(--accent)] no-underline hover:underline">LinkedIn cover references</Link>
           </p>
         </div>
       </section>

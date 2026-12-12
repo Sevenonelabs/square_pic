@@ -1,3 +1,4 @@
+import { VectorExample } from "@/components/guides/vector-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -10,7 +11,6 @@ const TITLE = "How to Vectorize an Image to SVG Curves (Potrace Guide)";
 const DESCRIPTION = "Turn PNGs, JPGs, and raster logos into scalable SVG paths with Potrace edge tracing, color quantization, and Bézier curve optimization.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
-const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
   title: "How to Vectorize an Image to SVG With Potrace",
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
 });
 
 export default function VectorizeImageGuide() {
@@ -37,7 +37,7 @@ export default function VectorizeImageGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +49,7 @@ export default function VectorizeImageGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -128,6 +128,7 @@ export default function VectorizeImageGuide() {
           <li>Click <em>Download SVG Vector File</em>, export a <em>4K PNG</em>, or click <em>Copy SVG Code</em> / <em>React JSX</em> to paste directly into your workflow.</li>
         </ol>
 
+        <VectorExample />
         <RelatedGuides current={PATH} />
       </article>
     </>

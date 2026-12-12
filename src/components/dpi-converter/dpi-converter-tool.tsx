@@ -27,7 +27,6 @@ export function DpiConverterTool() {
   const [originalDataUrl, setOriginalDataUrl] = useState<string>("");
   const [originalBlob, setOriginalBlob] = useState<Blob | null>(null);
   const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
 
   // Settings
   const [targetDpi, setTargetDpi] = useState<number>(300);
@@ -50,7 +49,6 @@ export function DpiConverterTool() {
       }
       setError("");
       setFileName(file.name);
-      setFileSize(file.size);
       setOriginalBlob(file);
 
       // Auto detect format from original file if possible
@@ -87,7 +85,6 @@ export function DpiConverterTool() {
     setOriginalDataUrl("");
     setOriginalBlob(null);
     setFileName("");
-    setFileSize(0);
     setError("");
   }, [clearImage]);
 
@@ -237,7 +234,7 @@ export function DpiConverterTool() {
       const outName = `${baseName}-${targetDpi}dpi.${ext}`;
 
       downloadBlob(finalBlob, outName);
-      trackToolEvent("download", "dpi-converter" as any, exportFormat);
+      trackToolEvent("download", "dpi-converter", exportFormat);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Download failed. Please try again.");
     } finally {
@@ -374,6 +371,8 @@ export function DpiConverterTool() {
                   <div className="relative p-4 md:p-6 rounded-lg bg-gradient-to-b from-[#181a20] to-[#121318] shadow-2xl border-4 border-[#242730]">
                     {/* Inner Mat Border */}
                     <div className="p-3 md:p-5 bg-[#fdfdfd] shadow-inner rounded-sm">
+                      {/* Local image previews must stay in the browser. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={originalDataUrl}
                         alt="Print preview"
@@ -396,6 +395,8 @@ export function DpiConverterTool() {
                 /* Dimension Overlay Preview */
                 <div className="w-full flex flex-col items-center justify-center pt-8 pb-4">
                   <div className="relative border border-[var(--accent)]/40 p-2 rounded-lg bg-black/40">
+                    {/* Local image previews must stay in the browser. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={originalDataUrl}
                       alt="Dimension preview"
@@ -535,7 +536,7 @@ export function DpiConverterTool() {
                       Metadata Only (Recommended)
                     </div>
                     <div className="text-xs text-[#8d9aaa] mt-0.5 leading-relaxed">
-                      Keeps 100% of your original pixels untouched. Injects {targetDpi} DPI into the file header (PNG pHYs & JPEG JFIF) so print labs read 300 DPI immediately.
+                      Keeps the pixel dimensions and sets the PNG or JPEG density to {targetDpi} DPI. Choose the original format to avoid re-encoding. Check the size in your print preview.
                     </div>
                   </div>
                 </label>
@@ -560,7 +561,7 @@ export function DpiConverterTool() {
                       Resample for Target Print Size
                     </div>
                     <div className="text-xs text-[#8d9aaa] mt-0.5 leading-relaxed">
-                      Upscales/resamples pixels to match the exact dimensions required for a selected frame size (e.g. 8×10" at {targetDpi} DPI).
+                      Upscales/resamples pixels to match the exact dimensions required for a selected frame size (e.g. 8 × 10 inches at {targetDpi} DPI).
                     </div>
                   </div>
                 </label>

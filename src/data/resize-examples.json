@@ -1,0 +1,54 @@
+{
+  "instagram": {
+    "file": "coffee.png",
+    "preset": "portrait"
+  },
+  "facebook": {
+    "file": "rocket.jpg",
+    "preset": "cover"
+  },
+  "twitter": {
+    "file": "chelsea.png",
+    "preset": "profile"
+  },
+  "linkedin": {
+    "file": "camera.png",
+    "preset": "personalCover"
+  },
+  "tiktok": {
+    "file": "rocket.jpg",
+    "preset": "portrait"
+  },
+  "youtube": {
+    "file": "hubble_deep_field.jpg",
+    "preset": "channelArt"
+  },
+  "pinterest": {
+    "file": "coffee.png",
+    "preset": "pinStandard"
+  },
+  "snapchat": {
+    "file": "rocket.jpg",
+    "preset": "story"
+  },
+  "whatsapp": {
+    "file": "coffee.png",
+    "preset": "profile"
+  },
+  "twitch": {
+    "file": "chelsea.png",
+    "preset": "banner"
+  },
+  "reddit": {
+    "file": "hubble_deep_field.jpg",
+    "preset": "postImage"
+  },
+  "telegram": {
+    "file": "chelsea.png",
+    "preset": "profile"
+  },
+  "discord": {
+    "file": "rocket.jpg",
+    "preset": "serverBanner"
+  }
+}

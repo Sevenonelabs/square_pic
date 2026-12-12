@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { SharpenTool } from "@/components/sharpen/sharpen-tool";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -6,8 +7,8 @@ import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
 
 export const metadata = pageMetadata({
-  title: "Image Sharpen & Deblur Tool: Fix Blur Free",
-  description: "Sharpen blurry photos and fix soft-focus images online free without AI. Restore edge clarity with unsharp masking and noise threshold control. 100% private.",
+  title: "Sharpen Photos and Scans Online Free",
+  description: "Sharpen photos and scanned text locally with an unsharp mask. Adjust edge contrast, radius and threshold and compare the result against your original.",
   path: "/sharpen-image",
   image: "/og/og-photo-enhancer.png",
 });
@@ -18,19 +19,19 @@ const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
 const questions = [
   {
     question: "How do I sharpen a blurry photo online for free?",
-    answer: "Upload your photo to SquarePic Image Sharpen & Deblur Tool. Select a preset such as 'Fix Camera Blur' or 'Text & Line Art', or adjust the Amount, Radius, and Threshold sliders. Preview the changes with the before/after comparison slider, then download as PNG, JPEG, or WebP.",
+    answer: "Upload your photo to SquarePic Image Sharpener. Select a preset such as 'Soft Focus' or 'Text & Line Art', or adjust the Amount, Radius, and Threshold sliders. Preview the changes with the before/after comparison slider, then download as PNG, JPEG, or WebP.",
   },
   {
-    question: "What is an Unsharp Mask and how does it fix blur?",
-    answer: "Unsharp masking creates a slightly blurred replica of your photo and calculates the high-frequency differences between the blurred version and your original. By scaling these edge differences back into the image, boundaries and contours pop into crisp focus without generating artificial content.",
+    question: "What is an Unsharp Mask and how does it work?",
+    answer: "The filter compares your photo with a blurred copy and increases contrast along existing edges. Strong settings can leave light or dark outlines.",
   },
   {
     question: "What does the Threshold slider do?",
-    answer: "The Threshold setting serves as a noise gate. It tells the sharpening algorithm to ignore subtle tonal gradations (such as smooth skies or natural film grain) so only true edges and silhouettes are sharpened, preventing grainy noise buildup.",
+    answer: "It limits the effect on low-contrast areas. Increase it gradually if smooth areas become grainy.",
   },
   {
     question: "Will this fix motion blur and camera shake?",
-    answer: "Mild to moderate camera shake and soft focus can be dramatically improved by increasing the Radius (2-3px) and boosting Amount. However, extreme optical blur where light trails span dozens of pixels cannot be fully restored by any non-destructive algorithmic filter.",
+    answer: "Sharpening can make an existing edge easier to see. It cannot reverse motion or reconstruct missing detail. If a moving subject has two outlines, the filter may strengthen both.",
   },
   {
     question: "Are my photos uploaded to a server?",
@@ -47,30 +48,31 @@ export default function SharpenImagePage() {
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "Sharpen Image", url: `${SITE}/sharpen-image` }]} />
       <WebAppSchema
-        name="SquarePic - Image Sharpen & Deblur Tool"
+        name="SquarePic - Image Sharpener"
         url={`${SITE}/sharpen-image`}
-        description="Fix blurry photos, deblur text, and sharpen soft images online free without AI. Precision unsharp mask with threshold noise protection."
-        dateModified="2026-11-28"
+        description="Adjust edge contrast in photos and scans with an unsharp mask and compare the result with the original."
+        dateModified="2026-12-12"
       />
       <FAQPageSchema questions={questions} />
 
       <SharpenTool />
+      <WorkedExample tool="sharpen-image" />
 
       <ToolSynergyBanner current="/sharpen-image" />
 
       <ToolLinks current="/sharpen-image" />
 
       <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
-        <h2 className={heading}>How to sharpen blurry photos without AI hallucinations</h2>
+        <h2 className={heading}>How to sharpen a photo or scan</h2>
         <p>
-          Whether dealing with a slightly out-of-focus camera capture, motion softness, or a low-contrast document scan, SquarePic provides precision mathematical unsharp masking right in your browser. Unlike generative AI models that hallucinate fake features or garble text, algorithmic deblurring enhances the genuine contours already captured in your camera sensor.
+          Find one crisp boundary and a smooth area next to it. On a scan, use a printed letter and the paper beside it. On a portrait, use an eyelash and the skin nearby. Compare both while adjusting the controls.
         </p>
 
         <ol className="list-decimal pl-5 space-y-2 mt-4">
           <li><strong>Upload your image:</strong> Drag and drop any PNG, JPG, or WebP file up to 30 MB.</li>
-          <li><strong>Choose a Deblur Preset:</strong> Select from <em>Fix Camera Blur</em> (ideal for hand shake), <em>Sharpen Scans</em> (for scanned documents and old prints), <em>Text & Line Art</em> (ultra-sharp contrast for lettering), or <em>Subtle Pop</em>.</li>
+          <li><strong>Choose a sharpening preset.</strong> Select from <em>Soft Focus</em> (for slightly soft photos), <em>Sharpen Scans</em> (for scanned documents and old prints), <em>Text & Line Art</em> (ultra-sharp contrast for lettering), or <em>Subtle Pop</em>.</li>
           <li><strong>Tune Kernel Parameters:</strong> Adjust <strong>Amount</strong> to scale edge contrast, <strong>Radius</strong> to match the width of blur halos, and <strong>Threshold</strong> to silence background noise.</li>
-          <li><strong>Compare & Export:</strong> Drag the interactive comparison split slider to inspect fine edges, then download in lossless PNG, WebP, or high-res JPG.</li>
+          <li><strong>Compare & Export:</strong> Drag the interactive comparison split slider to inspect fine edges, then download in PNG, WebP or JPEG.</li>
         </ol>
 
         <h2 className={heading}>Understanding the unsharp mask parameters</h2>
@@ -81,13 +83,20 @@ export default function SharpenImagePage() {
 
         <h3 className={subHeading}>Radius (Kernel Blur Size)</h3>
         <p>
-          Radius defines how far out the edge-detection algorithm searches. For high-resolution files with slight softness, a small radius of 1px to 2px delivers razor-sharp results. For heavier camera blur, a wider radius of 3px to 4px recovers lost macro-contrast.
+          Radius sets the width of the contrast band. Try 1 px for small text and compare with 2 px on a photo. Back off if a bright outline appears.
         </p>
 
         <h3 className={subHeading}>Threshold (Noise Gate)</h3>
         <p>
-          Conventional sharpeners often amplify unwanted digital grain in skies, shadows, and flat walls. The threshold setting acts as a protective buffer: pixel luminance differences below the threshold are ignored, ensuring smooth backgrounds stay clean and noise-free.
+          Raise the threshold if grain becomes more visible. Check fine strokes as you adjust it because a high threshold can also skip faint edges.
         </p>
+        <h2 className={heading}>Questions about sharpening</h2>
+        {questions.map(({ question, answer }) => (
+          <details key={question} className="border-b border-white/10 py-3">
+            <summary className="cursor-pointer font-semibold text-[#e6edf5]">{question}</summary>
+            <p className="mt-2">{answer}</p>
+          </details>
+        ))}
       </section>
     </>
   );

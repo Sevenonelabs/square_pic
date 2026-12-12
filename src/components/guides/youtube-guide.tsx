@@ -1,35 +1,37 @@
+import { ResizeExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
-import { GuideEditions } from "@/components/guides/guide-editions";
+import { PlacementPlanner } from "@/components/guides/placement-planner";
 import { PlatformReference } from "@/components/guides/platform-reference";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ShareButtons } from "@/components/guides/share-buttons";
 import reference from "@/data/social-image-reference.json";
 import { SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
-import { edition2027ForPath } from "@/lib/guide-editions";
+import socialGuides from "@/data/guide-editions-2027.json";
 
 const slug = "youtube-banner-thumbnail-sizes";
-const previewImage = (year: 2026 | 2027) => year === 2027 ? edition2027ForPath(`/guides/${slug}-2027`).image : "/og/og-youtube-banner-thumbnail.png";
-export function youtubeGuideMetadata(year: 2026 | 2027) {
-  return pageMetadata({ title: `YouTube Banner & Thumbnail Sizes ${year}`, description: `YouTube image sizes for ${year}. Check current thumbnail and banner recommendations, safe areas and upload limits against YouTube Help.`, path: `/guides/${slug}-${year}`, image: previewImage(year), article: true, publishedTime: year === 2026 ? "2026-07-19" : reference.updated, modifiedTime: reference.updated });
+const year = 2027;
+const previewImage = socialGuides["youtube-banner-thumbnail-sizes"].image;
+export function youtubeGuideMetadata() {
+  return pageMetadata({ title: `YouTube Banner & Thumbnail Sizes ${year}`, description: `YouTube image sizes for ${year}. Check current thumbnail and banner recommendations, safe areas and upload limits against YouTube Help.`, path: `/guides/${slug}-${year}`, image: previewImage, article: true, publishedTime: reference.updated, modifiedTime: "2026-12-12" });
 }
 
-export function YouTubeGuide({ year }: { year: 2026 | 2027 }) {
+export function YouTubeGuide() {
   const title = `YouTube Banner & Thumbnail Sizes ${year}: Channel Art`;
   const path = `/guides/${slug}-${year}`;
   const link = "text-[var(--accent)] underline";
   return <>
     <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: title, url: `${SITE_URL}${path}` }]} />
-    <ArticleSchema title={title} description="YouTube thumbnail and banner dimensions, safe areas and upload limits with official sources." url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${previewImage(year)}`} datePublished={year === 2026 ? "2026-07-19" : reference.updated} dateModified={reference.updated} authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
+    <ArticleSchema title={title} description="YouTube thumbnail and banner dimensions, safe areas and upload limits with official sources." url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${previewImage}`} datePublished={reference.updated} dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
     <article className="max-w-[800px] w-full mx-auto px-4 py-8 text-[#abb8c7] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#e6edf5] [&_h2]:mt-8 [&_h2]:mb-3">
       <Link href="/guides" className={`${link} inline-flex min-h-11 items-center mb-4`}>&larr; All guides</Link>
       <h1 className="text-3xl font-extrabold text-[#e6edf5] mb-4">{title}</h1>
-      <p>Updated <time dateTime={reference.updated}>October 9, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
-      <GuideEditions slug={slug} year={year} />
+      <p>Updated <time dateTime="2026-12-12">December 12, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
       <p>Use a different export for your channel banner and each video thumbnail. YouTube&apos;s current thumbnail recommendation is larger than the older 1280 x 720 preset still found in many guides.</p>
       <h2>YouTube image sizes at a glance</h2>
       <PlatformReference platform={reference.platforms.find((platform) => platform.id === "youtube")!} />
+      <PlacementPlanner platform="youtube" />
       <h2>Channel banner and safe area</h2>
       <p>Prepare a 2560 x 1440 banner. YouTube allows a minimum 2048 x 1152 upload and a file up to 6 MB. At that minimum size, the safe area for text and logos is 1235 x 338. Scaling that area to a 2560-pixel canvas gives approximately 1544 x 423, but the uploader preview is the final check. The safe area is part of the banner, not a separate cover image.</p>
       <p className="mt-3">Keep your channel name and logo centered. Use the outer area for background artwork because phones, desktop windows and TVs show different crops. Check every device preview before saving.</p>
@@ -46,8 +48,8 @@ export function YouTubeGuide({ year }: { year: 2026 | 2027 }) {
         <li>Use fit with padding to retain the whole image, or crop to fill the frame.</li>
         <li>Export a supported format, then check the file size and the actual upload preview.</li>
       </ol>
-      <p className="mt-6"><Link href={`/guides/social-media-image-sizes-${year}`} className={link}>Download the {year} social media image-size cheat sheet</Link> for the platform comparison and source list.</p>
       <ShareButtons path={path} title={title} />
+      <ResizeExample platform="youtube" tutorial />
       <RelatedGuides current={`${slug}-${year}`} />
     </article>
   </>;

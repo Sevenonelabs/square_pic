@@ -16,110 +16,19 @@ export default function AboutPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "About", url: `${SITE}/about` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About SquarePic", description: "SquarePic is a free online tool that crops and creates images into square format for social media. Make any image square for Instagram and social media.", url: `${SITE}/about` }} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE}/author/sevenonelabs#organization`, name: "SevenOneLabs", url: `${SITE}/author/sevenonelabs`, sameAs: ["https://github.com/Sevenonelabs"] }} />
-      <div className="max-w-[680px] w-full mx-auto px-4 py-8">
-      <h1 className="text-center text-[2rem] font-extrabold tracking-tight mb-6">About SquarePic</h1>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          What Is SquarePic?
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is a simple, fast, and free image formatting tool built for creators, marketers, and everyday users. If you need to make an image square online, this tool handles it instantly.
-        </p>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          Most photos are taken in standard rectangular formats (portrait or landscape). When you upload them to social media, you are often forced to crop them. SquarePic acts as a professional Instagram square photo tool, adding blur backgrounds or solid fills so you can create perfect square images without cropping.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">*</span>
-          Our Story
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic was created by <strong className="text-[#e6edf5]">SevenOneLabs</strong> to solve a simple problem: every online image editor either uploads your photos to unknown servers, requires a signup, or slaps a watermark on your download. We wanted a tool that respected your privacy, stayed out of your way, and delivered professional results in seconds.
-        </p>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          What started as a utility for our own social media workflows grew into a full toolkit used by creators around the world. Every feature we build is guided by the same principles: keep it local, keep it free, and keep it fast.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          Privacy-First by Design
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          We believe your photos should remain private. SquarePic is a local image processing tool. Images are never stored on servers or uploaded to the cloud - all processing happens locally in your browser using HTML5 Canvas, ensuring maximum privacy, speed, and security. Your images exist only in memory during the editing session and are permanently deleted the moment you close the page.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          Core Features
-        </h2>
-        <ul className="text-[0.95rem] text-[#8d9aaa] leading-relaxed pl-6 mb-4 space-y-2">
-          <li><strong className="text-[#e6edf5]">Make any image square instantly:</strong> Works with all standard formats to convert images to square.</li>
-          <li><strong className="text-[#e6edf5]">No awkward cropping:</strong> A no crop square photo tool that keeps your entire photo visible.</li>
-          <li><strong className="text-[#e6edf5]">Full tool access for free:</strong> Everything is unlocked immediately.</li>
-          <li><strong className="text-[#e6edf5]">Multiple styles:</strong> Use our blur background image tool or add solid color fills.</li>
-          <li><strong className="text-[#e6edf5]">Fast export:</strong> Download your square profile picture or post immediately.</li>
-        </ul>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          Who Is It For?
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is designed for social media managers preparing Instagram grids and LinkedIn posts, content creators who need consistent square thumbnails, e-commerce sellers formatting product photos for marketplaces, and anyone who regularly needs to resize or reformat images without the overhead of a full design suite. Our tools work on desktop, tablet, and mobile browsers.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          What People Say
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is used by creators, marketers, and everyday users who appreciate a tool that respects their privacy while delivering professional results. The feedback we hear most often is how refreshing it is to edit images online without worrying about uploads, signups, or watermarks.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">?</span>
-          100% Free to Use
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is a reliable online image editor free of charge. It is a no watermark image editor that requires no signup, no account, and no payment. Upload your image, adjust the style, and export your final square image. It is that simple.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">*</span>
-          Who Built SquarePic
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is developed by <strong className="text-[#e6edf5]">SevenOneLabs</strong>, a software development lab building browser-based image tools. Images are processed locally and are not uploaded. Website analytics make network requests, as described in the <Link href="/privacy" className="text-[var(--accent)] hover:underline">privacy policy</Link>.
-        </p>
-      </section>
-
-      <section className="mb-6">
-        <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[rgba(255,255,255,0.06)] flex items-center gap-2">
-          <span className="bg-[var(--accent)] text-black text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">*</span>
-          Open Source
-        </h2>
-        <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed mb-4">
-          SquarePic is open source software built by <strong className="text-[#e6edf5]">SevenOneLabs</strong>. The source code is available on <a href="https://github.com/Sevenonelabs/square_pic" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] no-underline hover:underline">GitHub</a>. Contributions, issues, and feature requests are welcome. You can also reach us through the <Link href="/support#contact-form" className="text-[var(--accent)] no-underline hover:underline">Support contact form</Link>.
-        </p>
-      </section>
-    </div>
+      <article className="max-w-[680px] w-full mx-auto px-4 py-10 space-y-5 leading-relaxed text-[#abb8c7] [&_a]:text-[var(--accent)] [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4">
+        <h1 className="text-3xl text-white font-extrabold tracking-tight">About SquarePic</h1>
+        <p>SquarePic is a free browser image editor built by <Link href="/author/sevenonelabs">SevenOneLabs</Link>. Its starting point is a practical question. How do you fit a rectangular photo into a square without cutting off the subject?</p>
+        <p>Try the <Link href="/#fit-crop-comparison">portrait example</Link>. A centered square crop of a 900 × 1350 portrait discards 225 rows at each end before resizing. Fitting the entire photo into a 1350 × 1350 square adds 225 pixels on either side. You can download both versions to judge the framing.</p>
+        <h2>What the editor can change</h2>
+        <p>Use the <Link href="/cropper">cropper</Link> for framing, the <Link href="/upscaler">upscaler</Link> for pixel dimensions and the <Link href="/compressor">compressor</Link> for upload limits. If a printer asks for 300 DPI, check the pixel count first. Changing the density tag alone leaves the picture unchanged.</p>
+        <h2>Where your photo goes</h2>
+        <p>The tools decode and process selected files in your browser. Images stay on your device unless you choose to share them. Large exports can run out of memory, especially on a phone. Save your work before closing the tab and keep your original.</p>
+        <p>Loading a page makes network requests. Read our <Link href="/privacy">privacy policy</Link> for information about analytics, third-party services and the contact form.</p>
+        <h2>How to check our results</h2>
+        <p>Our <Link href="/converter#benchmark">ten-photo format comparison</Link> includes each original, the converted files and a measurement spreadsheet. The public <a href="https://github.com/Sevenonelabs/square_pic">SquarePic repository</a> shows how the editor draws and exports images.</p>
+        <p>Spot an incorrect size or a different result? <Link href="/support#contact-form">Report it to SevenOneLabs</Link> with the page, browser, source dimensions, settings and expected result. A public sample filename is enough to reproduce an example. Please keep private photos out of your message.</p>
+      </article>
     </>
   );
 }
-

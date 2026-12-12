@@ -11,10 +11,10 @@ import {
   calculate4KScale,
   type UpscaleResult,
   type SharpenLevel,
-  SHARPEN_AMOUNTS,
+  upscaleLimit,
 } from "@/lib/upscaler-utils";
 
-type ScaleSelection = 2 | 3 | 4 | "4k";
+type ScaleSelection = 1 | 2 | 3 | 4 | "4k";
 type DisplayMode = "original" | "upscaled" | "compare";
 
 export function UpscalerTool() {
@@ -37,21 +37,17 @@ export function UpscalerTool() {
   const [expQuality, setExpQuality] = useState(92);
   const [copied, setCopied] = useState(false);
 
-  // Compute effective scale factor based on selection and current image
-  const getEffectiveScale = useCallback(
-    (selection: ScaleSelection, img: HTMLImageElement | null): number => {
-      if (!img) return typeof selection === "number" ? selection : 2;
-      if (selection === "4k") {
-        const info = calculate4KScale(img.naturalWidth, img.naturalHeight);
-        return info.scale;
-      }
-      return selection;
-    },
-    []
-  );
-
-  const effectiveScale = getEffectiveScale(scaleSelection, image);
+  const effectiveScale = scaleSelection === "4k"
+    ? image ? calculate4KScale(image.naturalWidth, image.naturalHeight).scale : 1
+    : scaleSelection;
   const is4KTarget = scaleSelection === "4k";
+
+  const limit = image && upscaleLimit(image.naturalWidth, image.naturalHeight, effectiveScale);
+  const warning = limit ?? (is4KTarget && effectiveScale === 1
+    ? "The long edge already reaches 3840 px. Choose 1× to sharpen this size."
+    : scaleSelection === 1 && sharpenLevel === "off"
+      ? "Choose Subtle, Crisp or Ultra to sharpen at the original size."
+      : null);
 
   const handleSliderMove = useCallback((clientX: number) => {
     if (!sliderRef.current) return;
@@ -60,7 +56,10 @@ export function UpscalerTool() {
     setSliderPos((x / rect.width) * 100);
   }, []);
 
-  const startDrag = useCallback(() => setDragging(true), []);
+  function startDrag(event: React.MouseEvent | React.TouchEvent) {
+    handleSliderMove("touches" in event ? event.touches[0].clientX : event.clientX);
+    setDragging(true);
+  }
 
   useEffect(() => {
     if (!dragging) return;
@@ -73,11 +72,13 @@ export function UpscalerTool() {
     document.addEventListener("mouseup", onUp);
     document.addEventListener("touchmove", onMove, { passive: true });
     document.addEventListener("touchend", onUp);
+    document.addEventListener("touchcancel", onUp);
     return () => {
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseup", onUp);
       document.removeEventListener("touchmove", onMove);
       document.removeEventListener("touchend", onUp);
+      document.removeEventListener("touchcancel", onUp);
     };
   }, [dragging, handleSliderMove]);
 
@@ -134,8 +135,8 @@ export function UpscalerTool() {
     );
   }, [loadImage]);
 
-  const handleUpscale = useCallback(async () => {
-    if (!image) return;
+  async function handleUpscale() {
+    if (!image || warning) return;
     setProcessing(true);
     setError("");
     setResult(null);
@@ -143,8 +144,7 @@ export function UpscalerTool() {
     setDisplayMode("original");
     setCopied(false);
     try {
-      const targetScale = getEffectiveScale(scaleSelection, image);
-      const r = await upscaleImage(image, targetScale, sharpenLevel);
+      const r = await upscaleImage(image, effectiveScale, sharpenLevel);
       const dataUrl = r.canvas.toDataURL();
       if (dataUrl === "data:,") throw new Error("Image preview failed. Try a smaller image.");
       trackToolEvent("processing_success", "upscaler");
@@ -157,7 +157,7 @@ export function UpscalerTool() {
       setError(err instanceof Error ? err.message : "Upscaling failed. Try a smaller image.");
     }
     setProcessing(false);
-  }, [image, scaleSelection, sharpenLevel, getEffectiveScale]);
+  }
 
   const handleExport = useCallback(async () => {
     if (!result) return;
@@ -232,7 +232,7 @@ export function UpscalerTool() {
             100% Non-AI Resolution Enhancer
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            4K UHD Ready
+            4K long edge
           </span>
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
             Private & Client-Side
@@ -242,7 +242,7 @@ export function UpscalerTool() {
           Free 4K Image Upscaler & Non-AI Photo Enhancer
         </h1>
         <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[680px] leading-relaxed line-clamp-2 sm:line-clamp-none">
-          Enlarge PNG, JPG, or WebP images to 2x, 3x, 4x or true 4K resolution using high-precision browser resampling and smart unsharp masking. No AI hallucinations, waxy skin artifacts, cloud uploads, or subscriptions.
+          Sharpen at the original size or enlarge a PNG, JPG or WebP by 2×, 3× or 4×. Choose 4K for a 3840 px long edge. Processing stays in your browser.
         </p>
 
         {/* Feature Highlights Grid */}
@@ -310,7 +310,7 @@ export function UpscalerTool() {
             </span>
             <span className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></span>
             <span className="text-[0.7rem] text-[#8d9aaa] mb-0">
-              Upscale to 2x, 4x, 4K • PNG, JPG, WebP
+              Sharpen or enlarge • PNG, JPG, WebP
             </span>
           </motion.button>
           <input
@@ -345,7 +345,7 @@ export function UpscalerTool() {
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
                     <span className="text-[0.9rem] text-[#e6edf5] font-semibold">
-                      {is4KTarget ? "Upscaling to 4K Ultra HD..." : `Upscaling ${effectiveScale}×...`}
+                      {scaleSelection === 1 ? "Sharpening..." : is4KTarget ? "Scaling to 3840 px..." : `Upscaling ${effectiveScale}×...`}
                     </span>
                     <span className="text-[0.8rem] text-[#8d9aaa]">Applying high-quality resampling and edge enhancement</span>
                   </div>
@@ -353,9 +353,23 @@ export function UpscalerTool() {
               ) : displayMode === "compare" && resultDataUrl ? (
                 <div
                   ref={sliderRef}
+                  role="slider"
+                  aria-label="Original image visible"
+                  aria-valuenow={Math.round(sliderPos)}
+                  aria-valuetext={Math.round(sliderPos) + "% original"}
+                  tabIndex={0}
+                  onKeyDown={event => {
+                    const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key];
+                    if (step || event.key === "Home" || event.key === "End") {
+                      event.preventDefault();
+                      setSliderPos(p => event.key === "Home" ? 0 : event.key === "End" ? 100 : Math.max(0, Math.min(100, p + (step ?? 0))));
+                    }
+                  }}
                   className="relative overflow-hidden cursor-ew-resize select-none touch-none"
                   style={{
                     aspectRatio: `${image.naturalWidth} / ${image.naturalHeight}`,
+                    width: "100%",
+                    maxWidth: 520 * image.naturalWidth / image.naturalHeight,
                     maxHeight: 520,
                     userSelect: "none",
                     WebkitUserSelect: "none",
@@ -368,17 +382,17 @@ export function UpscalerTool() {
                     src={image.src}
                     alt="Original"
                     className="absolute inset-0 w-full h-full pointer-events-none"
-                    style={{ objectFit: "contain", imageRendering: "pixelated", userSelect: "none", WebkitUserSelect: "none" }}
+                    style={{ objectFit: "contain", userSelect: "none", WebkitUserSelect: "none" }}
                     draggable={false}
                   />
                   <div
                     className="absolute inset-0 overflow-hidden"
-                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                    style={{ clipPath: `inset(0 0 0 ${sliderPos}%)` }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={resultDataUrl}
-                      alt="Upscaled result"
+                      alt="Processed result"
                       className="w-full h-full pointer-events-none"
                       style={{ objectFit: "contain", userSelect: "none", WebkitUserSelect: "none" }}
                       draggable={false}
@@ -398,10 +412,10 @@ export function UpscalerTool() {
                     </svg>
                   </div>
                   <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-white/10 z-20 pointer-events-none">
-                    BEFORE (ORIGINAL)
+                    BEFORE
                   </div>
                   <div className="absolute top-2 right-2 bg-[var(--accent)]/30 backdrop-blur-sm text-[var(--accent)] text-[0.8rem] font-bold px-2.5 py-1 rounded border border-[var(--accent)]/30 z-20 pointer-events-none">
-                    AFTER ({is4KTarget ? "4K UHD" : `${result?.scale}x`})
+                    AFTER ({is4KTarget ? "4K" : `${result?.scale}x`})
                   </div>
                 </div>
               ) : (
@@ -409,15 +423,15 @@ export function UpscalerTool() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={displayMode === "upscaled" && resultDataUrl ? resultDataUrl : image.src}
-                    alt={displayMode === "upscaled" ? "Upscaled view" : "Original view"}
+                    alt={displayMode === "upscaled" ? "Processed view" : "Original view"}
                     className="w-full h-auto"
                     style={{ maxHeight: 520, objectFit: "contain" }}
                   />
                   <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-white/10">
                     {displayMode === "upscaled"
                       ? is4KTarget
-                        ? "UPSCALED (4K UHD)"
-                        : `UPSCALED (${result?.scale || effectiveScale}x)`
+                        ? "RESULT (4K)"
+                        : `RESULT (${result?.scale || effectiveScale}x)`
                       : "ORIGINAL"}
                   </div>
                 </div>
@@ -427,7 +441,7 @@ export function UpscalerTool() {
             {/* Slider Drag Hint */}
             {displayMode === "compare" && result && (
               <p className="text-center text-[0.8rem] text-[#8d9aaa] mt-2">
-                Drag the divider left or right to inspect edge clarity and sharpness
+                Drag the divider or use the arrow keys to compare both sides
               </p>
             )}
           </motion.div>
@@ -473,12 +487,14 @@ export function UpscalerTool() {
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-4 gap-1.5 mb-2.5">
-                {([2, 3, 4] as const).map((s) => (
+              <div className="grid grid-cols-5 gap-1.5 mb-2.5">
+                {([1, 2, 3, 4] as const).map((s) => (
                   <button
                     key={s}
-                    disabled={processing}
+                    aria-pressed={scaleSelection === s}
+                  disabled={processing}
                     onClick={() => {
+                      setError("");
                       setScaleSelection(s);
                       setResult(null);
                       setResultDataUrl("");
@@ -493,8 +509,10 @@ export function UpscalerTool() {
                   </button>
                 ))}
                 <button
-                  disabled={processing}
+                  aria-pressed={scaleSelection === "4k"}
+                disabled={processing}
                   onClick={() => {
+                    setError("");
                     setScaleSelection("4k");
                     setResult(null);
                     setResultDataUrl("");
@@ -504,9 +522,9 @@ export function UpscalerTool() {
                       ? "bg-[var(--accent)]/20 border-[var(--accent)] text-[var(--accent)] font-black shadow-sm"
                       : "bg-white/[0.03] border-[rgba(255,255,255,0.10)] text-[#abb8c7] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
                     }`}
-                  title="Upscale longest dimension to 3840px (4K Ultra HD)"
+                  title="Set the long edge to 3840 px"
                 >
-                  4K UHD
+                  4K
                 </button>
               </div>
 
@@ -523,6 +541,12 @@ export function UpscalerTool() {
                 </div>
               </div>
             </div>
+
+            <p role="status" className={warning ? "text-sm text-amber-300" : "text-sm text-[#abb8c7]"}>
+              {warning ?? (is4KTarget
+                ? "4K keeps your aspect ratio. Only 16:9 landscape photos become 3840 × 2160."
+                : "Use 1× for sharpening without changing dimensions.")}
+            </p>
 
             {/* Non-AI Enhancement / Smart Sharpen */}
             <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5">
@@ -545,8 +569,10 @@ export function UpscalerTool() {
                 ).map(({ key, label }) => (
                   <button
                     key={key}
-                    disabled={processing}
+                    aria-pressed={sharpenLevel === key}
+                  disabled={processing}
                     onClick={() => {
+                      setError("");
                       setSharpenLevel(key);
                       setResult(null);
                       setResultDataUrl("");
@@ -562,8 +588,8 @@ export function UpscalerTool() {
                 ))}
               </div>
               <p className="text-[0.75rem] text-[#8d9aaa] mt-2 leading-relaxed">
-                {sharpenLevel === "off" && "Smooth bicubic resampling only. Best for photos already sharp."}
-                {sharpenLevel === "subtle" && "Gentle edge enhancement without accentuating film grain."}
+                {sharpenLevel === "off" && "No sharpening. Use this to compare edge contrast."}
+                {sharpenLevel === "subtle" && "Light sharpening for portraits and grainy photos."}
                 {sharpenLevel === "crisp" && "Balanced clarity. Recommended for most web photos and graphics."}
                 {sharpenLevel === "ultra" && "Maximum contrast enhancement for soft text, logos, and screenshots."}
               </p>
@@ -572,7 +598,7 @@ export function UpscalerTool() {
             {/* Action Button */}
             <button
               onClick={handleUpscale}
-              disabled={processing}
+              disabled={processing || !!warning}
               className="w-full bg-[var(--accent)] text-black border-none py-3 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[0_4px_20px_var(--accent-glow)] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {processing ? (
@@ -583,10 +609,10 @@ export function UpscalerTool() {
                   </svg>
                   Processing...
                 </span>
-              ) : result ? (
-                "Re-upscale Image"
+              ) : scaleSelection === 1 ? (
+                "Enhance at original size"
               ) : is4KTarget ? (
-                "Upscale to 4K UHD"
+                "Upscale to 4K"
               ) : (
                 `Upscale ${effectiveScale}x`
               )}
@@ -607,7 +633,7 @@ export function UpscalerTool() {
                             : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
                           }`}
                       >
-                        {m === "compare" ? "Compare" : m === "upscaled" ? "Enlarged" : "Original"}
+                        {m === "compare" ? "Compare" : m === "upscaled" ? "Result" : "Original"}
                       </button>
                     ))}
                   </div>

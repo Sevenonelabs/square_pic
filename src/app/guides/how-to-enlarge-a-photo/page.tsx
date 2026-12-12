@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -13,17 +14,17 @@ const DESCRIPTION = "Learn how to enlarge a photo for screens or print. Calculat
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
 
-export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, image: "/og/og-upscaler.png", article: true, publishedTime: "2026-10-09" });
+export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, image: "/og/og-upscaler.png", article: true, publishedTime: "2026-10-09", modifiedTime: "2026-12-12" });
 
 export default function EnlargePhotoGuide() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: "Enlarge a photo", url: `${SITE_URL}${PATH}` }]} />
-      <ArticleSchema title={TITLE} description={DESCRIPTION} url={`${SITE_URL}${PATH}`} imageUrl={`${SITE_URL}/og/og-upscaler.png`} datePublished="2026-10-09" dateModified="2026-10-09" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
+      <ArticleSchema title={TITLE} description={DESCRIPTION} url={`${SITE_URL}${PATH}`} imageUrl={`${SITE_URL}/og/og-upscaler.png`} datePublished="2026-10-09" dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
       <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>&larr; All guides</Link>
         <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">{TITLE}</h1>
-        <p className="mb-6">Published October 9, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
+        <p className="mb-6">Published October 9, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
         <p className="mb-6">To enlarge a photo, start with the original file, calculate the dimensions you need, and apply the smallest enlargement that meets them. Inspect the result before exporting. More output pixels cannot recover detail your source never captured, so enlarging an image without losing quality depends on the source and how you will view it.</p>
         <a href="#planner" className={`inline-flex min-h-11 items-center mb-4 font-semibold ${link}`}>Calculate the pixels and scale for my print &darr;</a>
         <TableOfContents items={[
@@ -58,7 +59,7 @@ export default function EnlargePhotoGuide() {
         <ol className="list-decimal pl-5 space-y-3">
           <li>Open the <Link href="/upscaler" className={link}>SquarePic image upscaler</Link>. Select the original PNG, JPEG or WebP rather than a screenshot or a copy saved from a messaging app.</li>
           <li>Start with 2x. Choose 3x or 4x only when the required output dimensions justify it. The same factor applies to width and height.</li>
-          <li>Run the enlargement with Smart Sharpen enabled, then compare with it disabled. Inspect faces, fine lettering and high-contrast edges.</li>
+          <li>Run the enlargement with Crisp, then compare with Off. Inspect faces, fine lettering and high-contrast edges.</li>
           <li>Download PNG to avoid another lossy compression step, or choose JPEG or WebP when your destination requires it. Check the saved file at its intended display size.</li>
         </ol>
         <p className="mt-3">Image processing stays on your device. SquarePic uses browser smoothing and optional sharpening, without an AI model. It accepts inputs up to 30 MB; output is limited to 40 million pixels and 16,384 pixels per edge. A 4000 × 3000 source already contains 12 million pixels, so 2x would require 48 million and exceed the output limit.</p>
@@ -89,6 +90,7 @@ export default function EnlargePhotoGuide() {
         <p>Changing the resolution label alone does not add pixels. At the same pixel dimensions, a higher PPI sets a smaller physical print size. Use the pixel target and source resolution in the planner to decide whether enlargement is needed.</p>
         <p className="mt-6 text-sm">Calculation method: print targets use inches × PPI. Scale and source PPI assume the photo fills the print, with cropping when shapes differ. Output limits match SquarePic&apos;s upscaler. Reviewed October 9, 2026.</p>
         <Link href="/upscaler" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--accent)] text-black font-bold">Try a 2x enlargement</Link>
+        <WorkedExample tool="upscaler" tutorial />
         <RelatedGuides current="how-to-enlarge-a-photo" />
       </article>
     </>

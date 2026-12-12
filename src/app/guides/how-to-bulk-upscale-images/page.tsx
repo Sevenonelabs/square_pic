@@ -1,3 +1,4 @@
+import { WorkedExample } from "@/components/guides/worked-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-upscaler.png",
   article: true,
-  publishedTime: "2026-11-28",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
 });
 
 export default function BulkUpscaleGuide() {
@@ -36,7 +37,7 @@ export default function BulkUpscaleGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-upscaler.png`}
         datePublished="2026-11-28"
-        dateModified="2026-11-28"
+        dateModified="2026-12-12"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -48,7 +49,7 @@ export default function BulkUpscaleGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -101,7 +102,7 @@ export default function BulkUpscaleGuide() {
         </p>
         <ul className="list-disc pl-5 space-y-2 mt-2 mb-4">
           <li><strong>Multiplier Scaling (2x, 3x, 4x):</strong> Scales both width and height by the same factor, perfectly preserving every photo&apos;s native aspect ratio.</li>
-          <li><strong>4K UHD Preset:</strong> Automatically computes the unique multiplier required for each image so its longest edge equals 3840 pixels, standardizing all files for 4K presentation without cropping.</li>
+          <li><strong>4K UHD Preset:</strong> Targets a 3840 px long edge and preserves the aspect ratio. Separate photos under 480 px on the long edge into a 2× or 4× batch to avoid the 8× limit. Larger originals already at 3840 px or above keep their dimensions within the 40 million pixel and 16,384 px edge limits.</li>
         </ul>
 
         <h2 id="step-by-step" className={heading}>
@@ -135,6 +136,7 @@ export default function BulkUpscaleGuide() {
           Scaling photos to 4K multiplies total pixel count by up to 16x. If you plan to deploy these images to a website, pass them through the <Link href="/compressor" className={link}>SquarePic Image Compressor</Link> to reduce file size by 50% to 70% while retaining full 4K sharpness.
         </p>
 
+        <WorkedExample tool="batch-upscaler" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

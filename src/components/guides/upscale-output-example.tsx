@@ -9,7 +9,7 @@ const files = [
 export function UpscaleOutputExample() {
   return (
     <OutputExample files={files} showTransparency>
-      Both exports use Smart Sharpen and preserve transparency. Choose 2× when 1200 × 800 px is enough, or 4× when you need 2400 × 1600 px and can use a larger file.
+      Both exports use sharpening and preserve transparency. Choose 2× when 1200 × 800 px is enough, or 4× when you need 2400 × 1600 px and can use a larger file.
       The previews share a display size. Open the downloads at 100% to inspect the edges and see how the original detail holds up.
     </OutputExample>
   );

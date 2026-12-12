@@ -12,7 +12,7 @@ const TOOLS = [
   { href: "/upscaler", label: "4K Image Upscaler" },
   { href: "/batch-upscaler", label: "Batch Image Upscaler" },
   { href: "/photo-enhancer", label: "Non-AI Photo Enhancer" },
-  { href: "/sharpen-image", label: "Sharpen & Deblur" },
+  { href: "/sharpen-image", label: "Sharpen Image" },
   { href: "/dpi-converter", label: "300 DPI Converter" },
   { href: "/4k-wallpaper-resizer", label: "4K Wallpaper Resizer" },
   { href: "/pixel-art-upscaler", label: "Pixel Art Upscaler" },

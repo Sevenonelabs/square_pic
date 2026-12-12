@@ -74,16 +74,18 @@ export function SquareOutputExample({
                     />
                   </div>
                   <p className="text-xs md:text-sm font-semibold text-[#c4cfdb] mt-2.5 m-0 text-center">{label}</p>
+                  <a download href={`/examples/${example.asset}-${file}.webp`} className="py-2 text-center text-sm text-[var(--accent)] underline">Download {tag.toLowerCase()}</a>
                 </div>
               ))}
           </div>
           <p className="text-xs text-[#8d9aaa] mt-3">
-            Photo credit: <a href={example.link} className="text-[#abb8c7] underline hover:text-[var(--accent)]">{example.credit} on Unsplash</a>
+            {compact && <a download className="mr-3 text-[var(--accent)] underline" href={`/examples/${example.asset}-source.webp`}>Download original</a>}
+            Photo by <a href={example.link} className="text-[#abb8c7] underline hover:text-[var(--accent)]">{example.credit} on Unsplash</a>
           </p>
         </div>
       ))}
       <figcaption className="text-xs md:text-sm text-[#8d9aaa] mt-4 pt-3 border-t border-white/5 leading-relaxed">
-        <strong>Solid fit</strong> keeps the entire photo and adds padding so no details are lost. <strong>Centered crop</strong> fills the canvas by trimming longer edges.
+        Open the original in the square editor. Set Zoom to 100% and Outer Border to 0%, then export WebP in each mode. <strong>Solid fit</strong> keeps the entire photo and adds padding so no details are lost. <strong>Centered crop</strong> fills the canvas by trimming longer edges.
       </figcaption>
     </figure>
   );

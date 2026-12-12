@@ -75,7 +75,7 @@ export default function ImageSizeCalculatorPage() {
         { name: "Home", url: SITE },
         { name: "Image Size Calculator", url: `${SITE}/image-size-calculator` },
       ]} />
-      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-01" />
+      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-12" />
       <section className="max-w-[800px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
         <div className="shrink-0 mb-3 text-center sm:text-left">
           <h1 className="text-[1.6rem] sm:text-[1.8rem] font-extrabold tracking-tight mb-1.5">Image Size Calculator & Aspect Ratios</h1>
@@ -231,6 +231,8 @@ export default function ImageSizeCalculatorPage() {
       </div>
 
       <section className="mb-10">
+        <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-4">Try a 3:2 photograph</h2>
+        <p className="mb-6">Use the <a download href="/examples/lab/coffee.png" className="text-[var(--accent)] underline">600 × 400 coffee photo</a>. Enter 600 and 400, then set the target width to 1080. The proportional height is 720. To fit that photo on a 1080 × 1350 portrait canvas, add 315 pixels above and below. <a download className="text-[var(--accent)] underline" href="/examples/lab/instagram-fit.webp">Download the fitted example</a>.</p>
         <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-4">Why Image Dimensions Matter</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5">
