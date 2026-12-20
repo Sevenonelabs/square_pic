@@ -22,6 +22,7 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  ...(process.env.STANDALONE_BUILD === '1' ? { output: 'standalone' as const } : {}),
   experimental: {
     // Ship the compiled stylesheet in the initial response so first paint
     // does not wait for another request. Element styling stays in CSS classes.
