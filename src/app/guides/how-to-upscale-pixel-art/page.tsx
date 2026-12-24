@@ -10,8 +10,8 @@ const PATH = "/guides/how-to-upscale-pixel-art";
 const TITLE = "How to Upscale Pixel Art Without Blur (Integer Scaling Guide)";
 const DESCRIPTION = "Upscale pixel art, 8-bit sprites, and Minecraft textures without blur using nearest-neighbor integer scaling for Unity, Godot, and the web.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
-const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
 
 export const metadata = pageMetadata({
   title: "How to Upscale Pixel Art Without Blur",
@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
 });
 
 export default function UpscalePixelArtGuide() {
@@ -38,19 +38,19 @@ export default function UpscalePixelArtGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-12"
+        dateModified="2026-12-24"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>
           &larr; All guides
         </Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -68,6 +68,8 @@ export default function UpscalePixelArtGuide() {
             { id: "game-engine-import", label: "Preparing Sprites for Unity, Godot & Web", level: 2 },
             { id: "palette-inspection", label: "Inspecting Sprite Palettes & Asset Packs", level: 2 },
             { id: "step-by-step-upscale", label: "How to Upscale Pixel Art Free with SquarePic", level: 2 },
+            { id: "common-mistakes", label: "Common mistakes when scaling sprites", level: 2 },
+            { id: "sharing-and-print", label: "Using upscaled sprites on the web and in print", level: 2 },
           ]}
         />
 
@@ -103,8 +105,8 @@ export default function UpscalePixelArtGuide() {
           When importing pixel art spritesheets into game engines, verify these project settings:
         </p>
         <div className="space-y-4 my-4">
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎮 Unity Settings</h3>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🎮 Unity Settings</h3>
             <div className={codeBlock}>
               Texture Type: Sprite (2D and UI)<br />
               Filter Mode: Point (no filter)<br />
@@ -112,8 +114,8 @@ export default function UpscalePixelArtGuide() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🚀 Godot 4 Settings</h3>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🚀 Godot 4 Settings</h3>
             <div className={codeBlock}>
               FileSystem &gt; Select Texture &gt; Import Tab<br />
               Texture Filter: Nearest<br />
@@ -121,8 +123,8 @@ export default function UpscalePixelArtGuide() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🌐 CSS Image Rendering</h3>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🌐 CSS Image Rendering</h3>
             <div className={codeBlock}>
               img.sprite &#123;<br />
               &nbsp;&nbsp;image-rendering: pixelated;<br />
@@ -148,6 +150,28 @@ export default function UpscalePixelArtGuide() {
           <li>Use the split-screen comparison slider to verify that no pixel blur has occurred.</li>
           <li>Click <em>Download Upscaled Sprite</em> or export an <em>Asset Pack (ZIP)</em> preserving full alpha transparency.</li>
         </ol>
+
+        <h2 id="common-mistakes" className={heading}>Common mistakes when scaling sprites</h2>
+        <p className="mb-4">
+          The most frequent mistake is scaling by a non-integer factor such as 1.5x or 2.5x. Nearest-neighbor sampling can only repeat whole pixels evenly when the multiplier is an integer; fractional scaling forces some source pixels to occupy one more output pixel than their neighbors, creating uneven stripe widths and shimmering edges. If you need a final size that is not an integer multiple, export at a larger integer scale and let the destination display it at the smaller size with pixelated rendering, or choose a different canvas where the math works cleanly.
+        </p>
+        <p className="mb-4">
+          Another trap is saving a sprite as lossy JPEG. JPEG compression introduces ringing and color smearing around sharp pixel boundaries, which defeats the purpose of nearest-neighbor scaling. Use PNG or lossless WebP for sprites, especially when transparency is present. WebP can keep alpha transparency too, but some game pipelines and older tools still prefer PNG. Check what your engine or store accepts before batch-exporting.
+        </p>
+        <p className="mb-4">
+          Avoid running an AI upscaler or a photo sharpener over pixel art. Those tools try to infer continuous edges and will round off intentional stair steps, blur dithering patterns and alter the palette. Rotation is another operation to keep separate: rotating a sprite by a non-right angle requires resampling and breaks the pixel grid. If a rotated animation is needed, draw or render it at the target game resolution and use point filtering in the engine.
+        </p>
+
+        <h2 id="sharing-and-print" className={heading}>Using upscaled sprites on the web and in print</h2>
+        <p className="mb-4">
+          For web pages, a small 32x32 or 64x64 source sprite upscaled to 256x256 or 512x512 is useful for avatars, store icons and press kits. Pair the image with CSS that preserves crisp edges, and supply a normal 1x or 2x file for the actual display density so the browser does not use blurry automatic scaling. A 512x512 PNG is also convenient for social profiles, where the platform may downscale it or crop it into a circle, so keep important details near the center and preserve a transparent margin.
+        </p>
+        <p className="mb-4">
+          For print or merchandise, think in physical size as well as pixels. A 16x16 sprite at 16x scale is 256 pixels wide; printed at 300 DPI that is less than an inch across. A larger export or a vector redraw may be needed for a poster. Upscaling keeps the retro look, but a print shop may ask for a specific DPI tag. Set density separately with the <Link href="/guides/how-to-convert-image-to-300-dpi" className={link}>300 DPI guide</Link> after exporting the sprite at its final size.
+        </p>
+        <p className="mb-4">
+          Keep a clean master copy of each sprite at its native resolution and store exports in obvious folders such as 2x, 4x, 8x and 16x. When a project changes palette or silhouette, edit the master and re-export the pack rather than editing the enlarged copy. That workflow keeps pixel boundaries consistent and makes future updates much faster. If you need to turn a simple monochrome sprite or icon into smooth scalable curves instead, see the <Link href="/guides/how-to-vectorize-image-to-svg" className={link}>SVG vectorization guide</Link>; that is a different process from preserving a pixel grid.
+        </p>
 
         <WorkedExample tool="pixel-art-upscaler" tutorial />
         <RelatedGuides current={PATH} />

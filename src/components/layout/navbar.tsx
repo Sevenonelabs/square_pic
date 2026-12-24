@@ -1,143 +1,321 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme, THEMES } from "@/lib/theme-store";
-import { RESIZE_LINKS, CONVERT_LINKS } from "@/data/tool-navigation";
-import { PlatformIcon } from "@/components/platform-icon";
+import {
+  BookmarkSimpleIcon,
+  BookOpenIcon,
+  CaretLeftIcon,
+  CompassIcon,
+  ListIcon,
+  LockKeyIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  RulerIcon,
+  SidebarSimpleIcon,
+  SquareHalfIcon,
+  XIcon,
+} from "@phosphor-icons/react";
+import { PINNED_HREFS, TOOL_CATALOG, type CatalogTool } from "@/data/tool-catalog";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ToolGlyph } from "@/components/tool-glyph";
+import { useUI } from "@/lib/ui-store";
 
-const TOOLS = [
-  { href: "/", label: "Square Image" },
-  { href: "/upscaler", label: "4K Image Upscaler" },
-  { href: "/batch-upscaler", label: "Batch Image Upscaler" },
-  { href: "/photo-enhancer", label: "Non-AI Photo Enhancer" },
-  { href: "/sharpen-image", label: "Sharpen Image" },
-  { href: "/dpi-converter", label: "300 DPI Converter" },
-  { href: "/4k-wallpaper-resizer", label: "4K Wallpaper Resizer" },
-  { href: "/pixel-art-upscaler", label: "Pixel Art Upscaler" },
-  { href: "/image-to-svg", label: "SVG Vectorizer" },
-  { href: "/compressor", label: "Image Compressor" },
-  { href: "/cropper", label: "Image Cropper" },
-  { href: "/image-size-calculator", label: "Image Size Calculator" },
+const PRIMARY_NAV = [
+  { href: "/", label: "New edit", Icon: SquareHalfIcon },
+  { href: "/#tools", label: "Tools", Icon: CompassIcon },
+  { href: "/guides", label: "Guides", Icon: BookOpenIcon },
+  { href: "/image-size-calculator", label: "Image sizes", Icon: RulerIcon },
 ];
-const MENUS = {
-  Resize: { title: "Resize Images for Every Platform", links: RESIZE_LINKS },
-  Convert: { title: "Convert Between Image Formats", links: CONVERT_LINKS },
-  Tools: { title: "More Free Image Tools", links: TOOLS },
-};
-type MenuName = keyof typeof MENUS;
-const navStyle = "inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.9375rem] font-semibold text-[#abb8c7] hover:text-[#e6edf5] hover:bg-white/5 transition-colors";
+
+function BrandMark() {
+  return (
+    <Image
+      src="/images/logo-icon.svg"
+      alt=""
+      width={32}
+      height={32}
+      aria-hidden="true"
+      className="brand-mark size-8 shrink-0"
+    />
+  );
+}
+
+function SidebarLink({
+  tool,
+  active,
+  onNavigate,
+  compact = false,
+  showPinned = false,
+}: {
+  tool: CatalogTool;
+  active: boolean;
+  onNavigate?: () => void;
+  compact?: boolean;
+  showPinned?: boolean;
+}) {
+  return (
+    <Link
+      href={tool.href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={`sidebar-link group ${compact ? "min-h-9 py-1.5 text-[13px]" : "min-h-10 text-sm"} ${active ? "is-active" : ""}`}
+    >
+      <ToolGlyph path={tool.icon} size={compact ? 16 : 18} filled={tool.iconFilled} className="shrink-0 text-[var(--text-secondary)]" />
+      <span className="min-w-0 flex-1 truncate">{compact ? tool.shortLabel : tool.label}</span>
+      {showPinned && !active && (
+        <PlusIcon aria-hidden="true" size={14} className="shrink-0 text-[var(--text-tertiary)] opacity-0 transition-opacity group-hover:opacity-100" />
+      )}
+    </Link>
+  );
+}
+
+function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p className="sidebar-label flex items-center gap-1.5 uppercase tracking-[0.06em] text-[11px] font-semibold">
+      {children}
+    </p>
+  );
+}
+
+function SidebarContent({ onNavigate, onClose, onCollapse }: { onNavigate?: () => void; onClose?: () => void; onCollapse?: () => void }) {
+  const pathname = usePathname();
+  const [query, setQuery] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const pinned = PINNED_HREFS
+    .map((href) => TOOL_CATALOG.find((tool) => tool.href === href))
+    .filter((tool): tool is CatalogTool => Boolean(tool));
+  const rest = TOOL_CATALOG.filter((tool) => !PINNED_HREFS.includes(tool.href));
+  const isGuides = pathname.startsWith("/guides");
+  const isCalculator = pathname.startsWith("/image-size-calculator");
+  const isToolPage = !isGuides && !isCalculator && pathname !== "/" && !["/about", "/contact", "/support", "/faq", "/privacy", "/terms", "/author"].some((p) => pathname.startsWith(p));
+
+  const q = query.trim().toLowerCase();
+  const matches = (tool: CatalogTool) => !q || tool.label.toLowerCase().includes(q) || tool.shortLabel.toLowerCase().includes(q);
+  const visiblePinned = pinned.filter(matches);
+  const visibleRest = rest.filter(matches);
+  const noResults = q.length > 0 && visiblePinned.length === 0 && visibleRest.length === 0;
+
+  // Keep the current tool in view when navigating from a long list.
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const active = container.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!active) return;
+    const containerRect = container.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < containerRect.top) {
+      container.scrollTop -= containerRect.top - activeRect.top + 12;
+    } else if (activeRect.bottom > containerRect.bottom) {
+      container.scrollTop += activeRect.bottom - containerRect.bottom + 12;
+    }
+  }, [pathname]);
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex h-16 shrink-0 items-center justify-between px-4">
+        <Link href="/" onClick={onNavigate} className="flex min-h-10 items-center gap-2.5 rounded-lg pr-2 no-underline" aria-label="SquarePic home">
+          <BrandMark />
+          <span className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">SquarePic</span>
+        </Link>
+        {onCollapse ? (
+          <button
+            type="button"
+            onClick={onCollapse}
+            aria-label="Hide sidebar"
+            className="grid size-9 place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+          >
+            <CaretLeftIcon aria-hidden="true" size={18} weight="bold" />
+          </button>
+        ) : onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            autoFocus
+            aria-label="Close navigation menu"
+            className="grid size-10 place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+          >
+            <XIcon aria-hidden="true" size={19} />
+          </button>
+        ) : null}
+      </div>
+
+      <div ref={scrollRef} className="sidebar-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+        <label className="mb-4 flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 transition-colors focus-within:border-[var(--accent)]/50 focus-within:bg-[var(--bg-elevated)]">
+          <MagnifyingGlassIcon aria-hidden="true" size={15} className="shrink-0 text-[var(--text-tertiary)]" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a tool…"
+            aria-label="Filter tools"
+            className="h-9 w-full min-w-0 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] [&::-webkit-search-cancel-button]:hidden"
+          />
+        </label>
+
+        <nav aria-label="Main navigation" className="flex flex-col gap-0.5">
+          {PRIMARY_NAV.map(({ href, label, Icon }) => {
+            const active = href === "/" ? pathname === "/" : href === "/#tools" ? isToolPage : href === "/guides" ? isGuides : isCalculator;
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={`sidebar-link min-h-10 text-sm font-medium ${active ? "is-active" : ""}`}
+              >
+                <Icon aria-hidden="true" size={19} className="shrink-0" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {visiblePinned.length > 0 && (
+          <div className="mt-5">
+            <SectionLabel>
+              <BookmarkSimpleIcon aria-hidden="true" size={12} weight="fill" />
+              Pinned
+            </SectionLabel>
+            <div className="flex flex-col gap-0.5">
+              {visiblePinned.map((tool) => (
+                <SidebarLink key={tool.href} tool={tool} active={isActive(tool.href)} onNavigate={onNavigate} compact showPinned />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(visibleRest.length > 0 || !q) && (
+          <div className="mt-5">
+            <SectionLabel>
+              {q ? "Results" : "All tools"}
+              <span className="ml-auto font-medium normal-case tracking-normal text-[var(--text-tertiary)]">
+                {visibleRest.length + visiblePinned.length}
+              </span>
+            </SectionLabel>
+            <div className="flex flex-col gap-0.5">
+              {visibleRest.map((tool) => (
+                <SidebarLink key={tool.href} tool={tool} active={isActive(tool.href)} onNavigate={onNavigate} compact />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {noResults && (
+          <p className="mt-6 px-2 text-[13px] leading-relaxed text-[var(--text-tertiary)]">
+            No tools match “{query.trim()}”.
+          </p>
+        )}
+      </div>
+
+      <div className="shrink-0 border-t border-[var(--border-subtle)] p-3">
+        <div className="mb-3 flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--text-tertiary)]">
+          <LockKeyIcon aria-hidden="true" size={15} weight="fill" className="mt-px shrink-0 text-[var(--success)]" />
+          <span>Private by design. Files stay on your device.</span>
+        </div>
+        <ThemeToggle />
+      </div>
+    </div>
+  );
+}
+
+const SIDEBAR_AUTO_HIDE_MS = 4000;
 
 export function Navbar() {
-  const { current, apply } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [sidebarHovered, setSidebarHovered] = useState(false);
   const pathname = usePathname();
-  const [open, setOpen] = useState<MenuName | "mobile" | null>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const triggerRefs = useRef<Partial<Record<MenuName | "mobile", HTMLButtonElement | null>>>({});
-  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sidebarHidden = useUI((s) => s.sidebarHidden);
+  const sticky = useUI((s) => s.sticky);
+  const openSidebar = useUI((s) => s.openSidebar);
+  const closeSidebar = useUI((s) => s.closeSidebar);
 
-  useEffect(() => () => {
-    if (hoverCloseTimer.current !== null) clearTimeout(hoverCloseTimer.current);
+  useEffect(() => {
+    useUI.getState().hydrate();
   }, []);
 
+  // Peek open on each page, then auto-hide — unless the user opened the
+  // sidebar by hand (sticky) or is pointing at it.
   useEffect(() => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="4" fill="black" stroke="${current.accent}" stroke-width="4"/></svg>`;
-    let link = document.querySelector("link[rel='icon']") as HTMLLinkElement | null;
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "icon";
-      document.head.appendChild(link);
-    }
-    link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-  }, [current.accent]);
+    if (sticky || sidebarHidden || sidebarHovered) return;
+    const timer = setTimeout(() => useUI.getState().autoHide(), SIDEBAR_AUTO_HIDE_MS);
+    return () => clearTimeout(timer);
+  }, [pathname, sticky, sidebarHidden, sidebarHovered]);
 
   useEffect(() => {
-    const closeOutside = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpen(null);
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    const closeEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && open) {
-        triggerRefs.current[open]?.focus();
-        setOpen(null);
-      }
-    };
-    document.addEventListener("mousedown", closeOutside);
-    document.addEventListener("keydown", closeEscape);
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("mousedown", closeOutside);
-      document.removeEventListener("keydown", closeEscape);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
-  const close = () => setOpen(null);
-  const palette = <div className="flex items-center gap-1.5 bg-white/[0.04] border border-white/10 px-2.5 py-1.5 rounded-full" role="group" aria-label="Accent color">
-    {Object.entries(THEMES).map(([name, color]) => <button key={name} type="button"
-      onClick={() => apply(color.accent, color.glow)} aria-label={`${name} theme`}
-      aria-pressed={current.accent === color.accent} title={`${name.charAt(0).toUpperCase() + name.slice(1)} theme`}
-      className="flex size-6 items-center justify-center rounded-full transition-transform hover:scale-125 aria-pressed:scale-110"
-    ><span data-theme-swatch={name} className="theme-swatch size-3.5 rounded-full" /></button>)}
-  </div>;
-
-  return <header ref={headerRef} className="site-navbar fixed left-3 right-3 z-50 flex h-16 items-center justify-between gap-2 rounded-lg border border-white/10 bg-[rgba(5,5,7,0.94)] px-4 shadow-lg backdrop-blur-2xl max-md:left-2 max-md:right-2 max-md:px-3">
-    <Link href="/" onClick={close} className="flex min-h-11 shrink-0 items-center gap-2 no-underline" aria-label="SquarePic home">
-      <span className="size-6 rounded-sm border-[3px] border-[var(--accent)]" />
-      <span className="text-lg font-extrabold tracking-tight text-[#e6edf5]">SquarePic</span>
-    </Link>
-    <nav aria-label="Main navigation" className="flex items-center max-lg:hidden">
-      <Link href="/" onClick={close} className={navStyle} aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
-      {(Object.keys(MENUS) as MenuName[]).map((name) => <div key={name}
-        onPointerEnter={(event) => {
-          if (event.pointerType !== "mouse") return;
-          if (hoverCloseTimer.current !== null) clearTimeout(hoverCloseTimer.current);
-          setOpen(name);
+  return (
+    <>
+      <aside
+        className="app-sidebar hidden lg:flex"
+        aria-label="SquarePic sidebar"
+        onMouseEnter={() => setSidebarHovered(true)}
+        onMouseLeave={() => setSidebarHovered(false)}
+        onFocusCapture={() => setSidebarHovered(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSidebarHovered(false);
         }}
-        onPointerLeave={(event) => {
-          if (event.pointerType !== "mouse") return;
-          if (hoverCloseTimer.current !== null) clearTimeout(hoverCloseTimer.current);
-          hoverCloseTimer.current = setTimeout(() => {
-            setOpen((currentOpen) => currentOpen === name ? null : currentOpen);
-          }, 150);
-        }}>
-        <button type="button" ref={(element) => { triggerRefs.current[name] = element; }} className={navStyle}
-          aria-expanded={open === name} aria-controls={`nav-${name.toLowerCase()}`} onClick={() => setOpen(open === name ? null : name)}>
-          {name}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={open === name ? "rotate-180" : ""}><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-        {open === name && <div id={`nav-${name.toLowerCase()}`} className="absolute top-full left-0 right-0 mt-2 rounded-lg border border-white/10 bg-[#0d1117] p-6 shadow-2xl">
-          <p className="mb-4 text-lg font-bold text-[#e6edf5]">{MENUS[name].title}</p>
-          <div className="grid grid-cols-4 gap-2">
-            {MENUS[name].links.map((link) => <Link key={link.href} href={link.href} onClick={close} className={`${navStyle} border border-white/10`}>
-              {"key" in link && <PlatformIcon platform={link.key as string} />}{link.label}
-            </Link>)}
-          </div>
-          {name === "Convert" && <Link href="/converter" onClick={close} className={`${navStyle} mt-3 text-[var(--accent)]`}>Open image converter →</Link>}
-        </div>}
-      </div>)}
-      <Link href="/guides" onClick={close} className={navStyle} aria-current={pathname.startsWith("/guides") ? "page" : undefined}>Guides</Link>
-    </nav>
-    <div className="flex items-center gap-2 max-lg:hidden">
-      {palette}
-      <Link href="/image-size-calculator" onClick={close} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3.5 text-xs font-bold text-[#e6edf5] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-all max-xl:hidden">Calculate dimensions</Link>
-    </div>
-    <button type="button" ref={(element) => { triggerRefs.current.mobile = element; }} onClick={() => setOpen(open === "mobile" ? null : "mobile")}
-      className="hidden min-h-11 items-center gap-2 rounded-md border border-white/10 px-3 text-base font-semibold max-lg:flex"
-      aria-label={open === "mobile" ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open === "mobile"} aria-controls="mobile-navigation">
-      Menu <span aria-hidden="true">{open === "mobile" ? "×" : "☰"}</span>
-    </button>
-    {open === "mobile" && <nav id="mobile-navigation" aria-label="Mobile navigation" className="absolute top-full left-0 right-0 mt-2 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-lg border border-white/10 bg-[#0d1117] p-4 shadow-2xl lg:hidden">
-      <div className="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-        <Link href="/" onClick={close} className={navStyle}>Home</Link>
-        <Link href="/guides" onClick={close} className={navStyle}>Guides</Link>
-        <Link href="/converter" onClick={close} className={navStyle}>Image Converter</Link>
-      </div>
-      {(Object.keys(MENUS) as MenuName[]).map((name) => <details key={name} className="border-b border-white/10 py-2">
-        <summary className={`${navStyle} cursor-pointer`}>{name}<span className="ml-auto" aria-hidden="true">+</span></summary>
-        <p className="px-3 py-2 text-sm text-[#abb8c7]">{MENUS[name].title}</p>
-        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-1">
-          {MENUS[name].links.map((link) => <Link key={link.href} href={link.href} onClick={close} className={navStyle}>{"key" in link && <PlatformIcon platform={link.key as string} />}{link.label}</Link>)}
+      >
+        <SidebarContent onCollapse={closeSidebar} />
+      </aside>
+
+      <button
+        type="button"
+        onClick={openSidebar}
+        aria-label="Show sidebar"
+        className="sidebar-show-btn size-10 place-items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sidebar)] text-[var(--text-secondary)] shadow-[var(--shadow-md)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+      >
+        <SidebarSimpleIcon aria-hidden="true" size={19} />
+      </button>
+
+      <header className="app-mobilebar lg:hidden">
+        <Link href="/" onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-2 rounded-lg pr-2 no-underline" aria-label="SquarePic home">
+          <BrandMark />
+          <span className="text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)]">SquarePic</span>
+        </Link>
+        <div className="flex items-center gap-1">
+          <ThemeToggle compact />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            className="grid size-10 place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+          >
+            <ListIcon aria-hidden="true" size={21} />
+          </button>
         </div>
-      </details>)}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-4"><span className="text-sm text-[#abb8c7]">Accent color</span>{palette}</div>
-    </nav>}
-  </header>;
+      </header>
+
+      {open && (
+        <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 bg-[var(--bg-overlay)] backdrop-blur-[2px]"
+          />
+          <div id="mobile-navigation" className="app-drawer absolute inset-y-0 left-0 w-[min(310px,86vw)] border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] shadow-[var(--shadow-lg)]">
+            <SidebarContent onNavigate={() => setOpen(false)} onClose={() => setOpen(false)} />
+          </div>
+        </div>
+      )}
+    </>
+  );
 }

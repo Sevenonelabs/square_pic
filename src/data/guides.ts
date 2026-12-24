@@ -115,6 +115,14 @@ export const GUIDES: Guide[] = [
     category: "Photo Editing",
     readTime: "6 min",
   },
+  {
+    path: "/guides/how-to-compress-image-to-target-size",
+    title: "How to Compress an Image to a Target File Size (KB or MB)",
+    description: "Learn how to compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality mode with target-size mode, choose JPEG or WebP, and check the result before uploading.",
+    date: "2026-12-24",
+    category: "Photo Editing",
+    readTime: "7 min",
+  },
 ];
 
 export const CATEGORY_KEYWORDS: Record<string, string[]> = {
@@ -129,6 +137,7 @@ export const CATEGORY_KEYWORDS: Record<string, string[]> = {
     "how-to-make-4k-wallpaper",
     "how-to-upscale-pixel-art",
     "how-to-vectorize-image-to-svg",
+    "how-to-compress-image-to-target-size",
   ],
   instagram: ["instagram"],
   linkedin: ["linkedin"],

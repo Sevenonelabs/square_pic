@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useId, type DragEvent } from "react";
+import { useRef, useId, useState, type DragEvent, type KeyboardEvent } from "react";
+import { PlusIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 interface Props {
   onFile: (file: File) => void;
@@ -10,9 +11,11 @@ interface Props {
 export function DropZone({ onFile, compact }: Props) {
   const uploadId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
 
   const handleDrop = (e: DragEvent) => {
     e.preventDefault();
+    setDragging(false);
     const file = e.dataTransfer?.files[0];
     if (file) onFile(file);
   };
@@ -23,30 +26,46 @@ export function DropZone({ onFile, compact }: Props) {
     if (inputRef.current) inputRef.current.value = "";
   };
 
+  const openPicker = () => inputRef.current?.click();
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPicker();
+    }
+  };
+
   return (
     <div
-      className={`w-full ${compact ? "max-w-[280px] py-1.5 px-3" : "max-w-[380px] py-3.5 px-4"} mx-auto flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),rgba(255,255,255,0.015))] border-2 border-dashed border-white/15 rounded-xl transition-all duration-300 hover:border-[var(--accent)]/70 hover:bg-[var(--accent)]/[0.03] hover:shadow-[0_0_24px_rgba(0,0,0,0.5)] group`}
+      role="button"
+      tabIndex={0}
+      aria-label="Upload your image"
+      className={`upload-composer group flex w-full cursor-pointer items-center gap-3 text-left ${compact ? "px-3 py-2.5 sm:px-4 sm:py-3" : "px-4 py-3.5"} ${dragging ? "is-dragging" : ""}`}
+      onKeyDown={handleKeyDown}
+      onDragEnter={(e) => { e.preventDefault(); setDragging(true); }}
       onDragOver={(e) => e.preventDefault()}
+      onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); }}
       onDrop={handleDrop}
-      onClick={() => inputRef.current?.click()}
+      onClick={openPicker}
     >
-      <div className="flex flex-col items-center justify-center gap-1 cursor-pointer w-full">
-        <button
-          type="button"
-          onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
-          className={`inline-flex items-center ${compact ? "min-h-7 sm:min-h-8 px-3.5 py-1 text-xs" : "min-h-8 sm:min-h-9 px-4 py-1.5 text-xs sm:text-sm"} gap-1.5 bg-[var(--accent)] text-black font-black tracking-wide uppercase rounded-md cursor-pointer transition-all duration-200 hover:brightness-110 active:scale-95 shadow-[0_2px_12px_var(--accent-glow)]`}
-        >
-          <svg aria-hidden="true" className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          Upload Image
-        </button>
-        <div className="flex items-center justify-center gap-1 text-[0.68rem] text-[#8d9aaa] font-medium leading-none">
-          <span>drop photo or browse</span>
-          <span className="opacity-40">•</span>
-          <span>up to 20MB</span>
-        </div>
-      </div>
+      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--text-secondary)] ring-1 ring-inset ring-[var(--border-subtle)] transition-colors group-hover:bg-[var(--hover-strong)] group-hover:text-[var(--text-primary)]">
+        <PlusIcon size={18} weight="bold" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={`block font-medium leading-snug text-[var(--text-primary)] ${compact ? "text-[15px]" : "text-base"}`}>
+          Upload an image
+        </span>
+        <span className={`block truncate text-[var(--text-tertiary)] ${compact ? "text-xs" : "text-sm"}`}>
+          Drop a file here or browse · PNG, JPG, WebP · up to 20 MB
+        </span>
+      </span>
+      <span className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
+        <UploadSimpleIcon aria-hidden="true" size={16} weight="bold" />
+        Choose image
+      </span>
+      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-fg)] sm:hidden">
+        <UploadSimpleIcon size={17} weight="bold" />
+      </span>
       <input
         ref={inputRef}
         id={uploadId}

@@ -19,7 +19,7 @@ export function GoogleFavoritesBadge({
         alt="Add to favorites on Google"
         width={453}
         height={110}
-        className="h-auto w-[226px]"
+        className="h-auto w-[150px]"
         unoptimized
       />
     </a>

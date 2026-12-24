@@ -2,11 +2,11 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
-import { SITE_URL as SITE } from "@/lib/constants";
+import { FOUNDER_NAME, FOUNDER_URL, SITE_URL as SITE } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   "title": "About SquarePic",
-  "description": "Meet SquarePic, the free image editor from SevenOneLabs. Resize, crop, compress, and convert photos locally in your browser.",
+  "description": "Meet SquarePic, the free image editor from SevenOneLabs, managed by Shivam (7shivam1.blog). Resize, crop, compress, and convert photos locally in your browser.",
   "path": "/about"
 });
 
@@ -15,10 +15,20 @@ export default function AboutPage() {
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "About", url: `${SITE}/about` }]} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About SquarePic", description: "SquarePic is a free online tool that crops and creates images into square format for social media. Make any image square for Instagram and social media.", url: `${SITE}/about` }} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE}/author/sevenonelabs#organization`, name: "SevenOneLabs", url: `${SITE}/author/sevenonelabs`, sameAs: ["https://github.com/Sevenonelabs"] }} />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-10 space-y-5 leading-relaxed text-[#abb8c7] [&_a]:text-[var(--accent)] [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4">
-        <h1 className="text-3xl text-white font-extrabold tracking-tight">About SquarePic</h1>
-        <p>SquarePic is a free browser image editor built by <Link href="/author/sevenonelabs">SevenOneLabs</Link>. Its starting point is a practical question. How do you fit a rectangular photo into a square without cutting off the subject?</p>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${SITE}/author/sevenonelabs#organization`,
+        name: "SevenOneLabs",
+        url: `${SITE}/author/sevenonelabs`,
+        sameAs: ["https://github.com/Sevenonelabs"],
+        founder: { "@type": "Person", name: FOUNDER_NAME, url: FOUNDER_URL },
+      }} />
+      <article className="max-w-[680px] w-full mx-auto px-4 py-10 space-y-5 leading-relaxed text-[var(--text-secondary)] [&_a]:text-[var(--accent)] [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:pt-4">
+        <h1 className="text-3xl text-[var(--text-primary)] font-extrabold tracking-tight">About SquarePic</h1>
+        <p>SquarePic is a free browser image editor built by <Link href="/author/sevenonelabs">SevenOneLabs</Link> and managed by {FOUNDER_NAME} (<a href={FOUNDER_URL} target="_blank" rel="noopener noreferrer">7shivam1.blog</a>). Its starting point is a practical question. How do you fit a rectangular photo into a square without cutting off the subject?</p>
+        <h2>Who manages SquarePic</h2>
+        <p>{FOUNDER_NAME} manages SquarePic and SevenOneLabs. He also writes about software and the web at <a href={FOUNDER_URL} target="_blank" rel="noopener noreferrer">www.7shivam1.blog</a>. The tools are built around a simple preference: image editing should happen on your own device, with clear results you can verify before downloading.</p>
         <p>Try the <Link href="/#fit-crop-comparison">portrait example</Link>. A centered square crop of a 900 × 1350 portrait discards 225 rows at each end before resizing. Fitting the entire photo into a 1350 × 1350 square adds 225 pixels on either side. You can download both versions to judge the framing.</p>
         <h2>What the editor can change</h2>
         <p>Use the <Link href="/cropper">cropper</Link> for framing, the <Link href="/upscaler">upscaler</Link> for pixel dimensions and the <Link href="/compressor">compressor</Link> for upload limits. If a printer asks for 300 DPI, check the pixel count first. Changing the density tag alone leaves the picture unchanged.</p>

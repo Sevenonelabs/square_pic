@@ -5,8 +5,8 @@ import examples from "@/data/resize-examples.json";
 import presets from "@/data/social-presets.json";
 import { OutputExample } from "./output-example";
 
-const section = "mx-auto my-7 w-full min-w-0 max-w-[900px] px-4 text-[#abb8c7] leading-relaxed";
-const heading = "text-xl font-extrabold text-[#e6edf5] mb-3";
+const section = "mx-auto my-7 w-full min-w-0 max-w-[900px] px-4 text-[var(--text-secondary)] leading-relaxed";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mb-3";
 const link = "text-[var(--accent)] underline underline-offset-4";
 const credits = <Link href="/converter#sources" className={link}>Photo credits and test method</Link>;
 

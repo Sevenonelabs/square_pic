@@ -32,7 +32,9 @@ const IMAGE_ENTRIES = [
   { page: "/guides/how-to-make-4k-wallpaper", image: "/og/og-cropper.png" },
   { page: "/guides/how-to-upscale-pixel-art", image: "/og/og-upscaler.png" },
   { page: "/guides/how-to-vectorize-image-to-svg", image: "/og/og-converter.png" },
+  { page: "/guides/how-to-compress-image-to-target-size", image: "/og/og-compressor.png" },
   { page: "/about", image: "/images/logo-256.png" },
+  { page: "/contact", image: "/images/logo-256.png" },
   { page: "/guides/instagram-reels-stories-guide", image: "/og/og-instagram-reels-stories.png" },
 ];
 

@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   image: "/og/og-photo-enhancer.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const subHeading = "text-[1.05rem] font-bold text-[var(--text-primary)] mt-6 mb-2";
 
 const questions = [
   {
@@ -62,7 +62,7 @@ export default function PhotoEnhancerPage() {
 
       <ToolLinks current="/photo-enhancer" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>How to enhance photo quality without AI</h2>
         <p>
           SquarePic Non-AI Photo Enhancer provides professional-grade optical enhancement right in your web browser. Rather than replacing your pixels with synthetic AI approximations, it extracts the maximum visual depth and sharpness already present in your original photograph.
@@ -81,12 +81,12 @@ export default function PhotoEnhancerPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-          <div className="bg-[rgba(255,255,255,0.02)] border border-[var(--accent)]/20 rounded-xl p-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--accent)]/20 rounded-xl p-4">
             <h3 className="text-base font-bold text-[var(--accent)] mb-2 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
               SquarePic Non-AI Enhancer
             </h3>
-            <ul className="space-y-1.5 text-[0.85rem] text-[#c4cfdb]">
+            <ul className="list-none space-y-1.5 text-[0.85rem] text-[var(--text-secondary)]">
               <li>✓ <strong>100% Photographic Authenticity:</strong> Never alters faces, text, textures, or geometry.</li>
               <li>✓ <strong>Zero Server Uploads:</strong> Runs locally on your GPU/CPU via Web Canvas for strict privacy.</li>
               <li>✓ <strong>No Plastic Skin:</strong> Preserves authentic skin pores and natural grain.</li>
@@ -94,12 +94,12 @@ export default function PhotoEnhancerPage() {
             </ul>
           </div>
 
-          <div className="bg-[rgba(255,255,255,0.02)] border border-white/10 rounded-xl p-4">
-            <h3 className="text-base font-bold text-[#f43f5e] mb-2 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#f43f5e]" />
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="text-base font-bold text-[var(--danger)] mb-2 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[var(--danger)]" />
               Cloud Generative AI Enhancers
             </h3>
-            <ul className="space-y-1.5 text-[0.85rem] text-[#8d9aaa]">
+            <ul className="list-none space-y-1.5 text-[0.85rem] text-[var(--text-tertiary)]">
               <li>✗ <strong>Hallucinates Details:</strong> Invents fake facial features, changes eye color, or garbles lettering.</li>
               <li>✗ <strong>Privacy Exposure:</strong> Requires uploading sensitive personal pictures to remote servers.</li>
               <li>✗ <strong>Uncanny Valley:</strong> Tends to over-smooth skin, creating an artificial wax doll look.</li>

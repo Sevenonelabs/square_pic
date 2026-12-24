@@ -32,8 +32,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <details className="guide-outline bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 mb-8">
-      <summary className="min-h-11 cursor-pointer text-lg font-bold text-[#e6edf5]">On this page</summary>
+    <details className="guide-outline bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 mb-8">
+      <summary className="min-h-11 cursor-pointer text-lg font-bold text-[var(--text-primary)]">On this page</summary>
       <nav aria-label="Table of contents">
       <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 mt-3">
         {items.map((item) => (
@@ -48,7 +48,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               } ${
                 activeId === item.id
                   ? "text-[var(--accent)]"
-                  : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                  : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {item.label}

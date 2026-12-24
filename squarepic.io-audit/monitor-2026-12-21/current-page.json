@@ -1,0 +1,718 @@
+{
+  "ok": true,
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://www.squarepic.io/upscaler"
+        ],
+        "clicks": 4650,
+        "impressions": 21166,
+        "ctr": 0.21969195880185202,
+        "position": 5.602475668524993
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/"
+        ],
+        "clicks": 762,
+        "impressions": 30053,
+        "ctr": 0.025355205803081222,
+        "position": 7.058197184973214
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/photo-enhancer"
+        ],
+        "clicks": 382,
+        "impressions": 2519,
+        "ctr": 0.1516474791583962,
+        "position": 7.398173878523224
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-enhance-photo-without-ai"
+        ],
+        "clicks": 81,
+        "impressions": 1148,
+        "ctr": 0.07055749128919861,
+        "position": 6.514808362369338
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/tiktok"
+        ],
+        "clicks": 56,
+        "impressions": 2695,
+        "ctr": 0.02077922077922078,
+        "position": 8.748794063079778
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-feed-sizes-2027"
+        ],
+        "clicks": 55,
+        "impressions": 1324,
+        "ctr": 0.04154078549848943,
+        "position": 4.785498489425982
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/telegram"
+        ],
+        "clicks": 51,
+        "impressions": 1908,
+        "ctr": 0.026729559748427674,
+        "position": 7.199685534591195
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/twitch"
+        ],
+        "clicks": 44,
+        "impressions": 1910,
+        "ctr": 0.023036649214659685,
+        "position": 8.419895287958116
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/image-size-calculator"
+        ],
+        "clicks": 38,
+        "impressions": 12994,
+        "ctr": 0.0029244266584577496,
+        "position": 11.74919193473911
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/social-media-image-sizes-2027"
+        ],
+        "clicks": 34,
+        "impressions": 1167,
+        "ctr": 0.02913453299057412,
+        "position": 7.618680377035133
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/jpg-to-webp"
+        ],
+        "clicks": 28,
+        "impressions": 316,
+        "ctr": 0.08860759493670886,
+        "position": 19.509493670886076
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/square-image-size"
+        ],
+        "clicks": 17,
+        "impressions": 6801,
+        "ctr": 0.002499632406998971,
+        "position": 7.868254668431113
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/make-image-square-without-cropping"
+        ],
+        "clicks": 11,
+        "impressions": 659,
+        "ctr": 0.01669195751138088,
+        "position": 14.248861911987861
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/about"
+        ],
+        "clicks": 10,
+        "impressions": 320,
+        "ctr": 0.03125,
+        "position": 6.99375
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/youtube-banner-thumbnail-sizes-2027"
+        ],
+        "clicks": 9,
+        "impressions": 336,
+        "ctr": 0.026785714285714284,
+        "position": 7.705357142857143
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/whatsapp"
+        ],
+        "clicks": 9,
+        "impressions": 441,
+        "ctr": 0.02040816326530612,
+        "position": 10.541950113378684
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/x-twitter"
+        ],
+        "clicks": 9,
+        "impressions": 713,
+        "ctr": 0.012622720897615708,
+        "position": 11.022440392706873
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-make-4k-wallpaper"
+        ],
+        "clicks": 8,
+        "impressions": 490,
+        "ctr": 0.0163265306122449,
+        "position": 9.963265306122448
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/pixel-art-upscaler"
+        ],
+        "clicks": 8,
+        "impressions": 763,
+        "ctr": 0.010484927916120577,
+        "position": 18.410222804718217
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/instagram"
+        ],
+        "clicks": 8,
+        "impressions": 336,
+        "ctr": 0.023809523809523808,
+        "position": 20.345238095238095
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/snapchat"
+        ],
+        "clicks": 7,
+        "impressions": 605,
+        "ctr": 0.011570247933884297,
+        "position": 15.370247933884297
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/social-media-image-sizes-2026"
+        ],
+        "clicks": 6,
+        "impressions": 185,
+        "ctr": 0.032432432432432434,
+        "position": 21.005405405405405
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/4k-wallpaper-resizer"
+        ],
+        "clicks": 5,
+        "impressions": 56,
+        "ctr": 0.08928571428571429,
+        "position": 9.232142857142858
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/batch-upscaler"
+        ],
+        "clicks": 5,
+        "impressions": 232,
+        "ctr": 0.021551724137931036,
+        "position": 14.413793103448276
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/jpg-to-png"
+        ],
+        "clicks": 5,
+        "impressions": 777,
+        "ctr": 0.006435006435006435,
+        "position": 20.535392535392536
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/png-to-webp"
+        ],
+        "clicks": 5,
+        "impressions": 547,
+        "ctr": 0.009140767824497258,
+        "position": 28.789762340036564
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/faq"
+        ],
+        "clicks": 5,
+        "impressions": 66,
+        "ctr": 0.07575757575757576,
+        "position": 6.015151515151516
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/discord"
+        ],
+        "clicks": 5,
+        "impressions": 304,
+        "ctr": 0.01644736842105263,
+        "position": 17.75986842105263
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/linkedin"
+        ],
+        "clicks": 5,
+        "impressions": 805,
+        "ctr": 0.006211180124223602,
+        "position": 8.224844720496893
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/facebook"
+        ],
+        "clicks": 4,
+        "impressions": 342,
+        "ctr": 0.011695906432748537,
+        "position": 23.23391812865497
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/reddit"
+        ],
+        "clicks": 4,
+        "impressions": 419,
+        "ctr": 0.00954653937947494,
+        "position": 9.892601431980907
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/sharpen-image"
+        ],
+        "clicks": 4,
+        "impressions": 148,
+        "ctr": 0.02702702702702703,
+        "position": 13.195945945945946
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/dpi-converter"
+        ],
+        "clicks": 3,
+        "impressions": 486,
+        "ctr": 0.006172839506172839,
+        "position": 36.79835390946502
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-reels-stories-guide"
+        ],
+        "clicks": 3,
+        "impressions": 1139,
+        "ctr": 0.0026338893766461808,
+        "position": 15.55838454784899
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/tiktok-image-sizes-2026"
+        ],
+        "clicks": 3,
+        "impressions": 2545,
+        "ctr": 0.0011787819253438114,
+        "position": 8.715913555992142
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/youtube"
+        ],
+        "clicks": 3,
+        "impressions": 359,
+        "ctr": 0.008356545961002786,
+        "position": 19.671309192200557
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/png-to-gif"
+        ],
+        "clicks": 2,
+        "impressions": 33,
+        "ctr": 0.06060606060606061,
+        "position": 9.393939393939394
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/cropper"
+        ],
+        "clicks": 2,
+        "impressions": 255,
+        "ctr": 0.00784313725490196,
+        "position": 17.788235294117648
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-sharpen-blurry-photos"
+        ],
+        "clicks": 2,
+        "impressions": 111,
+        "ctr": 0.018018018018018018,
+        "position": 39.252252252252255
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/compressor"
+        ],
+        "clicks": 1,
+        "impressions": 122,
+        "ctr": 0.00819672131147541,
+        "position": 32.05737704918033
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/jpg-to-gif"
+        ],
+        "clicks": 1,
+        "impressions": 14,
+        "ctr": 0.07142857142857142,
+        "position": 8.428571428571429
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/jpg-to-ico"
+        ],
+        "clicks": 1,
+        "impressions": 37,
+        "ctr": 0.02702702702702703,
+        "position": 9.756756756756756
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/png-to-jpg"
+        ],
+        "clicks": 1,
+        "impressions": 807,
+        "ctr": 0.0012391573729863693,
+        "position": 26.817843866171003
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/downloads/squarepic-social-media-image-sizes-2026-cheat-sheet.pdf"
+        ],
+        "clicks": 1,
+        "impressions": 47,
+        "ctr": 0.02127659574468085,
+        "position": 3.6382978723404253
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-convert-image-to-300-dpi"
+        ],
+        "clicks": 1,
+        "impressions": 133,
+        "ctr": 0.007518796992481203,
+        "position": 24.428571428571427
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-enlarge-a-photo"
+        ],
+        "clicks": 1,
+        "impressions": 1023,
+        "ctr": 0.0009775171065493646,
+        "position": 34.19257086999023
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/youtube-banner-thumbnail-sizes-2026"
+        ],
+        "clicks": 1,
+        "impressions": 28,
+        "ctr": 0.03571428571428571,
+        "position": 11.107142857142858
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/image-to-svg"
+        ],
+        "clicks": 1,
+        "impressions": 133,
+        "ctr": 0.007518796992481203,
+        "position": 37.45864661654135
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/resize/pinterest"
+        ],
+        "clicks": 1,
+        "impressions": 321,
+        "ctr": 0.003115264797507788,
+        "position": 11.006230529595015
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/support"
+        ],
+        "clicks": 1,
+        "impressions": 45,
+        "ctr": 0.022222222222222223,
+        "position": 4.844444444444445
+      },
+      {
+        "keys": [
+          "http://squarepic.io/"
+        ],
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 2.25
+      },
+      {
+        "keys": [
+          "https://squarepic.io/"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 4.5
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/author/sevenonelabs"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter"
+        ],
+        "clicks": 0,
+        "impressions": 78,
+        "ctr": 0,
+        "position": 18.73076923076923
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/jpg-to-avif"
+        ],
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/png-to-ico"
+        ],
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 8.666666666666668
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/webp-to-jpg"
+        ],
+        "clicks": 0,
+        "impressions": 110,
+        "ctr": 0,
+        "position": 40.09090909090909
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/converter/webp-to-png"
+        ],
+        "clicks": 0,
+        "impressions": 87,
+        "ctr": 0,
+        "position": 37.172413793103445
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides"
+        ],
+        "clicks": 0,
+        "impressions": 59,
+        "ctr": 0,
+        "position": 19.64406779661017
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/discord-image-sizes-2026"
+        ],
+        "clicks": 0,
+        "impressions": 61,
+        "ctr": 0,
+        "position": 10.80327868852459
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/discord-image-sizes-2027"
+        ],
+        "clicks": 0,
+        "impressions": 224,
+        "ctr": 0,
+        "position": 16.660714285714285
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/facebook-image-sizes-2026"
+        ],
+        "clicks": 0,
+        "impressions": 29,
+        "ctr": 0,
+        "position": 10.379310344827585
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-bulk-upscale-images"
+        ],
+        "clicks": 0,
+        "impressions": 44,
+        "ctr": 0,
+        "position": 50.29545454545455
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-upscale-pixel-art"
+        ],
+        "clicks": 0,
+        "impressions": 250,
+        "ctr": 0,
+        "position": 21.968
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/how-to-vectorize-image-to-svg"
+        ],
+        "clicks": 0,
+        "impressions": 58,
+        "ctr": 0,
+        "position": 12.586206896551724
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-feed-sizes-2026"
+        ],
+        "clicks": 0,
+        "impressions": 42,
+        "ctr": 0,
+        "position": 11.238095238095237
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-reels-stories-guide#are-instagram-reels-and-stories-the-same-size"
+        ],
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-reels-stories-guide#text-safe-zones-for-stories-and-reels"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/instagram-reels-stories-guide#why-reel-covers-look-different-in-the-profile-grid"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/linkedin-image-sizes-2026"
+        ],
+        "clicks": 0,
+        "impressions": 28,
+        "ctr": 0,
+        "position": 10.535714285714286
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/linkedin-image-sizes-2027"
+        ],
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/pinterest-image-sizes-2026"
+        ],
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 15.4
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/pinterest-image-sizes-2027"
+        ],
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 25.61764705882353
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/square-image-size#pixels"
+        ],
+        "clicks": 0,
+        "impressions": 680,
+        "ctr": 0,
+        "position": 7.430882352941176
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/square-image-size#planner"
+        ],
+        "clicks": 0,
+        "impressions": 1093,
+        "ctr": 0,
+        "position": 7.322049405306496
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/guides/square-image-size#source"
+        ],
+        "clicks": 0,
+        "impressions": 944,
+        "ctr": 0,
+        "position": 7.424788135593221
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/privacy"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 2.666666666666667
+      },
+      {
+        "keys": [
+          "https://www.squarepic.io/terms"
+        ],
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 5.8
+      }
+    ],
+    "_pagination": {
+      "pagesFetched": 1,
+      "totalRowsFetched": 78
+    },
+    "responseAggregationType": "byPage"
+  },
+  "meta": {
+    "command": "analytics query",
+    "durationMs": 5188
+  }
+}

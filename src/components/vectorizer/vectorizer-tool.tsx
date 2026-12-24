@@ -1,6 +1,8 @@
 "use client";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { isImageFile } from "@/lib/image-input";
 import { useImageLoader } from "@/lib/use-image-loader";
 import { downloadBlob } from "@/lib/image-export";
@@ -10,12 +12,8 @@ import {
   renderSvgToRasterCanvas,
   createSampleVectorLogo,
   createEagleSampleLogo,
-  createRetroSunsetSample,
   VECTOR_PRESET_PROFILES,
-  type VectorizerOptions,
   type VectorResult,
-  type VectorLayer,
-  DEFAULT_VECTOR_OPTIONS,
 } from "@/lib/vectorizer-utils";
 
 export function VectorizerTool() {
@@ -25,7 +23,6 @@ export function VectorizerTool() {
 
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
 
   // Active preset
   const [activePreset, setActivePreset] = useState<string>("logo");
@@ -77,7 +74,6 @@ export function VectorizerTool() {
       }
       setError("");
       setFileName(file.name);
-      setFileSize(file.size);
 
       loadImage(
         file,
@@ -93,20 +89,10 @@ export function VectorizerTool() {
     [loadImage]
   );
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files[0];
-      if (file) handleFileUpload(file);
-    },
-    [handleFileUpload]
-  );
-
   const handleClear = useCallback(() => {
     clearImage();
     setImage(null);
     setFileName("");
-    setFileSize(0);
     setResult(null);
     setCodeDrawerTab(null);
     setError("");
@@ -126,7 +112,6 @@ export function VectorizerTool() {
       img.onload = () => {
         setImage(img);
         setFileName(name);
-        setFileSize(4096);
         setMode(initialMode);
         trackToolEvent("upload_accepted", "image-to-svg", "image/png", {
           mode: "solid",
@@ -185,7 +170,8 @@ export function VectorizerTool() {
   ]);
 
   useEffect(() => {
-    runVectorization();
+    const timer = window.setTimeout(() => { void runVectorization(); }, 0);
+    return () => window.clearTimeout(timer);
   }, [runVectorization]);
 
   // Split slider dragging
@@ -276,102 +262,48 @@ export function VectorizerTool() {
 
   return (
     <div className="max-w-[1240px] mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      {/* Tool Header */}
-      <div className="text-center mb-3 sm:mb-4 shrink-0">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-semibold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-1.5">
-          <span>⚡</span> Potrace Vector Engine & Multi-Color Tracing
-        </div>
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#e6edf5] tracking-tight leading-snug">
-          SVG Vectorizer: Image to Vector
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm text-[#8d9aaa] max-w-xl mx-auto line-clamp-2 sm:line-clamp-none">
-          Convert raster PNG, JPG, and WebP logos, icons, and sketches into clean, infinitely scalable
-          SVG vectors with full multi-color layer support. 100% private in-browser Potrace tracing.
-        </p>
-      </div>
+      {!image && (
+        <ToolPageHeader
+          title="SVG Vectorizer: Image to Vector"
+          description="Convert raster PNG, JPG and WebP logos, icons or sketches into clean, scalable SVG vectors. Tracing happens privately in your browser."
+        />
+      )}
 
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-white/15 rounded-xl py-3 px-4 text-center bg-white/[0.015] hover:border-[var(--accent)]/50 transition-all max-w-[380px] mx-auto w-full flex flex-col items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0])}
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-            />
-
-            <div className="w-8 h-8 mx-auto rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-base">
-              📐
-            </div>
-
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop image to vectorize or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] mb-0 max-w-[300px]">
-              Logos, signatures, line art • Client-side SVG
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5">
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 py-1.5 rounded-lg font-bold text-xs bg-[var(--accent)] text-black hover:opacity-90 transition-opacity"
-            >
-              Choose Image File
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/png,image/jpeg,image/webp"
+            onFiles={(files) => { if (files[0]) handleFileUpload(files[0]); }}
+            title="Upload an image to vectorize"
+            hint="PNG, JPG or WebP · logos, line art and icons"
+          />
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-[var(--text-tertiary)]">
+            <span>Or try a sample:</span>
+            <button type="button" onClick={() => loadSample(createSampleVectorLogo, "geometric-mountain-logo.png", "monochrome")} className="inline-flex min-h-9 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">
+              Mountain (B&amp;W)
             </button>
-            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
-              <span className="text-[0.68rem] text-[#8d9aaa] font-semibold mr-1">
-                Samples:
-              </span>
-              <button
-                onClick={() =>
-                  loadSample(
-                    createSampleVectorLogo,
-                    "geometric-mountain-logo.png",
-                    "monochrome"
-                  )
-                }
-                className="px-2.5 py-0.5 rounded-md font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
-              >
-                Mountain (B&W)
-              </button>
-              <button
-                onClick={() =>
-                  loadSample(
-                    createEagleSampleLogo,
-                    "falcon-heraldic-crest.png",
-                    "monochrome"
-                  )
-                }
-                className="px-2.5 py-0.5 rounded-md font-semibold text-xs bg-white/5 text-[#c4cfdb] hover:bg-white/10 border border-white/10 transition-colors"
-              >
-                Falcon (Line Art)
-              </button>
-            </div>
+            <button type="button" onClick={() => loadSample(createEagleSampleLogo, "falcon-heraldic-crest.png", "monochrome")} className="inline-flex min-h-9 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">
+              Falcon (Line Art)
+            </button>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
           {/* Controls Column */}
-          <div className="lg:col-span-5 bg-white/[0.025] border border-white/10 rounded-2xl p-6 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+          <div className="lg:col-span-5 bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl p-6 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
               <div>
-                <h3 className="text-sm font-bold text-[#e6edf5] truncate max-w-[200px]">
+                <h3 className="text-sm font-bold text-[var(--text-primary)] truncate max-w-[200px]">
                   {fileName}
                 </h3>
-                <span className="text-xs text-[#8d9aaa]">
+                <span className="text-xs text-[var(--text-tertiary)]">
                   {image.naturalWidth} × {image.naturalHeight} px raster
                 </span>
               </div>
               <button
                 onClick={handleClear}
-                className="text-xs font-semibold text-[#8d9aaa] hover:text-[#e6edf5] px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 transition-colors"
+                className="text-xs font-semibold text-[var(--text-tertiary)] hover:text-[var(--text-primary)] px-2.5 py-1 rounded bg-[var(--hover)] hover:bg-[var(--hover-strong)] transition-colors"
               >
                 Change Image
               </button>
@@ -379,7 +311,7 @@ export function VectorizerTool() {
 
             {/* Presets Toolbar */}
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa] block mb-2">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block mb-2">
                 Tracing Presets
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
@@ -391,8 +323,8 @@ export function VectorizerTool() {
                       onClick={() => handleApplyPreset(p.id)}
                       className={`py-2 px-2.5 rounded-xl border text-left transition-all ${
                         isActive
-                          ? "bg-[var(--accent)] text-black border-[var(--accent)] font-bold shadow-sm"
-                          : "bg-white/5 text-[#c4cfdb] border-white/10 hover:bg-white/10"
+                          ? "bg-[var(--primary)] text-[var(--primary-fg)] border-[var(--accent)] font-bold shadow-sm"
+                          : "bg-[var(--hover)] text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--hover-strong)]"
                       }`}
                     >
                       <span className="block truncate">{p.name}</span>
@@ -403,8 +335,8 @@ export function VectorizerTool() {
             </div>
 
             {/* Mode Toggle */}
-            <div className="pt-2 border-t border-white/10">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa] block mb-2">
+            <div className="pt-2 border-t border-[var(--border)]">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block mb-2">
                 Tracing Mode
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -412,8 +344,8 @@ export function VectorizerTool() {
                   onClick={() => setMode("monochrome")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
                     mode === "monochrome"
-                      ? "bg-white/15 text-white border-white/30"
-                      : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/30"
+                      : "bg-[var(--hover)] text-[var(--text-tertiary)] border-[var(--border)] hover:bg-[var(--hover-strong)]"
                   }`}
                 >
                   Silhouette / B&W
@@ -422,8 +354,8 @@ export function VectorizerTool() {
                   onClick={() => setMode("color")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
                     mode === "color"
-                      ? "bg-white/15 text-white border-white/30"
-                      : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/30"
+                      : "bg-[var(--hover)] text-[var(--text-tertiary)] border-[var(--border)] hover:bg-[var(--hover-strong)]"
                   }`}
                 >
                   Multi-Color Palette
@@ -433,10 +365,10 @@ export function VectorizerTool() {
 
             {/* Mode-Specific Settings */}
             {mode === "monochrome" ? (
-              <div className="space-y-4 pt-2 border-t border-white/10">
+              <div className="space-y-4 pt-2 border-t border-[var(--border)]">
                 <div>
                   <div className="flex justify-between items-center mb-1 text-xs">
-                    <span className="font-bold text-[#c4cfdb]">Brightness Threshold</span>
+                    <span className="font-bold text-[var(--text-secondary)]">Brightness Threshold</span>
                     <span className="font-bold text-[var(--accent)]">
                       {threshold === -1 ? "Auto (Otsu)" : threshold}
                     </span>
@@ -450,14 +382,14 @@ export function VectorizerTool() {
                     onChange={(e) => setThreshold(parseInt(e.target.value, 10))}
                     className="w-full accent-[var(--accent)] cursor-pointer"
                   />
-                  <div className="flex justify-between items-center text-[0.7rem] text-[#8d9aaa] mt-1">
+                  <div className="flex justify-between items-center text-[0.7rem] text-[var(--text-tertiary)] mt-1">
                     <span>0 (Darker)</span>
                     <button
                       onClick={() => setThreshold(-1)}
                       className={`px-2 py-0.5 rounded text-[0.65rem] font-bold ${
                         threshold === -1
                           ? "bg-[var(--accent)]/20 text-[var(--accent)]"
-                          : "bg-white/5 text-[#8d9aaa] hover:text-white"
+                          : "bg-[var(--hover)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       Reset to Auto
@@ -469,7 +401,7 @@ export function VectorizerTool() {
                 {/* Color & Invert */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div>
-                    <label className="text-xs font-bold text-[#c4cfdb] block mb-1.5">
+                    <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                       Vector Fill Color
                     </label>
                     <div className="flex items-center gap-2">
@@ -477,14 +409,14 @@ export function VectorizerTool() {
                         type="color"
                         value={fillColor}
                         onChange={(e) => setFillColor(e.target.value)}
-                        className="w-8 h-8 rounded border border-white/20 bg-transparent cursor-pointer"
+                        className="w-8 h-8 rounded border border-[var(--border-strong)] bg-transparent cursor-pointer"
                       />
-                      <span className="text-xs font-mono text-[#8d9aaa] uppercase">{fillColor}</span>
+                      <span className="text-xs font-mono text-[var(--text-tertiary)] uppercase">{fillColor}</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-[#c4cfdb] block mb-1.5">
+                    <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                       Invert Polarity
                     </label>
                     <button
@@ -492,7 +424,7 @@ export function VectorizerTool() {
                       className={`w-full py-1.5 px-3 rounded-lg border text-xs font-semibold transition-colors ${
                         invert
                           ? "bg-[var(--accent)]/20 text-[var(--accent)] border-[var(--accent)]/40"
-                          : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                          : "bg-[var(--hover)] text-[var(--text-tertiary)] border-[var(--border)] hover:bg-[var(--hover-strong)]"
                       }`}
                     >
                       {invert ? "Inverted (White)" : "Normal (Black)"}
@@ -501,9 +433,9 @@ export function VectorizerTool() {
                 </div>
               </div>
             ) : (
-              <div className="space-y-4 pt-2 border-t border-white/10">
+              <div className="space-y-4 pt-2 border-t border-[var(--border)]">
                 <div>
-                  <label className="text-xs font-bold text-[#c4cfdb] block mb-2">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-2">
                     Color Bands (Median-Cut Quantization)
                   </label>
                   <div className="grid grid-cols-4 gap-2">
@@ -513,15 +445,15 @@ export function VectorizerTool() {
                         onClick={() => setColorCount(count)}
                         className={`py-1.5 rounded-lg border text-xs font-bold transition-all ${
                           colorCount === count
-                            ? "bg-[var(--accent)] text-black border-[var(--accent)]"
-                            : "bg-white/5 text-[#8d9aaa] border-white/10 hover:bg-white/10"
+                            ? "bg-[var(--primary)] text-[var(--primary-fg)] border-[var(--accent)]"
+                            : "bg-[var(--hover)] text-[var(--text-tertiary)] border-[var(--border)] hover:bg-[var(--hover-strong)]"
                         }`}
                       >
                         {count} Colors
                       </button>
                     ))}
                   </div>
-                  <span className="text-[0.68rem] text-[#8d9aaa] block mt-1.5">
+                  <span className="text-[0.68rem] text-[var(--text-tertiary)] block mt-1.5">
                     Segments pixels into {colorCount} dominant palette layers using color distance
                   </span>
                 </div>
@@ -529,11 +461,11 @@ export function VectorizerTool() {
             )}
 
             {/* Advanced Potrace Fine-Tuning */}
-            <div className="pt-2 border-t border-white/10 space-y-4">
+            <div className="pt-2 border-t border-[var(--border)] space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1 text-xs">
-                  <span className="font-bold text-[#c4cfdb]">Despeckle / Turdsize</span>
-                  <span className="font-mono text-[#8d9aaa]">{turdsize}px</span>
+                  <span className="font-bold text-[var(--text-secondary)]">Despeckle / Turdsize</span>
+                  <span className="font-mono text-[var(--text-tertiary)]">{turdsize}px</span>
                 </div>
                 <input
                   type="range"
@@ -544,15 +476,15 @@ export function VectorizerTool() {
                   onChange={(e) => setTurdsize(parseInt(e.target.value, 10))}
                   className="w-full accent-[var(--accent)] cursor-pointer"
                 />
-                <span className="text-[0.68rem] text-[#8d9aaa]">
+                <span className="text-[0.68rem] text-[var(--text-tertiary)]">
                   Filters out stray noise specks up to {turdsize} pixels in radius
                 </span>
               </div>
 
               <div>
                 <div className="flex justify-between items-center mb-1 text-xs">
-                  <span className="font-bold text-[#c4cfdb]">Corner Smoothness</span>
-                  <span className="font-mono text-[#8d9aaa]">{alphamax.toFixed(2)}</span>
+                  <span className="font-bold text-[var(--text-secondary)]">Corner Smoothness</span>
+                  <span className="font-mono text-[var(--text-tertiary)]">{alphamax.toFixed(2)}</span>
                 </div>
                 <input
                   type="range"
@@ -563,7 +495,7 @@ export function VectorizerTool() {
                   onChange={(e) => setAlphamax(parseFloat(e.target.value))}
                   className="w-full accent-[var(--accent)] cursor-pointer"
                 />
-                <div className="flex justify-between text-[0.68rem] text-[#8d9aaa]">
+                <div className="flex justify-between text-[0.68rem] text-[var(--text-tertiary)]">
                   <span>Sharp Corners (0.1)</span>
                   <span>Smooth Curves (1.33)</span>
                 </div>
@@ -571,14 +503,14 @@ export function VectorizerTool() {
 
               {/* Background Color */}
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs font-bold text-[#c4cfdb]">SVG Background</span>
+                <span className="text-xs font-bold text-[var(--text-secondary)]">SVG Background</span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setBackgroundColor("")}
                     className={`px-2.5 py-1 rounded text-xs font-semibold ${
                       backgroundColor === ""
-                        ? "bg-white/20 text-white"
-                        : "bg-white/5 text-[#8d9aaa] hover:bg-white/10"
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "bg-[var(--hover)] text-[var(--text-tertiary)] hover:bg-[var(--hover-strong)]"
                     }`}
                   >
                     Transparent
@@ -587,8 +519,8 @@ export function VectorizerTool() {
                     onClick={() => setBackgroundColor("#ffffff")}
                     className={`px-2.5 py-1 rounded text-xs font-semibold ${
                       backgroundColor === "#ffffff"
-                        ? "bg-white/20 text-white"
-                        : "bg-white/5 text-[#8d9aaa] hover:bg-white/10"
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "bg-[var(--hover)] text-[var(--text-tertiary)] hover:bg-[var(--hover-strong)]"
                     }`}
                   >
                     White
@@ -598,9 +530,9 @@ export function VectorizerTool() {
             </div>
 
             {/* Export & Actions */}
-            <div className="pt-4 border-t border-white/10 space-y-3">
+            <div className="pt-4 border-t border-[var(--border)] space-y-3">
               {error && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-xs">
+                <div className="p-3 bg-red-500/10 border border-red-500/20 text-[var(--danger)] rounded-xl text-xs">
                   {error}
                 </div>
               )}
@@ -608,7 +540,7 @@ export function VectorizerTool() {
               <button
                 onClick={handleDownloadSvg}
                 disabled={!result || isProcessing}
-                className="w-full py-3.5 px-4 rounded-xl font-black text-sm bg-[var(--accent)] text-black hover:opacity-95 transition-all shadow-lg shadow-[var(--accent)]/10 disabled:opacity-50"
+                className="w-full py-3.5 px-4 rounded-xl font-black text-sm bg-[var(--primary)] text-[var(--primary-fg)] hover:opacity-95 transition-all shadow-[var(--shadow-sm)] disabled:opacity-50"
               >
                 {isProcessing ? "Tracing Curves..." : "Download SVG Vector File"}
               </button>
@@ -616,7 +548,7 @@ export function VectorizerTool() {
               <button
                 onClick={handleDownloadHighResPng}
                 disabled={!result || isProcessing}
-                className="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-white/10 text-white hover:bg-white/15 border border-white/10 transition-colors flex items-center justify-center gap-2"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--hover)] px-4 py-2.5 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover-strong)]"
               >
                 <span>🖼️</span> Export as 4K High-Res PNG (3840px)
               </button>
@@ -625,21 +557,21 @@ export function VectorizerTool() {
                 <button
                   onClick={handleCopySvgCode}
                   disabled={!result}
-                  className="py-2 px-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[0.72rem] font-bold text-[#c4cfdb] transition-colors text-center"
+                  className="py-2 px-2 rounded-lg border border-[var(--border)] bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-[0.72rem] font-bold text-[var(--text-secondary)] transition-colors text-center"
                 >
                   {copiedType === "svg" ? "✓ Copied" : "Copy SVG"}
                 </button>
                 <button
                   onClick={handleCopyDataUri}
                   disabled={!result}
-                  className="py-2 px-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[0.72rem] font-bold text-[#c4cfdb] transition-colors text-center"
+                  className="py-2 px-2 rounded-lg border border-[var(--border)] bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-[0.72rem] font-bold text-[var(--text-secondary)] transition-colors text-center"
                 >
                   {copiedType === "datauri" ? "✓ Copied" : "Data URI"}
                 </button>
                 <button
                   onClick={handleCopyReactJsx}
                   disabled={!result}
-                  className="py-2 px-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-[0.72rem] font-bold text-[#c4cfdb] transition-colors text-center"
+                  className="py-2 px-2 rounded-lg border border-[var(--border)] bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-[0.72rem] font-bold text-[var(--text-secondary)] transition-colors text-center"
                 >
                   {copiedType === "react" ? "✓ Copied" : "React JSX"}
                 </button>
@@ -649,14 +581,14 @@ export function VectorizerTool() {
                 <button
                   onClick={() => setCodeDrawerTab(codeDrawerTab === "svg" ? null : "svg")}
                   disabled={!result}
-                  className="flex-1 py-1.5 text-xs text-[#8d9aaa] hover:text-[#e6edf5] font-semibold text-center border border-white/5 rounded-lg bg-white/[0.02]"
+                  className="flex-1 py-1.5 text-xs text-[var(--text-tertiary)] hover:text-[var(--text-primary)] font-semibold text-center border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-surface)]"
                 >
                   {codeDrawerTab === "svg" ? "Hide SVG Code" : "Inspect SVG Code"}
                 </button>
                 <button
                   onClick={() => setCodeDrawerTab(codeDrawerTab === "react" ? null : "react")}
                   disabled={!result}
-                  className="flex-1 py-1.5 text-xs text-[#8d9aaa] hover:text-[#e6edf5] font-semibold text-center border border-white/5 rounded-lg bg-white/[0.02]"
+                  className="flex-1 py-1.5 text-xs text-[var(--text-tertiary)] hover:text-[var(--text-primary)] font-semibold text-center border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-surface)]"
                 >
                   {codeDrawerTab === "react" ? "Hide JSX" : "Inspect React JSX"}
                 </button>
@@ -668,7 +600,7 @@ export function VectorizerTool() {
           <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8d9aaa]">
+                <span className="text-xs font-medium text-[var(--text-tertiary)]">
                   Vector Preview
                 </span>
                 {result && (
@@ -680,29 +612,29 @@ export function VectorizerTool() {
 
               <div className="flex items-center gap-2">
                 {/* Zoom controls */}
-                <div className="flex items-center bg-white/5 rounded-lg border border-white/5 text-xs text-[#8d9aaa]">
+                <div className="flex items-center bg-[var(--hover)] rounded-lg border border-[var(--border-subtle)] text-xs text-[var(--text-tertiary)]">
                   <button
                     onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))}
-                    className="px-2 py-1 hover:text-white"
+                    className="px-2 py-1 hover:text-[var(--text-primary)]"
                   >
                     -
                   </button>
                   <span className="px-1 text-[0.7rem]">{Math.round(zoom * 100)}%</span>
                   <button
                     onClick={() => setZoom((z) => Math.min(3, z + 0.25))}
-                    className="px-2 py-1 hover:text-white"
+                    className="px-2 py-1 hover:text-[var(--text-primary)]"
                   >
                     +
                   </button>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-lg border border-white/5 text-xs">
+                <div className="flex items-center gap-1.5 bg-[var(--hover)] p-1 rounded-lg border border-[var(--border-subtle)] text-xs">
                   <button
                     onClick={() => setCompareMode("svg")}
                     className={`px-2.5 py-1 rounded font-semibold transition-colors ${
                       compareMode === "svg"
-                        ? "bg-white/10 text-[#e6edf5]"
-                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                        ? "bg-[var(--hover-strong)] text-[var(--text-primary)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     SVG View
@@ -711,8 +643,8 @@ export function VectorizerTool() {
                     onClick={() => setCompareMode("split")}
                     className={`px-2.5 py-1 rounded font-semibold transition-colors ${
                       compareMode === "split"
-                        ? "bg-white/10 text-[#e6edf5]"
-                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                        ? "bg-[var(--hover-strong)] text-[var(--text-primary)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     Split View
@@ -727,7 +659,7 @@ export function VectorizerTool() {
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              className="relative overflow-hidden rounded-2xl border border-white/10 min-h-[460px] max-h-[640px] flex items-center justify-center select-none bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-[#0c1017]"
+              className="relative overflow-hidden rounded-2xl border border-[var(--border)] min-h-[460px] max-h-[640px] flex items-center justify-center select-none bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-[var(--bg-elevated)]"
             >
               {/* Live SVG Vector Rendering */}
               {result && (
@@ -748,7 +680,7 @@ export function VectorizerTool() {
                     <img
                       src={image.src}
                       alt="Original raster"
-                      className="max-w-full max-h-[580px] object-contain shadow-2xl rounded opacity-90"
+                      className="max-w-full max-h-[580px] object-contain shadow-[var(--shadow-md)] rounded opacity-90"
                       style={{ transform: `scale(${zoom})` }}
                     />
                   </div>
@@ -759,7 +691,7 @@ export function VectorizerTool() {
                     style={{ left: `${splitPos}%` }}
                     onPointerDown={handlePointerDown}
                   >
-                    <div className="w-8 h-8 rounded-full bg-[var(--accent)] text-black text-xs font-black flex items-center justify-center shadow-md">
+                    <div className="w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-fg)] text-xs font-black flex items-center justify-center shadow-md">
                       ↔
                     </div>
                   </div>
@@ -770,7 +702,7 @@ export function VectorizerTool() {
                     </span>
                   </div>
                   <div className="absolute top-4 right-4 z-10 pointer-events-none">
-                    <span className="px-2.5 py-1 rounded-md text-[0.7rem] font-black uppercase tracking-wider bg-black/80 text-[#8d9aaa] border border-white/20 backdrop-blur-sm">
+                    <span className="px-2.5 py-1 rounded-md text-[0.7rem] font-black uppercase tracking-wider bg-black/80 text-[var(--text-tertiary)] border border-[var(--border-strong)] backdrop-blur-sm">
                       Original Bitmap (PNG/JPG)
                     </span>
                   </div>
@@ -781,35 +713,35 @@ export function VectorizerTool() {
             {/* Vector Specs Badge Bar */}
             {result && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">
-                  <span className="text-[0.65rem] uppercase text-[#8d9aaa] font-bold block">
+                <div className="p-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl text-center">
+                  <span className="text-[0.65rem] uppercase text-[var(--text-tertiary)] font-bold block">
                     Path Curves
                   </span>
-                  <span className="text-sm font-extrabold text-[#e6edf5]">
+                  <span className="text-sm font-extrabold text-[var(--text-primary)]">
                     {result.pathsCount} paths
                   </span>
                 </div>
-                <div className="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">
-                  <span className="text-[0.65rem] uppercase text-[#8d9aaa] font-bold block">
+                <div className="p-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl text-center">
+                  <span className="text-[0.65rem] uppercase text-[var(--text-tertiary)] font-bold block">
                     Bezier Nodes
                   </span>
-                  <span className="text-sm font-extrabold text-[#e6edf5]">
+                  <span className="text-sm font-extrabold text-[var(--text-primary)]">
                     {result.pointsCount} points
                   </span>
                 </div>
-                <div className="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">
-                  <span className="text-[0.65rem] uppercase text-[#8d9aaa] font-bold block">
+                <div className="p-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl text-center">
+                  <span className="text-[0.65rem] uppercase text-[var(--text-tertiary)] font-bold block">
                     File Size
                   </span>
                   <span className="text-sm font-extrabold text-[var(--accent)]">
                     {(result.fileSizeBytes / 1024).toFixed(1)} KB
                   </span>
                 </div>
-                <div className="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">
-                  <span className="text-[0.65rem] uppercase text-[#8d9aaa] font-bold block">
+                <div className="p-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl text-center">
+                  <span className="text-[0.65rem] uppercase text-[var(--text-tertiary)] font-bold block">
                     Scalability
                   </span>
-                  <span className="text-sm font-extrabold text-emerald-400">
+                  <span className="text-sm font-extrabold text-[var(--success)]">
                     ∞ Infinite
                   </span>
                 </div>
@@ -818,22 +750,22 @@ export function VectorizerTool() {
 
             {/* Layer Swatches Strip (Color Mode) */}
             {result && result.layers.length > 1 && (
-              <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 space-y-2">
-                <span className="text-xs font-bold text-[#e6edf5] block">
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3.5 space-y-2">
+                <span className="text-xs font-bold text-[var(--text-primary)] block">
                   Traced Color Layers ({result.layers.length})
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {result.layers.map((l, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-xs"
+                      className="flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs"
                     >
                       <span
-                        className="w-3.5 h-3.5 rounded-full border border-white/20"
+                        className="w-3.5 h-3.5 rounded-full border border-[var(--border-strong)]"
                         style={{ backgroundColor: l.color }}
                       />
-                      <span className="font-mono text-[0.7rem] text-[#c4cfdb]">{l.color}</span>
-                      <span className="text-[0.65rem] text-[#8d9aaa]">({l.pathsCount}p)</span>
+                      <span className="font-mono text-[0.7rem] text-[var(--text-secondary)]">{l.color}</span>
+                      <span className="text-[0.65rem] text-[var(--text-tertiary)]">({l.pathsCount}p)</span>
                     </div>
                   ))}
                 </div>
@@ -842,8 +774,8 @@ export function VectorizerTool() {
 
             {/* Code Drawer (SVG / React) */}
             {codeDrawerTab && result && (
-              <div className="bg-[#050508] border border-white/10 rounded-xl p-4 space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#8d9aaa]">
+              <div className="bg-[var(--bg-base)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+                <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)]">
                   <span className="font-mono">
                     {codeDrawerTab === "svg" ? "Generated SVG XML" : "React SVG Component"}
                   </span>
@@ -858,7 +790,7 @@ export function VectorizerTool() {
                   readOnly
                   value={codeDrawerTab === "svg" ? result.svgString : result.reactJsx}
                   rows={8}
-                  className="w-full bg-black/60 border border-white/10 rounded-lg p-3 font-mono text-xs text-[#c4cfdb] focus:outline-none"
+                  className="w-full bg-black/60 border border-[var(--border)] rounded-lg p-3 font-mono text-xs text-[var(--text-secondary)] focus:outline-none"
                 />
               </div>
             )}

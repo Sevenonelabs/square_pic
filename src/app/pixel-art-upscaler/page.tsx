@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   image: "/og/og-home.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
 
 const questions = [
   {
@@ -71,7 +71,7 @@ export default function PixelArtUpscalerPage() {
 
       <ToolLinks current="/pixel-art-upscaler" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>Why Nearest-Neighbor is Critical for Pixel Art & Game Sprites</h2>
         <p>
           In photographic enlargement, algorithms calculate weighted color averages between neighboring pixels to eliminate harsh jagged edges. In pixel art, however, <strong>the pixel grid is the art form itself</strong>. Every individual colored square represents an intentional creative choice.
@@ -82,10 +82,10 @@ export default function PixelArtUpscalerPage() {
 
         {/* Comparison Table */}
         <h2 className={heading}>Pixel Art Integer Scaling Reference Table</h2>
-        <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
+        <div className="overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-[#e6edf5]">
+              <tr className="bg-[var(--hover)] border-b border-[var(--border)] text-[var(--text-primary)]">
                 <th className="p-3 font-bold">Original Size</th>
                 <th className="p-3 font-bold">2x Scale</th>
                 <th className="p-3 font-bold">4x Scale</th>
@@ -94,9 +94,9 @@ export default function PixelArtUpscalerPage() {
                 <th className="p-3 font-bold">Best Use Case</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">16 × 16 px</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">16 × 16 px</td>
                 <td className="p-3">32 × 32 px</td>
                 <td className="p-3">64 × 64 px</td>
                 <td className="p-3">128 × 128 px</td>
@@ -104,7 +104,7 @@ export default function PixelArtUpscalerPage() {
                 <td className="p-3">NES sprites, Minecraft items & favicons</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">24 × 24 px</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">24 × 24 px</td>
                 <td className="p-3">48 × 48 px</td>
                 <td className="p-3">96 × 96 px</td>
                 <td className="p-3">192 × 192 px</td>
@@ -112,7 +112,7 @@ export default function PixelArtUpscalerPage() {
                 <td className="p-3">Game Boy Color & micro RPG heroes</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">32 × 32 px</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">32 × 32 px</td>
                 <td className="p-3">64 × 64 px</td>
                 <td className="p-3">128 × 128 px</td>
                 <td className="p-3">256 × 256 px</td>
@@ -120,7 +120,7 @@ export default function PixelArtUpscalerPage() {
                 <td className="p-3">SNES, Genesis & standard game tiles</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">48 × 48 px</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">48 × 48 px</td>
                 <td className="p-3">96 × 96 px</td>
                 <td className="p-3">192 × 192 px</td>
                 <td className="p-3">384 × 384 px</td>
@@ -128,7 +128,7 @@ export default function PixelArtUpscalerPage() {
                 <td className="p-3">RPG Maker MV / MZ character sprites</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">64 × 64 px</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">64 × 64 px</td>
                 <td className="p-3">128 × 128 px</td>
                 <td className="p-3">256 × 256 px</td>
                 <td className="p-3">512 × 512 px</td>
@@ -146,9 +146,9 @@ export default function PixelArtUpscalerPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎮 Unity Engine</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Select your sprite in the Project window and set Inspector properties:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🎮 Unity Engine</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Select your sprite in the Project window and set Inspector properties:</p>
             <div className={codeBlock}>
               Texture Type: Sprite (2D and UI)<br />
               Sprite Mode: Single / Multiple<br />
@@ -157,9 +157,9 @@ export default function PixelArtUpscalerPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🚀 Godot Engine 4</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Select the imported texture file in the FileSystem tab:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🚀 Godot Engine 4</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Select the imported texture file in the FileSystem tab:</p>
             <div className={codeBlock}>
               Import Tab &gt; Default Texture Filter<br />
               Texture Filter: Nearest<br />
@@ -168,9 +168,9 @@ export default function PixelArtUpscalerPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🌐 CSS / Web Frontends</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Prevent browser bilinear smoothing on HTML img or canvas elements:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🌐 CSS / Web Frontends</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Prevent browser bilinear smoothing on HTML img or canvas elements:</p>
             <div className={codeBlock}>
               img.pixel-art &#123;<br />
               &nbsp;&nbsp;image-rendering: pixelated;<br />
@@ -179,9 +179,9 @@ export default function PixelArtUpscalerPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🐍 Pygame / SDL</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Scale surfaces using pygame.transform without bilinear filtering:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🐍 Pygame / SDL</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Scale surfaces using pygame.transform without bilinear filtering:</p>
             <div className={codeBlock}>
               # Use scale instead of smoothscale<br />
               scaled_sprite = pygame.transform.scale(<br />

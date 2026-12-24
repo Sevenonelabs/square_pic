@@ -2,48 +2,70 @@
 
 import { create } from "zustand";
 
-export interface ThemeColor {
-  accent: string;
-  glow: string;
-}
+export type ThemeMode = "light" | "dark" | "system";
+export type ResolvedTheme = "light" | "dark";
 
-export const THEMES: Record<string, ThemeColor> = {
-  lime: { accent: "#84cc16", glow: "rgba(132,204,22,0.3)" },
-  emerald: { accent: "#10b981", glow: "rgba(16,185,129,0.3)" },
-  cyan: { accent: "#06b6d4", glow: "rgba(6,182,212,0.3)" },
-  violet: { accent: "#8b5cf6", glow: "rgba(139,92,246,0.3)" },
-  rose: { accent: "#f43f5e", glow: "rgba(244,63,94,0.3)" },
-  amber: { accent: "#f59e0b", glow: "rgba(245,158,11,0.3)" },
+export const THEME_STORAGE_KEY = "squarepic-theme";
+export const THEME_COLORS: Record<ResolvedTheme, string> = {
+  light: "#ffffff",
+  dark: "#0d120b",
 };
 
-const THEME_KEYS = Object.keys(THEMES);
-
-function getRandomTheme(): { name: string; color: ThemeColor } {
-  const key = THEME_KEYS[Math.floor(Math.random() * THEME_KEYS.length)];
-  return { name: key, color: THEMES[key] };
+export function resolveTheme(mode: ThemeMode): ResolvedTheme {
+  if (mode === "system") {
+    if (typeof window === "undefined") return "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  return mode;
 }
 
-function applyToDocument(accent: string) {
+export function applyTheme(resolved: ResolvedTheme) {
   if (typeof document === "undefined") return;
-  const name = THEME_KEYS.find((key) => THEMES[key].accent === accent);
-  if (name) document.documentElement.dataset.theme = name;
+  document.documentElement.dataset.mode = resolved;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", THEME_COLORS[resolved]);
 }
 
 interface ThemeState {
-  current: ThemeColor;
-  apply: (accent: string, glow: string) => void;
-  pickRandom: () => void;
+  mode: ThemeMode;
+  resolved: ResolvedTheme;
+  hydrated: boolean;
+  setMode: (mode: ThemeMode, persist?: boolean) => void;
+  toggle: () => void;
+  hydrate: () => void;
 }
 
-export const useTheme = create<ThemeState>((set) => ({
-  current: THEMES.lime,
-  apply: (accent, glow) => {
-    applyToDocument(accent);
-    set({ current: { accent, glow } });
+export const useTheme = create<ThemeState>((set, get) => ({
+  mode: "system",
+  resolved: "light",
+  hydrated: false,
+  setMode: (mode, persist = true) => {
+    const resolved = resolveTheme(mode);
+    applyTheme(resolved);
+    if (persist && typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, mode);
+      } catch {
+        // The selected theme still applies for this page view.
+      }
+    }
+    set({ mode, resolved, hydrated: true });
   },
-  pickRandom: () => {
-    const { color } = getRandomTheme();
-    applyToDocument(color.accent);
-    set({ current: color });
+  toggle: () => {
+    const next: ThemeMode = get().resolved === "dark" ? "light" : "dark";
+    get().setMode(next);
+  },
+  hydrate: () => {
+    if (get().hydrated || typeof window === "undefined") return;
+    let mode: ThemeMode = "system";
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === "light" || stored === "dark" || stored === "system") mode = stored;
+    } catch {
+      // Use the system preference when storage is blocked.
+    }
+    const resolved = resolveTheme(mode);
+    applyTheme(resolved);
+    set({ mode, resolved, hydrated: true });
   },
 }));

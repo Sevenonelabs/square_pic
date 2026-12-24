@@ -1,149 +1,162 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRightIcon, CheckIcon, MagnifyingGlassIcon, PlusIcon } from "@phosphor-icons/react";
+import { TOOL_CATALOG, TOOL_CATEGORIES, type ToolCategoryId } from "@/data/tool-catalog";
 import { RESIZE_LINKS, CONVERT_LINKS } from "@/data/tool-navigation";
 import { PlatformIcon } from "@/components/platform-icon";
-
-export const TOOLS = [
-  {
-    href: "/converter",
-    label: "Image Converter",
-    desc: "JPG, PNG, WebP, ICO",
-    icon: "M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15",
-  },
-  {
-    href: "/compressor",
-    label: "Image Compressor",
-    desc: "Reduce file size, batch",
-    icon: "M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7",
-  },
-  {
-    href: "/cropper",
-    label: "Image Cropper",
-    desc: "Free-form & preset ratios",
-    icon: "M6.13 1L6 16a2 2 0 0 0 2 2h15M1 6.13L16 6a2 2 0 0 1 2 2v15",
-  },
-  {
-    href: "/upscaler",
-    label: "4K Image Upscaler",
-    desc: "Enlarge 2x, 4x, 4K without AI",
-    icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7",
-  },
-  {
-    href: "/photo-enhancer",
-    label: "Photo Enhancer",
-    desc: "Non-AI clarity & dynamic range",
-    icon: "M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83",
-  },
-  {
-    href: "/batch-upscaler",
-    label: "Batch Upscaler",
-    desc: "Bulk 4K upscale & ZIP export",
-    icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
-  },
-  {
-    href: "/sharpen-image",
-    label: "Sharpen Image",
-    desc: "Adjust edge contrast in photos and scans",
-    icon: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-18v16m-8-8h16",
-  },
-  {
-    href: "/dpi-converter",
-    label: "300 DPI Converter",
-    desc: "Print size calculator & DPI metadata",
-    icon: "M6 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M6 9h12M6 14h12v8H6z",
-  },
-  {
-    href: "/4k-wallpaper-resizer",
-    label: "4K Wallpaper Resizer",
-    desc: "Fit 4K, Ultrawide & mobile screen",
-    icon: "M2 3h20v14H2zM8 21h8M12 17v4",
-  },
-  {
-    href: "/pixel-art-upscaler",
-    label: "Pixel Art Upscaler",
-    desc: "Nearest-neighbor 2x, 4x, 8x, 16x",
-    icon: "M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z",
-  },
-  {
-    href: "/image-to-svg",
-    label: "SVG Vectorizer",
-    desc: "Raster PNG to scalable SVG curves",
-    icon: "M3 3h6v6H3zm12 0h6v6h-6zm0 12h6v6h-6zM3 15h6v6H3zm6-9h6m-9 12h6M6 9v6m12-6v6",
-  },
-];
-
-
+import { ToolGlyph } from "@/components/tool-glyph";
 
 export function ToolLinks({ current }: { current?: string }) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<"all" | ToolCategoryId>("all");
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = useMemo(
+    () => TOOL_CATALOG.filter((tool) => {
+      const matchesCategory = category === "all" || tool.category === category;
+      const matchesQuery = !normalizedQuery || `${tool.label} ${tool.desc}`.toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesQuery;
+    }),
+    [category, normalizedQuery],
+  );
+  const groups = TOOL_CATEGORIES
+    .map((group) => ({ ...group, tools: filtered.filter((tool) => tool.category === group.id) }))
+    .filter((group) => group.tools.length > 0);
+  const showResources = !normalizedQuery;
+
   return (
-    <section id="more-image-tools" className="max-w-[1200px] mx-auto px-4 pt-10 pb-10 w-full max-md:px-3" aria-labelledby="more-tools-title">
-      <div className="text-center mb-8">
-        <h2 id="more-tools-title" className="text-[clamp(1.5rem,3vw,2rem)] font-black tracking-tight text-[#e6edf5]">
-          More Free Image Tools
+    <section id="tools" aria-labelledby="more-tools-title" className="mx-auto w-full max-w-[1000px] scroll-mt-8 px-4 py-12 max-md:px-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="more-tools-title" className="m-0 text-[28px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          {current ? "More tools" : "Tools"}
         </h2>
-        <p className="text-[0.875rem] text-[#8d9aaa] font-medium mt-1 leading-relaxed">
-          Crop, convert, compress & resize - all in your browser.
-        </p>
-      </div>
-      <div className="grid gap-4 mb-6">
-        <div id="resize-images" className="border border-white/10 bg-white/[0.025] p-5 md:p-6 rounded-lg">
-          <h3 className="text-xl font-extrabold mb-2">Resize Images for Every Platform</h3>
-          <p className="text-base text-[#abb8c7] mb-5">Choose a platform, then a size for your post, profile or banner.</p>
-          <div className="flex flex-wrap gap-2.5">
-            {RESIZE_LINKS.map((platform) => (
-              <a
-                key={platform.href}
-                href={platform.href}
-                className="group inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.025] px-4 py-2.5 text-sm md:text-base font-semibold text-[#e1e7ef] shadow-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <PlatformIcon platform={platform.key} className="size-5 shrink-0 transition-transform group-hover:scale-110" />
-                <span>{platform.label}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-        <div id="convert-images" className="border border-white/10 bg-white/[0.025] p-5 md:p-6 rounded-lg">
-          <h3 className="text-xl font-extrabold mb-2">Convert Between Image Formats</h3>
-          <p className="text-base text-[#abb8c7] mb-5">Switch formats for photos, transparent artwork or website icons.</p>
-          <div className="flex flex-wrap gap-2">
-            {CONVERT_LINKS.map((format) => <a key={format.href} href={format.href} className="inline-flex min-h-12 items-center rounded-md border border-white/10 bg-white/[0.025] px-4 py-2 text-base font-semibold text-[#c4cfdb] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/5">{format.label}</a>)}
-          </div>
-        </div>
-      </div>
-      <div
-        className="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-2 max-sm:grid-cols-1"
-      >
-        {TOOLS.map((tool) => {
-          const isCurrent = current === tool.href;
-          return (
-            <a
-              key={tool.href}
-              href={tool.href}
-              className={`group flex items-center gap-3 rounded-xl px-4 py-4 no-underline transition-all duration-300 ${isCurrent
-                  ? "bg-[var(--accent)]/8 border border-[var(--accent)]/15 cursor-default"
-                  : "bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.10)] hover:-translate-y-0.5"
-                }`}
-            >
-              <div className={`w-10 h-10 shrink-0 flex items-center justify-center rounded-lg border transition-colors ${isCurrent
-                  ? "bg-[var(--accent)]/12 border-[var(--accent)]/20"
-                  : "bg-[rgba(255,255,255,0.04)] border-[rgba(255,255,255,0.06)] group-hover:border-[var(--accent)]"
-                }`}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={tool.icon} />
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <h3 className={`text-base font-extrabold m-0 transition-colors ${isCurrent ? "text-[var(--accent)]" : "text-[#e6edf5] group-hover:text-[var(--accent)]"
-                  }`}>
-                  {tool.label}
-                </h3>
-                <p className="text-sm text-[#abb8c7] m-0 leading-relaxed">
-                  {tool.desc}
-                </p>
-              </div>
-            </a>
-          );
-        })}
+        <label className="relative flex h-11 w-full items-center sm:w-[260px]">
+          <MagnifyingGlassIcon aria-hidden="true" size={17} className="pointer-events-none absolute left-3.5 text-[var(--text-tertiary)]" />
+          <span className="sr-only">Search tools</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search tools"
+            className="h-11 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-10 pr-4 text-sm text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-strong)]"
+          />
+        </label>
       </div>
 
+      <div className="mb-7 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Tool categories">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={category === "all"}
+          onClick={() => setCategory("all")}
+          className="inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-[var(--accent)]/25"
+        >
+          All
+        </button>
+        {TOOL_CATEGORIES.map((group) => (
+          <button
+            key={group.id}
+            type="button"
+            role="tab"
+            aria-selected={category === group.id}
+            onClick={() => setCategory(group.id)}
+            className="inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-[var(--accent)]/25"
+          >
+            {group.label}
+          </button>
+        ))}
+      </div>
+
+      {groups.length === 0 && (
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-8 text-center text-sm text-[var(--text-secondary)]">
+          No tools match “{query}”. Try “compress”, “crop” or “upscale”.
+        </div>
+      )}
+
+      <div className="flex flex-col gap-8">
+        {groups.map((group) => (
+          <div key={group.id} id={group.id === "edit" ? "edit-tools" : group.id === "optimize" ? "convert-tools" : "enhance-tools"}>
+            <h3 className="mb-2.5 flex items-center gap-1 text-[15px] font-semibold text-[var(--text-primary)]">
+              {group.heading}
+              <span aria-hidden="true" className="text-[var(--text-tertiary)]">›</span>
+            </h3>
+            <div className="grid grid-cols-1 gap-x-4 gap-y-0.5 md:grid-cols-2">
+              {group.tools.map((tool) => {
+                const isCurrent = current === tool.href;
+                return (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className="tool-row group flex min-h-[62px] items-center gap-3 rounded-xl px-3 py-2.5 text-left no-underline transition-colors hover:bg-[var(--hover)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid size-9 shrink-0 place-items-center rounded-[10px] ring-1 ring-inset ring-[var(--border-subtle)]"
+                      style={{ backgroundColor: `color-mix(in srgb, ${tool.color} 13%, var(--bg-elevated))`, color: tool.color }}
+                    >
+                      <ToolGlyph path={tool.icon} size={19} filled={tool.iconFilled} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-medium leading-5 text-[var(--text-primary)]">{tool.label}</span>
+                      <span className="block truncate text-[13px] leading-5 text-[var(--text-tertiary)]">{tool.desc}</span>
+                    </span>
+                    {isCurrent ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--accent)]">
+                        <CheckIcon aria-hidden="true" size={16} weight="bold" />
+                        <span className="max-sm:sr-only">Open</span>
+                      </span>
+                    ) : (
+                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full text-[var(--text-tertiary)] transition-colors group-hover:bg-[var(--hover)] group-hover:text-[var(--text-primary)]">
+                        <PlusIcon size={18} className="group-hover:hidden" />
+                        <ArrowUpRightIcon size={17} className="hidden group-hover:block" />
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {showResources && (
+        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div id="resize-images" className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Resize for a platform</h3>
+            <p className="mb-4 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">Pick a platform, then choose the exact post, profile or banner size.</p>
+            <div className="flex flex-wrap gap-2">
+              {RESIZE_LINKS.map((platform) => (
+                <Link
+                  key={platform.href}
+                  href={platform.href}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <PlatformIcon platform={platform.key} className="size-4 shrink-0" />
+                  <span>{platform.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div id="convert-images" className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Convert a format</h3>
+            <p className="mb-4 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">Jump straight to a pair conversion for photos, transparent art or icons.</p>
+            <div className="flex flex-wrap gap-2">
+              {CONVERT_LINKS.map((format) => (
+                <Link
+                  key={format.href}
+                  href={format.href}
+                  className="inline-flex min-h-10 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  {format.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

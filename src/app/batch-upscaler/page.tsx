@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   image: "/og/og-upscaler.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const subHeading = "text-[1.05rem] font-bold text-[var(--text-primary)] mt-6 mb-2";
 
 const questions = [
   {
@@ -62,7 +62,7 @@ export default function BatchUpscalerPage() {
 
       <ToolLinks current="/batch-upscaler" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>How to bulk upscale photos to 4K online free</h2>
         <p>
           SquarePic Batch Image Upscaler allows e-commerce store owners, photographers, realtors, and designers to enlarge entire photo collections in a few clicks. Rather than uploading photos one by one to slow AI servers with strict credit caps, you can queue dozens of high-res upscales directly on your machine.
@@ -77,16 +77,16 @@ export default function BatchUpscalerPage() {
 
         <h2 className={heading}>Why use client-side batch upscaling?</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-          <div className="bg-[rgba(255,255,255,0.02)] border border-[var(--accent)]/20 rounded-xl p-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--accent)]/20 rounded-xl p-4">
             <h3 className="text-base font-bold text-[var(--accent)] mb-2">Maximum Efficiency & Speed</h3>
-            <p className="text-[0.85rem] text-[#c4cfdb] m-0">
+            <p className="text-[0.85rem] text-[var(--text-secondary)] m-0">
               Traditional cloud tools make you wait for server queues and throttled bandwidth. In-browser processing utilizes your local GPU and CPU cores, scaling images immediately with zero network delay.
             </p>
           </div>
 
-          <div className="bg-[rgba(255,255,255,0.02)] border border-white/10 rounded-xl p-4">
-            <h3 className="text-base font-bold text-[#e6edf5] mb-2">Zero Per-Image Credit Limits</h3>
-            <p className="text-[0.85rem] text-[#8d9aaa] m-0">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-2">Zero Per-Image Credit Limits</h3>
+            <p className="text-[0.85rem] text-[var(--text-tertiary)] m-0">
               Commercial AI upscalers charge 10¢ to 50¢ per upscaled frame, quickly becoming unaffordable for batches of 50 or 100 images. SquarePic is completely free with no usage caps.
             </p>
           </div>

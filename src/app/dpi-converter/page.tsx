@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   image: "/og/og-home.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
 
 const questions = [
   {
@@ -66,7 +66,7 @@ export default function DpiConverterPage() {
 
       <ToolLinks current="/dpi-converter" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>What a 300 DPI tag tells a printer</h2>
         <p>
           Most images saved from the internet, smartphones, or digital cameras default to 72 or 96 DPI metadata. While 72 DPI looks crisp on phone and laptop displays, submitting a 72 DPI file to professional print labs (such as Shutterfly, Printful, Walgreens, or art galleries) often triggers low-resolution warnings or unexpected formatting issues.
@@ -76,10 +76,10 @@ export default function DpiConverterPage() {
         </p>
 
         <h2 className={heading}>Pixel Requirements for Standard Print Sizes at 300 DPI</h2>
-        <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
+        <div className="overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-[#e6edf5]">
+              <tr className="bg-[var(--hover)] border-b border-[var(--border)] text-[var(--text-primary)]">
                 <th className="p-3 font-bold">Print Size</th>
                 <th className="p-3 font-bold">Dimensions (Inches)</th>
                 <th className="p-3 font-bold">Dimensions (cm)</th>
@@ -87,44 +87,44 @@ export default function DpiConverterPage() {
                 <th className="p-3 font-bold">Common Use</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">4 × 6</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">4 × 6</td>
                 <td className="p-3">4&quot; × 6&quot;</td>
                 <td className="p-3">10.2 × 15.2 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">1200 × 1800 px</td>
                 <td className="p-3">Standard photo prints & postcards</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">5 × 7</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">5 × 7</td>
                 <td className="p-3">5&quot; × 7&quot;</td>
                 <td className="p-3">12.7 × 17.8 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">1500 × 2100 px</td>
                 <td className="p-3">Greeting cards & tabletop frames</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">8 × 10</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">8 × 10</td>
                 <td className="p-3">8&quot; × 10&quot;</td>
                 <td className="p-3">20.3 × 25.4 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">2400 × 3000 px</td>
                 <td className="p-3">Classic portraits & wall galleries</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">A4 Paper</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">A4 Paper</td>
                 <td className="p-3">8.27&quot; × 11.69&quot;</td>
                 <td className="p-3">21.0 × 29.7 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">2480 × 3508 px</td>
                 <td className="p-3">Certificates, flyers & art portfolios</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">11 × 14</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">11 × 14</td>
                 <td className="p-3">11&quot; × 14&quot;</td>
                 <td className="p-3">27.9 × 35.6 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">3300 × 4200 px</td>
                 <td className="p-3">Medium wall art & framed photos</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">16 × 20</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">16 × 20</td>
                 <td className="p-3">16&quot; × 20&quot;</td>
                 <td className="p-3">40.6 × 50.8 cm</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">4800 × 6000 px</td>

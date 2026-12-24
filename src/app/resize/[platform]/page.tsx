@@ -146,8 +146,8 @@ export default async function PlatformPage({ params }: Props) {
 
       <ResizeExample platform={key} />
       {key === "discord" && (
-        <section className="mb-8 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
-          <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-3">Choose a server banner or invite background</h2>
+        <section className="mb-8 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
+          <h2 className="text-[1.2rem] font-extrabold text-[var(--text-primary)] mb-3">Choose a server banner or invite background</h2>
           <p>Use the Server Banner preset for a 960 × 540 channel-list image. Server Splash creates a 1920 × 1080 invite background.
             Both are 16:9. Use the <a href="#resizer" className="text-[var(--accent)] hover:underline">Discord editor above</a> to choose the matching preset.</p>
           <p className="mt-3">Fit with Solid or Blur at 100% zoom to retain the full photo, or use Crop to fill the frame.
@@ -157,8 +157,8 @@ export default async function PlatformPage({ params }: Props) {
       )}
 
       {(key === "instagram" || key === "linkedin") && (
-        <section className="mb-8 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
-          <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-3">{key === "linkedin" ? "What aspect ratio is 1200 × 627?" : "How to make a full photo fit an Instagram square"}</h2>
+        <section className="mb-8 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
+          <h2 className="text-[1.2rem] font-extrabold text-[var(--text-primary)] mb-3">{key === "linkedin" ? "What aspect ratio is 1200 × 627?" : "How to make a full photo fit an Instagram square"}</h2>
           {key === "linkedin" ? <>
             <p>A 1200 × 627 image is approximately 1.914:1, a landscape shape. Its exact reduced ratio is 400:209.
               LinkedIn&apos;s <a href="https://www.linkedin.com/help/linkedin/answer/a563309/image-specifications-for-your-linkedin-pages-and-career-pages" className="text-[var(--accent)] hover:underline">Pages image specifications</a> list this size for updates with a custom image.
@@ -179,8 +179,8 @@ export default async function PlatformPage({ params }: Props) {
       )}
 
       {key === "twitch" && (
-        <section className="mb-8 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
-          <h2 className="text-[1.2rem] font-extrabold text-[#e6edf5] mb-3">Choose the Twitch asset before resizing</h2>
+        <section className="mb-8 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
+          <h2 className="text-[1.2rem] font-extrabold text-[var(--text-primary)] mb-3">Choose the Twitch asset before resizing</h2>
           <p>The Profile Picture preset is a 300 × 300 working square. The Profile Banner preset is 1200 × 480,
             which Twitch recommends for the channel header. Video Player Banner uses our 1920 × 1080 working canvas
             for the image shown while the channel is offline. These are separate uploads.</p>
@@ -198,7 +198,7 @@ export default async function PlatformPage({ params }: Props) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 text-[var(--accent)]">
           <path d={PLATFORM_ICONS[key] || "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"} />
         </svg>
-        <h2 className="text-[1rem] font-extrabold text-[#e6edf5]">{p.label} editor presets</h2>
+        <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">{p.label} editor presets</h2>
       </div>
 
       <div className="flex flex-col gap-3 mb-8">
@@ -208,15 +208,15 @@ export default async function PlatformPage({ params }: Props) {
           return (
             <div
               key={typeKey}
-              className="flex items-start gap-4 p-4 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg transition-all duration-300 hover:bg-[rgba(255,255,255,0.04)] hover:border-[rgba(255,255,255,0.12)]"
+              className="flex items-start gap-4 p-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)]"
             >
               {tip && <div className="w-[3px] shrink-0 self-stretch bg-[var(--accent)] opacity-40 rounded-full" />}
               <div className="flex-1 min-w-0">
-                <h3 className="text-[0.875rem] font-bold text-[#e6edf5] mb-0.5">
+                <h3 className="text-[0.875rem] font-bold text-[var(--text-primary)] mb-0.5">
                   {header}: <span style={{ color: "var(--accent)" }}>{type.w} x {type.h} px</span>
                 </h3>
-                <p className="text-base text-[#8d9aaa] leading-relaxed">Aspect ratio: {type.aspect}</p>
-                {tip && <p className="text-base text-[#8d9aaa] mt-1.5 leading-relaxed">{tip}</p>}
+                <p className="text-base text-[var(--text-tertiary)] leading-relaxed">Aspect ratio: {type.aspect}</p>
+                {tip && <p className="text-base text-[var(--text-tertiary)] mt-1.5 leading-relaxed">{tip}</p>}
               </div>
             </div>
           );
@@ -227,24 +227,24 @@ export default async function PlatformPage({ params }: Props) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
         </svg>
-        <h2 className="text-[1rem] font-extrabold text-[#e6edf5]">Frequently Asked Questions</h2>
+        <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">Frequently Asked Questions</h2>
       </div>
 
       <div className="space-y-5 mb-8">
         {faqQuestions.map(({ question, answer }) => (
           <div className="faq-item" key={question}>
-            <h3 className="mb-1 font-bold text-[#e6edf5]">{question}</h3>
-            <p className="text-base text-[#abb8c7] leading-relaxed">{answer}</p>
+            <h3 className="mb-1 font-bold text-[var(--text-primary)]">{question}</h3>
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed">{answer}</p>
           </div>
         ))}
         {source && <section>
-          <h3 className="mb-1 font-bold text-[#e6edf5]">What to check on {p.label}</h3>
-          <p className="mb-2 text-base text-[#abb8c7]">
+          <h3 className="mb-1 font-bold text-[var(--text-primary)]">What to check on {p.label}</h3>
+          <p className="mb-2 text-base text-[var(--text-secondary)]">
             The editor uses working sizes. Check the{" "}
             <Link href={`/guides/social-media-image-sizes-2027#${source.id}`} className="text-[var(--accent)] underline">{p.label} reference table</Link>
             {" "}for documented dimensions and limits. Source review from October 9, 2026.
           </p>
-          <ul className="space-y-2">
+          <ul className="list-disc pl-5 space-y-2">
             {source.sources.map(({ label, url, status }) => <li key={url}>
               <a href={url} className="text-[var(--accent)] underline">{label}</a> · {status}
             </li>)}
@@ -256,47 +256,47 @@ export default async function PlatformPage({ params }: Props) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
         </svg>
-        <h2 className="text-[1rem] font-extrabold text-[#e6edf5]">Related Resources</h2>
+        <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">Related Resources</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         {source?.guide && !["discord", "instagram", "linkedin"].includes(key) && (
-          <Link href={`/guides/${source.guide}-2027`} className="block rounded-xl border border-white/10 p-4 text-[var(--accent)] hover:underline">
+          <Link href={`/guides/${source.guide}-2027`} className="block rounded-xl border border-[var(--border)] p-4 text-[var(--accent)] hover:underline">
             Compare {p.label} placements and calculate your crop
           </Link>
         )}
-        {key === "discord" && <Link href="/guides/discord-image-sizes-2027" className="block border border-white/10 rounded-xl p-4 text-[var(--accent)] hover:underline">
+        {key === "discord" && <Link href="/guides/discord-image-sizes-2027" className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
           Discord server banner dimensions and invite splash troubleshooting
         </Link>}
         {(key === "instagram" || key === "linkedin") && (
           <Link href={key === "instagram" ? "/guides/instagram-reels-stories-guide" : "/guides/linkedin-image-sizes-2027"}
-            className="block border border-white/10 rounded-xl p-4 text-[var(--accent)] hover:underline">
+            className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
             {key === "instagram" ? "Reels vs Stories: dimensions and text placement" : "LinkedIn banners, profiles, and posts: detailed guide"}
           </Link>
         )}
-        {key === "instagram" && <Link href="/guides/instagram-feed-sizes-2027" className="block border border-white/10 rounded-xl p-4 text-[var(--accent)] hover:underline">
+        {key === "instagram" && <Link href="/guides/instagram-feed-sizes-2027" className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
           Instagram feed, portrait and profile image sizes
         </Link>}
-        <Link href="/guides/social-media-image-sizes-2027" className="group bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.10)] hover:-translate-y-0.5">
-          <h3 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-1 group-hover:text-[var(--accent)] transition-colors">
+        <Link href="/guides/social-media-image-sizes-2027" className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
+          <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
             {p.label} Image Sizes - Complete Guide
           </h3>
-          <p className="text-base text-[#8d9aaa] leading-relaxed m-0">
+          <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
             Compare crop loss and padding for your photo across 13 platforms.
           </p>
         </Link>
-        <Link href="/image-size-calculator" className="group bg-[rgba(255,255,255,0.015)] border border-[rgba(255,255,255,0.06)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.10)] hover:-translate-y-0.5">
-          <h3 className="text-[0.875rem] font-extrabold text-[#e6edf5] mb-1 group-hover:text-[var(--accent)] transition-colors">
+        <Link href="/image-size-calculator" className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
+          <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
             Image Size Calculator
           </h3>
-          <p className="text-base text-[#8d9aaa] leading-relaxed m-0">
+          <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
             Calculate aspect ratios, megapixels, and proportional resize dimensions from width and height.
           </p>
         </Link>
       </div>
 
       <div className="text-center py-4">
-        <a href="#resizer" className="inline-flex items-center gap-3 bg-[var(--accent)] text-black px-8 py-3.5 rounded-md text-base font-extrabold no-underline transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 shadow-[0_4px_20px_var(--accent-glow)]">
+        <a href="#resizer" className="inline-flex items-center gap-3 bg-[var(--primary)] text-[var(--primary-fg)] px-8 py-3.5 rounded-md text-base font-extrabold no-underline transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 shadow-[var(--shadow-sm)]">
           Resize Your {p.label} Image Free
           <span className="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-black/15 transition-transform duration-300">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

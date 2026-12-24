@@ -7,11 +7,18 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { BookmarkPopup } from "@/components/layout/bookmark-popup";
 import { DeferredGoogleAnalytics } from "@/components/layout/deferred-google-analytics";
+import { PostExportAd } from "@/components/ads/post-export-ad";
+import { AdConsentBanner } from "@/components/ads/ad-consent-banner";
 import { OrgSchema } from "@/components/schema-scripts";
 import { SITE_URL } from "@/lib/constants";
+import { getAdSettings } from "@/lib/adsense";
 import { pageMetadata } from "@/lib/seo";
 
-const HOME_TITLE = "Make an Image Square Without Cropping";
+const HOME_TITLE = "Make a Square Image Without Cropping";
+
+const themeInitScript = `(function(){try{var key='squarepic-theme';var mode=localStorage.getItem(key)||'system';var dark=mode==='dark'||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0d120b':'#ffffff');}catch(e){document.documentElement.dataset.mode='light';}})();`;
+
+const sidebarInitScript = `(function(){try{if(localStorage.getItem('squarepic-sidebar-hidden')==='hidden')document.documentElement.dataset.sidebar='hidden';}catch(e){}})();`;
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -41,13 +48,16 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const ads = getAdSettings();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#07080b" />
+        <meta name="theme-color" content="#ffffff" />
         <link rel="manifest" href="/manifest.webmanifest" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: sidebarInitScript }} />
       </head>
-      <body className="min-h-dvh flex flex-col">
+      <body className="min-h-dvh">
         <DeferredGoogleAnalytics />
         <Script id="ga-config" strategy="afterInteractive" dangerouslySetInnerHTML={{
           __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9TTBK0ZDM5',{allow_google_signals:false,allow_ad_personalization_signals:false});`,
@@ -55,9 +65,15 @@ export default function RootLayout({
         <OrgSchema />
         <a href="#main-content" className="skip-link">Skip to image tools and content</a>
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
-        <Footer />
-        <BookmarkPopup />
+        <div className="app-main">
+          <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0">
+            {children}
+            {ads ? <PostExportAd settings={{ publisher: ads.publisher, slot: ads.exportSlot }} /> : null}
+          </main>
+          <Footer />
+          <BookmarkPopup />
+        </div>
+        {ads ? <AdConsentBanner /> : null}
         {process.env.VERCEL === "1" && <Analytics />}
         {process.env.VERCEL === "1" && <SpeedInsights />}
       </body>

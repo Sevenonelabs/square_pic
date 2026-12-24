@@ -2,6 +2,7 @@
 
 import { PlatformIcon } from "@/components/platform-icon";
 import { useState, useCallback, useEffect, useRef, useId } from "react";
+import { CaretDownIcon, ImageSquareIcon, XIcon } from "@phosphor-icons/react";
 import { EditorCanvas, type EditorCanvasHandle } from "@/components/editor/canvas";
 import { DropZone } from "@/components/editor/drop-zone";
 import { getExportDimensions, MAX_EXPORT_EDGE, type EditorState } from "@/lib/editor-renderer";
@@ -51,7 +52,6 @@ export function ToolAsHeroLayout({
   state,
   onStateChange,
   headline,
-  highlightWord,
   microcopy,
   badge,
   colorSwatches,
@@ -100,7 +100,7 @@ export function ToolAsHeroLayout({
         if (tv.w === state.targetWidth && tv.h === state.targetHeight) return `${pv.label} - ${tv.label}`;
       }
     }
-    return `${state.targetWidth}x${state.targetHeight}`;
+    return `${state.targetWidth}×${state.targetHeight}`;
   })();
 
   const handleFile = useCallback(
@@ -257,412 +257,429 @@ export function ToolAsHeroLayout({
     return () => { dialog?.close(); button?.focus({ preventScroll: true }); };
   }, [exportModal.open]);
 
-  const renderHeadline = () => {
-    const nl = (s: string) => s.split("\n").map((p, i) => i ? [<br key={i} />, p] : p);
-    if (!highlightWord) return nl(headline);
-    const idx = headline.indexOf(highlightWord);
-    if (idx === -1) return nl(headline);
-    const before = headline.slice(0, idx);
-    const after = headline.slice(idx + highlightWord.length);
-    return (
-      <>
-        {nl(before)}
-        <span className="text-[var(--accent)] font-black">
-          {highlightWord}
-        </span>
-        {nl(after)}
-      </>
-    );
-  };
+  const modeDescription = state.mode === "crop"
+    ? "Centered crop trims the edges to fill the frame."
+    : state.mode === "transparent"
+      ? "Transparent padding, exported as PNG."
+      : "Keeps the full image inside the frame.";
+
+  const platformSizeOptions = activeTypes && (
+    <div className="flex flex-col gap-0.5">
+      {Object.entries(activeTypes).map(([tk, tv]) => {
+        const isActive = state.targetWidth === tv.w && state.targetHeight === tv.h;
+        return (
+          <button
+            key={tk}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onStateChange({ targetWidth: tv.w, targetHeight: tv.h })}
+            className={`flex min-h-10 items-center justify-between gap-2 rounded-xl px-3 text-left text-[13px] transition-colors ${
+              isActive
+                ? "bg-[var(--accent-soft)] font-medium text-[var(--accent)] ring-1 ring-inset ring-[var(--accent)]/25"
+                : "text-[var(--text-secondary)] hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <span className="truncate">{tv.label}</span>
+            <span className="shrink-0 text-xs tabular-nums opacity-70">{tv.w}x{tv.h}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
-    <section ref={workspaceRef} data-loaded={hasImage} className="image-editor-workspace max-w-[1200px] mx-auto px-3 md:px-4 w-full">
+    <section ref={workspaceRef} data-loaded={hasImage} className="image-editor-workspace mx-auto w-full max-w-[1080px] scroll-mt-3 px-4 max-md:px-3">
       {hasImage && <Heading className="sr-only">{headline}</Heading>}
-      <div
-        className="editor-shell relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-[8px] md:p-3"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
 
-        {error && !exportModal.open && (
-          <div role="alert" className="editor-error mb-2 rounded-md border border-red-400/30 bg-red-400/10 p-2 text-sm text-red-200 flex items-start gap-2">
-            <span className="flex-1">{error}</span>
-            <button aria-label="Dismiss error" onClick={() => setError(null)} className="shrink-0 px-2">×</button>
+      {error && !exportModal.open && (
+        <div role="alert" className="editor-error mx-auto mb-3 flex max-w-[680px] items-start gap-3 rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">
+          <span className="flex-1">{error}</span>
+          <button type="button" aria-label="Dismiss error" onClick={() => setError(null)} className="shrink-0 rounded-full p-0.5 hover:bg-[var(--hover)]">
+            <XIcon aria-hidden="true" size={16} />
+          </button>
+        </div>
+      )}
+
+      {!hasImage ? (
+        <div className="flex flex-col items-center pb-10 pt-10 text-center sm:pt-20">
+          {badge && (
+            <span className="mb-4 inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-tertiary)]">
+              {badge}
+            </span>
+          )}
+          <Heading className="m-0 max-w-[760px] text-balance text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)]">
+            {initialPlatform && <><PlatformIcon platform={initialPlatform} className="mr-2 size-[0.95em] align-[-0.08em]" />{" "}</>}
+            {headline}
+          </Heading>
+          {microcopy && (
+            <p className="mt-4 max-w-[640px] text-pretty text-[15px] leading-relaxed text-[var(--text-tertiary)]">
+              {microcopy}
+            </p>
+          )}
+
+          {activeTypes && (
+            <div className="mt-6 flex max-w-[680px] flex-wrap items-center justify-center gap-2">
+              {Object.entries(activeTypes).map(([tk, tv]) => {
+                const isSelected = state.targetWidth === tv.w && state.targetHeight === tv.h;
+                return (
+                  <button
+                    key={tk}
+                    type="button"
+                    onClick={() => onStateChange({ targetWidth: tv.w, targetHeight: tv.h })}
+                    aria-pressed={isSelected}
+                    className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+                      isSelected
+                        ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    <span>{tv.label}</span>
+                    <span className="text-xs tabular-nums opacity-65">{tv.w}x{tv.h}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="relative mt-8 w-full max-w-[660px]">
+            {uploading && (
+              <div className="absolute inset-0 z-10 flex items-center justify-center gap-3 rounded-[26px] bg-[var(--bg-elevated)]/90 backdrop-blur-sm">
+                <span className="size-5 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
+                <span className="text-sm font-medium text-[var(--text-secondary)]">Loading image…</span>
+              </div>
+            )}
+            <DropZone onFile={handleFile} compact />
           </div>
-        )}
-        <div className="editor-stage flex flex-row gap-2 md:gap-3 w-full max-md:flex-col max-md:gap-2">
-          <div className="editor-preview flex-1 flex items-center justify-center p-2 md:p-3 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0%,transparent_75%),#030406] rounded-lg border border-[rgba(255,255,255,0.10)] relative overflow-hidden min-w-0 min-h-0">
-            {!hasImage ? (
-              <div className="flex flex-col items-center justify-center gap-2 sm:gap-3 md:gap-3.5 w-full h-full text-center relative py-1">
-                {uploading && (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[rgba(3,4,6,0.85)]">
-                    <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-                    <span className="text-[0.875rem] text-[#8d9aaa] font-semibold">Loading image...</span>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[var(--text-tertiary)]">
+            <button
+              type="button"
+              onClick={handleTrySample}
+              disabled={uploading}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)] disabled:opacity-50"
+            >
+              <ImageSquareIcon aria-hidden="true" size={16} />
+              Try with a sample image
+            </button>
+            <span className="inline-flex items-center gap-1.5">
+              <svg aria-hidden="true" className="size-4 text-[var(--text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              Runs locally in your browser
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="editor-shell relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 shadow-[var(--shadow-sm)] md:p-3">
+          <div className="editor-stage flex w-full flex-row gap-3 max-md:flex-col max-md:gap-2">
+            <div className="editor-preview relative flex min-h-0 min-w-0 flex-1 items-center justify-center">
+              <EditorCanvas ref={editorRef} state={state} onStateChange={onStateChange} toolName={toolName} onError={setError} />
+            </div>
+
+            <aside className="editor-controls flex w-[324px] shrink-0 flex-col gap-3 pt-1 max-md:w-full max-md:pt-0 xl:w-[340px]">
+              <div className="editor-settings tool-scrollbar flex flex-col gap-5" role="region" aria-labelledby={settingsTitleId} tabIndex={0}>
+                <SettingsHeading className="sr-only" id={settingsTitleId}>Image settings</SettingsHeading>
+
+                <div>
+                  <SettingHeading className="setting-label mb-2">Style</SettingHeading>
+                  <div className="grid grid-cols-4 gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
+                    {STYLE_MODES.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        aria-pressed={state.mode === m}
+                        onClick={() => onStateChange({ mode: m })}
+                        className={`h-9 rounded-lg px-1 text-[12px] font-medium transition-colors xl:text-[13px] ${
+                          state.mode === m
+                            ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
+                            : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {STYLE_LABELS[m]}
+                      </button>
+                    ))}
                   </div>
-                )}
-                <div
-                  className="flex flex-col items-center gap-1.5 sm:gap-2"
-                >
-                  <Heading className="text-[clamp(1.3rem,2.5vw,2.1rem)] font-black tracking-[-0.03em] leading-[1.15] text-[#f0f4f8] max-w-[680px]">
-                    {initialPlatform && <><PlatformIcon platform={initialPlatform} className="size-[1.15em] align-middle mr-2" />{" "}</>}{renderHeadline()}
-                  </Heading>
-                  {microcopy && (
-                    <p className="text-xs sm:text-sm text-[#abb8c7] max-w-[560px] font-normal leading-relaxed line-clamp-2 sm:line-clamp-none">
-                      {microcopy}
-                    </p>
+                  <p className="mb-0 mt-2 text-xs leading-relaxed text-[var(--text-tertiary)]">{modeDescription}</p>
+
+                  {state.mode === "blur" && (
+                    <div className="mt-3">
+                      <div className="mb-1 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+                        <span>Blur intensity</span>
+                        <span className="tabular-nums text-[var(--text-tertiary)]">{state.blurAmount}px</span>
+                      </div>
+                      <input aria-label="Blur intensity" type="range" min="0" max="100" value={state.blurAmount}
+                        onChange={(e) => onStateChange({ blurAmount: Number(e.target.value) })} />
+                    </div>
                   )}
-                  {activeTypes && (
-                    <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-[640px] pt-0.5">
-                      {Object.entries(activeTypes).map(([tk, tv]) => {
-                        const isSelected = state.targetWidth === tv.w && state.targetHeight === tv.h;
-                        return (
+
+                  {state.mode === "solid" && (
+                    <div className="mt-3">
+                      <div className="mb-2 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+                        <span>Background color</span>
+                        <span className="font-mono text-xs uppercase text-[var(--text-tertiary)]">{state.backgroundColor}</span>
+                      </div>
+                      <div className="mb-2 grid grid-cols-8 gap-1.5">
+                        {colorSwatches.map((c) => (
                           <button
-                            key={tk}
+                            key={c}
                             type="button"
-                            onClick={() => onStateChange({ targetWidth: tv.w, targetHeight: tv.h })}
-                            className={`text-[0.72rem] sm:text-xs font-bold uppercase tracking-[0.05em] px-2.5 py-1 rounded-sm border transition-all cursor-pointer ${
-                              isSelected
-                                ? "bg-[var(--accent)] text-black border-[var(--accent)] shadow-sm font-extrabold"
-                                : "bg-[rgba(6,182,212,0.08)] border-[rgba(6,182,212,0.18)] text-[var(--accent)] hover:bg-[rgba(6,182,212,0.15)]"
-                            }`}
-                          >
-                            {tv.w}×{tv.h}
-                          </button>
-                        );
-                      })}
+                            aria-label={`Background ${c}`}
+                            aria-pressed={state.backgroundColor === c}
+                            onClick={() => onStateChange({ backgroundColor: c })}
+                            className="background-swatch aspect-square w-full cursor-pointer rounded-lg border-2 transition-transform hover:scale-110"
+                            data-background-swatch={c.toLowerCase()}
+                          />
+                        ))}
+                      </div>
+                      <input aria-label="Background color" type="color" value={state.backgroundColor}
+                        onChange={(e) => onStateChange({ backgroundColor: e.target.value })} />
                     </div>
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[0.7rem] sm:text-xs text-[#8d9aaa] font-semibold bg-white/[0.03] border border-white/5 py-0.5 sm:py-1 px-2.5 sm:px-3.5 rounded-full">
-                  <span className="text-[#e6edf5]">✨ Blur Background</span>
-                  <span className="opacity-30">•</span>
-                  <span className="text-[#e6edf5]">🎨 Solid Colors</span>
-                  <span className="opacity-30">•</span>
-                  <span className="text-[#e6edf5]">🔲 Transparent PNG</span>
-                  <span className="opacity-30">•</span>
-                  <span className="text-[#e6edf5]">✂️ Center Crop</span>
-                </div>
-
-                <div className="w-full max-w-[270px]">
-                  <DropZone onFile={handleFile} compact />
-                </div>
-
-                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
-                  <button
-                    type="button"
-                    onClick={handleTrySample}
-                    disabled={uploading}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent)] hover:underline underline-offset-4 disabled:opacity-50 transition-colors"
-                  >
-                    <span>Try with sample image →</span>
-                  </button>
-                  <span className="text-white/20">•</span>
-                  <span className="text-[0.7rem] sm:text-xs text-[#8d9aaa] inline-flex items-center gap-1">
-                    <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    100% Private (Runs locally in browser)
-                  </span>
-                </div>
-
-                {badge && (
-                  <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold tracking-[0.08em] uppercase text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/20 px-3 py-1 rounded-full">
-                    {badge}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <EditorCanvas ref={editorRef} state={state} onStateChange={onStateChange} toolName={toolName} onError={setError} />
-            )}
-          </div>
-
-          {hasImage && <aside className="editor-controls flex flex-col gap-1.5 w-[320px] xl:w-[340px] shrink-0 max-md:w-full">
-            <div className="editor-settings tool-scrollbar flex flex-col gap-1.5" role="region" aria-labelledby={settingsTitleId} tabIndex={0}>
-            <SettingsHeading className="sr-only" id={settingsTitleId}>Image settings</SettingsHeading>
-            {/* Style + conditional sub-panel */}
-            <div
-              className="bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5"
-            >
-              <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Style</SettingHeading>
-              <div className="grid grid-cols-2 gap-1 bg-[rgba(0,0,0,0.25)] p-[3px] rounded-md border border-[rgba(255,255,255,0.06)]">
-                {STYLE_MODES.map((m) => (
-                  <button
-                    key={m}
-                    aria-pressed={state.mode === m}
-                    onClick={() => onStateChange({ mode: m })}
-                    className={`flex-1 bg-transparent border-none text-[0.875rem] font-semibold px-1.5 py-1 rounded-sm cursor-pointer transition-all ${
-                      state.mode === m
-                        ? "bg-[rgba(255,255,255,0.08)] text-white"
-                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                    }`}
-                  >
-                    {STYLE_LABELS[m]}
-                  </button>
-                ))}
-              </div>
-              <p className="text-sm text-[#8d9aaa] mt-2 leading-relaxed">
-                {state.mode === "crop" ? "Centered crop fills the frame and trims edges. Check subjects near the edges." : state.mode === "transparent" ? "Keep the whole image with transparent padding at 100% zoom. PNG export preserves transparency." : `${STYLE_LABELS[state.mode]} keeps the whole image at 100% zoom. Higher zoom can trim edges.`}
-              </p>
-
-              {state.mode === "blur" && (
-                <div className="mt-2 pt-2 border-t border-[rgba(255,255,255,0.06)]">
-                  <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Blur Intensity</SettingHeading>
-                  <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] font-semibold mb-1">
-                    <span>Blur</span>
-                    <span>{state.blurAmount}px</span>
-                  </div>
-                  <input aria-label="Blur intensity" type="range" min="0" max="100" value={state.blurAmount}
-                    onChange={(e) => onStateChange({ blurAmount: Number(e.target.value) })} />
-                </div>
-              )}
-
-              {state.mode === "solid" && (
-                <div className="mt-2 pt-2 border-t border-[rgba(255,255,255,0.06)]">
-                  <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Background Color</SettingHeading>
-                  <div className="grid grid-cols-6 gap-1 mb-1.5">
-                    {colorSwatches.map((c) => (
-                      <button
-                        key={c}
-                        aria-label={`Background ${c}`}
-                        aria-pressed={state.backgroundColor === c}
-                        onClick={() => onStateChange({ backgroundColor: c })}
-                        className="background-swatch w-full aspect-square rounded-sm cursor-pointer border-2 transition-all duration-200 hover:scale-110 hover:shadow-[0_0_12px_rgba(255,255,255,0.06)]"
-                        data-background-swatch={c.toLowerCase()}
+                {!initialPlatform && (
+                  <div>
+                    <SettingHeading className="setting-label mb-2">Square size</SettingHeading>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[0, 1080, 1200].map((edge) => {
+                        const active = state.targetWidth === edge && state.targetHeight === edge;
+                        return (
+                          <button
+                            key={edge}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => { onStateChange({ targetWidth: edge, targetHeight: edge }); setSquareEdge(""); setSocialPlatform(null); }}
+                            className={`h-9 rounded-full border px-3 text-[13px] font-medium transition-colors ${
+                              active
+                                ? "border-[var(--border-strong)] bg-[var(--bg-surface-2)] text-[var(--text-primary)]"
+                                : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            {edge ? `${edge} × ${edge}` : "Original"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <form
+                      className="mt-2 flex gap-2"
+                      onSubmit={(e) => { e.preventDefault(); if (validSquareEdge) { const edge = Number(squareEdge); onStateChange({ targetWidth: edge, targetHeight: edge }); setSocialPlatform(null); } }}
+                    >
+                      <label htmlFor="square-edge" className="sr-only">Custom square edge in pixels</label>
+                      <input
+                        id="square-edge"
+                        type="number"
+                        min="1"
+                        max={MAX_EXPORT_EDGE}
+                        step="1"
+                        inputMode="numeric"
+                        value={squareEdge}
+                        placeholder="Custom size (px)"
+                        onChange={(e) => setSquareEdge(e.target.value)}
+                        aria-describedby="square-edge-help"
+                        aria-invalid={squareEdge !== "" && !validSquareEdge}
+                        className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-[13px] text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-strong)]"
                       />
-                    ))}
-                  </div>
-                  <input aria-label="Background color" type="color" value={state.backgroundColor}
-                    onChange={(e) => onStateChange({ backgroundColor: e.target.value })} />
-                </div>
-              )}
-            </div>
-
-            {!initialPlatform && (
-              <div className="bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5">
-                <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Square size</SettingHeading>
-                <div className="flex flex-wrap gap-1 mb-2">
-                  {[0, 1080, 1200].map((edge) => (
-                    <button key={edge} aria-pressed={state.targetWidth === edge && state.targetHeight === edge}
-                      onClick={() => { onStateChange({ targetWidth: edge, targetHeight: edge }); setSquareEdge(""); setSocialPlatform(null); }}
-                      className="min-h-11 px-2 text-sm font-semibold rounded-sm border border-white/10 text-[#8d9aaa] aria-pressed:text-[var(--accent)] aria-pressed:border-[var(--accent)]/30">
-                      {edge ? `${edge} × ${edge}` : "Original size"}
-                    </button>
-                  ))}
-                </div>
-                <form onSubmit={(e) => { e.preventDefault(); if (validSquareEdge) { const edge = Number(squareEdge); onStateChange({ targetWidth: edge, targetHeight: edge }); setSocialPlatform(null); } }}>
-                  <label htmlFor="square-edge" className="text-sm text-[#8d9aaa]">Custom square edge in pixels</label>
-                  <div className="flex gap-1 mt-1">
-                    <input id="square-edge" type="number" min="1" max={MAX_EXPORT_EDGE} step="1" inputMode="numeric"
-                      value={squareEdge} placeholder={state.targetWidth === state.targetHeight && state.targetWidth > 0 ? String(state.targetWidth) : "800"}
-                      onChange={(e) => setSquareEdge(e.target.value)} aria-describedby="square-edge-help" aria-invalid={squareEdge !== "" && !validSquareEdge}
-                      className="min-w-0 w-full min-h-11 bg-black/20 border border-white/10 rounded-sm px-2 text-sm text-[#e6edf5]" />
-                    <button type="submit" disabled={!validSquareEdge} className="min-h-11 px-3 text-sm font-bold text-[var(--accent)] border border-white/10 rounded-sm disabled:opacity-40">Apply</button>
-                  </div>
-                  <p id="square-edge-help" className={`text-sm mt-1 ${squareEdge && !validSquareEdge ? "text-red-200" : "text-[#8d9aaa]"}`}>
-                    {squareEdge && !validSquareEdge ? "Enter a whole number from 1 to 4096. Your output size has not changed." : "1–4096 px per side. Apply to set equal width and height."}
-                  </p>
-                </form>
-              </div>
-            )}
-
-            <div className="bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5">
-              <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Outer Border (Padding)</SettingHeading>
-              <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] font-semibold mb-1">
-                <span>Padding</span><span>{state.paddingPercent}%</span>
-              </div>
-              <input aria-label="Padding" type="range" min="0" max="40" value={state.paddingPercent}
-                onChange={(e) => onStateChange({ paddingPercent: Number(e.target.value) })} />
-            </div>
-
-            {/* Adjustments */}
-            <div
-              className="bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5"
-            >
-              <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Adjustments</SettingHeading>
-              <div className="space-y-2">
-                <div>
-                  <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] font-semibold mb-1">
-                    <span>Zoom</span>
-                    <span>{state.imageScale}%</span>
-                  </div>
-                  <input aria-label="Zoom" type="range" min="50" max="200" value={state.imageScale}
-                    onChange={(e) => onStateChange({ imageScale: Number(e.target.value) })} />
-                </div>
-                <div>
-                  <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] font-semibold mb-1">
-                    <span>Edge Radius</span>
-                    <span>{state.cornerRadius}px</span>
-                  </div>
-                  <input aria-label="Edge radius" type="range" min="0" max="100" value={state.cornerRadius}
-                    onChange={(e) => onStateChange({ cornerRadius: Number(e.target.value) })} />
-                </div>
-              </div>
-            </div>
-
-            {/* Social Size */}
-            <div
-              className="bg-[rgba(255,255,255,0.005)] border border-[rgba(255,255,255,0.03)] rounded-lg p-2.5"
-            >
-              <SettingHeading className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-1">Social Size</SettingHeading>
-              {activePresetLabel && (
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[0.875rem] text-[var(--accent)] font-semibold truncate mr-2">{activePresetLabel}</span>
-                  <button
-                    onClick={() => { onStateChange({ targetWidth: 0, targetHeight: 0 }); setSocialPlatform(null); }}
-                    className="text-[0.875rem] text-[#8d9aaa] font-bold uppercase tracking-wider hover:text-[#8d9aaa] transition-colors shrink-0"
-                  >
-                    Clear
-                  </button>
-                </div>
-              )}
-              <div className="flex flex-wrap gap-1.5 mb-2">
-                {Object.entries(presets).map(([key, val]) => (
-                  <button
-                    key={key}
-                    aria-pressed={socialPlatform === key}
-                    onClick={() => setSocialPlatform(socialPlatform === key ? null : key)}
-                    className={`inline-flex items-center gap-1.5 text-[0.8125rem] font-bold px-2 py-1 rounded-md border transition-all cursor-pointer ${
-                      socialPlatform === key
-                        ? "bg-[var(--accent)]/15 text-white border-[var(--accent)]/40 shadow-sm"
-                        : "bg-white/[0.02] text-[#8d9aaa] border-[rgba(255,255,255,0.06)] hover:text-white hover:border-[rgba(255,255,255,0.15)] hover:bg-white/[0.05]"
-                    }`}
-                  >
-                    <PlatformIcon platform={key} className="size-3.5 shrink-0" />
-                    <span>{val.label}</span>
-                  </button>
-                ))}
-              </div>
-              {activeTypes && (
-                <div className="flex flex-col gap-0.5">
-                  {Object.entries(activeTypes).map(([tk, tv]) => {
-                    const isActive = state.targetWidth === tv.w && state.targetHeight === tv.h;
-                    return (
                       <button
-                        key={tk}
-                        aria-pressed={isActive}
-                        onClick={() => { onStateChange({ targetWidth: tv.w, targetHeight: tv.h }); }}
-                        className={`flex items-center justify-between px-1.5 py-1 rounded-sm text-[0.875rem] font-semibold border transition-all ${
-                          isActive
-                            ? "bg-[var(--accent)]/8 text-[var(--accent)] border-[var(--accent)]/12"
-                            : "bg-transparent text-[#8d9aaa] border-transparent hover:bg-[rgba(255,255,255,0.03)] hover:text-[#e6edf5]"
+                        type="submit"
+                        disabled={!validSquareEdge}
+                        className="h-10 shrink-0 rounded-xl bg-[var(--bg-surface-2)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover-strong)] disabled:opacity-40"
+                      >
+                        Apply
+                      </button>
+                    </form>
+                    <p id="square-edge-help" className={`mb-0 mt-1.5 text-xs ${squareEdge && !validSquareEdge ? "text-[var(--danger)]" : "text-[var(--text-tertiary)]"}`}>
+                      {squareEdge && !validSquareEdge ? "Enter a whole number from 1 to 4096." : "1–4096 px per side."}
+                    </p>
+                  </div>
+                )}
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <SettingHeading className="setting-label">Size</SettingHeading>
+                    {activePresetLabel && (
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="max-w-[140px] truncate text-xs text-[var(--text-tertiary)]" title={activePresetLabel}>{activePresetLabel}</span>
+                        <button
+                          type="button"
+                          onClick={() => { onStateChange({ targetWidth: 0, targetHeight: 0 }); setSocialPlatform(null); }}
+                          className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+                        >
+                          Clear
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                  <div className="mb-2 flex flex-wrap gap-1.5">
+                    {Object.entries(presets).map(([key, val]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={socialPlatform === key}
+                        onClick={() => setSocialPlatform(socialPlatform === key ? null : key)}
+                        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-colors ${
+                          socialPlatform === key
+                            ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                         }`}
                       >
-                        <span>{tv.label}</span>
-                        <span className="text-[0.875rem] opacity-60">{tv.w}x{tv.h}</span>
+                        <PlatformIcon platform={key} className="size-3.5 shrink-0" />
+                        <span>{val.label}</span>
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
+                  {activeTypes ? (
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+                      {platformSizeOptions}
+                    </div>
+                  ) : (
+                    <p className="m-0 rounded-xl border border-dashed border-[var(--border)] px-3 py-3 text-xs text-[var(--text-tertiary)]">
+                      Pick a platform to choose a ready-made size.
+                    </p>
+                  )}
                 </div>
-              )}
-            </div>
 
-            </div>
-            <p className="text-[0.875rem] text-[#8d9aaa] max-md:hidden">Scroll settings for {initialPlatform ? "styles and platform sizes" : "padding and platform sizes"}.</p>
-            {/* Export stays outside the scrolling settings. */}
-            <div className="editor-export shrink-0 rounded-lg border border-white/10 bg-white/[0.02] p-2">
-              <p className="mb-1.5 text-sm leading-tight text-[#abb8c7]" role="status">
-                Output: {exportWidth} x {exportHeight} px
-                {exportLimited && <span className="text-amber-200"> · {MAX_EXPORT_EDGE} px limit per side</span>}
-              </p>
-              <div className="flex gap-1.5">
-                <select
-                  aria-label="Export format"
-                  value={exportFormat}
-                  disabled={state.mode === "transparent"}
-                  onChange={(event) => setExportFormat(event.target.value as ExportFormat)}
-                  className="shrink-0 rounded-md border border-white/15 bg-[#0d1117] px-1.5 font-semibold text-[#e6edf5] disabled:opacity-60"
-                >
-                  {FORMATS.map((fmt) => <option key={fmt.value} value={fmt.value}>{fmt.label}</option>)}
-                </select>
+                <div>
+                  <div className="mb-1 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+                    <SettingHeading className="setting-label">Padding</SettingHeading>
+                    <span className="tabular-nums text-[var(--text-tertiary)]">{state.paddingPercent}%</span>
+                  </div>
+                  <input aria-label="Padding" type="range" min="0" max="40" value={state.paddingPercent}
+                    onChange={(e) => onStateChange({ paddingPercent: Number(e.target.value) })} />
+                </div>
+
+                <details className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                  <summary className="flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
+                    More options
+                    <CaretDownIcon aria-hidden="true" size={15} className="chevron text-[var(--text-tertiary)]" />
+                  </summary>
+                  <div className="flex flex-col gap-4 border-t border-[var(--border-subtle)] p-3">
+                    <div>
+                      <div className="mb-1 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+                        <span>Zoom</span>
+                        <span className="tabular-nums text-[var(--text-tertiary)]">{state.imageScale}%</span>
+                      </div>
+                      <input aria-label="Zoom" type="range" min="50" max="200" value={state.imageScale}
+                        onChange={(e) => onStateChange({ imageScale: Number(e.target.value) })} />
+                    </div>
+                    <div>
+                      <div className="mb-1 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+                        <span>Corner radius</span>
+                        <span className="tabular-nums text-[var(--text-tertiary)]">{state.cornerRadius}px</span>
+                      </div>
+                      <input aria-label="Edge radius" type="range" min="0" max="100" value={state.cornerRadius}
+                        onChange={(e) => onStateChange({ cornerRadius: Number(e.target.value) })} />
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              {/* Export stays outside the scrolling settings. */}
+              <div className="editor-export shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <p className="m-0 min-w-0 text-xs leading-snug text-[var(--text-tertiary)]" role="status">
+                    Output: <span className="font-medium tabular-nums text-[var(--text-primary)]">{exportWidth} x {exportHeight} px</span>
+                    {exportLimited && <span className="block text-xs text-[var(--warning)]">{MAX_EXPORT_EDGE} px limit per side</span>}
+                  </p>
+                  <select
+                    aria-label="Export format"
+                    value={exportFormat}
+                    disabled={state.mode === "transparent"}
+                    onChange={(event) => setExportFormat(event.target.value as ExportFormat)}
+                    className="h-9 shrink-0 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 text-[13px] font-medium text-[var(--text-primary)] outline-none disabled:opacity-60"
+                  >
+                    {FORMATS.map((fmt) => <option key={fmt.value} value={fmt.value}>{fmt.label}</option>)}
+                  </select>
+                </div>
                 <button
                   ref={exportButtonRef}
+                  type="button"
                   onClick={handleOpenExportModal}
                   disabled={modalLoading}
-                  className="min-w-0 flex-1 rounded-md bg-[var(--accent)] px-2 py-1.5 text-sm leading-tight font-extrabold text-black cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="h-11 w-full rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {modalLoading ? (
-                    <span className="flex items-center justify-center gap-1.5">
-                      <svg aria-hidden="true" className="animate-spin size-3.5 shrink-0" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-                      Exporting...
+                    <span className="flex items-center justify-center gap-2">
+                      <svg aria-hidden="true" className="size-4 shrink-0 animate-spin" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
+                      Exporting…
                     </span>
                   ) : "Download & Share"}
                 </button>
               </div>
-            </div>
-          </aside>}
+            </aside>
+          </div>
         </div>
-      </div>
+      )}
 
       {exportModal.open && (
         <dialog ref={dialogRef} aria-labelledby="export-title"
-          className="editor-dialog fixed z-50 p-0 bg-transparent text-inherit border-none w-[calc(100%_-_24px)] max-w-lg max-h-[90dvh]"
+          className="editor-dialog fixed z-50 w-[calc(100%_-_24px)] max-h-[90dvh] max-w-lg border-none bg-transparent p-0 text-inherit"
           onCancel={() => setExportModal({ open: false, blob: null, url: "" })}
           onClick={(e) => { if (e.target === e.currentTarget) setExportModal({ open: false, blob: null, url: "" }); }}>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="tool-scrollbar bg-[#0a0e16] border border-[rgba(255,255,255,0.08)] rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-[0_40px_80px_rgba(0,0,0,0.8)]"
+            className="tool-scrollbar max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]"
           >
-            <div className="p-4">
-              <div className="flex items-center justify-between mb-3">
-                <h2 id="export-title" className="text-[0.875rem] font-extrabold uppercase tracking-[0.1em] text-[#e6edf5]">Export</h2>
+            <div className="p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 id="export-title" className="m-0 text-base font-semibold text-[var(--text-primary)]">Export</h2>
                 <button
+                  type="button"
                   aria-label="Close export"
                   onClick={() => { setExportModal({ open: false, blob: null, url: "" }); }}
-                  className="bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] w-7 h-7 rounded-md flex items-center justify-center cursor-pointer hover:text-[#e6edf5] transition-all"
+                  className="grid size-9 place-items-center rounded-full text-[var(--text-tertiary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                  <XIcon aria-hidden="true" size={18} />
                 </button>
               </div>
 
-              <div className="h-[min(35dvh,280px)] rounded-lg overflow-hidden bg-[#030406] border border-[rgba(255,255,255,0.06)] mb-3 flex items-center justify-center">
+              <div className="mb-3 flex h-[min(35dvh,280px)] items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-stage)]">
                 {exportModal.url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={exportModal.url} alt="Preview" className={`max-w-full max-h-full object-contain ${state.mode === "transparent" ? "transparency-grid" : ""}`} />
+                  <img src={exportModal.url} alt="Preview" className={`max-h-full max-w-full object-contain ${state.mode === "transparent" ? "transparency-grid" : ""}`} />
                 ) : (
-                  <div className="flex items-center justify-center w-8 h-8"><svg className="animate-spin h-5 w-5 text-[var(--accent)]" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg></div>
+                  <div className="flex size-8 items-center justify-center"><svg className="size-5 animate-spin text-[var(--accent)]" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg></div>
                 )}
               </div>
 
-              <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] mb-3">
-                <span className="font-semibold">
-                  {exportWidth}
-                  &times;
-                  {exportHeight} px
-                </span>
-                <span className="font-semibold">{exportFormat.toUpperCase()}</span>
+              <div className="mb-4 flex items-center justify-between text-[13px] text-[var(--text-tertiary)]">
+                <span className="font-medium tabular-nums text-[var(--text-secondary)]">{exportWidth} × {exportHeight} px</span>
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-medium">{exportFormat.toUpperCase()}</span>
               </div>
 
               <div className="flex flex-col gap-2">
                 <button
+                  type="button"
                   onClick={handleDownload}
-                  className="w-full bg-[var(--accent)] text-black border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[0_4px_20px_var(--accent-glow)]"
+                  className="h-11 w-full rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]"
                 >
                   Download {exportFormat.toUpperCase()}
                 </button>
 
-                {canShareImage && <button onClick={handleShareNative}
-                  className="w-full border border-white/10 rounded-lg py-2.5 text-sm font-semibold text-[#e6edf5] hover:bg-white/5">
+                {canShareImage && <button type="button" onClick={handleShareNative}
+                  className="h-11 w-full rounded-full border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]">
                   Share image
                 </button>}
-                <p className="text-sm text-[#8d9aaa]">{canShareImage
+                <p className="m-0 px-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{canShareImage
                   ? "Choose an app in your device's share menu. You can also download or copy the image."
                   : "Download the image and attach it in your app, or use Copy Image to paste it."}</p>
-                {error && <p role="alert" className="rounded-md bg-red-400/10 p-2 text-sm text-red-200">{error}</p>}
+                {error && <p role="alert" className="m-0 rounded-xl bg-[var(--danger)]/10 p-3 text-sm text-[var(--danger)]">{error}</p>}
 
                 <button
+                  type="button"
                   onClick={handleCopyImage}
-                  className="w-full bg-transparent border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] py-2 rounded-lg font-semibold text-sm cursor-pointer transition-all hover:text-[#e6edf5] hover:border-[rgba(255,255,255,0.10)] flex items-center justify-center gap-2"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
                   Copy Image
                 </button>
 
-                <div className="flex items-center gap-2 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-lg px-3 py-2">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#576675" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
-                  <span className="flex-1 text-[0.875rem] text-[#8d9aaa] font-mono truncate" title={typeof window !== "undefined" ? window.location.href : "squarepic.io"}>
+                <div className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pl-3.5 pr-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--text-tertiary)]"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--text-tertiary)]" title={typeof window !== "undefined" ? window.location.href : "squarepic.io"}>
                     {typeof window !== "undefined" ? window.location.href : "squarepic.io"}
                   </span>
                   <button
+                    type="button"
                     onClick={handleCopyLink}
-                    className="text-[0.875rem] font-bold text-[var(--accent)] uppercase tracking-wider cursor-pointer hover:opacity-80 shrink-0"
+                    className="h-9 shrink-0 rounded-full bg-[var(--bg-elevated)] px-3.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--hover-strong)]"
                   >
                     Copy Link
                   </button>
@@ -674,7 +691,7 @@ export function ToolAsHeroLayout({
       )}
 
       {toast && (
-        <div role="status" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#1e2328] border border-[rgba(255,255,255,0.1)] text-[#e6edf5] text-[0.875rem] font-semibold px-4 py-2 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5)] animate-fade-up">
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 animate-fade-up rounded-full bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-fg)] shadow-[var(--shadow-md)]">
           {toast}
         </div>
       )}

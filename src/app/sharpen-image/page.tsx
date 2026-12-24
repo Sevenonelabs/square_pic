@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   image: "/og/og-photo-enhancer.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const subHeading = "text-[1.05rem] font-bold text-[var(--text-primary)] mt-6 mb-2";
 
 const questions = [
   {
@@ -62,7 +62,7 @@ export default function SharpenImagePage() {
 
       <ToolLinks current="/sharpen-image" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>How to sharpen a photo or scan</h2>
         <p>
           Find one crisp boundary and a smooth area next to it. On a scan, use a printed letter and the paper beside it. On a portrait, use an eyelash and the skin nearby. Compare both while adjusting the controls.
@@ -92,8 +92,8 @@ export default function SharpenImagePage() {
         </p>
         <h2 className={heading}>Questions about sharpening</h2>
         {questions.map(({ question, answer }) => (
-          <details key={question} className="border-b border-white/10 py-3">
-            <summary className="cursor-pointer font-semibold text-[#e6edf5]">{question}</summary>
+          <details key={question} className="border-b border-[var(--border)] py-3">
+            <summary className="cursor-pointer font-semibold text-[var(--text-primary)]">{question}</summary>
             <p className="mt-2">{answer}</p>
           </details>
         ))}

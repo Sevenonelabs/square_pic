@@ -144,39 +144,28 @@ export function ToolSynergyBanner({ current }: { current: string }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 mb-8">
-      <div className="border border-[rgba(255,255,255,0.08)] bg-gradient-to-b from-[rgba(255,255,255,0.02)] to-[rgba(255,255,255,0.005)] rounded-2xl p-6">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-          <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#e6edf5] m-0">
-            Recommended Companion Workflows
-          </h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section aria-label="Related workflows" className="mx-auto mb-4 w-full max-w-[1000px] px-4">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <h2 className="m-0 mb-3 text-[15px] font-semibold text-[var(--text-primary)]">
+          Related workflows
+        </h2>
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group flex flex-col justify-between p-4 rounded-xl border border-white/5 bg-white/[0.015] hover:bg-white/[0.035] hover:border-[var(--accent)]/30 transition-all duration-200 no-underline"
+              className="group flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--hover)]"
             >
-              <div>
-                <div className="inline-flex items-center px-2 py-0.5 rounded text-[0.7rem] font-bold bg-[var(--accent)]/10 text-[var(--accent)] mb-2">
-                  {item.badge}
-                </div>
-                <h4 className="text-base font-bold text-[#e6edf5] group-hover:text-[var(--accent)] transition-colors m-0 mb-1">
-                  {item.title}
-                </h4>
-                <p className="text-xs text-[#8d9aaa] leading-relaxed m-0">
-                  {item.desc}
-                </p>
-              </div>
-              <div className="mt-3 text-xs font-bold text-[var(--accent)] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              <span className="text-xs font-medium text-[var(--accent)]">{item.badge}</span>
+              <span className="mt-1 text-[15px] font-medium text-[var(--text-primary)]">{item.title}</span>
+              <span className="mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{item.desc}</span>
+              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
                 {item.cta}
-              </div>
+              </span>
             </Link>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

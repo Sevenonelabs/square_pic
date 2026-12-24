@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 import path from "path";
 import socialGuides from "./src/data/guide-editions-2027.json";
-import { getGuideAdSettings } from "./src/lib/adsense";
+import { getAdSettings } from "./src/lib/adsense";
 
 // Client-side navigation keeps the original document's policy.
-const adHosts = getGuideAdSettings()
+const adHosts = getAdSettings()
   ? " https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://fundingchoicesmessages.google.com"
   : "";
 

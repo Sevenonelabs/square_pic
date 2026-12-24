@@ -3,6 +3,9 @@ import { isImageFile } from "@/lib/image-input";
 import { useImageLoader } from "@/lib/use-image-loader";
 
 import { useRef, useState, useCallback, useEffect } from "react";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import { canvasBlob, downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
 import { motion } from "motion/react";
@@ -219,113 +222,34 @@ export function UpscalerTool() {
 
   return (
     <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            100% Non-AI Resolution Enhancer
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            4K long edge
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Private & Client-Side
-          </span>
-        </div>
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 text-[#e6edf5] leading-snug">
-          Free 4K Image Upscaler & Non-AI Photo Enhancer
-        </h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[680px] leading-relaxed line-clamp-2 sm:line-clamp-none">
-          Sharpen at the original size or enlarge a PNG, JPG or WebP by 2×, 3× or 4×. Choose 4K for a 3840 px long edge. Processing stays in your browser.
-        </p>
-
-        {/* Feature Highlights Grid */}
-        <div className="hidden sm:grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-2 border-t border-white/[0.05] text-[0.75rem] text-[#8d9aaa]">
-          <div className="flex items-center gap-1.5">
-            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span>No AI Hallucinations</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span>Instant Client-Side</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Preserves Transparency</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <svg className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>100% Free & Unlimited</span>
-          </div>
-        </div>
-      </motion.div>
+      {!image && (
+        <ToolPageHeader
+          title="Free 4K Image Upscaler & Non-AI Photo Enhancer"
+          description="Sharpen at the original size or enlarge a PNG, JPG or WebP by 2×, 3× or 4×. Choose 4K for a 3840 px long edge. Processing stays in your browser."
+        />
+      )}
 
       {error && (
-        <p role="alert" className="text-[0.875rem] text-[#f43f5e] border border-[#f43f5e]/20 rounded-lg p-3 mb-2 shrink-0">
+        <p role="alert" className="mx-auto mb-4 max-w-[680px] rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">
           {error}
         </p>
       )}
 
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            onClick={() => fileInputRef.current?.click()}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              handleFile(e.dataTransfer.files[0]);
-            }}
-            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] rounded-xl py-3 px-4 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 flex flex-col items-center justify-center gap-1.5"
-          >
-            <span className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-              <svg
-                aria-hidden="true"
-                className="w-4 h-4 text-[var(--accent)] opacity-80"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-              </svg>
-            </span>
-            <span className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></span>
-            <span className="text-[0.7rem] text-[#8d9aaa] mb-0">
-              Sharpen or enlarge • PNG, JPG, WebP
-            </span>
-          </motion.button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            hidden
-            accept="image/*"
-            onChange={(e) => e.target.files && handleFile(e.target.files[0])}
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            onFiles={(files) => handleFile(files[0])}
+            title="Upload a photo to sharpen or upscale"
+            hint="PNG, JPG or WebP · up to 30 MB · processed locally"
           />
           <button
             type="button"
             onClick={handleTrySample}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
           >
-            <span>🖼</span> Try with sample photo
+            <ImageSquareIcon aria-hidden="true" size={16} />
+            Try with a sample photo
           </button>
         </div>
       ) : (
@@ -336,7 +260,7 @@ export function UpscalerTool() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="w-full lg:max-w-[720px] flex-1 flex flex-col justify-center lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start"
           >
-            <div className="relative bg-[#0a0c12] border border-[rgba(255,255,255,0.10)] rounded-xl overflow-hidden p-1 shadow-2xl flex-1 min-h-0 flex items-center justify-center">
+            <div className="relative bg-[var(--bg-stage)] border border-[var(--border)] rounded-xl overflow-hidden p-1 shadow-[var(--shadow-md)] flex-1 min-h-0 flex items-center justify-center">
               {processing ? (
                 <div className="flex items-center justify-center h-[360px]">
                   <div className="flex flex-col items-center gap-3">
@@ -344,10 +268,10 @@ export function UpscalerTool() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    <span className="text-[0.9rem] text-[#e6edf5] font-semibold">
+                    <span className="text-[0.9rem] text-[var(--text-primary)] font-semibold">
                       {scaleSelection === 1 ? "Sharpening..." : is4KTarget ? "Scaling to 3840 px..." : `Upscaling ${effectiveScale}×...`}
                     </span>
-                    <span className="text-[0.8rem] text-[#8d9aaa]">Applying high-quality resampling and edge enhancement</span>
+                    <span className="text-[0.8rem] text-[var(--text-tertiary)]">Applying high-quality resampling and edge enhancement</span>
                   </div>
                 </div>
               ) : displayMode === "compare" && resultDataUrl ? (
@@ -392,7 +316,7 @@ export function UpscalerTool() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={resultDataUrl}
-                      alt="Processed result"
+                      alt="Upscaled"
                       className="w-full h-full pointer-events-none"
                       style={{ objectFit: "contain", userSelect: "none", WebkitUserSelect: "none" }}
                       draggable={false}
@@ -411,7 +335,7 @@ export function UpscalerTool() {
                       <polyline points="15 6 21 12 15 18" />
                     </svg>
                   </div>
-                  <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-white/10 z-20 pointer-events-none">
+                  <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-[var(--border)] z-20 pointer-events-none">
                     BEFORE
                   </div>
                   <div className="absolute top-2 right-2 bg-[var(--accent)]/30 backdrop-blur-sm text-[var(--accent)] text-[0.8rem] font-bold px-2.5 py-1 rounded border border-[var(--accent)]/30 z-20 pointer-events-none">
@@ -423,11 +347,11 @@ export function UpscalerTool() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={displayMode === "upscaled" && resultDataUrl ? resultDataUrl : image.src}
-                    alt={displayMode === "upscaled" ? "Processed view" : "Original view"}
+                    alt={displayMode === "upscaled" ? "Upscaled" : "Original"}
                     className="w-full h-auto"
                     style={{ maxHeight: 520, objectFit: "contain" }}
                   />
-                  <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-white/10">
+                  <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[0.8rem] font-bold px-2.5 py-1 rounded border border-[var(--border)]">
                     {displayMode === "upscaled"
                       ? is4KTarget
                         ? "RESULT (4K)"
@@ -440,7 +364,7 @@ export function UpscalerTool() {
 
             {/* Slider Drag Hint */}
             {displayMode === "compare" && result && (
-              <p className="text-center text-[0.8rem] text-[#8d9aaa] mt-2">
+              <p className="text-center text-[0.8rem] text-[var(--text-tertiary)] mt-2">
                 Drag the divider or use the arrow keys to compare both sides
               </p>
             )}
@@ -454,15 +378,15 @@ export function UpscalerTool() {
             className="w-full lg:w-[320px] flex flex-col gap-3 shrink-0"
           >
             {/* Image Specs */}
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5">
-              <div className="text-[0.75rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-2">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-3.5">
+              <div className="text-xs font-medium text-[var(--text-tertiary)] mb-2">
                 Source Image
               </div>
-              <div className="text-[0.85rem] text-[#8d9aaa] space-y-1">
-                <div className="truncate font-medium text-[#e6edf5]">{fileName}</div>
+              <div className="text-[0.85rem] text-[var(--text-tertiary)] space-y-1">
+                <div className="truncate font-medium text-[var(--text-primary)]">{fileName}</div>
                 <div className="flex justify-between">
                   <span>Dimensions:</span>
-                  <span className="text-[#e6edf5] font-semibold">{image.naturalWidth} &times; {image.naturalHeight} px</span>
+                  <span className="text-[var(--text-primary)] font-semibold">{image.naturalWidth} &times; {image.naturalHeight} px</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Resolution:</span>
@@ -476,9 +400,9 @@ export function UpscalerTool() {
             </div>
 
             {/* Resolution Target / Scale Factor */}
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <div className="text-[0.75rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa]">
+                <div className="text-xs font-medium text-[var(--text-tertiary)]">
                   Target Resolution
                 </div>
                 {is4KTarget && (
@@ -502,7 +426,7 @@ export function UpscalerTool() {
                     }}
                     className={`text-[0.85rem] font-bold py-1.5 rounded border transition-all ${scaleSelection === s
                         ? "bg-[var(--accent)]/15 border-[var(--accent)]/40 text-[var(--accent)] shadow-sm"
-                        : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.15)] hover:text-[#e6edf5]"
+                        : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                       }`}
                   >
                     {s}x
@@ -520,7 +444,7 @@ export function UpscalerTool() {
                   }}
                   className={`text-[0.85rem] font-bold py-1.5 rounded border transition-all relative ${scaleSelection === "4k"
                       ? "bg-[var(--accent)]/20 border-[var(--accent)] text-[var(--accent)] font-black shadow-sm"
-                      : "bg-white/[0.03] border-[rgba(255,255,255,0.10)] text-[#abb8c7] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+                      : "bg-[var(--hover)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
                     }`}
                   title="Set the long edge to 3840 px"
                 >
@@ -528,10 +452,10 @@ export function UpscalerTool() {
                 </button>
               </div>
 
-              <div className="text-[0.8rem] bg-black/30 border border-white/[0.04] rounded p-2 text-[#8d9aaa] space-y-1">
+              <div className="text-[0.8rem] bg-[var(--bg-sunken)] border border-[var(--border-subtle)] rounded p-2 text-[var(--text-tertiary)] space-y-1">
                 <div className="flex justify-between">
                   <span>Output size:</span>
-                  <strong className="text-[#e6edf5]">{targetWidth} &times; {targetHeight} px</strong>
+                  <strong className="text-[var(--text-primary)]">{targetWidth} &times; {targetHeight} px</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Pixel count:</span>
@@ -542,20 +466,20 @@ export function UpscalerTool() {
               </div>
             </div>
 
-            <p role="status" className={warning ? "text-sm text-amber-300" : "text-sm text-[#abb8c7]"}>
+            <p role="status" className={warning ? "text-sm text-[var(--warning)]" : "text-sm text-[var(--text-secondary)]"}>
               {warning ?? (is4KTarget
                 ? "4K keeps your aspect ratio. Only 16:9 landscape photos become 3840 × 2160."
                 : "Use 1× for sharpening without changing dimensions.")}
             </p>
 
             {/* Non-AI Enhancement / Smart Sharpen */}
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-3.5">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <div className="text-[0.75rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa]">
+                  <div className="text-xs font-medium text-[var(--text-tertiary)]">
                     Non-AI Detail Enhancer
                   </div>
-                  <div className="text-[0.75rem] text-[#8d9aaa]">Unsharp mask filter for edge clarity</div>
+                  <div className="text-[0.75rem] text-[var(--text-tertiary)]">Unsharp mask filter for edge clarity</div>
                 </div>
               </div>
               <div className="grid grid-cols-4 gap-1 mt-2">
@@ -580,14 +504,14 @@ export function UpscalerTool() {
                     }}
                     className={`text-[0.8rem] font-semibold py-1 rounded border transition-all ${sharpenLevel === key
                         ? "bg-[var(--accent)]/15 border-[var(--accent)]/40 text-[var(--accent)]"
-                        : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.12)] hover:text-[#e6edf5]"
+                        : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:border-[var(--border)] hover:text-[var(--text-primary)]"
                       }`}
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <p className="text-[0.75rem] text-[#8d9aaa] mt-2 leading-relaxed">
+              <p className="text-[0.75rem] text-[var(--text-tertiary)] mt-2 leading-relaxed">
                 {sharpenLevel === "off" && "No sharpening. Use this to compare edge contrast."}
                 {sharpenLevel === "subtle" && "Light sharpening for portraits and grainy photos."}
                 {sharpenLevel === "crisp" && "Balanced clarity. Recommended for most web photos and graphics."}
@@ -599,7 +523,7 @@ export function UpscalerTool() {
             <button
               onClick={handleUpscale}
               disabled={processing || !!warning}
-              className="w-full bg-[var(--accent)] text-black border-none py-3 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[0_4px_20px_var(--accent-glow)] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full bg-[var(--primary)] text-[var(--primary-fg)] border-none py-3 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[var(--shadow-sm)] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {processing ? (
                 <span className="flex items-center justify-center gap-2">
@@ -614,15 +538,15 @@ export function UpscalerTool() {
               ) : is4KTarget ? (
                 "Upscale to 4K"
               ) : (
-                `Upscale ${effectiveScale}x`
+                "Upscale Image"
               )}
             </button>
 
             {/* Export & Result Actions */}
             {result && (
               <>
-                <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-2.5">
-                  <div className="text-[0.75rem] uppercase font-bold text-[#8d9aaa] mb-1.5">View Mode</div>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-2.5">
+                  <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1.5">View Mode</div>
                   <div className="flex gap-1">
                     {(["original", "compare", "upscaled"] as const).map((m) => (
                       <button
@@ -630,7 +554,7 @@ export function UpscalerTool() {
                         onClick={() => setDisplayMode(m)}
                         className={`flex-1 text-[0.8rem] font-bold px-1 py-1.5 rounded border transition-all ${displayMode === m
                             ? "bg-[var(--accent)]/15 border-[var(--accent)]/30 text-[var(--accent)]"
-                            : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:border-[var(--border)]"
                           }`}
                       >
                         {m === "compare" ? "Compare" : m === "upscaled" ? "Result" : "Original"}
@@ -639,8 +563,8 @@ export function UpscalerTool() {
                   </div>
                 </div>
 
-                <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5">
-                  <div className="text-[0.75rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-2">Export Format</div>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg p-3.5">
+                  <div className="text-xs font-medium text-[var(--text-tertiary)] mb-2">Export Format</div>
                   <div className="flex gap-1.5 mb-2.5">
                     {(["png", "jpeg", "webp"] as const).map((f) => (
                       <button
@@ -648,7 +572,7 @@ export function UpscalerTool() {
                         onClick={() => setExpFormat(f)}
                         className={`flex-1 text-[0.8rem] font-bold px-1 py-1.5 rounded border transition-all ${expFormat === f
                             ? "bg-[var(--accent)]/15 border-[var(--accent)]/30 text-[var(--accent)]"
-                            : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:border-[var(--border)]"
                           }`}
                       >
                         {f.toUpperCase()}
@@ -658,9 +582,9 @@ export function UpscalerTool() {
 
                   {expFormat !== "png" && (
                     <div className="mb-3">
-                      <div className="flex items-center justify-between text-[0.8rem] text-[#8d9aaa] mb-1">
+                      <div className="flex items-center justify-between text-[0.8rem] text-[var(--text-tertiary)] mb-1">
                         <span>Quality</span>
-                        <span className="font-semibold text-[#e6edf5]">{expQuality}%</span>
+                        <span className="font-semibold text-[var(--text-primary)]">{expQuality}%</span>
                       </div>
                       <input
                         type="range"
@@ -676,7 +600,7 @@ export function UpscalerTool() {
                   <div className="flex flex-col sm:flex-row gap-2 mt-2">
                     <button
                       onClick={handleExport}
-                      className="flex-1 bg-[var(--accent)] text-black border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[0_4px_16px_var(--accent-glow)] flex items-center justify-center gap-1.5"
+                      className="flex-1 bg-[var(--primary)] text-[var(--primary-fg)] border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[var(--shadow-sm)] flex items-center justify-center gap-1.5"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -685,7 +609,7 @@ export function UpscalerTool() {
                     </button>
                     <button
                       onClick={handleCopy}
-                      className="bg-white/[0.04] border border-white/10 hover:border-white/20 text-[#e6edf5] px-3 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
+                      className="bg-[var(--hover)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[var(--text-primary)] px-3 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-1.5"
                       title="Copy PNG image to clipboard"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -701,9 +625,9 @@ export function UpscalerTool() {
             <button
               onClick={reset}
               disabled={processing}
-              className="w-full bg-transparent border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] py-2 rounded-lg text-xs font-semibold cursor-pointer hover:text-[#f43f5e] hover:border-[rgba(244,63,94,0.2)] transition-all"
+              className="w-full bg-transparent border border-[var(--border-subtle)] text-[var(--text-tertiary)] py-2 rounded-lg text-xs font-semibold cursor-pointer hover:text-[var(--danger)] hover:border-[var(--danger)]/20 transition-all"
             >
-              Upload Different Image
+              Upload New Image
             </button>
           </motion.div>
         </div>

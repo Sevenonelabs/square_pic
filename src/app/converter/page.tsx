@@ -20,8 +20,8 @@ export default function ConverterPage() {
     <ConverterTool />
     <FormatBenchmark />
     <ToolLinks current="/converter" />
-    <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[#8d9aaa] leading-relaxed">
-      <h2 className="text-xl font-bold text-[#e6edf5] mb-4">Choose an output format</h2>
+    <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[var(--text-tertiary)] leading-relaxed">
+      <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">Choose an output format</h2>
       <div className="overflow-x-auto mb-6"><table className="w-full text-sm text-left">
         <thead><tr><th className="p-2">Output</th><th className="p-2">Dimensions and transparency</th><th className="p-2">Compression</th></tr></thead>
         <tbody>
@@ -32,14 +32,14 @@ export default function ConverterPage() {
         </tbody>
       </table></div>
       <p className="mb-4">For animation, keep your original file. This converter exports still images only.</p>
-      <h2 className="text-xl font-bold text-[#e6edf5] mb-3">Convert and check your result</h2>
+      <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">Convert and check your result</h2>
       <ol className="list-decimal pl-5 space-y-2 mb-5">
         <li>Select an image your browser can decode. Unsupported or corrupt inputs produce an error.</li>
         <li>Choose the output for each file. JPEG and WebP quality changes can alter visible detail; even 100% is not a lossless mode.</li>
         <li>Click Convert All and compare the input and output file sizes. Change quality and convert again if needed, then download the result.</li>
       </ol>
       <p className="mb-5">Conversion keeps one still frame of an animated input and does not preserve animation or source metadata. Converting JPEG to PNG does not restore lost detail or remove a background. Images stay on your device; the site also uses analytics as described in our <Link href="/privacy" className="text-[var(--accent)] underline">privacy policy</Link>.</p>
-      <h2 className="text-xl font-bold text-[#e6edf5] mb-3">Start with a selected conversion</h2>
+      <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">Start with a selected conversion</h2>
       <div className="flex flex-wrap gap-3">{Object.keys(CONVERSIONS).map((slug) => <Link key={slug} href={`/converter/${slug}`} className="text-[var(--accent)] underline">{slug.replace("-to-", " to ").toUpperCase()}</Link>)}</div>
     </section>
   </>;

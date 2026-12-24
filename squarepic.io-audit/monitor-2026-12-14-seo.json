@@ -1,0 +1,729 @@
+{
+  "base": "https://www.squarepic.io",
+  "pages_checked": 60,
+  "sitemaps_valid": 2,
+  "preview_images_checked": 16,
+  "llms_links_checked": 58,
+  "pages": [
+    {
+      "path": "/",
+      "title": "Make an Image Square Without Cropping | SquarePic",
+      "description": "Make any image square online with blur or a solid background. Keep the full photo without cropping, or crop to fill. Free PNG, JPG and WebP downloads.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/compressor",
+      "title": "Free Image Compressor: JPG, PNG & WebP | SquarePic",
+      "description": "Compress JPG, PNG and WebP images online free. Set a target file size or adjust quality, then export JPEG or WebP. Batch ZIP downloads, with no server uploads.",
+      "image": "https://www.squarepic.io/og/og-compressor.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter",
+      "title": "Free Image Converter: JPG, PNG, WebP & ICO | SquarePic",
+      "description": "Convert images online free to JPG, PNG, WebP or ICO. Adjust quality and download files in your browser. No signup or uploads. GIF and AVIF export unavailable.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/cropper",
+      "title": "Free Photo Cropper: Crop Images Online | SquarePic",
+      "description": "Crop photos online free with square, 4:5, 16:9 and 9:16 presets. Preview source-pixel dimensions and export PNG, JPG or WebP locally, with no signup.",
+      "image": "https://www.squarepic.io/og/og-cropper.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/upscaler",
+      "title": "4K Image Upscaler: Photo Enhancer Without AI | SquarePic",
+      "description": "Enhance photos without AI at their original size or upscale 2\u00d7, 3\u00d7, 4\u00d7 or to a 3840 px long edge. Compare sharpness and save PNG, JPG or WebP in your browser.",
+      "image": "https://www.squarepic.io/og/og-upscaler.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/photo-enhancer",
+      "title": "Non-AI Photo Enhancer: Enhance Quality Free | SquarePic",
+      "description": "Enhance photo clarity, contrast, and colors online free without AI. Improve image quality locally in your browser with zero hallucinations and no watermarks.",
+      "image": "https://www.squarepic.io/og/og-photo-enhancer.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/batch-upscaler",
+      "title": "Batch Image Upscaler: Enlarge Photos to 4K | SquarePic",
+      "description": "Upscale multiple images in bulk online free without AI. Enlarge batches of PNG, JPG, and WebP photos to 2x, 4x, or 4K UHD and download in a single ZIP file.",
+      "image": "https://www.squarepic.io/og/og-upscaler.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/sharpen-image",
+      "title": "Sharpen Photos and Scans Online Free | SquarePic",
+      "description": "Sharpen photos and scanned text locally with an unsharp mask. Adjust edge contrast, radius and threshold and compare the result against your original.",
+      "image": "https://www.squarepic.io/og/og-photo-enhancer.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/dpi-converter",
+      "title": "300 DPI Converter: Convert Image to 300 DPI | SquarePic",
+      "description": "Convert images to 300 DPI online free. Embed print-ready DPI metadata into PNG and JPG files and calculate exact physical print sizes without cloud uploads.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/4k-wallpaper-resizer",
+      "title": "4K Wallpaper Resizer & Cropper: Fit to 4K | SquarePic",
+      "description": "Resize and crop any image into a 4K UHD, Ultrawide, or mobile wallpaper. One-click presets with ambient blur background fill and screen preview overlays.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/pixel-art-upscaler",
+      "title": "Pixel Art Upscaler Without Blur | SquarePic",
+      "description": "Upscale pixel art, retro sprites, and Minecraft textures without blur. Use nearest-neighbor scaling at 2x, 4x, 8x, or 16x and export an asset ZIP.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/image-to-svg",
+      "title": "SVG Vectorizer: Convert Images to SVG Online | SquarePic",
+      "description": "Convert PNG, JPG, and other raster images to scalable SVGs with Potrace curve tracing and multicolor layers. Files stay in your browser.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides",
+      "title": "Social Media Image Size Guides & Photo Tutorials | SquarePic",
+      "description": "Browse social media image sizes and photo editing tutorials. Compare post, profile and banner dimensions, or learn to make a photo square without cropping.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/square-image-size",
+      "title": "Square Image Sizes in Pixels: 1080\u00d71080, 1200\u00d71200 & More",
+      "description": "Choose a square image size in pixels. Calculate padding, crop loss and enlargement for your photo, then compare square dimensions and print sizes.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-enlarge-a-photo",
+      "title": "How to Enlarge a Photo for Screens and Printing | SquarePic",
+      "description": "Learn how to enlarge a photo for screens or print. Calculate required pixels, check cropping and find a supported scale before exporting your image.",
+      "image": "https://www.squarepic.io/og/og-upscaler.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-enhance-photo-without-ai",
+      "title": "How to Enhance Photo Quality Without AI | SquarePic",
+      "description": "Learn how to improve photo clarity, dynamic range, and colors without AI hallucinations or waxy skin. Practical guide to non-AI image enhancement.",
+      "image": "https://www.squarepic.io/og/og-photo-enhancer.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-sharpen-blurry-photos",
+      "title": "How to Sharpen Photos and Scans Without Halos | SquarePic",
+      "description": "Learn how to sharpen photos and scanned text with unsharp masking. Compare presets, check for halos and spot motion blur that sharpening cannot fix.",
+      "image": "https://www.squarepic.io/og/og-photo-enhancer.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-bulk-upscale-images",
+      "title": "How to Bulk Upscale Images to 4K Online | SquarePic",
+      "description": "Learn how to batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps or cloud queues.",
+      "image": "https://www.squarepic.io/og/og-upscaler.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-convert-image-to-300-dpi",
+      "title": "How to Convert Image to 300 DPI for Printing | SquarePic",
+      "description": "Learn how to convert any 72 DPI image to 300 DPI for physical printing. Calculate exact pixels and print dimensions without Photoshop or cloud uploads.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-make-4k-wallpaper",
+      "title": "How to Make a 4K Wallpaper from Any Photo | SquarePic",
+      "description": "Learn how to turn any photo into a 4K UHD or 21:9 Ultrawide wallpaper without black bars or distorted stretching using blur background fill and cropping.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-upscale-pixel-art",
+      "title": "How to Upscale Pixel Art Without Blur | SquarePic",
+      "description": "Upscale pixel art, 8-bit sprites, and Minecraft textures without blur using nearest-neighbor integer scaling for Unity, Godot, and the web.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/how-to-vectorize-image-to-svg",
+      "title": "How to Vectorize an Image to SVG With Potrace | SquarePic",
+      "description": "Turn PNGs, JPGs, and raster logos into scalable SVG paths with Potrace edge tracing, color quantization, and B\u00e9zier curve optimization.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/make-image-square-without-cropping",
+      "title": "How to Make an Image Square Without Cropping | SquarePic",
+      "description": "Learn how to make an image square without cropping. Follow photo examples, compare blur and solid padding, calculate borders and choose PNG, JPG or WebP export.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/social-media-image-sizes-2027",
+      "title": "Social Media Image Sizes 2027: PDF Cheat Sheet | SquarePic",
+      "description": "Social media image sizes for 2027 across 13 platforms. Compare source-checked dimensions and working canvases. Download the free PDF cheat sheet.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/instagram-feed-sizes-2027",
+      "title": "Instagram Image Sizes 2027: Posts & Profiles | SquarePic",
+      "description": "Plan Instagram images for 2027 with square, portrait and Story working canvases. Check fit, crop and profile-grid previews before publishing.",
+      "image": "https://www.squarepic.io/og/og-instagram-feed-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/instagram-reels-stories-guide",
+      "title": "Instagram Reels & Stories Sizes and Safe Zones | SquarePic",
+      "description": "Compare Instagram Reels and Stories dimensions, 9:16 format and safe-zone checks. Plan 1080x1920 artwork, review cover crops and keep text clear of controls.",
+      "image": "https://www.squarepic.io/og/og-instagram-reels-stories.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/linkedin-image-sizes-2027",
+      "title": "LinkedIn Image Sizes 2027: Posts & Banners | SquarePic",
+      "description": "LinkedIn image sizes for 2027 planning. Compare personal covers, company Page banners and post images with official specifications and export tips.",
+      "image": "https://www.squarepic.io/og/og-linkedin-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/youtube-banner-thumbnail-sizes-2027",
+      "title": "YouTube Banner & Thumbnail Sizes 2027 | SquarePic",
+      "description": "YouTube image sizes for 2027. Check current thumbnail and banner recommendations, safe areas and upload limits against YouTube Help.",
+      "image": "https://www.squarepic.io/og/og-youtube-banner-thumbnail-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/tiktok-image-sizes-2027",
+      "title": "TikTok Image Sizes 2027: Posts & Carousels | SquarePic",
+      "description": "Plan TikTok images for 2027. Separate organic working canvases from documented carousel ad sizes, check crops and download the PDF cheat sheet.",
+      "image": "https://www.squarepic.io/og/og-tiktok-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/facebook-image-sizes-2027",
+      "title": "Facebook Image Sizes 2027: Covers & Posts | SquarePic",
+      "description": "Plan Facebook images for 2027. Compare cover, feed and Story working sizes, check mobile crops, and download a sourced PDF cheat sheet.",
+      "image": "https://www.squarepic.io/og/og-facebook-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/pinterest-image-sizes-2027",
+      "title": "Pinterest Image Sizes 2027: Pins & Covers | SquarePic",
+      "description": "Plan Pinterest images for 2027 with the documented 1000 x 1500 standard Pin canvas, crop guidance, official source links and a free PDF reference.",
+      "image": "https://www.squarepic.io/og/og-pinterest-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/guides/discord-image-sizes-2027",
+      "title": "Discord Banner Size 2027: Server & Invite | SquarePic",
+      "description": "Discord banner and invite splash guide for 2027. Review server banner dimensions, Boost Level perks, profile headers, and working icon presets.",
+      "image": "https://www.squarepic.io/og/og-discord-image-sizes-2027.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/image-size-calculator",
+      "title": "Image Size Calculator: Pixels & Aspect Ratios | SquarePic",
+      "description": "Use this calculator to find pixel dimensions, aspect ratios and megapixels. Calculate proportional resize dimensions and matching social media presets.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/about",
+      "title": "About SquarePic | SquarePic",
+      "description": "Meet SquarePic, the free image editor from SevenOneLabs. Resize, crop, compress, and convert photos locally in your browser.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/author/sevenonelabs",
+      "title": "SevenOneLabs: The Team Behind SquarePic | SquarePic",
+      "description": "Learn how SevenOneLabs builds SquarePic, tests image exports and checks social media sizing guidance. Browse the guides and report a correction.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/faq",
+      "title": "SquarePic FAQ: Image Editing Help | SquarePic",
+      "description": "Get answers about making photos square, resizing, cropping, compression, supported formats, and browser processing with SquarePic.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/support",
+      "title": "SquarePic Help & Support | SquarePic",
+      "description": "Get help with SquarePic image tools, supported formats, downloads, and browser issues. Find troubleshooting tips or contact support.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy | SquarePic",
+      "description": "Read how SquarePic processes images in your browser and how analytics, advertising, and cookies relate to your privacy choices.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/terms",
+      "title": "Terms of Service | SquarePic",
+      "description": "Review the terms for using SquarePic image tools, including acceptable use, intellectual property, service availability, and limitations.",
+      "image": "https://www.squarepic.io/og/og-home.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/instagram",
+      "title": "Instagram Post Resizer & Square Photo Maker | SquarePic",
+      "description": "Resize an Instagram post to 1080x1080 square, portrait, landscape or Story presets. Keep the full photo with blur or padding. Free, with no signup.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/facebook",
+      "title": "Facebook Image Resizer: Covers, Posts & Profiles | SquarePic",
+      "description": "Resize Facebook cover photos, posts and profile pictures with pixel-size presets. Fit the whole photo with blur or padding and export PNG, JPG or WebP.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/x-twitter",
+      "title": "Twitter Profile Picture Size & Image Resizer | SquarePic",
+      "description": "Set your X (Twitter) profile picture to 400 \u00d7 400 px or your banner to 1500 \u00d7 500 px. Resize, preview and download your image free in your browser.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/linkedin",
+      "title": "LinkedIn Image Resizer: 1200x627 Posts | SquarePic",
+      "description": "Resize images for LinkedIn posts, profiles and company covers. Use the 1200x627 post preset at about 1.91:1, or fit a full photo with blur or padding.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/tiktok",
+      "title": "TikTok Image Resizer: Profiles & Video Covers | SquarePic",
+      "description": "Resize TikTok profile pictures and 9:16 video-cover artwork with image presets. Fit with blur or padding and download a still image free, without signup.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/youtube",
+      "title": "YouTube Image Resizer: Banners & Thumbnails | SquarePic",
+      "description": "Resize YouTube banner, thumbnail and profile images with channel-art and 16:9 presets. Preview your framing and export PNG, JPG or WebP free in your browser.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/pinterest",
+      "title": "Pinterest Image Resizer: Pins & Board Covers | SquarePic",
+      "description": "Resize Pinterest images for 2:3 pins, square pins, board covers and profile pictures. Fit the full photo with blur or padding and export locally for free.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/snapchat",
+      "title": "Snapchat Image Resizer: Stories & Profiles | SquarePic",
+      "description": "Resize Snapchat artwork with Story, profile, geofilter and ad presets. Fit a photo with blur or padding and download PNG, JPG or WebP free in your browser.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/whatsapp",
+      "title": "WhatsApp Image Resizer: Profiles & Status | SquarePic",
+      "description": "Resize a WhatsApp profile picture, Status image or business cover with pixel-size presets. Keep the full photo with blur or padding. Free local downloads.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/twitch",
+      "title": "Twitch Panel & Banner Image Resizer | SquarePic",
+      "description": "Resize an image for a Twitch panel with a 320-pixel-wide preset. Create profile and offline banners too. Free PNG, JPG or WebP export in your browser.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/reddit",
+      "title": "Reddit Image Resizer: Banners, Posts & Profiles | SquarePic",
+      "description": "Resize Reddit banner, post and profile images with pixel-size presets. Fit your photo with blur or padding, check the preview and download locally for free.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/telegram",
+      "title": "Telegram Image Resizer: Profiles & Covers | SquarePic",
+      "description": "Resize Telegram profile pictures and channel covers with image presets. Fit your full photo with blur or padding and export PNG, JPG or WebP for free.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/resize/discord",
+      "title": "Discord Banner & Invite Splash Image Resizer | SquarePic",
+      "description": "Resize a Discord server banner to 960x540 or an invite splash to 1920x1080. Choose icon and profile presets too. Export still images free in your browser.",
+      "image": "https://www.squarepic.io/og/og-social-media-image-sizes.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/png-to-jpg",
+      "title": "PNG to JPEG Converter Online Free | SquarePic",
+      "description": "Convert PNG to JPEG in your browser. See how white replaces transparency, adjust photo quality and compare file sizes before downloading.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/jpg-to-png",
+      "title": "JPEG to PNG Converter Online Free | SquarePic",
+      "description": "Convert JPEG photos to PNG at the original dimensions. Prepare a working copy for edits and see the change in file size before downloading.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/png-to-webp",
+      "title": "PNG to WebP Converter Online Free | SquarePic",
+      "description": "Convert PNG images to WebP while keeping transparency. Compare the output size and check fine text, shadows and edges before replacing a PNG.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/jpg-to-webp",
+      "title": "JPEG to WebP Converter Online Free | SquarePic",
+      "description": "Convert a JPEG to WebP locally. Compare actual file sizes, adjust quality and check image detail before switching your website to the new file.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/webp-to-png",
+      "title": "WebP to PNG Converter Online Free | SquarePic",
+      "description": "Turn a still WebP into a PNG for editing or importing into another app. Keep transparent pixels and check the exported file size locally.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/webp-to-jpg",
+      "title": "WebP to JPEG Converter Online Free | SquarePic",
+      "description": "Convert a WebP photo to JPEG for a form or app that requires JPG. Check the white background, adjust quality and compare the finished file size.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/png-to-ico",
+      "title": "PNG to ICO Converter Online Free | SquarePic",
+      "description": "Create a single PNG-backed ICO from a PNG logo. Keep transparency, check the 256 px size limit and prepare a square favicon without stretching.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    },
+    {
+      "path": "/converter/jpg-to-ico",
+      "title": "JPEG to ICO Converter Online Free | SquarePic",
+      "description": "Make a single-size ICO from a JPEG photo. Learn how to crop it for a favicon, check the background and fit the long edge within 256 pixels.",
+      "image": "https://www.squarepic.io/og/og-converter.png",
+      "width": [
+        "1200"
+      ],
+      "height": [
+        "630"
+      ]
+    }
+  ]
+}

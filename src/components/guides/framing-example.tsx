@@ -2,7 +2,7 @@ import { SquareOutputExample } from "./square-output-example";
 
 export function FramingExample({ vertical = false }: { vertical?: boolean }) {
   if (!vertical) return <SquareOutputExample />;
-  return <figure className="my-6 border border-white/10 rounded-lg p-4">
+  return <figure className="my-6 border border-[var(--border)] rounded-lg p-4">
     <svg viewBox={vertical ? "0 0 480 350" : "0 0 600 220"} role="img" aria-label={vertical ? "A vertical canvas with central artwork, sample interface overlays and a shorter cover preview" : "The same landscape scene fitted into a square with padding and cropped to a square"} className="w-full h-auto">
       {vertical ? <>
         <rect x="35" y="10" width="180" height="320" fill="#183746" stroke="#8d9aaa" />
@@ -28,6 +28,6 @@ export function FramingExample({ vertical = false }: { vertical?: boolean }) {
         <text x="242" y="214" fill="#8d9aaa" fontSize="13">Crop: edge markers removed</text>
       </>}
     </svg>
-    <figcaption className="text-sm text-[#8d9aaa] mt-2">Illustrative composition with a real portrait. Red areas show possible controls, not official pixel margins. The shorter preview is an example crop, not a fixed Instagram specification. Check the current placement preview. Photo by <a className="underline" href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg">Joseph Gonzalez on Unsplash</a>.</figcaption>
+    <figcaption className="text-sm text-[var(--text-tertiary)] mt-2">Illustrative composition with a real portrait. Red areas show possible controls, not official pixel margins. The shorter preview is an example crop, not a fixed Instagram specification. Check the current placement preview. Photo by <a className="underline" href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg">Joseph Gonzalez on Unsplash</a>.</figcaption>
   </figure>;
 }

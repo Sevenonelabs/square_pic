@@ -12,7 +12,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local working snapshots and audit output, not application source.
+    "tmp/**",
+    "squarepic.io-audit/**",
   ]),
+  // CommonJS scripts use require() by design.
+  {
+    files: ["**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

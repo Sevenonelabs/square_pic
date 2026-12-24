@@ -51,12 +51,31 @@ URLs. Titles and captions were removed according to
 
 ## Guide ads
 
-AdSense is off by default. To enable the guide placements, set
-`ADSENSE_PUBLISHER_ID` to your `ca-pub-…` ID and `ADSENSE_GUIDE_SLOT_ID` to
-the numeric ID of a responsive display ad unit in Vercel, then redeploy.
-Keep Auto ads off in AdSense so the site uses the manual placement after each
-guide article. Set up your consent message in AdSense Privacy & messaging
-before enabling ads. See [display ad setup](https://support.google.com/adsense/answer/9274025)
+AdSense is off by default. To enable placements, set `ADSENSE_PUBLISHER_ID`
+to your `ca-pub-…` ID and `ADSENSE_GUIDE_SLOT_ID` to the numeric ID of a
+responsive display ad unit in Vercel, then redeploy. Optionally set
+`ADSENSE_HOME_SLOT_ID` to a separate unit for the homepage; it falls back to
+the guide slot when unset.
+
+Optionally set `ADSENSE_EXPORT_SLOT_ID` for the post-download placement on
+tool pages and `ADSENSE_RAIL_SLOT_ID` for the sticky guide rail; both fall back
+to the guide slot when unset.
+
+The AdSense loader is no longer in `<head>`. It is injected on demand by
+`src/lib/adsense-client.ts` only after a visitor allows ads, and only on pages
+with a mounted placement. `src/components/ads/ad-consent-banner.tsx` gates ads
+for EEA, UK and Swiss visitors (estimated by timezone): they must accept ad
+cookies before any ad request, and choosing "Continue without ads" leaves ads
+off. The choice is stored under `squarepic-ad-consent` and can be changed from
+the privacy page. The loader also carries `data-npa-on-unknown-consent`.
+
+Manual placements are: guide in-article units and the sticky guide rail (shown
+when a guide has at least three sections), the homepage banner, and the
+post-download unit on tool pages. Keep Auto ads off in AdSense so the site uses
+only these manual placements. Before enabling ads, still configure a message in
+AdSense Privacy & messaging so Google's certified CMP handles the EEA/UK/CH
+consent record alongside the site banner. See
+[display ad setup](https://support.google.com/adsense/answer/9274025)
 and [Google's consent requirements](https://support.google.com/adsense/answer/13554116).
 
 ## Search monitoring

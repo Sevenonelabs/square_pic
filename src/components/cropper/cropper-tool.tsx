@@ -7,6 +7,8 @@ import { cropImage } from "@/lib/crop-image";
 import { downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
 import { motion } from "motion/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 
 const RATIOS: { label: string; value: number | null }[] = [
   { label: "Free", value: null },
@@ -20,8 +22,14 @@ const RATIOS: { label: string; value: number | null }[] = [
 
 type Handle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w";
 
-const HANDLE_SIZE = 10;
-const HANDLE_COORDS: [Handle, (c: { x: number; y: number; w: number; h: number }) => { x: number; y: number }][] = [
+/* The crop rectangle lives in IMAGE pixels, not canvas pixels. Panning or
+   zooming the view therefore moves the marquee together with the photo
+   instead of drifting over it. */
+type Rect = { x: number; y: number; w: number; h: number };
+
+const MIN_CROP = 16; // image px
+
+const HANDLE_COORDS: [Handle, (c: Rect) => { x: number; y: number }][] = [
   ["nw", (c) => ({ x: c.x, y: c.y })],
   ["n", (c) => ({ x: c.x + c.w / 2, y: c.y })],
   ["ne", (c) => ({ x: c.x + c.w, y: c.y })],
@@ -32,29 +40,26 @@ const HANDLE_COORDS: [Handle, (c: { x: number; y: number; w: number; h: number }
   ["w", (c) => ({ x: c.x, y: c.y + c.h / 2 })],
 ];
 
-function hitTestHandle(x: number, y: number, crop: { x: number; y: number; w: number; h: number }): Handle | null {
-  const hs = HANDLE_SIZE;
-  for (const [handle, getPos] of HANDLE_COORDS) {
-    const pos = getPos(crop);
-    if (Math.abs(x - pos.x) < hs && Math.abs(y - pos.y) < hs) {
-      return handle;
-    }
-  }
-  return null;
-}
+/* On-screen hit radius for a handle, in canvas px. */
+const HANDLE_HIT = 14;
+const HANDLE_SIZE = 10;
 
-function isInsideCrop(x: number, y: number, crop: { x: number; y: number; w: number; h: number }): boolean {
-  return x >= crop.x && x <= crop.x + crop.w && y >= crop.y && y <= crop.y + crop.h;
-}
+type Bounds = {
+  left: number; top: number; right: number; bottom: number;
+  /** canvas px per image px (fit scale * zoom) */
+  scale: number;
+};
 
+/* Where the image sits on the canvas for the current pan/zoom. */
 function getImageCanvasBounds(
   cw: number, ch: number,
   imgW: number, imgH: number,
   px: number, py: number, zoom: number
-) {
-  const scale = Math.min(cw / imgW, ch / imgH);
-  const halfW = (imgW * scale * zoom) / 2;
-  const halfH = (imgH * scale * zoom) / 2;
+): Bounds {
+  const fit = Math.min(cw / imgW, ch / imgH);
+  const scale = fit * zoom;
+  const halfW = (imgW * scale) / 2;
+  const halfH = (imgH * scale) / 2;
   return {
     left: cw / 2 - halfW + px,
     top: ch / 2 - halfH + py,
@@ -64,26 +69,39 @@ function getImageCanvasBounds(
   };
 }
 
-function clampCrop(
-  r: { x: number; y: number; w: number; h: number },
-  b: { left: number; top: number; right: number; bottom: number },
-  cw: number, ch: number
-) {
-  const left = Math.max(0, b.left), top = Math.max(0, b.top);
-  const right = Math.min(cw, b.right), bottom = Math.min(ch, b.bottom);
-  const fit = Math.min(1, Math.max(1, right - left) / r.w, Math.max(1, bottom - top) / r.h);
-  const w = Math.max(1, r.w * fit), h = Math.max(1, r.h * fit);
-  const x = Math.max(left, Math.min(r.x, right - w));
-  const y = Math.max(top, Math.min(r.y, bottom - h));
+/* Keep a crop rect inside the image and honour a fixed aspect ratio. */
+function clampCropInImage(r: Rect, imgW: number, imgH: number, ratio: number | null): Rect {
+  let { x, y, w, h } = r;
+  w = Math.max(MIN_CROP, Math.min(w, imgW));
+  h = Math.max(MIN_CROP, Math.min(h, imgH));
+  if (ratio !== null) {
+    // Shrink to whichever dimension overflows the ratio-constrained image.
+    const maxW = Math.min(imgW, imgH * ratio);
+    const maxH = maxW / ratio;
+    if (w > maxW) { const k = maxW / w; w *= k; h *= k; }
+    if (h > maxH) { const k = maxH / h; w *= k; h *= k; }
+  }
+  x = Math.max(0, Math.min(x, imgW - w));
+  y = Math.max(0, Math.min(y, imgH - h));
   return { x, y, w, h };
 }
 
-function sourceRegion(crop: { x: number; y: number; w: number; h: number }, bounds: ReturnType<typeof getImageCanvasBounds>, width: number, height: number, zoom: number) {
-  const scale = bounds.scale * zoom;
-  const x = Math.max(0, Math.min(width - 1, Math.round((crop.x - bounds.left) / scale)));
-  const y = Math.max(0, Math.min(height - 1, Math.round((crop.y - bounds.top) / scale)));
-  const w = Math.max(1, Math.min(width - x, Math.round(crop.w / scale)));
-  const h = Math.max(1, Math.min(height - y, Math.round(crop.h / scale)));
+/* Pan limits so the image cannot be dragged fully off the stage. */
+function clampPan(pan: { x: number; y: number }, cw: number, ch: number, imgW: number, imgH: number, zoom: number) {
+  const scale = Math.min(cw / imgW, ch / imgH) * zoom;
+  const maxPanX = Math.max(0, (imgW * scale - cw) / 2);
+  const maxPanY = Math.max(0, (imgH * scale - ch) / 2);
+  return {
+    x: Math.max(-maxPanX, Math.min(maxPanX, pan.x)),
+    y: Math.max(-maxPanY, Math.min(maxPanY, pan.y)),
+  };
+}
+
+function toSourceRegion(crop: Rect, imgW: number, imgH: number) {
+  const x = Math.max(0, Math.min(imgW - 1, Math.round(crop.x)));
+  const y = Math.max(0, Math.min(imgH - 1, Math.round(crop.y)));
+  const w = Math.max(1, Math.min(imgW - x, Math.round(crop.w)));
+  const h = Math.max(1, Math.min(imgH - y, Math.round(crop.h)));
   return { x, y, w, h };
 }
 
@@ -95,10 +113,9 @@ export function CropperTool() {
 
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [error, setError] = useState("");
-  const [outputSize, setOutputSize] = useState({ width: 0, height: 0 });
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [crop, setCrop] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [crop, setCrop] = useState<Rect | null>(null);
   const [ratio, setRatio] = useState<number | null>(null);
   const [expFormat, setExpFormat] = useState<"jpeg" | "png" | "webp">("jpeg");
   const [expQuality, setExpQuality] = useState(90);
@@ -106,20 +123,87 @@ export function CropperTool() {
   const [dragging, setDragging] = useState<{
     mode: "pan" | Handle | "move";
     startX: number; startY: number;
-    startPan: typeof pan;
-    startCrop: typeof crop;
+    startPan: { x: number; y: number };
+    startCrop: Rect | null;
   } | null>(null);
 
   const imgRef = useRef(image);
   const cropRef = useRef(crop);
   const zoomRef = useRef(zoom);
   const panRef = useRef(pan);
+  const ratioRef = useRef(ratio);
 
   useEffect(() => { imgRef.current = image; }, [image]);
   useEffect(() => { cropRef.current = crop; }, [crop]);
   useEffect(() => { zoomRef.current = zoom; }, [zoom]);
   useEffect(() => { panRef.current = pan; }, [pan]);
+  useEffect(() => { ratioRef.current = ratio; }, [ratio]);
 
+  const render = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !imgRef.current) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const img = imgRef.current;
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const c = cropRef.current;
+    const bounds = getImageCanvasBounds(cw, ch, img.naturalWidth, img.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
+
+    ctx.imageSmoothingEnabled = true;
+    // Canvas element itself carries the dark stage colour via CSS, so a
+    // plain clear keeps the photo, matte and marquee in sync with resize.
+    ctx.clearRect(0, 0, cw, ch);
+
+    ctx.drawImage(img, bounds.left, bounds.top, img.naturalWidth * bounds.scale, img.naturalHeight * bounds.scale);
+    if (!c) return;
+
+    // Marquee in canvas space, derived from the image-space crop every frame.
+    const rx = bounds.left + c.x * bounds.scale;
+    const ry = bounds.top + c.y * bounds.scale;
+    const rw = c.w * bounds.scale;
+    const rh = c.h * bounds.scale;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(8, 18, 6, 0.5)";
+    ctx.fillRect(0, 0, cw, ry);
+    ctx.fillRect(0, ry + rh, cw, ch - ry - rh);
+    ctx.fillRect(0, ry, rx, rh);
+    ctx.fillRect(rx + rw, ry, cw - rx - rw, rh);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(rx, ry, rw, rh);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(rx + (rw * i) / 3, ry);
+      ctx.lineTo(rx + (rw * i) / 3, ry + rh);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(rx, ry + (rh * i) / 3);
+      ctx.lineTo(rx + rw, ry + (rh * i) / 3);
+      ctx.stroke();
+    }
+
+    const hs = HANDLE_SIZE;
+    for (const [, getPos] of HANDLE_COORDS) {
+      const pos = getPos({ x: rx, y: ry, w: rw, h: rh });
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
+      ctx.strokeStyle = "#0d120b";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
+    }
+    ctx.restore();
+  }, []);
+
+  const renderRef = useRef(render);
+
+  /* Canvas size follows the container; the image-space crop survives
+     unchanged, we only rescale the pan so the photo keeps its position. */
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -134,20 +218,20 @@ export function CropperTool() {
       const targetH = Math.round(ch * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
         const oldW = canvas.width, oldH = canvas.height;
-        if (imgRef.current && cropRef.current && oldW > 0 && oldH > 0) {
-          const oldBounds = getImageCanvasBounds(oldW, oldH, imgRef.current.naturalWidth, imgRef.current.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
-          const nextScale = Math.min(targetW / imgRef.current.naturalWidth, targetH / imgRef.current.naturalHeight);
-          const factor = nextScale / oldBounds.scale;
+        if (imgRef.current && oldW > 0 && oldH > 0) {
+          const oldFit = Math.min(oldW / imgRef.current.naturalWidth, oldH / imgRef.current.naturalHeight);
+          const nextFit = Math.min(targetW / imgRef.current.naturalWidth, targetH / imgRef.current.naturalHeight);
+          const factor = nextFit / oldFit;
           panRef.current = { x: panRef.current.x * factor, y: panRef.current.y * factor };
           setPan(panRef.current);
-          const nextBounds = getImageCanvasBounds(targetW, targetH, imgRef.current.naturalWidth, imgRef.current.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
-          const c = cropRef.current;
-          cropRef.current = clampCrop({ x: nextBounds.left + (c.x - oldBounds.left) * factor, y: nextBounds.top + (c.y - oldBounds.top) * factor, w: c.w * factor, h: c.h * factor }, nextBounds, targetW, targetH);
-          setCrop(cropRef.current);
         }
         canvas.width = targetW;
         canvas.height = targetH;
-        if (imgRef.current) renderRef.current();
+        if (imgRef.current) {
+          panRef.current = clampPan(panRef.current, targetW, targetH, imgRef.current.naturalWidth, imgRef.current.naturalHeight, zoomRef.current);
+          setPan(panRef.current);
+          renderRef.current();
+        }
       }
     };
 
@@ -157,107 +241,27 @@ export function CropperTool() {
     return () => ro.disconnect();
   }, [image]);
 
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !imgRef.current) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const img = imgRef.current;
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const c = cropRef.current;
-    const z = zoomRef.current;
-    const p = panRef.current;
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = "#111";
-    ctx.fillRect(0, 0, cw, ch);
-
-    const imgW = img.naturalWidth;
-    const imgH = img.naturalHeight;
-    const scale = Math.min(cw / imgW, ch / imgH);
-
-    const bounds = getImageCanvasBounds(cw, ch, imgW, imgH, p.x, p.y, z);
-    ctx.drawImage(img, bounds.left, bounds.top, imgW * scale * z, imgH * scale * z);
-    if (c) {
-      const region = sourceRegion(c, bounds, imgW, imgH, z);
-      setOutputSize((prev) => prev.width === region.w && prev.height === region.h ? prev : { width: region.w, height: region.h });
-    }
-
-    if (!c) return;
-
-    ctx.save();
-    ctx.fillStyle = "rgba(0,0,0,0.45)";
-    ctx.fillRect(0, 0, cw, c.y);
-    ctx.fillRect(0, c.y + c.h, cw, ch - c.y - c.h);
-    ctx.fillRect(0, c.y, c.x, c.h);
-    ctx.fillRect(c.x + c.w, c.y, cw - c.x - c.w, c.h);
-
-    ctx.strokeStyle = "rgba(255,255,255,0.7)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(c.x, c.y, c.w, c.h);
-
-    ctx.strokeStyle = "rgba(255,255,255,0.15)";
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 3; i++) {
-      ctx.beginPath();
-      ctx.moveTo(c.x + (c.w * i) / 3, c.y);
-      ctx.lineTo(c.x + (c.w * i) / 3, c.y + c.h);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(c.x, c.y + (c.h * i) / 3);
-      ctx.lineTo(c.x + c.w, c.y + (c.h * i) / 3);
-      ctx.stroke();
-    }
-
-    const hs = HANDLE_SIZE;
-    for (const [, getPos] of HANDLE_COORDS) {
-      const pos = getPos(c);
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
-      ctx.strokeStyle = "#000";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
-    }
-    ctx.restore();
-  }, []);
-
-  const renderRef = useRef(render);
-
+  /* Reset view when a new image arrives: fit it to the canvas, crop at 80%. */
   useEffect(() => {
     if (!image || !canvasRef.current) return;
     const cw = canvasRef.current.width;
     const ch = canvasRef.current.height;
-    const bounds = getImageCanvasBounds(cw, ch, image.naturalWidth, image.naturalHeight, 0, 0, 1);
-    const initSize = Math.min(bounds.right - bounds.left, bounds.bottom - bounds.top) * 0.8;
-    const newCrop = clampCrop({ x: (cw - initSize) / 2, y: (ch - initSize) / 2, w: initSize, h: initSize }, bounds, cw, ch);
-    cropRef.current = newCrop;
     zoomRef.current = 1;
     panRef.current = { x: 0, y: 0 };
-    setCrop(newCrop);
+    cropRef.current = clampCropInImage(
+      {
+        x: image.naturalWidth * 0.1,
+        y: image.naturalHeight * 0.1,
+        w: image.naturalWidth * 0.8,
+        h: image.naturalHeight * 0.8,
+      },
+      image.naturalWidth, image.naturalHeight, ratioRef.current
+    );
     setZoom(1);
     setPan({ x: 0, y: 0 });
-    renderRef.current();
+    setCrop(cropRef.current);
+    if (cw > 0 && ch > 0) renderRef.current();
   }, [image]);
-
-  const clampCropAfterViewChange = useCallback(() => {
-    if (!imgRef.current || !canvasRef.current || !cropRef.current) return;
-    const cw = canvasRef.current.width;
-    const ch = canvasRef.current.height;
-    const scale = Math.min(cw / imgRef.current.naturalWidth, ch / imgRef.current.naturalHeight) * zoomRef.current;
-    const maxPanX = Math.abs(cw - imgRef.current.naturalWidth * scale) / 2;
-    const maxPanY = Math.abs(ch - imgRef.current.naturalHeight * scale) / 2;
-    panRef.current = { x: Math.max(-maxPanX, Math.min(maxPanX, panRef.current.x)), y: Math.max(-maxPanY, Math.min(maxPanY, panRef.current.y)) };
-    setPan(panRef.current);
-    const bounds = getImageCanvasBounds(cw, ch, imgRef.current.naturalWidth, imgRef.current.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
-    const clamped = clampCrop(cropRef.current, bounds, cw, ch);
-    if (clamped.x !== cropRef.current.x || clamped.y !== cropRef.current.y ||
-        clamped.w !== cropRef.current.w || clamped.h !== cropRef.current.h) {
-      cropRef.current = clamped;
-      setCrop(clamped);
-    }
-  }, []);
 
   const getCanvasCoords = useCallback((e: React.PointerEvent): { x: number; y: number } | null => {
     const canvas = canvasRef.current;
@@ -287,13 +291,30 @@ export function CropperTool() {
   const handleCanvasPointerDown = useCallback(
     (e: React.PointerEvent) => {
       const coords = getCanvasCoords(e);
-      if (!coords || !cropRef.current) {
+      const img = imgRef.current;
+      const c = cropRef.current;
+      const canvas = canvasRef.current;
+      if (!coords || !img || !c || !canvas) {
         handlePointerDown(e, "pan");
         return;
       }
-      const hit = hitTestHandle(coords.x, coords.y, cropRef.current);
-      if (hit) { handlePointerDown(e, hit); return; }
-      if (isInsideCrop(coords.x, coords.y, cropRef.current)) { handlePointerDown(e, "move"); return; }
+      const bounds = getImageCanvasBounds(canvas.width, canvas.height, img.naturalWidth, img.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
+      // Convert the press point from canvas px to image px.
+      const ix = (coords.x - bounds.left) / bounds.scale;
+      const iy = (coords.y - bounds.top) / bounds.scale;
+      const handleTol = HANDLE_HIT / bounds.scale;
+
+      for (const [handle, getPos] of HANDLE_COORDS) {
+        const pos = getPos(c);
+        if (Math.abs(ix - pos.x) < handleTol && Math.abs(iy - pos.y) < handleTol) {
+          handlePointerDown(e, handle);
+          return;
+        }
+      }
+      if (ix >= c.x && ix <= c.x + c.w && iy >= c.y && iy <= c.y + c.h) {
+        handlePointerDown(e, "move");
+        return;
+      }
       handlePointerDown(e, "pan");
     },
     [getCanvasCoords, handlePointerDown]
@@ -301,112 +322,101 @@ export function CropperTool() {
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!dragging || !canvasRef.current) return;
+      if (!dragging || !canvasRef.current || !imgRef.current) return;
       const canvas = canvasRef.current;
       const rect = canvas.getBoundingClientRect();
       const csx = canvas.width / rect.width;
       const csy = canvas.height / rect.height;
       const cw = canvas.width;
       const ch = canvas.height;
+      const img = imgRef.current;
       const z = zoomRef.current;
-      const dx = (e.clientX - dragging.startX) * csx;
-      const dy = (e.clientY - dragging.startY) * csy;
+      const boundsScale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight) * z;
+      // Pointer delta converted into image px.
+      const dxi = ((e.clientX - dragging.startX) * csx) / boundsScale;
+      const dyi = ((e.clientY - dragging.startY) * csy) / boundsScale;
 
       if (dragging.mode === "pan") {
-        const nx = dragging.startPan.x + (e.clientX - dragging.startX) * csx;
-        const ny = dragging.startPan.y + (e.clientY - dragging.startY) * csy;
-        panRef.current = { x: nx, y: ny };
+        panRef.current = clampPan(
+          { x: dragging.startPan.x + (e.clientX - dragging.startX) * csx, y: dragging.startPan.y + (e.clientY - dragging.startY) * csy },
+          cw, ch, img.naturalWidth, img.naturalHeight, z
+        );
         setPan(panRef.current);
-        clampCropAfterViewChange();
         renderRef.current();
         return;
       }
 
       const sc = dragging.startCrop;
       if (!sc) return;
+      const r = ratioRef.current;
       let nx = sc.x, ny = sc.y, nw = sc.w, nh = sc.h;
+      const grow = (dw: number, dh: number, anchorX: "left" | "right" | "center", anchorY: "top" | "bottom" | "center") => {
+        if (r === null) {
+          nw = Math.max(MIN_CROP, sc.w + dw);
+          nh = Math.max(MIN_CROP, sc.h + dh);
+        } else {
+          // Ratio-locked: pick whichever pointer axis moved, then derive the other.
+          const primary = Math.abs(dw) >= Math.abs(dh * r) ? dw : dh * r;
+          nw = Math.max(MIN_CROP, sc.w + primary);
+          nh = nw / r;
+          if (nh > img.naturalHeight) { nh = img.naturalHeight; nw = nh * r; }
+        }
+        nx = anchorX === "left" ? sc.x : anchorX === "right" ? sc.x + sc.w - nw : sc.x + (sc.w - nw) / 2;
+        ny = anchorY === "top" ? sc.y : anchorY === "bottom" ? sc.y + sc.h - nh : sc.y + (sc.h - nh) / 2;
+      };
 
-      if (dragging.mode === "move") {
-        nx = sc.x + dx;
-        ny = sc.y + dy;
-      } else if (dragging.mode === "e") {
-        nw = Math.max(20, sc.w + dx);
-        if (ratio !== null) { nh = nw / ratio; }
-      } else if (dragging.mode === "w") {
-        nw = Math.max(20, sc.w - dx);
-        nx = sc.x + sc.w - nw;
-        if (ratio !== null) { nh = nw / ratio; }
-      } else if (dragging.mode === "s") {
-        nh = Math.max(20, sc.h + dy);
-        if (ratio !== null) { nw = nh * ratio; }
-      } else if (dragging.mode === "n") {
-        nh = Math.max(20, sc.h - dy);
-        ny = sc.y + sc.h - nh;
-        if (ratio !== null) { nw = nh * ratio; }
-      } else if (dragging.mode === "se") {
-        nw = Math.max(20, sc.w + dx);
-        nh = Math.max(20, sc.h + dy);
-        if (ratio !== null) {
-          const dominant = Math.max(nw / ratio, nh);
-          nw = dominant * ratio; nh = dominant;
-        }
-      } else if (dragging.mode === "sw") {
-        nw = Math.max(20, sc.w - dx);
-        nx = sc.x + sc.w - nw;
-        nh = Math.max(20, sc.h + dy);
-        if (ratio !== null) {
-          const dominant = Math.max(nw / ratio, nh);
-          nw = dominant * ratio; nh = dominant;
-          nx = sc.x + sc.w - nw;
-        }
-      } else if (dragging.mode === "ne") {
-        nw = Math.max(20, sc.w + dx);
-        nh = Math.max(20, sc.h - dy);
-        ny = sc.y + sc.h - nh;
-        if (ratio !== null) {
-          const dominant = Math.max(nw / ratio, nh);
-          nw = dominant * ratio; nh = dominant;
-          ny = sc.y + sc.h - nh;
-        }
-      } else if (dragging.mode === "nw") {
-        nw = Math.max(20, sc.w - dx);
-        nx = sc.x + sc.w - nw;
-        nh = Math.max(20, sc.h - dy);
-        ny = sc.y + sc.h - nh;
-        if (ratio !== null) {
-          const dominant = Math.max(nw / ratio, nh);
-          nw = dominant * ratio; nh = dominant;
-          nx = sc.x + sc.w - nw;
-          ny = sc.y + sc.h - nh;
-        }
+      switch (dragging.mode) {
+        case "move":
+          nx = sc.x + dxi;
+          ny = sc.y + dyi;
+          break;
+        case "e": grow(dxi, 0, "left", "center"); break;
+        case "w": grow(-dxi, 0, "right", "center"); break;
+        case "s": grow(0, dyi, "center", "top"); break;
+        case "n": grow(0, -dyi, "center", "bottom"); break;
+        case "se": grow(dxi, dyi, "left", "top"); break;
+        case "sw": grow(-dxi, dyi, "right", "top"); break;
+        case "ne": grow(dxi, -dyi, "left", "bottom"); break;
+        case "nw": grow(-dxi, -dyi, "right", "bottom"); break;
       }
 
-      const image_ = imgRef.current;
-      if (image_) {
-        const bounds = getImageCanvasBounds(
-          cw, ch,
-          image_.naturalWidth, image_.naturalHeight,
-          panRef.current.x, panRef.current.y, z
-        );
-        const clamped = clampCrop({ x: nx, y: ny, w: nw, h: nh }, bounds, cw, ch);
-        cropRef.current = clamped;
-        setCrop(clamped);
-      } else {
-        nw = Math.max(20, Math.min(nw, cw - nx));
-        nh = Math.max(20, Math.min(nh, ch - ny));
-        nx = Math.max(0, Math.min(nx, cw - nw));
-        ny = Math.max(0, Math.min(ny, ch - nh));
-        const result = { x: nx, y: ny, w: nw, h: nh };
-        cropRef.current = result;
-        setCrop(result);
-      }
+      const clamped = clampCropInImage({ x: nx, y: ny, w: nw, h: nh }, img.naturalWidth, img.naturalHeight, r);
+      cropRef.current = clamped;
+      setCrop(clamped);
       renderRef.current();
     },
-    [dragging, ratio, clampCropAfterViewChange]
+    [dragging]
   );
 
   const handlePointerUp = useCallback(() => {
     setDragging(null);
+  }, []);
+
+  /* Wheel zoom keeps the point under the cursor stationary, and never
+     zooms out further than "image fits the canvas" (zoom = 1). */
+  const applyZoom = useCallback((nextZoom: number, focus?: { x: number; y: number }) => {
+    const img = imgRef.current;
+    const canvas = canvasRef.current;
+    if (!img || !canvas) return;
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const nz = Math.max(1, Math.min(8, nextZoom));
+    const prev = zoomRef.current;
+    if (focus) {
+      // Scale the pan offset from the stage centre by zPrev/zNew so the
+      // focused canvas point keeps mapping to the same image pixel.
+      const fx = focus.x - cw / 2;
+      const fy = focus.y - ch / 2;
+      panRef.current = {
+        x: fx - ((fx - panRef.current.x) * nz) / prev,
+        y: fy - ((fy - panRef.current.y) * nz) / prev,
+      };
+    }
+    zoomRef.current = nz;
+    setZoom(nz);
+    panRef.current = clampPan(panRef.current, cw, ch, img.naturalWidth, img.naturalHeight, nz);
+    setPan(panRef.current);
+    renderRef.current();
   }, []);
 
   useEffect(() => {
@@ -414,15 +424,18 @@ export function CropperTool() {
     if (!el) return;
     const handler = (e: WheelEvent) => {
       e.preventDefault();
-      const nz = Math.max(0.1, Math.min(10, zoomRef.current - e.deltaY * 0.002));
-      zoomRef.current = nz;
-      setZoom(nz);
-      clampCropAfterViewChange();
-      renderRef.current();
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const focus = {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height),
+      };
+      applyZoom(zoomRef.current * Math.exp(-e.deltaY * 0.0016), focus);
     };
     el.addEventListener("wheel", handler, { passive: false });
     return () => el.removeEventListener("wheel", handler);
-  }, [clampCropAfterViewChange, image]);
+  }, [applyZoom, image]);
 
   const handleFile = useCallback((file: File) => {
     if (!file) return;
@@ -443,30 +456,20 @@ export function CropperTool() {
 
   const handleRatioChange = useCallback((newRatio: number | null) => {
     setRatio(newRatio);
-    if (!cropRef.current || !canvasRef.current || !imgRef.current || newRatio === null) {
-      renderRef.current();
-      return;
-    }
-    const cw = canvasRef.current.width;
-    const ch = canvasRef.current.height;
+    const img = imgRef.current;
     const cur = cropRef.current;
+    if (!img || !cur) { renderRef.current(); return; }
     const cx = cur.x + cur.w / 2;
     const cy = cur.y + cur.h / 2;
-    const area = cur.w * cur.h;
-    let newW = Math.sqrt(area * newRatio);
-    let newH = newW / newRatio;
-    if (newW > cw) { newW = cw; newH = cw / newRatio; }
-    if (newH > ch) { newH = ch; newW = ch * newRatio; }
-    let newX = cx - newW / 2;
-    let newY = cy - newH / 2;
-    newX = Math.max(0, Math.min(newX, cw - newW));
-    newY = Math.max(0, Math.min(newY, ch - newH));
-    const bounds = getImageCanvasBounds(
-      cw, ch,
-      imgRef.current.naturalWidth, imgRef.current.naturalHeight,
-      panRef.current.x, panRef.current.y, zoomRef.current
-    );
-    const clamped = clampCrop({ x: newX, y: newY, w: newW, h: newH }, bounds, cw, ch);
+    let nw: number, nh: number;
+    if (newRatio === null) {
+      nw = cur.w; nh = cur.h;
+    } else {
+      const area = cur.w * cur.h;
+      nw = Math.sqrt(area * newRatio);
+      nh = nw / newRatio;
+    }
+    const clamped = clampCropInImage({ x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh }, img.naturalWidth, img.naturalHeight, newRatio);
     cropRef.current = clamped;
     setCrop(clamped);
     renderRef.current();
@@ -477,8 +480,7 @@ export function CropperTool() {
     setError("");
     try {
       const img = imgRef.current;
-      const bounds = getImageCanvasBounds(canvasRef.current.width, canvasRef.current.height, img.naturalWidth, img.naturalHeight, panRef.current.x, panRef.current.y, zoomRef.current);
-      const region = sourceRegion(cropRef.current, bounds, img.naturalWidth, img.naturalHeight, zoomRef.current);
+      const region = toSourceRegion(cropRef.current, img.naturalWidth, img.naturalHeight);
       const blob = await cropImage(img, region, expFormat, expQuality);
       trackToolEvent("processing_success", "cropper", expFormat);
       downloadImage(blob, "cropped");
@@ -489,40 +491,30 @@ export function CropperTool() {
     }
   }, [expFormat, expQuality]);
 
+  const outputSize = crop && image ? toSourceRegion(crop, image.naturalWidth, image.naturalHeight) : null;
+
   return (
     <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Online Photo Cropper</h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[600px] leading-relaxed line-clamp-2 sm:line-clamp-none">Select a region and export its original pixels. Cropping does not enlarge the image. PNG and WebP preserve transparency; JPEG adds white.</p>
-      </motion.div>
+      {!image && (
+        <ToolPageHeader
+          title="Free Online Photo Cropper"
+          description="Select a region and export its original pixels. PNG and WebP keep transparency, JPEG adds a white background, and nothing is uploaded."
+        />
+      )}
 
-      {error && <p role="alert" className="text-xs sm:text-sm text-[#f43f5e] mb-2 shrink-0">{error}</p>}
+      {error && (
+        <p role="alert" className="mx-auto mb-4 max-w-[680px] rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">{error}</p>
+      )}
+
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            onClick={() => fileInputRef.current?.click()}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); }}
-            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] rounded-xl py-3 px-4 text-center cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 flex flex-col items-center justify-center gap-1.5"
-          >
-            <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-              <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.58-4.58a1 1 0 011.41 0L11 12m0 0l2.59-2.59a1 1 0 011.41 0L20 16m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <p className="text-xs sm:text-sm font-bold mb-0">Drop image or <span className="text-[var(--accent)] underline">browse</span></p>
-            <p className="text-[0.7rem] text-[#8d9aaa] mb-0">100% Client-Side • JPG, PNG, WebP</p>
-            <input ref={fileInputRef} type="file" hidden accept="image/*" onChange={(e) => e.target.files && handleFile(e.target.files[0])} />
-          </motion.div>
+        <div className="mx-auto w-full max-w-[660px] pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/*"
+            onFiles={(files) => { if (files[0]) handleFile(files[0]); }}
+            title="Upload a photo to crop"
+            hint="PNG, JPG or WebP · drag the handles to choose your crop"
+          />
         </div>
       ) : (
         <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12">
@@ -534,14 +526,14 @@ export function CropperTool() {
           >
             <div
               ref={containerRef}
-              className="relative bg-[#0a0c12] border border-[rgba(255,255,255,0.10)] overflow-hidden aspect-square will-change-transform"
+              className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] will-change-transform"
               onPointerDown={handleCanvasPointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerLeave={handlePointerUp}
               style={{ touchAction: "none" }}
             >
-              <canvas ref={canvasRef} width={700} height={700} className="w-full h-full" />
+              <canvas ref={canvasRef} width={700} height={700} className="h-full w-full bg-[#0c1409]" />
             </div>
           </motion.div>
 
@@ -551,70 +543,60 @@ export function CropperTool() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="w-full lg:w-[280px] flex flex-col gap-3"
           >
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4">
-              <div className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-2.5">Aspect Ratio</div>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <div className="setting-label mb-2.5">Aspect ratio</div>
               <div className="flex flex-wrap gap-1">
                 {RATIOS.map((r) => (
                   <button key={r.label} onClick={() => handleRatioChange(r.value)}
                     className={`text-[0.875rem] font-bold px-2 py-1 rounded-sm border transition-all cursor-pointer ${
                       ratio === r.value
-                        ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                        : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:text-[#e6edf5]"
+                        ? "bg-[var(--accent)]/10 border-[var(--accent)]/30 text-[var(--accent)]"
+                        : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >{r.label}</button>
                 ))}
               </div>
             </div>
 
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4">
-              <div className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-2.5">Zoom</div>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <div className="setting-label mb-2.5">Zoom</div>
               <div className="flex items-center gap-2 mb-1.5">
-                <button onClick={() => {
-                  const nz = Math.max(0.1, zoomRef.current - 0.2);
-                  zoomRef.current = nz; setZoom(nz);
-                  clampCropAfterViewChange(); renderRef.current();
-                }}
-                  className="bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] w-7 h-7 rounded-md cursor-pointer hover:text-[#e6edf5] transition-all text-sm flex items-center justify-center">-</button>
-                <input type="range" aria-label="Crop zoom" min={10} max={1000} value={Math.round(zoom * 100)}
-                  onChange={(e) => {
-                    const nz = Number(e.target.value) / 100;
-                    zoomRef.current = nz; setZoom(nz);
-                    clampCropAfterViewChange(); renderRef.current();
-                  }}
+                <button onClick={() => applyZoom(zoomRef.current - 0.25)}
+                  aria-label="Zoom out"
+                  className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[var(--hover)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">-</button>
+                <input type="range" aria-label="Crop zoom" min={100} max={800} step={5} value={Math.round(zoom * 100)}
+                  onChange={(e) => applyZoom(Number(e.target.value) / 100)}
                   className="min-w-0 flex-1" />
-                <button onClick={() => {
-                  const nz = Math.min(10, zoomRef.current + 0.2);
-                  zoomRef.current = nz; setZoom(nz);
-                  clampCropAfterViewChange(); renderRef.current();
-                }}
-                  className="bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] w-7 h-7 rounded-md cursor-pointer hover:text-[#e6edf5] transition-all text-sm flex items-center justify-center">+</button>
+                <button onClick={() => applyZoom(zoomRef.current + 0.25)}
+                  aria-label="Zoom in"
+                  className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[var(--hover)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">+</button>
               </div>
-              <div className="text-center text-[0.875rem] text-[#8d9aaa] font-semibold">{Math.round(zoom * 100)}%</div>
+              <div className="text-center text-[0.875rem] text-[var(--text-tertiary)] font-semibold">{Math.round(zoom * 100)}%</div>
             </div>
 
-            {crop && (
-              <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3">
-                <div className="text-[0.875rem] text-[#8d9aaa]">Export size: <strong className="text-[var(--accent)]">{outputSize.width} x {outputSize.height} px</strong></div>
-                <div className="text-[0.875rem] text-[#8d9aaa] mt-0.5">Original source pixels. Pan the background or drag crop handles. No resizing.</div>
+            {crop && outputSize && (
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="text-sm text-[var(--text-tertiary)]">Export size: <strong className="text-[var(--accent)]">{outputSize.w} x {outputSize.h} px</strong></div>
+                <div className="mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">Drag crop handles to adjust. Pan the background to reposition.</div>
               </div>
             )}
 
-            <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4">
-              <div className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-2.5">Export</div>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <div className="setting-label mb-2.5">Export</div>
               <div className="flex gap-1 mb-2">
                 {(["jpeg", "png", "webp"] as const).map((f) => (
                   <button key={f} onClick={() => setExpFormat(f)}
-                    className={`flex-1 text-[0.875rem] font-bold px-1 py-1.5 rounded-sm border transition-all cursor-pointer ${
+                    className={`h-9 flex-1 rounded-full border text-[13px] font-medium transition-colors cursor-pointer ${
                       expFormat === f
-                        ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                        : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:border-[rgba(255,255,255,0.10)]"
+                        ? "bg-[var(--accent)]/10 border-[var(--accent)]/30 text-[var(--accent)]"
+                        : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:border-[var(--border)]"
                     }`}
                   >{f.toUpperCase()}</button>
                 ))}
               </div>
               {expFormat !== "png" && (
                 <>
-                  <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] mb-1.5">
+                  <div className="mb-1.5 flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
                     <span>Quality</span>
                     <span>{expQuality}%</span>
                   </div>
@@ -624,13 +606,13 @@ export function CropperTool() {
                 </>
               )}
               <button onClick={handleExport}
-                className="w-full bg-[var(--accent)] text-black border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[0_4px_20px_var(--accent-glow)]">
+                className="h-11 w-full rounded-full bg-[var(--primary)] text-sm font-semibold text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]">
                 Export Crop
               </button>
             </div>
 
             <button onClick={() => { clearImage(); setImage(null); setCrop(null); setRatio(null); setError(""); setDragging(null); }}
-              className="w-full bg-transparent border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] py-2 rounded-lg text-sm font-semibold cursor-pointer hover:text-[#f43f5e] hover:border-[rgba(244,63,94,0.2)] transition-all">
+              className="h-10 w-full rounded-full text-[13px] font-medium text-[var(--text-tertiary)] transition-colors hover:bg-[var(--danger)]/10 hover:text-[var(--danger)]">
               Upload New Image
             </button>
           </motion.div>

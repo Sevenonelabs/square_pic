@@ -5,7 +5,9 @@ import { useImageLoader } from "@/lib/use-image-loader";
 import { useRef, useState, useCallback, useEffect } from "react";
 import { canvasBlob, downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
-import { motion } from "motion/react";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import {
   enhanceImage,
   ENHANCE_PRESETS,
@@ -227,95 +229,40 @@ export function PhotoEnhancerTool() {
 
   return (
     <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            100% Non-AI Photo Enhancer
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Auto Levels & Dynamic Range
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Micro-Clarity Unsharp Mask
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Zero Cloud Uploads
-          </span>
-        </div>
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
-          Non-AI Photo Enhancer
-        </h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
-          Restore crisp edges, stretch dynamic range, and enrich colors with precision mathematical algorithms.
-          Zero AI hallucinations, zero plastic skin smoothing, and zero server uploads.
-        </p>
-      </motion.div>
+      {!image && (
+        <ToolPageHeader
+          title="Non-AI Photo Enhancer"
+          description="Restore crisp edges, stretch dynamic range and enrich colors with straightforward image processing. No generative AI and no uploads."
+        />
+      )}
 
       {/* Main workspace */}
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-            }}
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.015)] hover:bg-[var(--accent)]/[0.03] rounded-xl py-3 px-4 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-1.5"
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/png,image/jpeg,image/webp"
+            onFiles={(files) => { if (files[0]) handleFile(files[0]); }}
+            title="Upload a photo to enhance"
+            hint="PNG, JPG or WebP · processed locally in your browser"
+          />
+          <button
+            type="button"
+            onClick={handleTrySample}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={(e) => {
-                if (e.target.files?.[0]) handleFile(e.target.files[0]);
-              }}
-            />
-            <div className="w-8 h-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-              </svg>
-            </div>
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop photo or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] m-0">
-              PNG, JPG, WebP • No server uploads
-            </p>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handleTrySample}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
-            >
-              <span>🖼</span> Try with sample photo
-            </button>
-            <div className="inline-flex items-center gap-2.5 text-[0.7rem] text-[#8d9aaa]">
-              <span>✓ Auto-Level Tone</span>
-              <span>•</span>
-              <span>✓ Micro-Clarity</span>
-              <span>•</span>
-              <span>✓ Natural Colors</span>
-            </div>
-          </div>
+            <ImageSquareIcon aria-hidden="true" size={16} />
+            Try with a sample photo
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
           {/* Preview Panel (2 columns on lg) */}
           <div className="lg:col-span-2 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
-            <div className="flex flex-wrap gap-2 items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
-              <div className="flex items-center gap-2 text-sm text-[#e6edf5] truncate max-w-[280px]">
+            <div className="flex flex-wrap gap-2 items-center justify-between bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 rounded-xl shrink-0">
+              <div className="flex items-center gap-2 text-sm text-[var(--text-primary)] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>
-                <span className="text-xs text-[#8d9aaa] shrink-0">
+                <span className="text-xs text-[var(--text-tertiary)] shrink-0">
                   ({image.naturalWidth}×{image.naturalHeight}px)
                 </span>
               </div>
@@ -326,7 +273,7 @@ export function PhotoEnhancerTool() {
                   className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     isZoomed
                       ? "bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/40 font-bold"
-                      : "bg-black/40 text-[#8d9aaa] hover:text-[#e6edf5] border border-white/5"
+                      : "bg-[var(--bg-sunken)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]"
                   }`}
                   title="Toggle 100% 1:1 pixel zoom"
                 >
@@ -337,15 +284,15 @@ export function PhotoEnhancerTool() {
                   {isZoomed ? "100% Zoom" : "Fit View"}
                 </button>
 
-                <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+                <div className="flex items-center gap-1.5 bg-[var(--bg-sunken)] p-1 rounded-lg border border-[var(--border-subtle)]">
                   {(["compare", "enhanced", "original"] as const).map((mode) => (
                     <button
                       key={mode}
                       onClick={() => setDisplayMode(mode)}
                       className={`px-3 py-1 rounded text-xs font-semibold capitalize transition-all cursor-pointer ${
                         displayMode === mode
-                          ? "bg-[var(--accent)] text-black font-bold"
-                          : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                          ? "bg-[var(--primary)] text-[var(--primary-fg)] font-bold"
+                          : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {mode}
@@ -356,12 +303,12 @@ export function PhotoEnhancerTool() {
             </div>
 
             {/* Canvas / Split Slider View */}
-            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[rgba(255,255,255,0.08)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
+            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[var(--border)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
               {processing && (
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-7 h-7 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-                    <span className="text-xs font-bold text-[#e6edf5]">Enhancing pixels...</span>
+                    <span className="text-xs font-bold text-[var(--text-primary)]">Enhancing pixels...</span>
                   </div>
                 </div>
               )}
@@ -395,16 +342,16 @@ export function PhotoEnhancerTool() {
                     className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.8)] z-20 pointer-events-none"
                     style={{ left: `${sliderPos}%` }}
                   >
-                    <div onTouchStart={isZoomed ? startDrag : undefined} className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
+                    <div onTouchStart={isZoomed ? startDrag : undefined} className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[var(--primary-fg)] flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
                       ↔
                     </div>
                   </div>
 
                   {/* Badges */}
-                  <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs border border-white/10 px-2 py-0.5 rounded text-[0.7rem] font-bold text-white z-10 pointer-events-none">
+                  <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs border border-[var(--border)] px-2 py-0.5 rounded text-[0.7rem] font-bold text-white z-10 pointer-events-none">
                     Before (Original)
                   </div>
-                  <div className="absolute top-3 right-3 bg-[var(--accent)]/90 backdrop-blur-xs border border-black/20 px-2 py-0.5 rounded text-[0.7rem] font-bold text-black z-10 pointer-events-none">
+                  <div className="absolute top-3 right-3 bg-[var(--primary)]/90 backdrop-blur-xs border border-black/20 px-2 py-0.5 rounded text-[0.7rem] font-bold text-[var(--primary-fg)] z-10 pointer-events-none">
                     After (Enhanced)
                   </div>
                 </div>
@@ -425,11 +372,11 @@ export function PhotoEnhancerTool() {
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#8d9aaa]">
+            <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)]">
               <span>Tip: Drag the comparison slider left and right to inspect fine micro-textures.</span>
               <button
                 onClick={reset}
-                className="text-[#f43f5e] hover:underline cursor-pointer bg-transparent border-none p-0 font-medium"
+                className="text-[var(--danger)] hover:underline cursor-pointer bg-transparent border-none p-0 font-medium"
               >
                 Clear & Upload Another
               </button>
@@ -437,9 +384,9 @@ export function PhotoEnhancerTool() {
           </div>
 
           {/* Controls Panel (1 column on lg) */}
-          <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 flex flex-col gap-5">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 flex flex-col gap-5">
             <div>
-              <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block mb-2.5">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block mb-2.5">
                 Enhancement Presets
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -457,21 +404,21 @@ export function PhotoEnhancerTool() {
                     className={`p-2.5 rounded-lg border text-left transition-all ${
                       preset === p.key
                         ? "bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)]"
-                        : "bg-white/[0.02] border-white/5 text-[#c4cfdb] hover:border-white/15 hover:bg-white/[0.04]"
+                        : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--hover)]"
                     }`}
                   >
                     <div className="text-xs font-bold">{p.label}</div>
-                    <div className="text-[0.68rem] text-[#8d9aaa] leading-tight mt-0.5">{p.desc}</div>
+                    <div className="text-[0.68rem] text-[var(--text-tertiary)] leading-tight mt-0.5">{p.desc}</div>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Fine Tuning Drawer */}
-            <div className="border-t border-white/5 pt-4">
+            <div className="border-t border-[var(--border-subtle)] pt-4">
               <button
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className="w-full flex items-center justify-between text-xs font-bold text-[#8d9aaa] hover:text-[#e6edf5] py-1 bg-transparent border-none cursor-pointer"
+                className="w-full flex items-center justify-between text-xs font-bold text-[var(--text-tertiary)] hover:text-[var(--text-primary)] py-1 bg-transparent border-none cursor-pointer"
               >
                 <span>FINE-TUNE ADJUSTMENTS</span>
                 <span>{showAdvanced ? "▲" : "▼"}</span>
@@ -482,8 +429,8 @@ export function PhotoEnhancerTool() {
                   {/* Auto Levels Toggle */}
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-semibold text-[#e6edf5]">Auto Levels Stretch</div>
-                      <div className="text-[0.7rem] text-[#8d9aaa]">Expands contrast & dynamic range</div>
+                      <div className="text-xs font-semibold text-[var(--text-primary)]">Auto Levels Stretch</div>
+                      <div className="text-[0.7rem] text-[var(--text-tertiary)]">Expands contrast & dynamic range</div>
                     </div>
                     <input
                       type="checkbox"
@@ -496,7 +443,7 @@ export function PhotoEnhancerTool() {
                   {/* Clarity Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#c4cfdb]">Clarity (Edge Pop)</span>
+                      <span className="text-[var(--text-secondary)]">Clarity (Edge Pop)</span>
                       <span className="text-[var(--accent)] font-mono">{options.clarity}%</span>
                     </div>
                     <input
@@ -512,7 +459,7 @@ export function PhotoEnhancerTool() {
                   {/* Contrast Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#c4cfdb]">Contrast</span>
+                      <span className="text-[var(--text-secondary)]">Contrast</span>
                       <span className="text-[var(--accent)] font-mono">{options.contrast > 0 ? `+${options.contrast}` : options.contrast}%</span>
                     </div>
                     <input
@@ -528,7 +475,7 @@ export function PhotoEnhancerTool() {
                   {/* Brightness Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#c4cfdb]">Brightness</span>
+                      <span className="text-[var(--text-secondary)]">Brightness</span>
                       <span className="text-[var(--accent)] font-mono">{options.brightness > 0 ? `+${options.brightness}` : options.brightness}%</span>
                     </div>
                     <input
@@ -544,7 +491,7 @@ export function PhotoEnhancerTool() {
                   {/* Saturation Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#c4cfdb]">Saturation (Vibrance)</span>
+                      <span className="text-[var(--text-secondary)]">Saturation (Vibrance)</span>
                       <span className="text-[var(--accent)] font-mono">{options.saturation > 0 ? `+${options.saturation}` : options.saturation}%</span>
                     </div>
                     <input
@@ -560,7 +507,7 @@ export function PhotoEnhancerTool() {
                   {/* Denoise Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="text-[#c4cfdb]">Smooth Flat Noise</span>
+                      <span className="text-[var(--text-secondary)]">Smooth Flat Noise</span>
                       <span className="text-[var(--accent)] font-mono">{options.denoise}%</span>
                     </div>
                     <input
@@ -577,20 +524,20 @@ export function PhotoEnhancerTool() {
             </div>
 
             {/* Export Section */}
-            <div className="border-t border-white/5 pt-4 flex flex-col gap-3">
-              <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block">
+            <div className="border-t border-[var(--border-subtle)] pt-4 flex flex-col gap-3">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block">
                 Export Options
               </label>
 
-              <div className="grid grid-cols-3 gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+              <div className="grid grid-cols-3 gap-1.5 bg-[var(--bg-sunken)] p-1 rounded-lg border border-[var(--border-subtle)]">
                 {(["png", "jpeg", "webp"] as const).map((fmt) => (
                   <button
                     key={fmt}
                     onClick={() => setExpFormat(fmt)}
                     className={`py-1.5 rounded text-xs font-bold uppercase transition-all ${
                       expFormat === fmt
-                        ? "bg-[var(--accent)] text-black"
-                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                        ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {fmt}
@@ -600,7 +547,7 @@ export function PhotoEnhancerTool() {
 
               {expFormat !== "png" && (
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#8d9aaa] mb-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)] mb-1">
                     <span>Quality</span>
                     <span>{expQuality}%</span>
                   </div>
@@ -618,7 +565,7 @@ export function PhotoEnhancerTool() {
               <button
                 onClick={handleExport}
                 disabled={!result || processing}
-                className="w-full py-3 rounded-lg bg-[var(--accent)] text-black font-extrabold text-sm hover:brightness-110 active:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-lg bg-[var(--primary)] text-[var(--primary-fg)] font-extrabold text-sm hover:brightness-110 active:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -629,13 +576,13 @@ export function PhotoEnhancerTool() {
               <button
                 onClick={handleCopy}
                 disabled={!result || processing}
-                className="w-full py-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#c4cfdb] font-semibold text-xs border border-white/10 transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-2 rounded-lg bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-[var(--text-secondary)] font-semibold text-xs border border-[var(--border)] transition-all flex items-center justify-center gap-1.5"
               >
                 {copied ? "✓ Copied to Clipboard!" : "Copy to Clipboard"}
               </button>
 
               {error && (
-                <div className="p-2.5 rounded bg-[#f43f5e]/10 border border-[#f43f5e]/20 text-[#f43f5e] text-xs">
+                <div className="p-2.5 rounded bg-[var(--danger)]/10 border border-[var(--danger)]/20 text-[var(--danger)] text-xs">
                   {error}
                 </div>
               )}

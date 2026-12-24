@@ -1,5 +1,4 @@
 import Bitmap from "./potrace/Bitmap.js";
-import Point from "./potrace/Point.js";
 import Path from "./potrace/Path.js";
 import bitmapToPathList from "./potrace/bitmapToPathList.js";
 import processPath from "./potrace/processPath.js";
@@ -277,7 +276,7 @@ function splitBox(box: ColorBox): [ColorBox, ColorBox] {
 
 function medianCutPalette(pixels: RGBColor[], targetColors: number): RGBColor[] {
   if (pixels.length === 0) return [{ r: 0, g: 0, b: 0 }];
-  let boxes: ColorBox[] = [createBox(pixels)];
+  const boxes: ColorBox[] = [createBox(pixels)];
 
   while (boxes.length < targetColors) {
     // Find the box with the largest volume/range and at least 2 pixels
@@ -753,7 +752,6 @@ export function createRetroSunsetSample(): HTMLCanvasElement {
   // Glowing Orange/Yellow Sunset Slices
   const colors = ["#f59e0b", "#f97316", "#ef4444", "#dc2626", "#be185d"];
   for (let i = 0; i < 6; i++) {
-    const y = 140 + i * 35;
     ctx.fillStyle = colors[i % colors.length];
     ctx.beginPath();
     ctx.arc(256, 230, 130 - i * 8, 0, Math.PI * 2);
