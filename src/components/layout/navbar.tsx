@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -19,6 +18,7 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 import { PINNED_HREFS, TOOL_CATALOG, type CatalogTool } from "@/data/tool-catalog";
+import { BrandMark } from "@/components/layout/brand-mark";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ToolGlyph } from "@/components/tool-glyph";
 import { useUI } from "@/lib/ui-store";
@@ -29,19 +29,6 @@ const PRIMARY_NAV = [
   { href: "/guides", label: "Guides", Icon: BookOpenIcon },
   { href: "/image-size-calculator", label: "Image sizes", Icon: RulerIcon },
 ];
-
-function BrandMark() {
-  return (
-    <Image
-      src="/images/logo-icon.svg"
-      alt=""
-      width={32}
-      height={32}
-      aria-hidden="true"
-      className="brand-mark size-8 shrink-0"
-    />
-  );
-}
 
 function SidebarLink({
   tool,

@@ -27,11 +27,16 @@ export function ToolLinks({ current }: { current?: string }) {
   const showResources = !normalizedQuery;
 
   return (
-    <section id="tools" aria-labelledby="more-tools-title" className="mx-auto w-full max-w-[1000px] scroll-mt-8 px-4 py-12 max-md:px-4">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="more-tools-title" className="m-0 text-[28px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-          {current ? "More tools" : "Tools"}
-        </h2>
+    <section id="tools" aria-labelledby="more-tools-title" className="mx-auto w-full max-w-[1000px] scroll-mt-8 px-4 pb-12 pt-8 max-md:px-4">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            {current ? "SquarePic toolkit" : "All SquarePic tools"}
+          </p>
+          <h2 id="more-tools-title" className="m-0 text-[26px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            {current ? "More tools" : "Tools"}
+          </h2>
+        </div>
         <label className="relative flex h-11 w-full items-center sm:w-[260px]">
           <MagnifyingGlassIcon aria-hidden="true" size={17} className="pointer-events-none absolute left-3.5 text-[var(--text-tertiary)]" />
           <span className="sr-only">Search tools</span>

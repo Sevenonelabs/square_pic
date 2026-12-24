@@ -193,7 +193,7 @@ export function CropperTool() {
       const pos = getPos({ x: rx, y: ry, w: rw, h: rh });
       ctx.fillStyle = "#fff";
       ctx.fillRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
-      ctx.strokeStyle = "#0d120b";
+      ctx.strokeStyle = "#111827";
       ctx.lineWidth = 1.5;
       ctx.strokeRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
     }
@@ -533,7 +533,7 @@ export function CropperTool() {
               onPointerLeave={handlePointerUp}
               style={{ touchAction: "none" }}
             >
-              <canvas ref={canvasRef} width={700} height={700} className="h-full w-full bg-[#0c1409]" />
+              <canvas ref={canvasRef} width={700} height={700} className="h-full w-full bg-[#0a0e18]" />
             </div>
           </motion.div>
 

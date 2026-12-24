@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/layout/brand-mark";
 import { GoogleFavoritesBadge } from "@/components/layout/google-favorites-badge";
 import { TOOL_CATALOG } from "@/data/tool-catalog";
 
@@ -18,7 +18,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1000px] grid-cols-[1fr_auto_1fr] items-start gap-8 max-md:grid-cols-1 max-md:gap-6">
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-2 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
-            <Image src="/images/logo-icon.svg" alt="" width={20} height={20} aria-hidden="true" className="brand-mark size-5 shrink-0" />
+            <BrandMark size={20} />
             SquarePic
           </span>
           <p className="m-0 max-w-xs text-sm leading-relaxed text-[var(--text-tertiary)] max-md:max-w-none">

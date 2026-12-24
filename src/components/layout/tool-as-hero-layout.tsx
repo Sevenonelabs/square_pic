@@ -2,7 +2,7 @@
 
 import { PlatformIcon } from "@/components/platform-icon";
 import { useState, useCallback, useEffect, useRef, useId } from "react";
-import { CaretDownIcon, ImageSquareIcon, XIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, ImageSquareIcon, ShieldCheckIcon, XIcon } from "@phosphor-icons/react";
 import { EditorCanvas, type EditorCanvasHandle } from "@/components/editor/canvas";
 import { DropZone } from "@/components/editor/drop-zone";
 import { getExportDimensions, MAX_EXPORT_EDGE, type EditorState } from "@/lib/editor-renderer";
@@ -47,6 +47,11 @@ export interface ToolAsHeroLayoutProps {
 const MAX_SIZE_MB = 20;
 const STYLE_MODES = ["blur", "solid", "transparent", "crop"] as const;
 const STYLE_LABELS = { blur: "Blur", solid: "Solid", transparent: "Transparent", crop: "Crop" };
+const SAMPLE_MODES: { mode: "blur" | "solid" | "transparent"; label: string; file: string }[] = [
+  { mode: "blur", label: "Blur", file: "/examples/portrait-blur.webp" },
+  { mode: "solid", label: "Solid", file: "/examples/portrait-solid.webp" },
+  { mode: "transparent", label: "Transparent", file: "/examples/portrait-transparent.webp" },
+];
 
 export function ToolAsHeroLayout({
   state,
@@ -128,13 +133,14 @@ export function ToolAsHeroLayout({
     [onStateChange, toolName, state.mode, loadImage]
   );
 
-  const handleTrySample = () => {
+  const handleTrySample = (mode?: "blur" | "solid" | "transparent") => {
     setError(null);
     setUploading(true);
+    const nextMode = mode ?? state.mode;
     loadImage("/examples/portrait-source.webp", (img) => {
       setUploading(false);
-      trackToolEvent("upload_accepted", toolName, undefined, { mode: state.mode, source: "sample" });
-      onStateChange({ image: img });
+      trackToolEvent("upload_accepted", toolName, undefined, { mode: nextMode, source: "sample" });
+      onStateChange({ image: img, mode: nextMode });
     }, () => { setUploading(false); setError("The sample could not be opened. Upload your own image to try the editor."); });
   };
 
@@ -301,10 +307,16 @@ export function ToolAsHeroLayout({
       )}
 
       {!hasImage ? (
-        <div className="flex flex-col items-center pb-10 pt-10 text-center sm:pt-20">
-          {badge && (
-            <span className="mb-4 inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-tertiary)]">
+        <div className="relative isolate flex flex-col items-center overflow-hidden pb-8 pt-8 text-center sm:pt-10">
+          <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-0 -z-10" />
+          {badge ? (
+            <span className="mb-5 inline-flex items-center border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-tertiary)]">
               {badge}
+            </span>
+          ) : (
+            <span className="mb-5 inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--shadow-sm)]">
+              <ShieldCheckIcon aria-hidden="true" size={15} weight="fill" className="text-[var(--accent)]" />
+              100% in your browser · No uploads · Free
             </span>
           )}
           <Heading className="m-0 max-w-[760px] text-balance text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)]">
@@ -312,7 +324,7 @@ export function ToolAsHeroLayout({
             {headline}
           </Heading>
           {microcopy && (
-            <p className="mt-4 max-w-[640px] text-pretty text-[15px] leading-relaxed text-[var(--text-tertiary)]">
+            <p className="mt-3.5 max-w-[600px] text-pretty text-[15px] leading-relaxed text-[var(--text-tertiary)]">
               {microcopy}
             </p>
           )}
@@ -341,9 +353,9 @@ export function ToolAsHeroLayout({
             </div>
           )}
 
-          <div className="relative mt-8 w-full max-w-[660px]">
+          <div className="relative mt-7 w-full max-w-[660px]">
             {uploading && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center gap-3 rounded-[26px] bg-[var(--bg-elevated)]/90 backdrop-blur-sm">
+              <div className="absolute inset-0 z-10 flex items-center justify-center gap-3 bg-[var(--bg-elevated)]/90 backdrop-blur-sm">
                 <span className="size-5 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
                 <span className="text-sm font-medium text-[var(--text-secondary)]">Loading image…</span>
               </div>
@@ -351,21 +363,49 @@ export function ToolAsHeroLayout({
             <DropZone onFile={handleFile} compact />
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[var(--text-tertiary)]">
+          {!initialPlatform ? (
+            <div className="mt-5 flex w-full max-w-[380px] flex-col items-center">
+              <p className="mb-2.5 text-[13px] font-medium text-[var(--text-tertiary)]">Or try a sample in any style</p>
+              <div className="grid w-full grid-cols-3 gap-2.5">
+                {SAMPLE_MODES.map((sample) => (
+                  <button
+                    key={sample.mode}
+                    type="button"
+                    onClick={() => handleTrySample(sample.mode)}
+                    disabled={uploading}
+                    aria-label={`Try the sample image in ${sample.label} mode`}
+                    className="group flex flex-col border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1.5 text-left transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <span className={`relative block aspect-square overflow-hidden border border-[var(--border-subtle)] ${sample.mode === "transparent" ? "transparency-grid" : "bg-[var(--bg-stage)]"}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={sample.file}
+                        alt=""
+                        width={480}
+                        height={480}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.04]"
+                      />
+                    </span>
+                    <span className="mt-1.5 block px-0.5 pb-0.5 text-center text-[13px] font-semibold leading-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                      {sample.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
             <button
               type="button"
-              onClick={handleTrySample}
+              onClick={() => handleTrySample()}
               disabled={uploading}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)] disabled:opacity-50"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] disabled:opacity-50"
             >
               <ImageSquareIcon aria-hidden="true" size={16} />
               Try with a sample image
             </button>
-            <span className="inline-flex items-center gap-1.5">
-              <svg aria-hidden="true" className="size-4 text-[var(--text-tertiary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-              Runs locally in your browser
-            </span>
-          </div>
+          )}
         </div>
       ) : (
         <div className="editor-shell relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 shadow-[var(--shadow-sm)] md:p-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useId, useState, type DragEvent, type KeyboardEvent } from "react";
-import { PlusIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { ImageSquareIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 interface Props {
   onFile: (file: File) => void;
@@ -40,7 +40,7 @@ export function DropZone({ onFile, compact }: Props) {
       role="button"
       tabIndex={0}
       aria-label="Upload your image"
-      className={`upload-composer group flex w-full cursor-pointer items-center gap-3 text-left ${compact ? "px-3 py-2.5 sm:px-4 sm:py-3" : "px-4 py-3.5"} ${dragging ? "is-dragging" : ""}`}
+      className={`upload-composer group flex w-full cursor-pointer items-center gap-3.5 text-left ${compact ? "px-4 py-3.5 sm:px-5 sm:py-4" : "px-4 py-4 sm:px-5"} ${dragging ? "is-dragging" : ""}`}
       onKeyDown={handleKeyDown}
       onDragEnter={(e) => { e.preventDefault(); setDragging(true); }}
       onDragOver={(e) => e.preventDefault()}
@@ -48,23 +48,27 @@ export function DropZone({ onFile, compact }: Props) {
       onDrop={handleDrop}
       onClick={openPicker}
     >
-      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--text-secondary)] ring-1 ring-inset ring-[var(--border-subtle)] transition-colors group-hover:bg-[var(--hover-strong)] group-hover:text-[var(--text-primary)]">
-        <PlusIcon size={18} weight="bold" />
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]"
+      >
+        <ImageSquareIcon size={20} weight="bold" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block font-medium leading-snug text-[var(--text-primary)] ${compact ? "text-[15px]" : "text-base"}`}>
+        <span className={`block font-semibold leading-snug text-[var(--text-primary)] ${compact ? "text-[15px]" : "text-base"}`}>
           Upload an image
         </span>
-        <span className={`block truncate text-[var(--text-tertiary)] ${compact ? "text-xs" : "text-sm"}`}>
-          Drop a file here or browse · PNG, JPG, WebP · up to 20 MB
+        <span className={`block leading-snug text-[var(--text-tertiary)] ${compact ? "text-xs sm:text-[13px]" : "text-[13px] sm:text-sm"}`}>
+          <span className="upload-hint-drag">Drop a file here or click to browse · PNG, JPG, WebP · up to 20 MB</span>
+          <span className="upload-hint-touch">Tap to choose a photo · PNG, JPG, WebP · up to 20 MB</span>
         </span>
       </span>
-      <span className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
+      <span className="hidden h-11 shrink-0 items-center gap-2 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
         <UploadSimpleIcon aria-hidden="true" size={16} weight="bold" />
         Choose image
       </span>
-      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-fg)] sm:hidden">
-        <UploadSimpleIcon size={17} weight="bold" />
+      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center bg-[var(--primary)] text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:hidden">
+        <UploadSimpleIcon size={18} weight="bold" />
       </span>
       <input
         ref={inputRef}

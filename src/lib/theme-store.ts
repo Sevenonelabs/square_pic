@@ -8,7 +8,7 @@ export type ResolvedTheme = "light" | "dark";
 export const THEME_STORAGE_KEY = "squarepic-theme";
 export const THEME_COLORS: Record<ResolvedTheme, string> = {
   light: "#ffffff",
-  dark: "#0d120b",
+  dark: "#0b0e17",
 };
 
 export function resolveTheme(mode: ThemeMode): ResolvedTheme {
