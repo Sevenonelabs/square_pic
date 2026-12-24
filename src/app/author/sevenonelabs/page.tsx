@@ -7,7 +7,7 @@ import { FOUNDER_NAME, FOUNDER_URL, SITE_URL as SITE } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   "title": "SevenOneLabs: The Team Behind SquarePic",
-  "description": "Learn how SevenOneLabs, managed by Shivam (7shivam1.blog), builds SquarePic, tests image exports and checks social media sizing guidance. Browse the guides and report a correction.",
+  "description": "Learn how SevenOneLabs, managed by Shivam (7shivam1.blog), builds SquarePic, tests image exports and checks social media sizing guidance.",
   "path": "/author/sevenonelabs"
 });
 

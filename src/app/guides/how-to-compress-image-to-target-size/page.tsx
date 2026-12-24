@@ -7,8 +7,8 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/how-to-compress-image-to-target-size";
-const TITLE = "How to Compress an Image to a Target File Size (KB or MB)";
-const DESCRIPTION = "Learn how to compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality mode with target-size mode, choose JPEG or WebP, and check the result before uploading.";
+const TITLE = "How to Compress an Image to a Target File Size";
+const DESCRIPTION = "Compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality and target-size modes, pick JPEG or WebP, and check the result.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 

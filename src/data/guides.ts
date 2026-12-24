@@ -117,8 +117,8 @@ export const GUIDES: Guide[] = [
   },
   {
     path: "/guides/how-to-compress-image-to-target-size",
-    title: "How to Compress an Image to a Target File Size (KB or MB)",
-    description: "Learn how to compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality mode with target-size mode, choose JPEG or WebP, and check the result before uploading.",
+    title: "How to Compress an Image to a Target File Size",
+    description: "Compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality and target-size modes, pick JPEG or WebP, and check the result.",
     date: "2026-12-24",
     category: "Photo Editing",
     readTime: "7 min",
