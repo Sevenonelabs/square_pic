@@ -15,7 +15,7 @@ const NAV = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[var(--border-subtle)] px-6 py-10 max-md:px-4">
+    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-base)] px-6 py-10 max-md:px-4 lg:sticky lg:bottom-0 lg:z-40">
       <div className="mx-auto grid max-w-[1000px] grid-cols-[1fr_auto_1fr] items-start gap-8 max-md:grid-cols-1 max-md:gap-6">
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-2 text-base font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
