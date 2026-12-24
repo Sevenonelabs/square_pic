@@ -50,7 +50,7 @@ export default function AuthorPage() {
           <p>For the <Link href="/converter#benchmark">format comparison</Link>, we ran SquarePic’s converter on ten public samples, reopened each export and compared its dimensions, byte count and decoded pixels with the original. The downloads let you check a result in your own browser.</p>
           <h2 className="text-xl font-bold text-[var(--text-primary)]">How we handle size recommendations</h2>
           <p>The <Link href="/guides/social-media-image-sizes-2027">platform guide</Link> distinguishes published requirements from our working canvas sizes. We link the sources and record when they were checked. When a help page requires sign-in, we flag the gap. A successful export only verifies the file we produced.</p>
-          <p>For corrections, include the guide URL, the affected placement and a link to the current platform documentation. For export issues, include the sample name and browser. <Link href="/support#contact-form">Send a correction</Link>.</p>
+          <p>For corrections, include the guide URL, the affected placement and a link to the current platform documentation. For export issues, include the sample name and browser. <Link href="/support#contact-form">Send a correction</Link>. Our full process is documented in the <Link href="/editorial-standards">editorial standards</Link>, and confirmed changes are listed on the <Link href="/updates">updates page</Link>.</p>
         </section>
 
         <section className="mb-8">

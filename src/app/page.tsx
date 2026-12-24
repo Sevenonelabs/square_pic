@@ -217,14 +217,9 @@ export default function Home() {
         </div>
 
         <div className="mt-12 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-4">
-            <div>
-              <h3 className="text-base font-bold text-[var(--text-primary)] m-0">Popular Social Media Resizers & Guides</h3>
-              <p className="text-xs text-[var(--text-tertiary)] mt-0.5 m-0">Compare working sizes and check crops before posting</p>
-            </div>
-            <span className="text-xs text-[var(--text-tertiary)] font-medium shrink-0 bg-[var(--hover)] px-2.5 py-1 rounded-full border border-[var(--border)]">
-              Updated: October 2026
-            </span>
+          <div className="border-b border-[var(--border)] pb-4 mb-4">
+            <h3 className="text-base font-semibold text-[var(--text-primary)] m-0">Popular Social Media Resizers &amp; Guides</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mt-0.5 m-0">Compare working sizes and check crops before posting</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">

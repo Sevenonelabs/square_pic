@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/brand-mark";
-import { GoogleFavoritesBadge } from "@/components/layout/google-favorites-badge";
 import { TOOL_CATALOG } from "@/data/tool-catalog";
 
 const NAV = [
@@ -8,6 +7,8 @@ const NAV = [
   { href: "/contact", label: "Contact" },
   { href: "/support", label: "Support" },
   { href: "/faq", label: "FAQ" },
+  { href: "/editorial-standards", label: "Editorial" },
+  { href: "/updates", label: "Updates" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];
@@ -27,7 +28,6 @@ export function Footer() {
           <p className="m-0 max-w-xs text-sm leading-relaxed text-[var(--text-tertiary)] max-md:max-w-none">
             Managed by <a href="https://www.7shivam1.blog" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] underline transition-colors hover:text-[var(--text-primary)]">Shivam</a>.
           </p>
-          <GoogleFavoritesBadge className="mt-1 opacity-90 transition-opacity hover:opacity-100" />
         </div>
 
         <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-1 max-md:justify-start">
@@ -57,7 +57,7 @@ export function Footer() {
           <span className="font-medium text-[var(--text-secondary)]">Tools</span>
           {TOOL_CATALOG.map((tool, idx) => (
             <span key={tool.href} className="inline-flex items-center gap-3">
-              <Link href={tool.href} className="text-[var(--text-tertiary)] no-underline transition-colors hover:text-[var(--text-primary)]">
+              <Link href={tool.href} className="inline-flex min-h-6 items-center text-[var(--text-tertiary)] no-underline transition-colors hover:text-[var(--text-primary)]">
                 {tool.label}
               </Link>
               {idx < TOOL_CATALOG.length - 1 && <span aria-hidden="true" className="text-[var(--border-strong)]">·</span>}

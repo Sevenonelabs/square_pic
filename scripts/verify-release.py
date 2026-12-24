@@ -31,7 +31,7 @@ with sync_playwright() as p:
   assert response.status in [301,308],(source,response.status)
   assert response.headers["location"].endswith(destination)
   rows.append({"url":source,"status":response.status,"location":response.headers["location"]})
- for route in ["/guides/make-image-square-without-cropping","/cropper","/about","/author/sevenonelabs"]:
+ for route in ["/guides/make-image-square-without-cropping","/cropper","/about","/author/sevenonelabs","/editorial-standards","/updates"]:
   response=page.goto(BASE+route,wait_until="networkidle");assert response.status==200
   assert page.locator('link[rel="canonical"]').get_attribute("href")==BASE+route
   assert not page.locator('meta[name="robots"][content*="noindex"]').count()
@@ -50,17 +50,8 @@ with sync_playwright() as p:
  page.goto(BASE,wait_until="networkidle")
  expect(page.get_by_text("Portrait photo comparison",exact=True)).to_be_visible()
  expect(page.get_by_text("Product photo comparison",exact=True)).to_be_visible()
- badge_name="Add to favorites on Google"
- badge_url="https://www.google.com/preferences/favorites?q=www.squarepic.io"
- footer_badge=page.locator("footer").get_by_role("link",name=badge_name)
- expect(footer_badge).to_be_visible()
- expect(footer_badge).to_have_attribute("href",badge_url)
- bookmark_popup=page.get_by_role("complementary",name="Add to bookmarks")
- popup_badge=bookmark_popup.get_by_role("link",name=badge_name)
- expect(popup_badge).to_be_visible(timeout=15000)
- expect(popup_badge).to_have_attribute("href",badge_url)
- bookmark_popup.get_by_role("button",name="Dismiss bookmark popup").click()
- expect(bookmark_popup).to_be_hidden()
+ expect(page.locator('meta[name="google-adsense-account"]')).to_have_attribute("content","ca-pub-8781276406532259")
+ assert not page.get_by_role("complementary",name="Add to bookmarks").count()
  page.goto(BASE,wait_until="networkidle")
  page.locator('input[type=file]').first.set_input_files("public/examples/square-source.png")
  page.get_by_role("button",name="Download & Share",exact=True).click()
@@ -80,4 +71,4 @@ with sync_playwright() as p:
  assert not violations,violations
  c.close();b.close()
 (OUT/"smoke.json").write_text(json.dumps({"urls":rows,"responses":responses,"failed_requests":failures,"csp_violations":violations},indent=2),encoding="utf8")
-print("Production redirects, canonical/indexing controls, examples, bookmark widgets and analytics collection passed")
+print("Production redirects, canonical/indexing controls, examples, AdSense verification and analytics collection passed")

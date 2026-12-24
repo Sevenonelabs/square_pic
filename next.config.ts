@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
 import path from "path";
 import socialGuides from "./src/data/guide-editions-2027.json";
-import { getAdSettings } from "./src/lib/adsense";
+import { getAdPublisher } from "./src/lib/adsense";
 
 // Client-side navigation keeps the original document's policy.
-const adHosts = getAdSettings()
+// Allow Google's ad hosts whenever the account ID is available so the
+// verification tag and consent-gated loader are not blocked by CSP.
+const adHosts = getAdPublisher()
   ? " https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://fundingchoicesmessages.google.com"
   : "";
 

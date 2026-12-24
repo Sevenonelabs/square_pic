@@ -11,12 +11,14 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [Image converter](https://www.squarepic.io/converter): Convert image formats and download results.
 - [PNG to JPG converter](https://www.squarepic.io/converter/png-to-jpg): Convert PNG images to JPEG to reduce file size.
 - [JPG to PNG converter](https://www.squarepic.io/converter/jpg-to-png): Convert JPEG to lossless PNG without compression artifacts.
-- [PNG to WebP converter](https://www.squarepic.io/converter/png-to-webp): Retain alpha transparency with 50-70% smaller file size.
-- [JPG to WebP converter](https://www.squarepic.io/converter/jpg-to-webp): Convert JPEG to modern WebP for faster page load times.
-- [WebP to PNG converter](https://www.squarepic.io/converter/webp-to-png): Convert WebP to PNG for desktop and print compatibility.
-- [PNG to ICO converter](https://www.squarepic.io/converter/png-to-ico): Generate standards-compliant 256x256 website favicons.
+- [PNG to WebP converter](https://www.squarepic.io/converter/png-to-webp): Convert PNG images to WebP while keeping transparency, and compare the exported size.
+- [JPG to WebP converter](https://www.squarepic.io/converter/jpg-to-webp): Convert JPEG photos to WebP and compare the exported file size before replacing the original.
+- [WebP to PNG converter](https://www.squarepic.io/converter/webp-to-png): Convert a still WebP image to PNG for editing or print workflows.
+- [WebP to JPG converter](https://www.squarepic.io/converter/webp-to-jpg): Convert a WebP photo to JPEG for forms that require JPG.
+- [PNG to ICO converter](https://www.squarepic.io/converter/png-to-ico): Create a single PNG-backed 256x256 ICO favicon.
+- [JPG to ICO converter](https://www.squarepic.io/converter/jpg-to-ico): Create a single-size ICO from a JPEG photo.
 - [Photo cropper](https://www.squarepic.io/cropper): Crop with aspect ratio presets, zoom, and pan.
-- [4K Image upscaler](https://www.squarepic.io/upscaler): Enlarge and enhance photos to 4K UHD without AI using bicubic interpolation and unsharp masking.
+- [4K Image upscaler](https://www.squarepic.io/upscaler): Enlarge photos 2x, 3x, 4x or to a 3840 px edge using browser smoothing and optional sharpening, without AI.
 - [Batch Image upscaler](https://www.squarepic.io/batch-upscaler): Upscale multiple images to 2x, 4x, or 4K simultaneously with bulk ZIP export.
 - [Non-AI Photo enhancer](https://www.squarepic.io/photo-enhancer): Enhance image quality, clarity, and dynamic range without AI hallucinations.
 - [Image sharpen & deblur](https://www.squarepic.io/sharpen-image): Fix blurry and soft-focus photos with unsharp masking and noise threshold control.
@@ -24,7 +26,7 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [4K Wallpaper resizer & cropper](https://www.squarepic.io/4k-wallpaper-resizer): One-click crop & scale presets for 4K UHD, Ultrawide, and mobile wallpapers with ambient blur background fill.
 - [Pixel Art & Sprite upscaler](https://www.squarepic.io/pixel-art-upscaler): Enlarge 8-bit/16-bit retro sprites and pixel icons with razor-sharp nearest-neighbor integer scaling (2x, 4x, 8x, 16x).
 - [SVG Vectorizer](https://www.squarepic.io/image-to-svg): Trace raster PNG, JPG, and logos into infinitely scalable SVG Bezier curves client-side with Potrace.
-- [Image size calculator](https://www.squarepic.io/image-size-calculator): Browse platform dimensions and aspect ratios.
+- [Image size calculator](https://www.squarepic.io/image-size-calculator): Calculate aspect ratio, megapixels and proportional dimensions, and browse platform presets.
 
 ## Social media dimensions
 
@@ -66,12 +68,15 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 - [How to make a 4K wallpaper from any photo](https://www.squarepic.io/guides/how-to-make-4k-wallpaper)
 - [How to upscale pixel art without blur](https://www.squarepic.io/guides/how-to-upscale-pixel-art)
 - [How to vectorize an image into scalable SVG curves](https://www.squarepic.io/guides/how-to-vectorize-image-to-svg)
+- [How to compress an image to a target file size](https://www.squarepic.io/guides/how-to-compress-image-to-target-size)
 - [Instagram Reels and Stories](https://www.squarepic.io/guides/instagram-reels-stories-guide)
 
 ## Site information
 
 - [About SquarePic](https://www.squarepic.io/about)
 - [SevenOneLabs](https://www.squarepic.io/author/sevenonelabs)
+- [Editorial standards and testing](https://www.squarepic.io/editorial-standards)
+- [Site updates and corrections](https://www.squarepic.io/updates)
 - [Frequently asked questions](https://www.squarepic.io/faq)
 - [Help and support](https://www.squarepic.io/support)
 - [Privacy policy](https://www.squarepic.io/privacy)

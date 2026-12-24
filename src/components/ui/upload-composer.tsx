@@ -25,7 +25,7 @@ export function UploadComposer({
   accept = "image/*",
   multiple = false,
   title = "Upload an image",
-  hint = "Drop a file here or browse · PNG, JPG, WebP · up to 20 MB",
+  hint = "Drop a file here or browse. PNG, JPG or WebP, up to 20 MB.",
   buttonLabel = "Choose image",
   className = "",
   disabled = false,

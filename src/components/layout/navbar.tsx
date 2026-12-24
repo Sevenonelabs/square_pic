@@ -61,7 +61,7 @@ function SidebarLink({
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="sidebar-label flex items-center gap-1.5 uppercase tracking-[0.06em] text-[11px] font-semibold">
+    <p className="sidebar-label flex items-center gap-1.5">
       {children}
     </p>
   );
@@ -209,14 +209,10 @@ function SidebarContent({ onNavigate, onClose, onCollapse }: { onNavigate?: () =
   );
 }
 
-const SIDEBAR_AUTO_HIDE_MS = 4000;
-
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [sidebarHovered, setSidebarHovered] = useState(false);
-  const pathname = usePathname();
-  const sidebarHidden = useUI((s) => s.sidebarHidden);
-  const sticky = useUI((s) => s.sticky);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const openSidebar = useUI((s) => s.openSidebar);
   const closeSidebar = useUI((s) => s.closeSidebar);
 
@@ -224,40 +220,57 @@ export function Navbar() {
     useUI.getState().hydrate();
   }, []);
 
-  // Peek open on each page, then auto-hide — unless the user opened the
-  // sidebar by hand (sticky) or is pointing at it.
-  useEffect(() => {
-    if (sticky || sidebarHidden || sidebarHovered) return;
-    const timer = setTimeout(() => useUI.getState().autoHide(), SIDEBAR_AUTO_HIDE_MS);
-    return () => clearTimeout(timer);
-  }, [pathname, sticky, sidebarHidden, sidebarHovered]);
-
   useEffect(() => {
     if (!open) return;
+    const main = document.querySelector<HTMLElement>(".app-main");
+    const mobilebar = document.querySelector<HTMLElement>(".app-mobilebar");
+    const drawer = drawerRef.current;
+    const menuButton = menuButtonRef.current;
+    if (main) main.inert = true;
+    if (mobilebar) mobilebar.inert = true;
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !drawer) return;
+      const focusables = Array.from(drawer.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )).filter((el) => el.getClientRects().length > 0);
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !drawer.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !drawer.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (main) main.inert = false;
+      if (mobilebar) mobilebar.inert = false;
+      menuButton?.focus({ preventScroll: true });
     };
   }, [open]);
 
   return (
     <>
-      <aside
-        className="app-sidebar hidden lg:flex"
-        aria-label="SquarePic sidebar"
-        onMouseEnter={() => setSidebarHovered(true)}
-        onMouseLeave={() => setSidebarHovered(false)}
-        onFocusCapture={() => setSidebarHovered(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSidebarHovered(false);
-        }}
-      >
+      <aside className="app-sidebar hidden lg:flex" aria-label="SquarePic sidebar">
         <SidebarContent onCollapse={closeSidebar} />
       </aside>
 
@@ -278,6 +291,7 @@ export function Navbar() {
         <div className="flex items-center gap-1">
           <ThemeToggle compact />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
@@ -294,11 +308,12 @@ export function Navbar() {
         <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <button
             type="button"
+            tabIndex={-1}
             aria-label="Close navigation menu"
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-[var(--bg-overlay)] backdrop-blur-[2px]"
           />
-          <div id="mobile-navigation" className="app-drawer absolute inset-y-0 left-0 w-[min(310px,86vw)] border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] shadow-[var(--shadow-lg)]">
+          <div ref={drawerRef} id="mobile-navigation" className="app-drawer absolute inset-y-0 left-0 w-[min(310px,86vw)] border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] shadow-[var(--shadow-lg)]">
             <SidebarContent onNavigate={() => setOpen(false)} onClose={() => setOpen(false)} />
           </div>
         </div>

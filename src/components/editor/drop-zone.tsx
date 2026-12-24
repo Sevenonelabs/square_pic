@@ -59,8 +59,8 @@ export function DropZone({ onFile, compact }: Props) {
           Upload an image
         </span>
         <span className={`block leading-snug text-[var(--text-tertiary)] ${compact ? "text-xs sm:text-[13px]" : "text-[13px] sm:text-sm"}`}>
-          <span className="upload-hint-drag">Drop a file here or click to browse · PNG, JPG, WebP · up to 20 MB</span>
-          <span className="upload-hint-touch">Tap to choose a photo · PNG, JPG, WebP · up to 20 MB</span>
+          <span className="upload-hint-drag">Drop a file here or click to browse. PNG, JPG or WebP, up to 20 MB.</span>
+          <span className="upload-hint-touch">Tap to choose a photo. PNG, JPG or WebP, up to 20 MB.</span>
         </span>
       </span>
       <span className="hidden h-11 shrink-0 items-center gap-2 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
