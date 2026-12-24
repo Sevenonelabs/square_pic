@@ -27,7 +27,7 @@ export function ToolLinks({ current }: { current?: string }) {
   const showResources = !normalizedQuery;
 
   return (
-    <section id="tools" aria-labelledby="more-tools-title" className="mx-auto w-full max-w-[1000px] scroll-mt-8 px-4 pb-12 pt-8 max-md:px-4">
+    <section id="tools" aria-labelledby="more-tools-title" className="mx-auto w-full max-w-[1000px] scroll-mt-[calc(var(--site-header)+16px)] px-4 pb-12 pt-8 max-md:px-4">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="more-tools-title" className="m-0 text-[26px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">

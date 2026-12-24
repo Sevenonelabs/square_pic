@@ -1,5 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Ref } from "react";
+import { TOOL_DOCS } from "@/data/tool-docs";
+
+function resolveDocHref(pathname: string): string | null {
+  if (pathname.startsWith("/resize/")) return "/docs/social-media-resizer";
+  if (pathname.startsWith("/converter")) return "/docs/image-converter";
+  const match = TOOL_DOCS.find((d) => d.toolHref === pathname);
+  return match ? `/docs/${match.slug}` : null;
+}
 
 export function ToolPageHeader({
   title,
@@ -18,6 +29,9 @@ export function ToolPageHeader({
   headingTabIndex?: number;
   showHeading?: boolean;
 }) {
+  const pathname = usePathname();
+  const docHref = resolveDocHref(pathname);
+
   return (
     <header className="mx-auto mb-7 flex max-w-[720px] flex-col items-center text-center">
       {backLink && (
@@ -47,6 +61,14 @@ export function ToolPageHeader({
         <p className="mb-0 mt-3 max-w-[620px] text-pretty text-[15px] leading-relaxed text-[var(--text-tertiary)]">
           {description}
         </p>
+      )}
+      {docHref && (
+        <Link
+          href={docHref}
+          className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] no-underline hover:underline"
+        >
+          Read tool documentation &rarr;
+        </Link>
       )}
     </header>
   );

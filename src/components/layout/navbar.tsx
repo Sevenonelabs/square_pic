@@ -8,6 +8,7 @@ import {
   BookOpenIcon,
   CaretLeftIcon,
   CompassIcon,
+  FileTextIcon,
   ListIcon,
   LockKeyIcon,
   MagnifyingGlassIcon,
@@ -26,8 +27,19 @@ import { useUI } from "@/lib/ui-store";
 const PRIMARY_NAV = [
   { href: "/", label: "New edit", Icon: SquareHalfIcon },
   { href: "/#tools", label: "Tools", Icon: CompassIcon },
+  { href: "/docs", label: "Docs", Icon: FileTextIcon },
   { href: "/guides", label: "Guides", Icon: BookOpenIcon },
   { href: "/image-size-calculator", label: "Image sizes", Icon: RulerIcon },
+];
+
+const HEADER_NAV = [
+  { href: "/", label: "Home" },
+  { href: "/#tools", label: "Tools" },
+  { href: "/docs", label: "Docs" },
+  { href: "/guides", label: "Guides" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ];
 
 function SidebarLink({
@@ -77,8 +89,9 @@ function SidebarContent({ onNavigate, onClose, onCollapse }: { onNavigate?: () =
     .filter((tool): tool is CatalogTool => Boolean(tool));
   const rest = TOOL_CATALOG.filter((tool) => !PINNED_HREFS.includes(tool.href));
   const isGuides = pathname.startsWith("/guides");
+  const isDocs = pathname.startsWith("/docs");
   const isCalculator = pathname.startsWith("/image-size-calculator");
-  const isToolPage = !isGuides && !isCalculator && pathname !== "/" && !["/about", "/contact", "/support", "/faq", "/privacy", "/terms", "/author"].some((p) => pathname.startsWith(p));
+  const isToolPage = !isGuides && !isDocs && !isCalculator && pathname !== "/" && !["/about", "/contact", "/support", "/faq", "/privacy", "/terms", "/disclaimer", "/author", "/editorial-standards", "/updates"].some((p) => pathname.startsWith(p));
 
   const q = query.trim().toLowerCase();
   const matches = (tool: CatalogTool) => !q || tool.label.toLowerCase().includes(q) || tool.shortLabel.toLowerCase().includes(q);
@@ -145,7 +158,7 @@ function SidebarContent({ onNavigate, onClose, onCollapse }: { onNavigate?: () =
 
         <nav aria-label="Main navigation" className="flex flex-col gap-0.5">
           {PRIMARY_NAV.map(({ href, label, Icon }) => {
-            const active = href === "/" ? pathname === "/" : href === "/#tools" ? isToolPage : href === "/guides" ? isGuides : isCalculator;
+            const active = href === "/" ? pathname === "/" : href === "/#tools" ? isToolPage : href === "/docs" ? isDocs : href === "/guides" ? isGuides : isCalculator;
             return (
               <Link
                 key={href}
@@ -199,6 +212,13 @@ function SidebarContent({ onNavigate, onClose, onCollapse }: { onNavigate?: () =
       </div>
 
       <div className="shrink-0 border-t border-[var(--border-subtle)] p-3">
+        <div className="mb-2.5 flex flex-wrap gap-x-3 gap-y-1 px-1 text-[11px] text-[var(--text-tertiary)]">
+          <Link href="/about" onClick={onNavigate} className="no-underline hover:text-[var(--text-primary)]">About</Link>
+          <Link href="/privacy" onClick={onNavigate} className="no-underline hover:text-[var(--text-primary)]">Privacy</Link>
+          <Link href="/terms" onClick={onNavigate} className="no-underline hover:text-[var(--text-primary)]">Terms</Link>
+          <Link href="/disclaimer" onClick={onNavigate} className="no-underline hover:text-[var(--text-primary)]">Disclaimer</Link>
+          <Link href="/contact" onClick={onNavigate} className="no-underline hover:text-[var(--text-primary)]">Contact</Link>
+        </div>
         <div className="mb-3 flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2.5 text-xs leading-relaxed text-[var(--text-tertiary)]">
           <LockKeyIcon aria-hidden="true" size={15} weight="fill" className="mt-px shrink-0 text-[var(--success)]" />
           <span>Private by design. Files stay on your device.</span>
@@ -319,5 +339,70 @@ export function Navbar() {
         </div>
       )}
     </>
+  );
+}
+
+export function TopHeader() {
+  const pathname = usePathname();
+  const openSidebar = useUI((s) => s.openSidebar);
+
+  return (
+    <header className="app-topbar">
+      <div className="flex min-w-0 items-center gap-4">
+        <div className="topbar-brand-when-collapsed items-center gap-2.5">
+          <button
+            type="button"
+            onClick={openSidebar}
+            aria-label="Show sidebar"
+            className="grid size-8 place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+          >
+            <SidebarSimpleIcon aria-hidden="true" size={18} />
+          </button>
+          <Link href="/" className="flex items-center gap-2 no-underline" aria-label="SquarePic home">
+            <BrandMark size={20} />
+            <span className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">SquarePic</span>
+          </Link>
+        </div>
+
+        <nav aria-label="Header navigation" className="flex items-center gap-1">
+          {HEADER_NAV.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : item.href === "/#tools"
+                  ? false
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium no-underline transition-colors ${
+                  active
+                    ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Link
+          href="/disclaimer"
+          className={`hidden xl:inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium no-underline transition-colors ${
+            pathname === "/disclaimer"
+              ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+              : "text-[var(--text-tertiary)] hover:bg-[var(--hover)] hover:text-[var(--text-primary)]"
+          }`}
+        >
+          Disclaimer
+        </Link>
+        <ThemeToggle compact />
+      </div>
+    </header>
   );
 }

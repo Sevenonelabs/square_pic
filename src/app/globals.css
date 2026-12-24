@@ -237,6 +237,24 @@ html[data-sidebar="hidden"] .app-main { margin-left: 0; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: none;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.topbar-brand-when-collapsed { display: none; }
+html[data-sidebar="hidden"] .topbar-brand-when-collapsed { display: flex; }
+
 .app-drawer { animation: drawer-in 240ms var(--ease-out) both; }
 @keyframes drawer-in {
   from { transform: translateX(-100%); }
@@ -272,8 +290,10 @@ html[data-sidebar="hidden"] .app-main { margin-left: 0; }
 }
 
 @media (min-width: 1024px) {
-  :root { --site-header: 0px; }
+  :root { --site-header: 56px; }
   .app-mobilebar { display: none; }
+  .app-topbar { display: flex; }
+  html[data-sidebar="hidden"] .sidebar-show-btn { display: none; }
 }
 @media (max-width: 1023px) {
   .app-main { margin-left: 0; padding-top: 56px; }

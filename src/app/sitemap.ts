@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { CONVERSIONS } from "./converter/[slug]/converter-data";
+import { TOOL_DOCS } from "@/data/tool-docs";
 
 const STATIC_PAGES = [
   { path: "", priority: 1.0, freq: "weekly" as const, modified: "2026-12-12" },
@@ -37,7 +38,8 @@ const STATIC_PAGES = [
   { path: "/guides/pinterest-image-sizes-2027", priority: 0.8, freq: "weekly" as const, modified: "2026-12-12" },
   { path: "/guides/discord-image-sizes-2027", priority: 0.8, freq: "weekly" as const, modified: "2026-12-12" },
   { path: "/image-size-calculator", priority: 0.7, freq: "weekly" as const, modified: "2026-12-12" },
-  { path: "/about", priority: 0.5, freq: "monthly" as const, modified: "2026-12-12" },
+  { path: "/docs", priority: 0.7, freq: "weekly" as const, modified: "2026-12-24" },
+  { path: "/about", priority: 0.5, freq: "monthly" as const, modified: "2026-12-24" },
   { path: "/author/sevenonelabs", priority: 0.4, freq: "monthly" as const, modified: "2026-12-12" },
   { path: "/editorial-standards", priority: 0.4, freq: "monthly" as const, modified: "2026-12-24" },
   { path: "/updates", priority: 0.4, freq: "weekly" as const, modified: "2026-12-24" },
@@ -45,7 +47,8 @@ const STATIC_PAGES = [
   { path: "/faq", priority: 0.5, freq: "monthly" as const, modified: "2026-10-08" },
   { path: "/support", priority: 0.4, freq: "monthly" as const, modified: "2026-12-24" },
   { path: "/privacy", priority: 0.3, freq: "monthly" as const, modified: "2026-12-24" },
-  { path: "/terms", priority: 0.3, freq: "monthly" as const, modified: "2026-10-07" },
+  { path: "/terms", priority: 0.3, freq: "monthly" as const, modified: "2026-12-24" },
+  { path: "/disclaimer", priority: 0.3, freq: "monthly" as const, modified: "2026-12-24" },
 ];
 
 const SLUG_MAP: Record<string, string> = {
@@ -79,5 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...platformEntries, ...formatEntries];
+  const docEntries = TOOL_DOCS.map((doc) => ({
+    url: `${siteUrl}/docs/${doc.slug}`,
+    lastModified: "2026-12-24",
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...platformEntries, ...formatEntries, ...docEntries];
 }

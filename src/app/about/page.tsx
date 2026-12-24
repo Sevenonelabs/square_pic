@@ -330,6 +330,32 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Vision & Mission */}
+        <section id="vision" aria-labelledby="vision-title" className="border-b border-[var(--border-subtle)] py-12">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <p className={eyebrow}>Our Vision</p>
+              <h2 id="vision-title" className={`${h2} mt-3`}>
+                Fast, private image tools that respect your device
+              </h2>
+              <p className="m-0 mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                Our vision for SquarePic is simple: everyday image editing should feel instant,
+                transparent, and private. You should not have to create an account, install heavy
+                desktop software, or upload personal photos to an unknown server just to make a
+                photo square, compress a JPEG, or convert an image to 300 DPI.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <h3 className="m-0 text-base font-semibold text-[var(--text-primary)]">What guides our roadmap</h3>
+              <ul className="m-0 mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-[var(--text-tertiary)]">
+                <li><strong className="text-[var(--text-primary)]">Local-first processing:</strong> Keep decoding, editing, and exporting inside your browser whenever possible.</li>
+                <li><strong className="text-[var(--text-primary)]">Clear documentation:</strong> Explain every tool&apos;s controls, formats, and limits in dedicated <Link href="/docs" className="text-[var(--accent)] underline">documentation pages</Link>.</li>
+                <li><strong className="text-[var(--text-primary)]">Honest, verifiable results:</strong> Publish open-source code, real file comparisons, and dated platform guides.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Portrait example */}
         <section id="portrait-example" aria-labelledby="example-title" className="scroll-mt-8 py-12">
           <div className="mx-auto max-w-[760px]">
@@ -357,12 +383,13 @@ export default function AboutPage() {
           <div className="self-start border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
             <p className={eyebrow}>Who builds it</p>
             <div className="mt-5 flex items-center gap-4">
-              <span
-                aria-hidden="true"
-                className="grid size-12 shrink-0 place-items-center bg-[var(--primary)] text-lg font-semibold text-[var(--primary-fg)]"
-              >
-                S
-              </span>
+              <ExampleImage
+                src="/images/founder-shivam.jpg"
+                alt="Shivam, founder of SevenOneLabs and creator of SquarePic"
+                width={64}
+                height={64}
+                className="size-16 shrink-0 rounded-xl border border-[var(--border)] object-cover"
+              />
               <div>
                 <h2 id="team-title" className="m-0 text-lg font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                   {FOUNDER_NAME}

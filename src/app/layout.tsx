@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { Navbar } from "@/components/layout/navbar";
+import { Navbar, TopHeader } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { DeferredGoogleAnalytics } from "@/components/layout/deferred-google-analytics";
 import { OrgSchema } from "@/components/schema-scripts";
@@ -61,6 +61,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">Skip to image tools and content</a>
         <Navbar />
         <div className="app-main">
+          <TopHeader />
           <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0">
             {children}
           </main>

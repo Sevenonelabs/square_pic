@@ -73,11 +73,14 @@ This file helps AI tools find SquarePic pages. It does not control search indexi
 
 ## Site information
 
+- [Tool documentation](https://www.squarepic.io/docs): Separate reference pages explaining each tool's controls, formats, and local browser workflow.
 - [About SquarePic](https://www.squarepic.io/about)
 - [SevenOneLabs](https://www.squarepic.io/author/sevenonelabs)
 - [Editorial standards and testing](https://www.squarepic.io/editorial-standards)
 - [Site updates and corrections](https://www.squarepic.io/updates)
 - [Frequently asked questions](https://www.squarepic.io/faq)
+- [Contact](https://www.squarepic.io/contact)
 - [Help and support](https://www.squarepic.io/support)
 - [Privacy policy](https://www.squarepic.io/privacy)
-- [Terms of service](https://www.squarepic.io/terms)
+- [Terms and conditions](https://www.squarepic.io/terms)
+- [Disclaimer](https://www.squarepic.io/disclaimer)
