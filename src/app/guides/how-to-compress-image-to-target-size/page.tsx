@@ -121,7 +121,7 @@ export default function CompressToTargetSizeGuide() {
 
         <h2 id="worked-example" className={heading}>A worked example: 900 x 1350 to under 100 KB</h2>
         <p>
-          The <Link href="/compressor#example" className={link}>compressor page&apos;s comparison example</Link> starts with a 900 x 1350 portrait stored as a 200.9 KB JPEG. Setting Target Size to 100 KB with WebP output produced a 99.2 KB WebP file while keeping the same 900 x 1350 pixel dimensions. The image stayed below the limit without resizing because WebP found enough compression headroom at the kept dimensions.
+          The <Link href="/compressor#example" className={link}>compressor page&apos;s comparison example</Link> starts with a 900 x 1350 portrait stored as a 202.4 KB JPEG. Setting Target Size to 100 KB with WebP output produced a 99.4 KB WebP file while keeping the same 900 x 1350 pixel dimensions. The image stayed below the limit without resizing because WebP found enough compression headroom at the kept dimensions.
         </p>
         <p className="mt-3">
           That result is specific to the sample and your browser encoder. A noisy photo with leaves, fabric or grass may need a lower quality setting or reduced dimensions to meet the same 100 KB goal. A clean illustration may reach it easily. Always compare the downloaded file rather than relying on the preview thumbnail.

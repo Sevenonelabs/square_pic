@@ -120,7 +120,7 @@ export function BatchUpscalerTool() {
     setNotice("");
     try {
       const samples = [
-        { url: "/examples/portrait-source.webp", name: "sample-portrait.webp", size: 98014 },
+        { url: "/examples/portrait-source.webp", name: "sample-portrait.webp", size: 94188 },
         { url: "/examples/product-sneaker-source.webp", name: "sample-sneaker.webp", size: 78396 },
       ];
       const newItems: BatchItem[] = [];

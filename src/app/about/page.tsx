@@ -57,7 +57,7 @@ const HERO_FRAMES = [
     src: "/examples/portrait-source.webp",
     tag: "Original",
     label: "900 × 1350 portrait",
-    alt: "Original portrait photo of a man in a white shirt against a gray background",
+    alt: "Original portrait photo of a woman in a white shirt against a light gray background",
     width: 900,
     height: 1350,
     aspect: "aspect-[2/3]",
@@ -232,12 +232,12 @@ export default function AboutPage() {
             <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--text-tertiary)]">
               <span>One portrait, two valid answers: pad to fit or crop to fill.</span>
               <a
-                href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg"
+                href="https://unsplash.com/photos/IF9TK5Uy-KI"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[var(--text-tertiary)] underline hover:text-[var(--text-primary)]"
               >
-                Photo: Joseph Gonzalez
+                Photo: Jake Nackos
               </a>
             </figcaption>
           </figure>

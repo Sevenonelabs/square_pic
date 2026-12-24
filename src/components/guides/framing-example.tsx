@@ -28,6 +28,6 @@ export function FramingExample({ vertical = false }: { vertical?: boolean }) {
         <text x="242" y="214" fill="#8d9aaa" fontSize="13">Crop: edge markers removed</text>
       </>}
     </svg>
-    <figcaption className="text-sm text-[var(--text-tertiary)] mt-2">Illustrative composition with a real portrait. Red areas show possible controls, not official pixel margins. The shorter preview is an example crop, not a fixed Instagram specification. Check the current placement preview. Photo by <a className="underline" href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg">Joseph Gonzalez on Unsplash</a>.</figcaption>
+    <figcaption className="text-sm text-[var(--text-tertiary)] mt-2">Illustrative composition with a real portrait. Red areas show possible controls, not official pixel margins. The shorter preview is an example crop, not a fixed Instagram specification. Check the current placement preview. Photo by <a className="underline" href="https://unsplash.com/photos/IF9TK5Uy-KI">Jake Nackos on Unsplash</a>.</figcaption>
   </figure>;
 }

@@ -14,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const exampleFiles = [
-  { src: "/examples/compression-photo-source.jpg", label: "Source JPEG", width: 900, height: 1350, size: "200.9 KB", alt: "Original portrait of a man in a white shirt against a gray background" },
-  { src: "/examples/compression-photo-100kb.webp", label: "Exported WebP", width: 900, height: 1350, size: "99.2 KB", alt: "The same portrait after WebP compression" },
+  { src: "/examples/compression-photo-source.jpg", label: "Source JPEG", width: 900, height: 1350, size: "202.4 KB", alt: "Original portrait of a woman in a white shirt against a light gray background" },
+  { src: "/examples/compression-photo-100kb.webp", label: "Exported WebP", width: 900, height: 1350, size: "99.4 KB", alt: "The same portrait after WebP compression" },
 ];
 
 export default function CompressorPage() {
@@ -28,9 +28,9 @@ export default function CompressorPage() {
         <section id="example" className="w-full min-w-0 max-w-[900px] mx-auto px-4 scroll-mt-24">
           <h2 className="text-lg font-extrabold text-[var(--text-primary)]">Compress a photo to under 100 KB</h2>
           <OutputExample files={exampleFiles}>
-            In Chrome, <strong>Target Size</strong> set to <strong>100 KB</strong> with <strong>WebP</strong> output reduced this JPEG to 99.2 KB and kept its 900 × 1350 px dimensions.
+            In Chrome, <strong>Target Size</strong> set to <strong>100 KB</strong> with <strong>WebP</strong> output reduced this JPEG to 99.4 KB and kept its 900 × 1350 px dimensions.
             Use Target Size for an upload limit, or use the Quality Slider when you want to compare image quality at several settings. Results vary by photo and browser.
-            <span className="mt-2 block">Photo by <a href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg" className="underline hover:text-[var(--accent)]">Joseph Gonzalez on Unsplash</a>.</span>
+            <span className="mt-2 block">Photo by <a href="https://unsplash.com/photos/IF9TK5Uy-KI" className="underline hover:text-[var(--accent)]">Jake Nackos on Unsplash</a>.</span>
             <Link href="/converter#benchmark" className="mt-2 block text-[var(--accent)] underline">See how JPEG and WebP compare on ten photos</Link>
             <TryCompressionExample />
           </OutputExample>

@@ -128,7 +128,7 @@ export function UpscalerTool() {
       "/examples/portrait-source.webp",
       (img) => {
         setFileName("sample-portrait.webp");
-        setFileSize(98014);
+        setFileSize(94188);
         setImage(img);
         setResult(null);
         setResultDataUrl("");
