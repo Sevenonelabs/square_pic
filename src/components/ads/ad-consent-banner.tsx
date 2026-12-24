@@ -43,7 +43,7 @@ export function AdConsentBanner() {
         <button
           type="button"
           onClick={() => choose("granted")}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
         >
           Accept ad cookies
         </button>

@@ -26,7 +26,7 @@ export default function Home() {
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        dateModified: "2026-11-28",
+        dateModified: "2026-12-24",
       }} />
       <SquareImageTool />
 

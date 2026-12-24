@@ -36,7 +36,7 @@ export function SquareImageTool() {
       state={state}
       onStateChange={update}
       headline="Make a Square Image Without Cropping"
-      microcopy="Fit your whole photo into a square with a blurred, solid or transparent background — or crop to fill. Everything runs privately in your browser."
+      microcopy="Fit your whole photo into a square with a blurred, solid or transparent background — or crop to fill."
       colorSwatches={COLOR_SWATCHES}
     />
   );

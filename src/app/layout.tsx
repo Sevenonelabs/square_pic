@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Make a Square Image Without Cropping";
 
-const themeInitScript = `(function(){try{var key='squarepic-theme';var mode=localStorage.getItem(key)||'system';var dark=mode==='dark'||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0d120b':'#ffffff');}catch(e){document.documentElement.dataset.mode='light';}})();`;
+const themeInitScript = `(function(){try{var key='squarepic-theme';var mode=localStorage.getItem(key)||'system';var dark=mode==='dark'||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.mode=dark?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',dark?'#0b0e17':'#ffffff');}catch(e){document.documentElement.dataset.mode='light';}})();`;
 
 const sidebarInitScript = `(function(){try{if(localStorage.getItem('squarepic-sidebar-hidden')==='hidden')document.documentElement.dataset.sidebar='hidden';}catch(e){}})();`;
 

@@ -468,7 +468,7 @@ export function BatchUpscalerTool() {
               {anyDone && (
                 <button
                   onClick={downloadAllZip}
-                  className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-[var(--primary-fg)] cursor-pointer shadow-lg flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-lg bg-[var(--accent)] hover:brightness-110 text-xs font-extrabold text-[var(--accent-foreground)] cursor-pointer shadow-lg flex items-center gap-1.5 transition-all"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />

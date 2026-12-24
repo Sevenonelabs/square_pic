@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type DragEvent, type KeyboardEvent, type RefObject } from "react";
-import { PlusIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { ImageSquareIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 interface UploadComposerProps {
   onFiles: (files: FileList) => void;
@@ -25,7 +25,7 @@ export function UploadComposer({
   accept = "image/*",
   multiple = false,
   title = "Upload an image",
-  hint = "Drop a file here or browse · PNG, JPG, WebP · up to 30 MB",
+  hint = "Drop a file here or browse · PNG, JPG, WebP · up to 20 MB",
   buttonLabel = "Choose image",
   className = "",
   disabled = false,
@@ -74,19 +74,19 @@ export function UploadComposer({
       onDrop={handleDrop}
       onClick={openPicker}
     >
-      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--text-secondary)] ring-1 ring-inset ring-[var(--border-subtle)] transition-colors group-hover:bg-[var(--hover-strong)] group-hover:text-[var(--text-primary)]">
-        <PlusIcon size={18} weight="bold" />
+      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent)]">
+        <ImageSquareIcon size={20} weight="bold" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium leading-snug text-[var(--text-primary)]">{title}</span>
-        <span className="block truncate text-xs text-[var(--text-tertiary)] sm:text-[13px]">{hint}</span>
+        <span className="block text-[15px] font-semibold leading-snug text-[var(--text-primary)]">{title}</span>
+        <span className="block text-xs leading-snug text-[var(--text-tertiary)] sm:text-[13px]">{hint}</span>
       </span>
-      <span className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
+      <span className="hidden h-11 shrink-0 items-center gap-2 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:inline-flex">
         <UploadSimpleIcon aria-hidden="true" size={16} weight="bold" />
         {buttonLabel}
       </span>
-      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--primary)] text-[var(--primary-fg)] sm:hidden">
-        <UploadSimpleIcon size={17} weight="bold" />
+      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center bg-[var(--primary)] text-[var(--primary-fg)] transition-colors group-hover:bg-[var(--primary-hover)] sm:hidden">
+        <UploadSimpleIcon size={18} weight="bold" />
       </span>
       <input
         ref={ref}

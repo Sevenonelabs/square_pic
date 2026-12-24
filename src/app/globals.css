@@ -29,80 +29,79 @@
 }
 
 :root {
-  /* Light theme derived from the logo's lime green (#AAEC05) on black:
-     white page and accent fills with a deep lime accent for contrast. */
+  /* Light theme: cool porcelain surfaces with a deep cobalt accent
+     and dark navy ink for primary actions. */
   --bg-base: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-surface: #f4f8ee;
-  --bg-surface-2: #e6f0dc;
-  --bg-sunken: #eef4e6;
-  --bg-sidebar: #f1f6ea;
-  --bg-stage: #eef4e6;
+  --bg-surface: #f5f6fb;
+  --bg-surface-2: #e8ebf5;
+  --bg-sunken: #f0f2f8;
+  --bg-sidebar: #f7f8fc;
+  --bg-stage: #f0f2f8;
   --bg-menu: #ffffff;
-  --bg-overlay: rgba(14, 30, 10, 0.45);
-  --text-primary: #17240e;
-  --text-secondary: #42553a;
-  --text-tertiary: #6e8164;
-  --border: rgba(34, 66, 20, 0.14);
-  --border-subtle: rgba(34, 66, 20, 0.08);
-  --border-strong: rgba(34, 66, 20, 0.22);
-  --hover: rgba(74, 120, 0, 0.06);
-  --hover-strong: rgba(74, 120, 0, 0.11);
-  --accent: #4a7800;
-  --accent-soft: #ffffff;
+  --bg-overlay: rgba(11, 17, 36, 0.45);
+  --text-primary: #111827;
+  --text-secondary: #414b63;
+  --text-tertiary: #5f6b84;
+  --border: rgba(30, 41, 82, 0.14);
+  --border-subtle: rgba(30, 41, 82, 0.08);
+  --border-strong: rgba(30, 41, 82, 0.24);
+  --hover: rgba(47, 73, 209, 0.06);
+  --hover-strong: rgba(47, 73, 209, 0.11);
+  --accent: #2f49d1;
+  --accent-soft: #e9edff;
   --accent-foreground: #ffffff;
-  --accent-glow: rgba(106, 170, 0, 0.22);
-  --primary: #16240b;
-  --primary-fg: #f3fbe4;
-  --primary-hover: #263b14;
-  --danger: #c93c55;
+  --accent-glow: rgba(47, 73, 209, 0.22);
+  --primary: #141b34;
+  --primary-fg: #f4f7ff;
+  --primary-hover: #232d52;
+  --danger: #c9354d;
   --success: #15803d;
-  --warning: #b06a10;
-  --shadow-sm: 0 1px 2px rgba(24, 44, 12, 0.06);
-  --shadow-md: 0 6px 24px rgba(24, 44, 12, 0.09);
-  --shadow-lg: 0 24px 64px rgba(24, 44, 12, 0.18);
+  --warning: #a16207;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 52, 0.06);
+  --shadow-md: 0 6px 24px rgba(15, 23, 52, 0.09);
+  --shadow-lg: 0 24px 64px rgba(15, 23, 52, 0.18);
   --site-header: 56px;
   --sidebar-width: 264px;
   color-scheme: light;
 }
 
 :root[data-mode="dark"] {
-  /* Dark theme built around the exact logo green. */
-  --bg-base: #0d120b;
-  --bg-elevated: #151c12;
-  --bg-surface: #151c12;
-  --bg-surface-2: #1e2718;
-  --bg-sunken: #090d07;
-  --bg-sidebar: #0a0f08;
-  --bg-stage: #0c120a;
-  --bg-menu: #151c12;
-  --bg-overlay: rgba(3, 7, 2, 0.68);
-  --text-primary: #e9f2e0;
-  --text-secondary: #bccbae;
-  --text-tertiary: #93a684;
-  --border: rgba(180, 220, 150, 0.14);
-  --border-subtle: rgba(180, 220, 150, 0.08);
-  --border-strong: rgba(180, 220, 150, 0.24);
-  --hover: rgba(170, 236, 5, 0.07);
-  --hover-strong: rgba(170, 236, 5, 0.13);
-  --accent: #aaec05;
-  --accent-soft: rgba(170, 236, 5, 0.13);
-  --accent-foreground: #121a00;
-  --accent-glow: rgba(170, 236, 5, 0.2);
-  --primary: #aaec05;
-  --primary-fg: #121a00;
-  --primary-hover: #bdff24;
-  --danger: #f2788c;
+  /* Dark theme: midnight navy surfaces with a clear sky-blue accent. */
+  --bg-base: #0b0e17;
+  --bg-elevated: #131826;
+  --bg-surface: #131826;
+  --bg-surface-2: #1c2335;
+  --bg-sunken: #070a11;
+  --bg-sidebar: #080b13;
+  --bg-stage: #0a0e18;
+  --bg-menu: #131826;
+  --bg-overlay: rgba(2, 4, 10, 0.68);
+  --text-primary: #eef2fb;
+  --text-secondary: #bdc7dc;
+  --text-tertiary: #8e9bb5;
+  --border: rgba(154, 178, 230, 0.14);
+  --border-subtle: rgba(154, 178, 230, 0.08);
+  --border-strong: rgba(154, 178, 230, 0.25);
+  --hover: rgba(106, 169, 255, 0.08);
+  --hover-strong: rgba(106, 169, 255, 0.14);
+  --accent: #6aa9ff;
+  --accent-soft: rgba(106, 169, 255, 0.14);
+  --accent-foreground: #061224;
+  --accent-glow: rgba(106, 169, 255, 0.24);
+  --primary: #6aa9ff;
+  --primary-fg: #061224;
+  --primary-hover: #86baff;
+  --danger: #f57c8f;
   --success: #4ade80;
-  --warning: #f0b849;
+  --warning: #f5b955;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 8px 28px rgba(2, 8, 1, 0.4);
-  --shadow-lg: 0 24px 64px rgba(2, 8, 1, 0.58);
+  --shadow-md: 0 8px 28px rgba(2, 4, 12, 0.4);
+  --shadow-lg: 0 24px 64px rgba(2, 4, 12, 0.58);
   color-scheme: dark;
 }
 
 .brand-mark { display: block; }
-[data-mode="dark"] .brand-mark { outline: 1px solid rgba(233, 242, 224, 0.22); outline-offset: -1px; }
 
 .theme-swatch[data-theme-swatch="lime"] { background: #84cc16; }
 .theme-swatch[data-theme-swatch="emerald"] { background: #10b981; }
@@ -402,22 +401,43 @@ body { padding-top: 0 !important; }
 /* ---------- Upload composer ---------- */
 .upload-composer {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px dashed var(--border-strong);
   border-radius: 0;
-  background: var(--bg-elevated);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 12px 36px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  background: color-mix(in srgb, var(--bg-elevated) 86%, var(--bg-surface));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 :root[data-mode="dark"] .upload-composer {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), 0 14px 40px rgba(0, 0, 0, 0.24);
 }
 .upload-composer:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 18px 46px rgba(0, 0, 0, 0.08);
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05), 0 18px 44px rgba(0, 0, 0, 0.07);
 }
 .upload-composer.is-dragging {
   border-color: var(--accent);
+  background: var(--accent-soft);
   box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Swap drag instructions for touch devices. */
+.upload-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .upload-hint-drag { display: none; }
+  .upload-hint-touch { display: inline; }
+}
+
+/* Subtle grid + accent wash behind the hero so it reads as branded space. */
+.hero-backdrop {
+  background-image:
+    radial-gradient(ellipse 62% 58% at 50% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 68% 78% at 50% 38%, #000 12%, transparent 78%);
+  mask-image: radial-gradient(ellipse 68% 78% at 50% 38%, #000 12%, transparent 78%);
 }
 
 /* ---------- Editor workspace ---------- */
