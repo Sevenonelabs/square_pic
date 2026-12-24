@@ -9,7 +9,7 @@ import { TOOL_CATALOG } from "@/data/tool-catalog";
 import { FOUNDER_NAME, FOUNDER_URL, SITE_URL as SITE } from "@/lib/constants";
 
 const DESCRIPTION =
-  "SquarePic is a free browser image editor built by SevenOneLabs and managed by Shivam (7shivam1.blog). Fit, crop, upscale, compress, and convert photos locally on your device.";
+  "SquarePic is a free browser image editor by SevenOneLabs, managed by Shivam (7shivam1.blog). Crop, upscale, compress, and convert photos locally.";
 
 export const metadata: Metadata = pageMetadata({
   title: "About SquarePic",
