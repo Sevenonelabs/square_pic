@@ -6,7 +6,7 @@ const supportEmail = ["support", "squarepic.io"].join("@");
 
 export function ContactForm() {
   const [message, setMessage] = useState("");
-  const fieldClass = "w-full min-h-11 rounded-md border border-white/15 bg-black/20 px-3 py-2 text-base text-[#e6edf5]";
+  const fieldClass = "w-full min-h-11 rounded-md border border-[var(--border-strong)] bg-black/20 px-3 py-2 text-base text-[var(--text-primary)]";
 
   function openDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,7 +32,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={openDraft} aria-label="Contact SquarePic support" className="space-y-4">
-      <p className="text-base text-[#abb8c7]">Describe your question below. Your email app opens the draft for you to review and send.</p>
+      <p className="text-base text-[var(--text-secondary)]">Describe your question below. Your email app opens the draft for you to review and send.</p>
       <div>
         <label htmlFor="contact-subject" className="block text-base font-semibold mb-1">Subject</label>
         <input id="contact-subject" name="subject" required maxLength={150} className={fieldClass} placeholder="Question about an image tool" />
@@ -41,9 +41,9 @@ export function ContactForm() {
         <label htmlFor="contact-message" className="block text-base font-semibold mb-1">Message</label>
         <textarea id="contact-message" name="message" required maxLength={5000} rows={5} className={fieldClass} placeholder="Include the tool, browser and what happened. Please do not include private photos or passwords." />
       </div>
-      <button type="submit" className="min-h-11 rounded-md bg-[var(--accent)] px-4 py-2 text-base font-bold text-black hover:brightness-110">Open email draft</button>
-      <p role="status" className="text-sm text-[#abb8c7]">{message}</p>
-      <div className="text-base text-[#abb8c7]">
+      <button type="submit" className="min-h-11 rounded-md bg-[var(--primary)] px-4 py-2 text-base font-bold text-[var(--primary-fg)] hover:brightness-110">Open email draft</button>
+      <p role="status" className="text-sm text-[var(--text-secondary)]">{message}</p>
+      <div className="text-base text-[var(--text-secondary)]">
         <p>No email app configured?</p>
         <div className="flex flex-wrap gap-x-4">
           <button type="button" onClick={copySupportEmail} className="inline-flex min-h-11 items-center text-[var(--accent)] underline">Copy support email address</button>

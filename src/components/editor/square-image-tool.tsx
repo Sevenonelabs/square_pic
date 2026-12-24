@@ -35,9 +35,8 @@ export function SquareImageTool() {
     <ToolAsHeroLayout
       state={state}
       onStateChange={update}
-      headline="Make an Image Square Without Cropping"
-      highlightWord="Without Cropping"
-      microcopy="Fit your photo into a square with a blurred, solid or transparent background. Keep the whole image at 100% zoom, or choose a centered Crop to fill the frame. Choose 1080, 1200 or a custom square size. No account needed."
+      headline="Make a Square Image Without Cropping"
+      microcopy="Fit your whole photo into a square with a blurred, solid or transparent background — or crop to fill. Everything runs privately in your browser."
       colorSwatches={COLOR_SWATCHES}
     />
   );

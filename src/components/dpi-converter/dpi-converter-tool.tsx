@@ -1,4 +1,7 @@
 "use client";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 
 import { useState, useRef, useMemo, useCallback } from "react";
 import Link from "next/link";
@@ -68,15 +71,6 @@ export function DpiConverterTool() {
       );
     },
     [loadImage]
-  );
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files[0];
-      if (file) handleFileUpload(file);
-    },
-    [handleFileUpload]
   );
 
   const handleClear = useCallback(() => {
@@ -244,110 +238,62 @@ export function DpiConverterTool() {
 
   return (
     <div className="w-full max-w-[1240px] mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      {/* Hero Header */}
-      <div className="text-center mb-3 sm:mb-4 shrink-0">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider mb-1.5">
-          100% Client-Side • Embedded Metadata • Zero Cloud Uploads
-        </div>
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-[#e6edf5] tracking-tight leading-snug">
-          300 DPI Converter & Print Size Calculator
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm text-[#8d9aaa] max-w-xl mx-auto line-clamp-2 sm:line-clamp-none">
-          Convert 72 DPI web images into 300 DPI print-ready metadata. Calculate exact physical dimensions for photos, posters, and canvas prints.
-        </p>
-      </div>
+      {!image && (
+        <ToolPageHeader
+          title="300 DPI Converter & Print Size Calculator"
+          description="Set print-ready 300 DPI metadata on a web image and calculate its physical size in inches or centimeters. Files never leave your device."
+        />
+      )}
 
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          {/* Upload Area */}
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className="group relative cursor-pointer rounded-xl border-2 border-dashed border-white/15 bg-white/[0.02] hover:bg-white/[0.04] hover:border-[var(--accent)]/50 transition-all duration-200 py-3 px-4 text-center max-w-[380px] mx-auto w-full flex flex-col items-center justify-center gap-1.5"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleFileUpload(file);
-              }}
-            />
-
-            <div className="size-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:scale-105 transition-transform">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 18H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
-                <path d="M6 9h12" />
-                <rect x="6" y="14" width="12" height="8" rx="1" />
-              </svg>
-            </div>
-
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop image or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] mb-0 max-w-[300px]">
-              Convert to 300 DPI • JPG, PNG, WebP
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-black font-bold text-xs hover:opacity-90 transition-opacity"
-            >
-              Choose Image File
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleSample();
-              }}
-              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-xs font-semibold text-[#c4cfdb] hover:bg-white/10 transition-colors"
-            >
-              Try with Demo Photo
-            </button>
-          </div>
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/png,image/jpeg,image/webp"
+            onFiles={(files) => { if (files[0]) handleFileUpload(files[0]); }}
+            title="Upload an image for print"
+            hint="PNG, JPG or WebP · 300 DPI metadata stays embedded"
+          />
+          <button type="button" onClick={handleSample} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]">
+            <ImageSquareIcon aria-hidden="true" size={16} />
+            Try with a sample photo
+          </button>
         </div>
       ) : (
         /* Workspace Editor */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
           {/* Left Column: Visual Mockup & Print Preview - STICKY */}
           <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start flex flex-col gap-4">
-            <div className="flex items-center justify-between border border-white/10 bg-[#0c0d12] rounded-xl px-4 py-3">
+            <div className="flex items-center justify-between border border-[var(--border)] bg-[var(--bg-elevated)] rounded-xl px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-400" />
-                <span className="text-xs font-semibold text-[#c4cfdb] truncate max-w-[200px] sm:max-w-xs">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] truncate max-w-[200px] sm:max-w-xs">
                   {fileName}
                 </span>
-                <span className="text-xs text-[#8d9aaa]">
+                <span className="text-xs text-[var(--text-tertiary)]">
                   ({origW} × {origH} px • {megapixels} MP)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleClear}
-                className="text-xs font-semibold text-[#8d9aaa] hover:text-rose-400 transition-colors"
+                className="text-xs font-semibold text-[var(--text-tertiary)] hover:text-rose-400 transition-colors"
               >
                 Change Image
               </button>
             </div>
 
             {/* Preview Card */}
-            <div className="border border-white/10 bg-[#07080b] rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+            <div className="border border-[var(--border)] bg-[var(--bg-base)] rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
               {/* Tab selector for mockup style */}
-              <div className="absolute top-4 left-4 z-10 flex items-center rounded-lg border border-white/10 bg-black/60 backdrop-blur-md p-1 gap-1">
+              <div className="absolute top-4 left-4 z-10 flex items-center rounded-lg border border-[var(--border)] bg-black/60 backdrop-blur-md p-1 gap-1">
                 <button
                   type="button"
                   onClick={() => setPreviewTab("frame")}
                   className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
                     previewTab === "frame"
-                      ? "bg-[var(--accent)] text-black"
-                      : "text-[#8d9aaa] hover:text-white"
+                      ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+                      : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   Gallery Frame
@@ -357,8 +303,8 @@ export function DpiConverterTool() {
                   onClick={() => setPreviewTab("ruler")}
                   className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
                     previewTab === "ruler"
-                      ? "bg-[var(--accent)] text-black"
-                      : "text-[#8d9aaa] hover:text-white"
+                      ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+                      : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   Print Dimensions
@@ -368,7 +314,7 @@ export function DpiConverterTool() {
               {previewTab === "frame" ? (
                 /* Framed Mockup on wall */
                 <div className="w-full flex flex-col items-center justify-center pt-8 pb-4">
-                  <div className="relative p-4 md:p-6 rounded-lg bg-gradient-to-b from-[#181a20] to-[#121318] shadow-2xl border-4 border-[#242730]">
+                  <div className="relative p-4 md:p-6 rounded-lg bg-gradient-to-b from-[#181a20] to-[var(--bg-elevated)] shadow-[var(--shadow-md)] border-4 border-[#242730]">
                     {/* Inner Mat Border */}
                     <div className="p-3 md:p-5 bg-[#fdfdfd] shadow-inner rounded-sm">
                       {/* Local image previews must stay in the browser. */}
@@ -381,12 +327,12 @@ export function DpiConverterTool() {
                     </div>
                   </div>
                   <div className="mt-4 text-center">
-                    <span className="text-xs font-bold text-[#c4cfdb] uppercase tracking-wider">
+                    <span className="text-[13px] font-medium text-[var(--text-secondary)]">
                       {unit === "in"
                         ? `${maxPrintSize?.inches.width}" × ${maxPrintSize?.inches.height}" at ${targetDpi} DPI`
                         : `${maxPrintSize?.cm.width} × ${maxPrintSize?.cm.height} cm at ${targetDpi} DPI`}
                     </span>
-                    <p className="text-[0.75rem] text-[#8d9aaa] mt-0.5">
+                    <p className="text-[0.75rem] text-[var(--text-tertiary)] mt-0.5">
                       Visual representation of gallery mat and frame
                     </p>
                   </div>
@@ -404,20 +350,20 @@ export function DpiConverterTool() {
                     />
 
                     {/* Width dimension badge */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--accent)] text-black text-xs font-black px-2.5 py-0.5 rounded shadow">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--primary)] text-[var(--primary-fg)] text-xs font-black px-2.5 py-0.5 rounded shadow">
                       {unit === "in" ? `${maxPrintSize?.inches.width} in` : `${maxPrintSize?.cm.width} cm`} ({origW}px)
                     </div>
 
                     {/* Height dimension badge */}
-                    <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 rotate-90 bg-[var(--accent)] text-black text-xs font-black px-2.5 py-0.5 rounded shadow whitespace-nowrap">
+                    <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 rotate-90 bg-[var(--primary)] text-[var(--primary-fg)] text-xs font-black px-2.5 py-0.5 rounded shadow whitespace-nowrap">
                       {unit === "in" ? `${maxPrintSize?.inches.height} in` : `${maxPrintSize?.cm.height} cm`} ({origH}px)
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-6 text-xs text-[#8d9aaa]">
-                    <span>Resolution: <strong className="text-white">{targetDpi} DPI</strong></span>
-                    <span>Total Pixels: <strong className="text-white">{origW} × {origH}</strong></span>
-                    <span>Density: <strong className="text-white">{Math.round(targetDpi / 0.0254)} px/m</strong></span>
+                  <div className="mt-6 flex items-center gap-6 text-xs text-[var(--text-tertiary)]">
+                    <span>Resolution: <strong className="text-[var(--text-primary)]">{targetDpi} DPI</strong></span>
+                    <span>Total Pixels: <strong className="text-[var(--text-primary)]">{origW} × {origH}</strong></span>
+                    <span>Density: <strong className="text-[var(--text-primary)]">{Math.round(targetDpi / 0.0254)} px/m</strong></span>
                   </div>
                 </div>
               )}
@@ -425,40 +371,40 @@ export function DpiConverterTool() {
 
             {/* Quick DPI Conversion Spec Card */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3.5 rounded-xl border border-white/5 bg-white/[0.02]">
-                <div className="text-[0.7rem] uppercase font-bold text-[#8d9aaa] mb-1">Print Width</div>
-                <div className="text-lg font-black text-[#e6edf5]">
+              <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">Print Width</div>
+                <div className="text-lg font-black text-[var(--text-primary)]">
                   {unit === "in" ? `${maxPrintSize?.inches.width}"` : `${maxPrintSize?.cm.width} cm`}
                 </div>
-                <div className="text-[0.7rem] text-[#8d9aaa]">
+                <div className="text-[0.7rem] text-[var(--text-tertiary)]">
                   {unit === "in" ? `${maxPrintSize?.cm.width} cm` : `${maxPrintSize?.inches.width} in`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-white/5 bg-white/[0.02]">
-                <div className="text-[0.7rem] uppercase font-bold text-[#8d9aaa] mb-1">Print Height</div>
-                <div className="text-lg font-black text-[#e6edf5]">
+              <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">Print Height</div>
+                <div className="text-lg font-black text-[var(--text-primary)]">
                   {unit === "in" ? `${maxPrintSize?.inches.height}"` : `${maxPrintSize?.cm.height} cm`}
                 </div>
-                <div className="text-[0.7rem] text-[#8d9aaa]">
+                <div className="text-[0.7rem] text-[var(--text-tertiary)]">
                   {unit === "in" ? `${maxPrintSize?.cm.height} cm` : `${maxPrintSize?.inches.height} in`}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-white/5 bg-white/[0.02]">
-                <div className="text-[0.7rem] uppercase font-bold text-[#8d9aaa] mb-1">Target DPI</div>
+              <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">Target DPI</div>
                 <div className="text-lg font-black text-[var(--accent)]">{targetDpi} DPI</div>
-                <div className="text-[0.7rem] text-[#8d9aaa]">
+                <div className="text-[0.7rem] text-[var(--text-tertiary)]">
                   {targetDpi >= 300 ? "300+ Fine Art" : "Standard Print"}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-white/5 bg-white/[0.02]">
-                <div className="text-[0.7rem] uppercase font-bold text-[#8d9aaa] mb-1">Aspect Ratio</div>
-                <div className="text-lg font-black text-[#e6edf5]">
+              <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <div className="text-xs font-medium text-[var(--text-tertiary)] mb-1">Aspect Ratio</div>
+                <div className="text-lg font-black text-[var(--text-primary)]">
                   {(origW / origH).toFixed(2)}:1
                 </div>
-                <div className="text-[0.7rem] text-[#8d9aaa]">
+                <div className="text-[0.7rem] text-[var(--text-tertiary)]">
                   {origW >= origH ? "Landscape" : "Portrait"}
                 </div>
               </div>
@@ -468,10 +414,10 @@ export function DpiConverterTool() {
           {/* Right Column: DPI Controls & Print Size Calculator */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Target DPI Setting */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3 flex items-center justify-between">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3 flex items-center justify-between">
                 <span>1. Select Target DPI</span>
-                <span className="text-xs font-normal text-[#8d9aaa]">Units: dots per inch</span>
+                <span className="text-xs font-normal text-[var(--text-tertiary)]">Units: dots per inch</span>
               </h2>
 
               <div className="grid grid-cols-4 gap-2 mb-4">
@@ -482,8 +428,8 @@ export function DpiConverterTool() {
                     onClick={() => setTargetDpi(dpiVal)}
                     className={`py-2 px-2 rounded-lg text-xs font-bold transition-all border ${
                       targetDpi === dpiVal
-                        ? "bg-[var(--accent)] text-black border-[var(--accent)]"
-                        : "border-white/10 bg-white/5 text-[#c4cfdb] hover:bg-white/10"
+                        ? "bg-[var(--primary)] text-[var(--primary-fg)] border-[var(--accent)]"
+                        : "border-[var(--border)] bg-[var(--hover)] text-[var(--text-secondary)] hover:bg-[var(--hover-strong)]"
                     }`}
                   >
                     {dpiVal} DPI
@@ -495,7 +441,7 @@ export function DpiConverterTool() {
               </div>
 
               <div className="flex items-center gap-3">
-                <label className="text-xs text-[#8d9aaa] whitespace-nowrap">Custom DPI:</label>
+                <label className="text-xs text-[var(--text-tertiary)] whitespace-nowrap">Custom DPI:</label>
                 <input
                   type="number"
                   min={1}
@@ -505,14 +451,14 @@ export function DpiConverterTool() {
                     const val = parseInt(e.target.value, 10);
                     if (!isNaN(val)) setTargetDpi(Math.max(1, Math.min(2400, val)));
                   }}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-[#e6edf5] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full bg-[var(--hover)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
             </div>
 
             {/* Operation Mode */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3">
                 2. Processing Mode
               </h2>
               <div className="space-y-3">
@@ -521,7 +467,7 @@ export function DpiConverterTool() {
                   className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                     opMode === "metadata"
                       ? "border-[var(--accent)]/50 bg-[var(--accent)]/5"
-                      : "border-white/5 bg-white/[0.02] hover:bg-white/[0.04]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--hover)]"
                   }`}
                 >
                   <input
@@ -532,10 +478,10 @@ export function DpiConverterTool() {
                     className="mt-1"
                   />
                   <div>
-                    <div className="text-sm font-bold text-[#e6edf5]">
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
                       Metadata Only (Recommended)
                     </div>
-                    <div className="text-xs text-[#8d9aaa] mt-0.5 leading-relaxed">
+                    <div className="text-xs text-[var(--text-tertiary)] mt-0.5 leading-relaxed">
                       Keeps the pixel dimensions and sets the PNG or JPEG density to {targetDpi} DPI. Choose the original format to avoid re-encoding. Check the size in your print preview.
                     </div>
                   </div>
@@ -546,7 +492,7 @@ export function DpiConverterTool() {
                   className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                     opMode === "resample"
                       ? "border-[var(--accent)]/50 bg-[var(--accent)]/5"
-                      : "border-white/5 bg-white/[0.02] hover:bg-white/[0.04]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--hover)]"
                   }`}
                 >
                   <input
@@ -557,10 +503,10 @@ export function DpiConverterTool() {
                     className="mt-1"
                   />
                   <div>
-                    <div className="text-sm font-bold text-[#e6edf5]">
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
                       Resample for Target Print Size
                     </div>
-                    <div className="text-xs text-[#8d9aaa] mt-0.5 leading-relaxed">
+                    <div className="text-xs text-[var(--text-tertiary)] mt-0.5 leading-relaxed">
                       Upscales/resamples pixels to match the exact dimensions required for a selected frame size (e.g. 8 × 10 inches at {targetDpi} DPI).
                     </div>
                   </div>
@@ -569,27 +515,27 @@ export function DpiConverterTool() {
             </div>
 
             {/* Export Settings & Download Button */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3">
                 3. Download Print-Ready Image
               </h2>
 
               <div className="grid grid-cols-2 gap-3 mb-4">
                 <div>
-                  <label className="text-xs text-[#8d9aaa] mb-1 block">Format</label>
+                  <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Format</label>
                   <select
                     value={exportFormat}
                     onChange={(e) => setExportFormat(e.target.value as "png" | "jpeg")}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-[#e6edf5] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full bg-[var(--hover)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                   >
-                    <option value="png" className="bg-[#121318]">PNG (Lossless, pHYs DPI)</option>
-                    <option value="jpeg" className="bg-[#121318]">JPG (Print Photo, JFIF DPI)</option>
+                    <option value="png" className="bg-[var(--bg-elevated)]">PNG (Lossless, pHYs DPI)</option>
+                    <option value="jpeg" className="bg-[var(--bg-elevated)]">JPG (Print Photo, JFIF DPI)</option>
                   </select>
                 </div>
 
                 {exportFormat === "jpeg" && (
                   <div>
-                    <label className="text-xs text-[#8d9aaa] mb-1 block">JPG Quality: {exportQuality}%</label>
+                    <label className="text-xs text-[var(--text-tertiary)] mb-1 block">JPG Quality: {exportQuality}%</label>
                     <input
                       type="range"
                       min={80}
@@ -612,7 +558,7 @@ export function DpiConverterTool() {
                 type="button"
                 onClick={handleDownload}
                 disabled={downloading}
-                className="w-full py-3.5 px-4 rounded-xl bg-[var(--accent)] text-black font-extrabold text-base hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[var(--accent)]/10"
+                className="w-full py-3.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-fg)] font-extrabold text-base hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-[var(--shadow-sm)]"
               >
                 {downloading ? (
                   <>
@@ -634,25 +580,25 @@ export function DpiConverterTool() {
           </div>
 
           {/* Full-width Print Size Evaluation Catalog */}
-          <div className="lg:col-span-12 border border-white/10 bg-[#0c0d12] rounded-2xl p-6 mt-4">
+          <div className="lg:col-span-12 border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-6 mt-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-xl font-extrabold text-[#e6edf5]">
+                <h3 className="text-xl font-extrabold text-[var(--text-primary)]">
                   Standard Print Size Evaluation ({unit === "in" ? "Inches" : "Centimeters"})
                 </h3>
-                <p className="text-xs text-[#8d9aaa] mt-1">
+                <p className="text-xs text-[var(--text-tertiary)] mt-1">
                   How crisp your {origW} × {origH} px image will look when printed at each standard physical frame size.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 {/* Unit toggle */}
-                <div className="flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5">
+                <div className="flex items-center rounded-lg border border-[var(--border)] bg-[var(--hover)] p-0.5">
                   <button
                     type="button"
                     onClick={() => setUnit("in")}
                     className={`px-3 py-1 rounded text-xs font-bold transition-colors ${
-                      unit === "in" ? "bg-[var(--accent)] text-black" : "text-[#8d9aaa] hover:text-white"
+                      unit === "in" ? "bg-[var(--primary)] text-[var(--primary-fg)]" : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     Inches
@@ -661,7 +607,7 @@ export function DpiConverterTool() {
                     type="button"
                     onClick={() => setUnit("cm")}
                     className={`px-3 py-1 rounded text-xs font-bold transition-colors ${
-                      unit === "cm" ? "bg-[var(--accent)] text-black" : "text-[#8d9aaa] hover:text-white"
+                      unit === "cm" ? "bg-[var(--primary)] text-[var(--primary-fg)]" : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     CM / Metric
@@ -669,7 +615,7 @@ export function DpiConverterTool() {
                 </div>
 
                 {/* Category filter */}
-                <div className="hidden sm:flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5">
+                <div className="hidden sm:flex items-center rounded-lg border border-[var(--border)] bg-[var(--hover)] p-0.5">
                   {(["all", "photo", "poster", "iso", "square"] as TargetCategory[]).map((cat) => (
                     <button
                       key={cat}
@@ -677,8 +623,8 @@ export function DpiConverterTool() {
                       onClick={() => setCategoryFilter(cat)}
                       className={`px-2.5 py-1 rounded text-xs font-semibold capitalize transition-colors ${
                         categoryFilter === cat
-                          ? "bg-white/15 text-white"
-                          : "text-[#8d9aaa] hover:text-white"
+                          ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
+                          : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {cat}
@@ -699,12 +645,12 @@ export function DpiConverterTool() {
                     className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 flex flex-col justify-between ${
                       isSelected
                         ? "border-[var(--accent)] bg-[var(--accent)]/10 shadow-md"
-                        : "border-white/5 bg-white/[0.015] hover:bg-white/[0.035] hover:border-white/15"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--hover)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-sm font-extrabold text-[#e6edf5]">
+                        <span className="text-sm font-extrabold text-[var(--text-primary)]">
                           {item.spec.name}
                         </span>
                         <span
@@ -718,20 +664,20 @@ export function DpiConverterTool() {
                         </span>
                       </div>
 
-                      <div className="text-xs text-[#8d9aaa] mb-3">
+                      <div className="text-xs text-[var(--text-tertiary)] mb-3">
                         {unit === "in"
                           ? `${item.spec.widthInches}" × ${item.spec.heightInches}" (${item.spec.widthCm} × ${item.spec.heightCm} cm)`
                           : `${item.spec.widthCm} × ${item.spec.heightCm} cm (${item.spec.widthInches}" × ${item.spec.heightInches}")`}
                       </div>
 
                       <div className="space-y-1 text-xs">
-                        <div className="flex justify-between text-[#8d9aaa]">
+                        <div className="flex justify-between text-[var(--text-tertiary)]">
                           <span>Effective DPI:</span>
-                          <strong className="text-[#e6edf5]">{item.effectiveDpi} DPI</strong>
+                          <strong className="text-[var(--text-primary)]">{item.effectiveDpi} DPI</strong>
                         </div>
-                        <div className="flex justify-between text-[#8d9aaa]">
+                        <div className="flex justify-between text-[var(--text-tertiary)]">
                           <span>Ideal for 300 DPI:</span>
-                          <span className="text-[#c4cfdb]">
+                          <span className="text-[var(--text-secondary)]">
                             {item.pixelsNeededAt300Dpi.width} × {item.pixelsNeededAt300Dpi.height} px
                           </span>
                         </div>
@@ -739,7 +685,7 @@ export function DpiConverterTool() {
                     </div>
 
                     {item.rating === "low" && (
-                      <div className="mt-3 pt-2.5 border-t border-white/5">
+                      <div className="mt-3 pt-2.5 border-t border-[var(--border-subtle)]">
                         <Link
                           href="/upscaler"
                           onClick={(e) => e.stopPropagation()}

@@ -10,7 +10,7 @@ const PATH = "/guides/how-to-vectorize-image-to-svg";
 const TITLE = "How to Vectorize an Image to SVG Curves (Potrace Guide)";
 const DESCRIPTION = "Turn PNGs, JPGs, and raster logos into scalable SVG paths with Potrace edge tracing, color quantization, and Bézier curve optimization.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export const metadata = pageMetadata({
   title: "How to Vectorize an Image to SVG With Potrace",
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
 });
 
 export default function VectorizeImageGuide() {
@@ -37,19 +37,19 @@ export default function VectorizeImageGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-12"
+        dateModified="2026-12-24"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>
           &larr; All guides
         </Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -67,6 +67,8 @@ export default function VectorizeImageGuide() {
             { id: "best-image-types", label: "Which Images Vectorize Best?", level: 2 },
             { id: "fine-tuning-parameters", label: "Fine-Tuning Thresholds and Curve Smoothness", level: 2 },
             { id: "how-to-vectorize", label: "How to Vectorize an Image Free with SquarePic", level: 2 },
+            { id: "prepare-source", label: "Preparing a raster image before tracing", level: 2 },
+            { id: "checking-output", label: "Checking the SVG output and its limits", level: 2 },
           ]}
         />
 
@@ -127,6 +129,28 @@ export default function VectorizeImageGuide() {
           <li>Adjust the threshold slider while inspecting the live vector preview.</li>
           <li>Click <em>Download SVG Vector File</em>, export a <em>4K PNG</em>, or click <em>Copy SVG Code</em> / <em>React JSX</em> to paste directly into your workflow.</li>
         </ol>
+
+        <h2 id="prepare-source" className={heading}>Preparing a raster image before tracing</h2>
+        <p className="mb-4">
+          Tracing quality depends heavily on the source. Start with the largest and cleanest version of the graphic you have. A small 200-pixel logo that looks acceptable on a web page can produce wobbly outlines once enlarged, because Potrace follows the jaggies around each pixel. If you only have a small file, consider extracting just the relevant region with the <Link href="/cropper" className={link}>cropper</Link> so the tracer spends its detail on the mark itself.
+        </p>
+        <p className="mb-4">
+          Backgrounds cause trouble. A logo photographed or screenshotted from a colored slide should be isolated first, ideally on a plain white background with clear contrast. For monochrome tracing, remove shadows and gradients if possible; soft shadows become blobs of thresholded black unless you raise the brightness threshold carefully. For photographs with continuous tones, automatic tracing rarely produces a useful SVG: it creates hundreds of tiny shapes that look like a paint-by-numbers poster and the file can end up larger than the original JPEG. Vectorization works best for flat artwork, lettering, silhouettes and simple geometric marks.
+        </p>
+        <p className="mb-4">
+          Upscaling a source before tracing is not always the fix, but a carefully enlarged image with smooth edges can give Potrace a cleaner boundary to follow. Keep in mind that enlarging cannot invent missing corners or restore a blurred logo. If the original artwork was sharp but small, a modest enlargement using the <Link href="/upscaler" className={link}>upscaler</Link> or pixel-perfect scaling for pixel art may help. For noisy scanned signatures, apply the <Link href="/guides/how-to-sharpen-blurry-photos" className={link}>sharpening guide</Link> or check for a higher-resolution scan first.
+        </p>
+
+        <h2 id="checking-output" className={heading}>Checking the SVG output and its limits</h2>
+        <p className="mb-4">
+          After exporting, open the SVG in a browser and zoom in to several hundred percent. Check curves for unwanted bumps, straight edges for extra anchor points and closed letters for holes that should stay transparent. Compare the traced preview with the original side by side. In multi-color mode, inspect each palette color separately: reducing a photo or gradient to 8 or 16 colors will band smooth transitions, and increasing the palette raises path count and file size.
+        </p>
+        <p className="mb-4">
+          The SVG is made of paths, not a live filter, so stray specks, merged counter shapes and rounded corners are difficult to repair afterward with simple sliders. Try a smaller despeckle value to keep small details, or a larger one to remove noise, and re-trace rather than editing dozens of nodes by hand. For a clean logo, a low node count is a good sign; a very large path count usually means the source contains texture or noise that the tracer is treating as detail.
+        </p>
+        <p className="mb-4">
+          Test the SVG at the sizes you actually plan to use: a 24-pixel navigation icon, a 512-pixel app icon and a large print. Thin strokes that disappear at tiny sizes or heavy shapes that close up at small sizes need design adjustments in the source artwork. Before publishing, confirm your usage rights for the original image and any logo or character it contains. A vector copy does not change copyright. If the graphic is a pixel-art sprite that should keep crisp square pixels rather than smooth curves, the <Link href="/guides/how-to-upscale-pixel-art" className={link}>pixel art scaling guide</Link> is the better route.
+        </p>
 
         <VectorExample />
         <RelatedGuides current={PATH} />

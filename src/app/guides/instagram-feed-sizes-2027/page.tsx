@@ -15,9 +15,9 @@ export default function InstagramGuide() {
  return <>
   <BreadcrumbSchema items={[{name:"Home",url:SITE},{name:"Guides",url:`${SITE}/guides`},{name:"Instagram photo sizes",url:`${SITE}${PATH}`}]} />
   <ArticleSchema title={TITLE} description="2027 planning guide. Compare Instagram feed, carousel and profile sizes with square, portrait and landscape canvases. See fit-versus-crop examples and check placement previews." url={`${SITE}${PATH}`} imageUrl={`${SITE}/og/og-instagram-feed-sizes-2027.png`} datePublished="2026-10-09" dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE}/author/sevenonelabs`} />
-  <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-[#8d9aaa] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#e6edf5] [&_h2]:mt-8 [&_h2]:mb-3 [&_a]:text-[var(--accent)] [&_a]:underline">
+  <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-[var(--text-tertiary)] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:mt-8 [&_h2]:mb-3 [&_a]:text-[var(--accent)] [&_a]:underline">
         <Link href="/guides" className="inline-flex min-h-11 items-center mb-4 text-base font-semibold text-[var(--accent)] hover:underline">&larr; All guides</Link>
-   <h1 className="text-3xl font-extrabold tracking-tight text-[#e6edf5] mb-4"><PlatformIcon platform="instagram" />{" "}{TITLE}</h1>
+   <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4"><PlatformIcon platform="instagram" />{" "}{TITLE}</h1>
    <p className="text-sm mb-5">Updated December 12, 2026. Working sizes checked October 9, 2026. By <Link href="/author/sevenonelabs">SevenOneLabs</Link>. We checked the presets against the exported images. Instagram Help restricted access, so we could not verify upload limits.</p>
    <p>A square file and its profile-grid preview can show different parts of a photo. Prepare the canvas you need, then check Instagram&apos;s actual preview before posting. Use the sizes below as starting points for your artwork.</p>
         <TableOfContents items={[
@@ -40,6 +40,11 @@ export default function InstagramGuide() {
     "id": "export-once-from-the-original",
     "label": "Export once from the original",
     "level": 2
+  },
+  {
+    "id": "plan-for-the-grid",
+    "label": "Plan a consistent profile grid",
+    "level": 2
   }
 ]} />
    <h2 id="choose-a-working-canvas">Choose a working canvas</h2>
@@ -53,6 +58,9 @@ export default function InstagramGuide() {
    <p>Prepare a consistent canvas for related carousel artwork and review every slide. Keep key text away from edges so you can adjust it when the visible preview changes. Use the <Link href="/guides/instagram-reels-stories-guide">Reels and Stories guide</Link> for vertical artwork and sample overlay checks.</p>
    <h2 id="export-once-from-the-original">Export once from the original</h2>
    <p>JPEG is useful for photographs; PNG retains sharp graphic edges and alpha. Instagram may process the upload again. Avoid repeated lossy exports and check that text remains readable after upload. Enlarging a small file adds pixels but cannot recover missing detail.</p>
+   <h2 id="plan-for-the-grid">Plan a consistent profile grid</h2>
+   <p>A feed post and its grid thumbnail can display different crops, so compose with a safe center instead of relying on the outer corners. Keep faces, titles and logos within the middle of the canvas and treat the edges as flexible margin. For a carousel, preview the first image separately because it represents the whole post in the feed; the later slides can carry more detail once someone swipes.</p>
+   <p className="mt-3">Consistency helps a profile look intentional without making every post identical. Choose a small set of canvases, such as square for product shots and 4:5 for portraits, and keep a similar level of brightness and contrast across the row. If a brand adds text banners, keep the type size large enough to stay readable at grid scale and leave padding on all sides. Save an editable master and export a fresh file for each placement rather than re-uploading a screenshot of a previous post.</p>
    <ResizeExample platform="instagram" tutorial />
    <RelatedGuides current="instagram-feed-sizes-2027" />
   </article>

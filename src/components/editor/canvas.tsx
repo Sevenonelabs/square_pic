@@ -194,23 +194,24 @@ const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
     return (
       <div
         ref={containerRef}
-        className="editor-canvas-container w-full h-full min-h-0 flex-1 flex items-center justify-center p-2.5 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03)_0%,transparent_75%),#030406] rounded-md border border-[rgba(255,255,255,0.10)] relative overflow-hidden max-h-full min-w-0 will-change-transform"
+        className="editor-canvas-container relative flex h-full max-h-full min-h-0 w-full min-w-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] p-3 will-change-transform sm:p-4"
       >
         {loading && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[rgba(3,4,6,0.85)]">
-            <div className="w-8 h-8 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-            <span className="text-[0.875rem] text-[#8d9aaa] font-semibold">Loading image...</span>
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[var(--bg-stage)]/90 backdrop-blur-sm">
+            <div className="size-7 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
+            <span className="text-sm font-medium text-[var(--text-secondary)]">Loading image…</span>
           </div>
         )}
         <canvas
           ref={canvasRef}
-          className={`${hasImage ? "block" : "hidden"} max-w-full max-h-full object-contain shadow-[0_16px_48px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.05)] ${state.mode === "transparent" ? "transparency-grid" : ""}`}
+          className={`${hasImage ? "block" : "hidden"} max-h-full max-w-full object-contain shadow-[var(--shadow-md)] ${state.mode === "transparent" ? "transparency-grid" : ""}`}
         />
         {!hasImage && !loading && <DropZone onFile={handleFile} />}
         {hasImage && (
           <button
+            type="button"
             onClick={handleReset}
-            className="absolute top-2 right-2 bg-[rgba(0,0,0,0.5)] border border-[rgba(255,255,255,0.1)] text-white text-sm font-semibold px-3 py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-[rgba(0,0,0,0.7)]"
+            className="absolute right-3 top-3 z-20 inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 px-3.5 text-[13px] font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] backdrop-blur-md transition-colors hover:bg-[var(--bg-elevated)]"
           >
             New Image
           </button>

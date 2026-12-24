@@ -200,6 +200,7 @@ export function OrgSchema({ siteUrl }: { siteUrl?: string }) {
         description: "Free online square image maker, image resizer, compressor, and converter. Privacy-first, no uploads, no signup.",
         logo: `${base}/images/logo-icon.svg`,
         sameAs: ["https://github.com/Sevenonelabs/square_pic"],
+        founder: { "@type": "Person", name: "Shivam", url: "https://www.7shivam1.blog" },
         contactPoint: {
           "@type": "ContactPoint",
           url: `${base}/support#contact-form`,

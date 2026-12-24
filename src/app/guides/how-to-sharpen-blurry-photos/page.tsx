@@ -10,7 +10,7 @@ const PATH = "/guides/how-to-sharpen-blurry-photos";
 const TITLE = "How to Sharpen Photos and Scans Without Halos";
 const DESCRIPTION = "Learn how to sharpen photos and scanned text with unsharp masking. Compare presets, check for halos and spot motion blur that sharpening cannot fix.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-photo-enhancer.png",
   article: true,
-  modifiedTime: "2026-12-12",
+  modifiedTime: "2026-12-24",
   publishedTime: "2026-11-28",
 });
 
@@ -38,19 +38,19 @@ export default function SharpenPhotoGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-photo-enhancer.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-12"
+        dateModified="2026-12-24"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>
           &larr; All guides
         </Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -67,6 +67,8 @@ export default function SharpenPhotoGuide() {
             { id: "parameters", label: "Mastering Amount, Radius, and Threshold", level: 2 },
             { id: "step-by-step", label: "How to Sharpen an Image Online Free", level: 2 },
             { id: "limits", label: "When to stop sharpening", level: 2 },
+            { id: "fix-source", label: "What to do when sharpening is not enough", level: 2 },
+            { id: "output-choices", label: "Choosing an export format after sharpening", level: 2 },
           ]}
         />
 
@@ -93,23 +95,23 @@ export default function SharpenPhotoGuide() {
           Mastering Amount, Radius, and Threshold
         </h2>
         <div className="space-y-4 my-4">
-          <div className="bg-[rgba(255,255,255,0.02)] border border-white/10 rounded-xl p-4">
-            <h3 className="text-base font-bold text-[#e6edf5] mb-1">Amount (0% to 250%)</h3>
-            <p className="text-sm text-[#8d9aaa] m-0">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Amount (0% to 250%)</h3>
+            <p className="text-sm text-[var(--text-tertiary)] m-0">
               Determines how much contrast is injected along detected borders. For portraits, 70%–110% maintains natural skin texture. For scanned text or line drawings, 150%–200% makes letters pop against paper.
             </p>
           </div>
 
-          <div className="bg-[rgba(255,255,255,0.02)] border border-white/10 rounded-xl p-4">
-            <h3 className="text-base font-bold text-[#e6edf5] mb-1">Radius (1px to 5px)</h3>
-            <p className="text-sm text-[#8d9aaa] m-0">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Radius (1px to 5px)</h3>
+            <p className="text-sm text-[var(--text-tertiary)] m-0">
               Radius sets the width of the contrast band. Try 1 px on fine lettering. If 2 px creates a bright outline around dark strokes, reduce it again.
             </p>
           </div>
 
-          <div className="bg-[rgba(255,255,255,0.02)] border border-white/10 rounded-xl p-4">
-            <h3 className="text-base font-bold text-[#e6edf5] mb-1">Threshold (0 to 40)</h3>
-            <p className="text-sm text-[#8d9aaa] m-0">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Threshold (0 to 40)</h3>
+            <p className="text-sm text-[var(--text-tertiary)] m-0">
               The noise gate. Pixels whose difference is smaller than the threshold are left untouched. Setting threshold to 3–6 prevents film grain or sky sensor noise from becoming rough and gritty.
             </p>
           </div>
@@ -146,6 +148,29 @@ export default function SharpenPhotoGuide() {
         </h2>
         <p>
           Compare the counters inside a small e or a on a scan at 100% zoom. If the opening fills with dark pixels, reduce Amount. If it was already closed in the original, use a higher resolution scan. On a portrait, stop if you see pale outlines along the jaw or eyelashes.
+        </p>
+
+        <h2 id="fix-source" className={heading}>
+          What to do when sharpening is not enough
+        </h2>
+        <p>
+          Sharpening is a contrast adjustment at existing edges. When the edge itself is gone, pushing the sliders harder only turns nearby noise and compression blocks into visible artifacts. Try to identify the cause before spending time tuning. A photo taken with a slow shutter speed often shows a consistent direction of ghosting; a better frame from the same burst may be sharp, while no amount of unsharp masking will remove the double outline cleanly.
+        </p>
+        <p className="mt-3">
+          Focus blur is harder still. If the camera locked onto the background, fine texture in the foreground cannot be reconstructed by a deterministic filter. In that situation, choose a smaller output size where the softness is less visible, or look for a higher-resolution original from the camera or cloud backup. A print viewed from across a room can tolerate more softness than a face on a phone screen held close.
+        </p>
+        <p className="mt-3">
+          Low-resolution web images and chat downloads are another common source of softness. Before sharpening, check the file in the <Link href="/image-size-calculator" className={link}>image size calculator</Link> to confirm its width and height. If the image needs more pixels for a larger display or print, enlarge it first with the <Link href="/upscaler" className={link}>upscaler</Link> using a moderate factor, then apply a light sharpening pass. If it already has enough pixels and only looks dull, the <Link href="/photo-enhancer" className={link}>photo enhancer</Link> can adjust levels and color before you sharpen.
+        </p>
+
+        <h2 id="output-choices" className={heading}>
+          Choosing an export format after sharpening
+        </h2>
+        <p>
+          Export a lossless PNG when you want to keep the sharpened pixels intact for printing, layout work or another editing step. Once you save as JPEG, a fresh compression pass removes some high-frequency detail and can make halos more obvious if the quality setting is low. For photographs that will be uploaded to a website or shared by email, a high-quality JPEG or WebP is usually a good compromise, but inspect the downloaded file rather than only the on-screen preview.
+        </p>
+        <p className="mt-3">
+          Keep the unsharpened source next to the finished file. If the export looks harsh, you can return to the original and try a gentler radius or higher threshold instead of trying to undo sharpening on the already processed image. Every subsequent save adds another generation of lossy compression. When the destination enforces a file-size cap, resize and sharpen first, then follow the <Link href="/guides/how-to-compress-image-to-target-size" className={link}>target-size compression guide</Link> for the final export.
         </p>
 
         <WorkedExample tool="sharpen-image" tutorial />

@@ -113,14 +113,14 @@ export default function FAQPage() {
       <h1 className="text-center text-[2rem] font-extrabold tracking-tight mb-6">SquarePic FAQ: Image Editing Help</h1>
       {SECTIONS.map((section) => (
         <section key={section.title} className="mb-8">
-          <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-3 pb-1.5 border-b border-[rgba(255,255,255,0.06)]">
+          <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-3 pb-1.5 border-b border-[var(--border-subtle)]">
             {section.title}
           </h2>
           <div className="space-y-5">
             {section.items.map((i) => (
               <div key={i}>
                 <h3 className="text-[var(--accent)] mb-1 text-[1rem] font-bold">{FAQS[i].q}</h3>
-                <p className="text-[0.95rem] text-[#8d9aaa] leading-relaxed">{FAQS[i].a}{i === 8 && <> <Link href="/support#contact-form" className="text-[var(--accent)] underline">Open the support contact form</Link>.</>}</p>
+                <p className="text-[0.95rem] text-[var(--text-tertiary)] leading-relaxed">{FAQS[i].a}{i === 8 && <> <Link href="/support#contact-form" className="text-[var(--accent)] underline">Open the support contact form</Link>.</>}</p>
               </div>
             ))}
           </div>

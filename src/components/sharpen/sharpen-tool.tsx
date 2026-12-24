@@ -5,7 +5,9 @@ import { useImageLoader } from "@/lib/use-image-loader";
 import { useRef, useState, useCallback, useEffect } from "react";
 import { canvasBlob, downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
-import { motion } from "motion/react";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import {
   processSharpen,
   SHARPEN_PRESETS,
@@ -225,101 +227,40 @@ export function SharpenTool() {
 
   return (
     <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            Unsharp masking
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Noise Gate Protection
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            Non-AI Geometric Truth
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            100% In-Browser Privacy
-          </span>
-        </div>
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
-          Image Sharpener
-        </h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
-          Increase contrast along edges in a photo or scan. Compare the result with the original before downloading.
-          No generative hallucinations and zero cloud uploads.
-        </p>
-      </motion.div>
+      {!image && (
+        <ToolPageHeader
+          title="Image Sharpener"
+          description="Increase contrast along edges in a photo or scan. Compare the result with the original before downloading, all locally."
+        />
+      )}
 
       {/* Main workspace */}
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-            }}
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.015)] hover:bg-[var(--accent)]/[0.03] rounded-xl py-3 px-4 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-1.5"
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/png,image/jpeg,image/webp"
+            onFiles={(files) => { if (files[0]) handleFile(files[0]); }}
+            title="Upload a blurry photo or scan"
+            hint="PNG, JPG or WebP · processed locally in your browser"
+          />
+          <button
+            type="button"
+            onClick={handleTrySample}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={(e) => {
-                if (e.target.files?.[0]) handleFile(e.target.files[0]);
-              }}
-            />
-            <div className="w-8 h-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
-                <line x1="9.69" y1="8" x2="21.17" y2="8" />
-                <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
-                <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
-                <line x1="14.31" y1="16" x2="2.83" y2="16" />
-                <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
-              </svg>
-            </div>
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop blurry photo or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] m-0">
-              PNG, JPG, WebP • Zero cloud uploads
-            </p>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handleTrySample}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
-            >
-              <span>🖼</span> Try with sample photo
-            </button>
-            <div className="inline-flex items-center gap-2.5 text-[0.7rem] text-[#8d9aaa]">
-              <span>✓ Adjustable Strength</span>
-              <span>•</span>
-              <span>✓ Anti-Noise Gate</span>
-              <span>•</span>
-              <span>✓ Split Comparison</span>
-            </div>
-          </div>
+            <ImageSquareIcon aria-hidden="true" size={16} />
+            Try with a sample photo
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
           {/* Preview Panel */}
           <div className="lg:col-span-2 min-w-0 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
-            <div className="flex flex-wrap gap-2 items-center justify-between bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-3 py-2 rounded-xl shrink-0">
-              <div className="flex items-center gap-2 text-sm text-[#e6edf5] truncate max-w-[280px]">
+            <div className="flex flex-wrap gap-2 items-center justify-between bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 rounded-xl shrink-0">
+              <div className="flex items-center gap-2 text-sm text-[var(--text-primary)] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>
-                <span className="text-xs text-[#8d9aaa] shrink-0">
+                <span className="text-xs text-[var(--text-tertiary)] shrink-0">
                   ({image.naturalWidth}×{image.naturalHeight}px)
                 </span>
               </div>
@@ -331,7 +272,7 @@ export function SharpenTool() {
                   className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     isZoomed
                       ? "bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/40 font-bold"
-                      : "bg-black/40 text-[#8d9aaa] hover:text-[#e6edf5] border border-white/5"
+                      : "bg-[var(--bg-sunken)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]"
                   }`}
                   title="Toggle 100% 1:1 pixel zoom"
                 >
@@ -342,15 +283,15 @@ export function SharpenTool() {
                   {isZoomed ? "Fit View" : "100% Zoom"}
                 </button>
 
-                <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+                <div className="flex items-center gap-1.5 bg-[var(--bg-sunken)] p-1 rounded-lg border border-[var(--border-subtle)]">
                   {(["compare", "sharpened", "original"] as const).map((mode) => (
                     <button
                       key={mode}
                       onClick={() => setDisplayMode(mode)}
                       className={`px-3 py-1 rounded text-xs font-semibold capitalize transition-all cursor-pointer ${
                         displayMode === mode
-                          ? "bg-[var(--accent)] text-black font-bold"
-                          : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                          ? "bg-[var(--primary)] text-[var(--primary-fg)] font-bold"
+                          : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {mode}
@@ -361,12 +302,12 @@ export function SharpenTool() {
             </div>
 
             {/* Split Slider Preview */}
-            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[rgba(255,255,255,0.08)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
+            <div className={`relative w-full aspect-[4/3] max-h-[560px] bg-black/60 rounded-xl border border-[var(--border)] flex select-none ${isZoomed ? "overflow-auto" : "overflow-hidden"}`}>
               {processing && (
                 <div className="absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-7 h-7 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-                    <span className="text-xs font-bold text-[#e6edf5]">Sharpening image...</span>
+                    <span className="text-xs font-bold text-[var(--text-primary)]">Sharpening image...</span>
                   </div>
                 </div>
               )}
@@ -399,15 +340,15 @@ export function SharpenTool() {
                     style={{ left: `${sliderPos}%` }}
                   >
                     <div onTouchStart={isZoomed ? startDrag : undefined}
-                      className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
+                      className="absolute pointer-events-auto touch-none top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[var(--primary-fg)] flex items-center justify-center shadow-lg border border-black/20 text-xs font-extrabold">
                       ↔
                     </div>
                   </div>
 
-                  <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs border border-white/10 px-2 py-0.5 rounded text-[0.7rem] font-bold text-white z-10 pointer-events-none">
+                  <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs border border-[var(--border)] px-2 py-0.5 rounded text-[0.7rem] font-bold text-white z-10 pointer-events-none">
                     Before
                   </div>
-                  <div className="absolute top-3 right-3 bg-[var(--accent)]/90 backdrop-blur-xs border border-black/20 px-2 py-0.5 rounded text-[0.7rem] font-bold text-black z-10 pointer-events-none">
+                  <div className="absolute top-3 right-3 bg-[var(--primary)]/90 backdrop-blur-xs border border-black/20 px-2 py-0.5 rounded text-[0.7rem] font-bold text-[var(--primary-fg)] z-10 pointer-events-none">
                     After sharpening
                   </div>
                 </div>
@@ -428,11 +369,11 @@ export function SharpenTool() {
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#8d9aaa]">
+            <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)]">
               <span>Drag the slider to compare edge sharpness across soft areas.</span>
               <button
                 onClick={reset}
-                className="text-[#f43f5e] hover:underline cursor-pointer bg-transparent border-none p-0 font-medium"
+                className="text-[var(--danger)] hover:underline cursor-pointer bg-transparent border-none p-0 font-medium"
               >
                 Clear & Upload Another
               </button>
@@ -440,9 +381,9 @@ export function SharpenTool() {
           </div>
 
           {/* Controls Panel */}
-          <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-5 flex flex-col gap-5">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 flex flex-col gap-5">
             <div>
-              <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block mb-2.5">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block mb-2.5">
                 Sharpening presets
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -460,26 +401,26 @@ export function SharpenTool() {
                     className={`p-2.5 rounded-lg border text-left transition-all ${
                       preset === p.key
                         ? "bg-[var(--accent)]/15 border-[var(--accent)] text-[var(--accent)]"
-                        : "bg-white/[0.02] border-white/5 text-[#c4cfdb] hover:border-white/15 hover:bg-white/[0.04]"
+                        : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--hover)]"
                     }`}
                   >
                     <div className="text-xs font-bold">{p.label}</div>
-                    <div className="text-[0.68rem] text-[#8d9aaa] leading-tight mt-0.5">{p.desc}</div>
+                    <div className="text-[0.68rem] text-[var(--text-tertiary)] leading-tight mt-0.5">{p.desc}</div>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Slider Controls */}
-            <div className="border-t border-white/5 pt-4 space-y-4">
-              <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block">
+            <div className="border-t border-[var(--border-subtle)] pt-4 space-y-4">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block">
                 Unsharp Mask Parameters
               </label>
 
               {/* Amount */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-[#c4cfdb] font-semibold">Amount (Strength)</span>
+                  <span className="text-[var(--text-secondary)] font-semibold">Amount (Strength)</span>
                   <span className="text-[var(--accent)] font-mono">{options.amount}%</span>
                 </div>
                 <input
@@ -490,7 +431,7 @@ export function SharpenTool() {
                   onChange={(e) => updateOption("amount", Number(e.target.value))}
                   className="w-full accent-[var(--accent)] cursor-pointer"
                 />
-                <span className="text-[0.7rem] text-[#8d9aaa] block mt-0.5">
+                <span className="text-[0.7rem] text-[var(--text-tertiary)] block mt-0.5">
                   Controls how strongly edge contrast is boosted.
                 </span>
               </div>
@@ -498,7 +439,7 @@ export function SharpenTool() {
               {/* Radius */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-[#c4cfdb] font-semibold">Radius (Spread)</span>
+                  <span className="text-[var(--text-secondary)] font-semibold">Radius (Spread)</span>
                   <span className="text-[var(--accent)] font-mono">{options.radius} px</span>
                 </div>
                 <input
@@ -510,7 +451,7 @@ export function SharpenTool() {
                   onChange={(e) => updateOption("radius", Number(e.target.value))}
                   className="w-full accent-[var(--accent)] cursor-pointer"
                 />
-                <span className="text-[0.7rem] text-[#8d9aaa] block mt-0.5">
+                <span className="text-[0.7rem] text-[var(--text-tertiary)] block mt-0.5">
                   Width of the edges to sharpen. 1-2px for fine lines; 3-5px for wide blur.
                 </span>
               </div>
@@ -518,7 +459,7 @@ export function SharpenTool() {
               {/* Threshold */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-[#c4cfdb] font-semibold">Threshold (Noise Gate)</span>
+                  <span className="text-[var(--text-secondary)] font-semibold">Threshold (Noise Gate)</span>
                   <span className="text-[var(--accent)] font-mono">{options.threshold}</span>
                 </div>
                 <input
@@ -529,27 +470,27 @@ export function SharpenTool() {
                   onChange={(e) => updateOption("threshold", Number(e.target.value))}
                   className="w-full accent-[var(--accent)] cursor-pointer"
                 />
-                <span className="text-[0.7rem] text-[#8d9aaa] block mt-0.5">
+                <span className="text-[0.7rem] text-[var(--text-tertiary)] block mt-0.5">
                   Prevents sharpening film grain and background sensor noise.
                 </span>
               </div>
             </div>
 
             {/* Export Section */}
-            <div className="border-t border-white/5 pt-4 flex flex-col gap-3">
-              <label className="text-xs font-bold text-[#8d9aaa] uppercase tracking-wider block">
+            <div className="border-t border-[var(--border-subtle)] pt-4 flex flex-col gap-3">
+              <label className="text-xs font-medium text-[var(--text-tertiary)] block">
                 Export Options
               </label>
 
-              <div className="grid grid-cols-3 gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
+              <div className="grid grid-cols-3 gap-1.5 bg-[var(--bg-sunken)] p-1 rounded-lg border border-[var(--border-subtle)]">
                 {(["png", "jpeg", "webp"] as const).map((fmt) => (
                   <button
                     key={fmt}
                     onClick={() => setExpFormat(fmt)}
                     className={`py-1.5 rounded text-xs font-bold uppercase transition-all ${
                       expFormat === fmt
-                        ? "bg-[var(--accent)] text-black"
-                        : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                        ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {fmt}
@@ -559,7 +500,7 @@ export function SharpenTool() {
 
               {expFormat !== "png" && (
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#8d9aaa] mb-1">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)] mb-1">
                     <span>Quality</span>
                     <span>{expQuality}%</span>
                   </div>
@@ -577,7 +518,7 @@ export function SharpenTool() {
               <button
                 onClick={handleExport}
                 disabled={!result || processing}
-                className="w-full py-3 rounded-lg bg-[var(--accent)] text-black font-extrabold text-sm hover:brightness-110 active:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-lg bg-[var(--primary)] text-[var(--primary-fg)] font-extrabold text-sm hover:brightness-110 active:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -588,13 +529,13 @@ export function SharpenTool() {
               <button
                 onClick={handleCopy}
                 disabled={!result || processing}
-                className="w-full py-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#c4cfdb] font-semibold text-xs border border-white/10 transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-2 rounded-lg bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-[var(--text-secondary)] font-semibold text-xs border border-[var(--border)] transition-all flex items-center justify-center gap-1.5"
               >
                 {copied ? "✓ Copied to Clipboard!" : "Copy to Clipboard"}
               </button>
 
               {error && (
-                <div className="p-2.5 rounded bg-[#f43f5e]/10 border border-[#f43f5e]/20 text-[#f43f5e] text-xs">
+                <div className="p-2.5 rounded bg-[var(--danger)]/10 border border-[var(--danger)]/20 text-[var(--danger)] text-xs">
                   {error}
                 </div>
               )}

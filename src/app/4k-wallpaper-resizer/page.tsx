@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   image: "/og/og-home.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
 
 const questions = [
   {
@@ -62,7 +62,7 @@ export default function WallpaperResizerPage() {
 
       <ToolLinks current="/4k-wallpaper-resizer" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>How to Fit Any Photo to 4K Monitor Resolution</h2>
         <p>
           High-resolution 4K displays and curved ultrawide monitors bring incredible desktop clarity, but finding wallpapers that fit their exact aspect ratios can be difficult. Setting an image with mismatched dimensions usually results in ugly black bars on the sides (pillarboxing) or severe distortion from forced stretching.
@@ -76,43 +76,43 @@ export default function WallpaperResizerPage() {
         </ul>
 
         <h2 className={heading}>Popular Wallpaper Resolutions Cheat Sheet</h2>
-        <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
+        <div className="overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-[#e6edf5]">
+              <tr className="bg-[var(--hover)] border-b border-[var(--border)] text-[var(--text-primary)]">
                 <th className="p-3 font-bold">Category</th>
                 <th className="p-3 font-bold">Resolution (px)</th>
                 <th className="p-3 font-bold">Aspect Ratio</th>
                 <th className="p-3 font-bold">Target Devices</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">4K UHD</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">4K UHD</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">3840 × 2160</td>
                 <td className="p-3">16:9</td>
                 <td className="p-3">Standard 4K PC monitors, 4K TVs</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Ultrawide QHD</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Ultrawide QHD</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">3440 × 1440</td>
                 <td className="p-3">21:9</td>
                 <td className="p-3">34-inch curved gaming & productivity monitors</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Super Ultrawide</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Super Ultrawide</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">5120 × 1440</td>
                 <td className="p-3">32:9</td>
                 <td className="p-3">49-inch curved dual-QHD displays</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">2K / QHD</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">2K / QHD</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">2560 × 1440</td>
                 <td className="p-3">16:9</td>
                 <td className="p-3">1440p gaming displays, 27-inch iMacs</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">iPhone Pro Max</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">iPhone Pro Max</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">1290 × 2796</td>
                 <td className="p-3">9:19.5</td>
                 <td className="p-3">iPhone 16 / 15 Pro Max lock & home screens</td>

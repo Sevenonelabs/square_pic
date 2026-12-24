@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
   image: "/og/og-home.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const codeBlock = "bg-black/50 border border-white/10 rounded-xl p-3.5 font-mono text-xs text-[#c4cfdb] overflow-x-auto my-3";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
 
 
 const questions = [
@@ -71,7 +71,7 @@ export default function ImageToSvgPage() {
 
       <ToolLinks current="/image-to-svg" />
 
-      <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>Compare a PNG logo and its traced SVG</h2>
         <VectorExample />
 
@@ -85,46 +85,46 @@ export default function ImageToSvgPage() {
 
         {/* Raster vs Vector Table */}
         <h2 className={heading}>Raster vs. Vector Graphics: Key Differences</h2>
-        <div className="overflow-x-auto my-4 border border-white/10 rounded-xl">
+        <div className="overflow-x-auto my-4 border border-[var(--border)] rounded-xl">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-[#e6edf5]">
+              <tr className="bg-[var(--hover)] border-b border-[var(--border)] text-[var(--text-primary)]">
                 <th className="p-3 font-bold">Feature</th>
                 <th className="p-3 font-bold">Raster (PNG, JPG, WebP)</th>
                 <th className="p-3 font-bold">Vector (SVG)</th>
                 <th className="p-3 font-bold">Winner</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[var(--border-subtle)]">
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Scalability</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Scalability</td>
                 <td className="p-3">Pixelates & blurs when enlarged</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">Infinite resolution at any size</td>
-                <td className="p-3 font-bold text-emerald-400">Vector (SVG)</td>
+                <td className="p-3 font-bold text-[var(--success)]">Vector (SVG)</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">File Size</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">File Size</td>
                 <td className="p-3">Scales with pixel count (500 KB - 5 MB)</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">Based on curve count (typically 5 - 50 KB)</td>
-                <td className="p-3 font-bold text-emerald-400">Vector (SVG)</td>
+                <td className="p-3 font-bold text-[var(--success)]">Vector (SVG)</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Design Tool Editability</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Design Tool Editability</td>
                 <td className="p-3">Requires pixel repainting</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">Editable anchor points in Figma & Illustrator</td>
-                <td className="p-3 font-bold text-emerald-400">Vector (SVG)</td>
+                <td className="p-3 font-bold text-[var(--success)]">Vector (SVG)</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Photographic Detail</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Photographic Detail</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">Rich continuous camera color gradations</td>
                 <td className="p-3">Requires heavy multi-layer posterization</td>
                 <td className="p-3 font-bold text-blue-400">Raster (PNG/JPG)</td>
               </tr>
               <tr>
-                <td className="p-3 font-semibold text-[#e6edf5]">Physical Manufacturing</td>
+                <td className="p-3 font-semibold text-[var(--text-primary)]">Physical Manufacturing</td>
                 <td className="p-3">Incompatible with cutters & plotters</td>
                 <td className="p-3 text-[var(--accent)] font-semibold">Ready for CNC, laser engraving & vinyl cutting</td>
-                <td className="p-3 font-bold text-emerald-400">Vector (SVG)</td>
+                <td className="p-3 font-bold text-[var(--success)]">Vector (SVG)</td>
               </tr>
             </tbody>
           </table>
@@ -133,9 +133,9 @@ export default function ImageToSvgPage() {
         {/* Integration Code Snippets */}
         <h2 className={heading}>How to Use Exported SVGs in Modern Tech Stacks</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">⚛️ React & Next.js Component</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Use the Copy React JSX button to paste directly into your icon library:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">⚛️ React & Next.js Component</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Use the Copy React JSX button to paste directly into your icon library:</p>
             <div className={codeBlock}>
               export function LogoIcon(props) &#123;<br />
               &nbsp;&nbsp;return (<br />
@@ -147,9 +147,9 @@ export default function ImageToSvgPage() {
             </div>
           </div>
 
-          <div className="bg-white/[0.02] border border-white/10 rounded-xl p-4">
-            <h3 className="font-bold text-[#e6edf5] text-sm mb-1">🎨 Figma & Adobe Illustrator</h3>
-            <p className="text-xs text-[#8d9aaa] mb-2">Seamless vector import into design systems:</p>
+          <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🎨 Figma & Adobe Illustrator</h3>
+            <p className="text-xs text-[var(--text-tertiary)] mb-2">Seamless vector import into design systems:</p>
             <div className={codeBlock}>
               1. Download .svg or click &apos;Copy SVG Code&apos;<br />
               2. Open Figma or Illustrator canvas<br />

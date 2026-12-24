@@ -14,7 +14,7 @@ export function ShareButtons({ path, title }: { path: string; title: string }) {
     { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
     { label: "WhatsApp", href: `https://wa.me/?text=${text}%20${encodedUrl}` },
   ];
-  const control = "inline-flex min-h-11 items-center justify-center rounded-md border border-white/10 px-3 py-2 text-sm font-semibold text-[#abb8c7] hover:text-[var(--accent)] hover:border-[var(--accent)]/40";
+  const control = "inline-flex min-h-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]";
 
   async function copyLink() {
     try {
@@ -41,7 +41,7 @@ export function ShareButtons({ path, title }: { path: string; title: string }) {
 
   return (
     <div aria-label="Share this page" className="flex flex-wrap items-center gap-2">
-      <span className="text-sm font-semibold text-[#abb8c7]">Share this page</span>
+      <span className="mr-1 text-[13px] font-medium text-[var(--text-tertiary)]">Share this page</span>
       {links.map(({ label, href }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={control}>
           Share on {label}
@@ -49,8 +49,8 @@ export function ShareButtons({ path, title }: { path: string; title: string }) {
       ))}
       <button type="button" onClick={copyLink} className={control}>Copy page link</button>
       <button type="button" onClick={share} className={control}>More sharing options</button>
-      <span role="status" className="basis-full min-h-6 text-sm text-[#abb8c7]">{message}</span>
-      {message.startsWith("Copy this") && <input aria-label="Page link to copy" value={url} readOnly onFocus={(event) => event.currentTarget.select()} className="basis-full min-h-11 rounded-md border border-white/10 bg-black/20 px-3 text-base" />}
+      <span role="status" className="basis-full min-h-6 text-[13px] text-[var(--text-tertiary)]">{message}</span>
+      {message.startsWith("Copy this") && <input aria-label="Page link to copy" value={url} readOnly onFocus={(event) => event.currentTarget.select()} className="basis-full min-h-11 rounded-xl border border-[var(--border)] bg-[var(--bg-sunken)] px-3 text-base text-[var(--text-primary)]" />}
     </div>
   );
 }

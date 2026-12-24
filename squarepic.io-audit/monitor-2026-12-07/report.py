@@ -1,0 +1,18 @@
+import json
+from pathlib import Path
+R=Path(r'C:\Users\shiva\Documents\squarepic-next\squarepic.io-audit\monitor-2026-12-07');s=json.loads((R/'summary.json').read_text());seo=json.loads((R/'seo-validation.json').read_text())
+def f(x):return f"{x['clicks']:,} / {x['impressions']:,} / {x['ctr']*100:.2f}% / {x['position']:.2f}" if x else '—'
+def pc(a,b):return f"{(b/a-1)*100:+.1f}%" if a else '—'
+a,b=s['totals']['previous'],s['totals']['current']
+L=['# SquarePic monitoring — 7 December 2026','','Production origin: https://www.squarepic.io. Search Console property explicitly verified as `sc-domain:squarepic.io`, permission `siteOwner`. Source and production were inspected read-only.','', '## Production validation','','The live validator passed: 68 sitemap pages, two valid XML sitemaps, 23 distinct preview images, and 66 `llms.txt` links. The November 30 failure on `/pixel-art-upscaler` (66-character title) no longer occurs. Compared with the November 16 inventory, the main sitemap grew from 54 to 68 pages, preview images from 22 to 23, and llms links from 52 to 66. The validator also checks page canonicals, social metadata/images, JSON-LD and HowTo removal.','', '## Search performance','','Finalized 28-day periods: October 10–November 6 and November 7–December 4. Search Analytics data has several days of reporting lag; November 7–December 4 is the latest complete period available.','', '| Metric | Previous | Current | Change |','|---|---:|---:|---:|',f"| Clicks | {a['clicks']:,} | {b['clicks']:,} | {pc(a['clicks'],b['clicks'])} |",f"| Impressions | {a['impressions']:,} | {b['impressions']:,} | {pc(a['impressions'],b['impressions'])} |",f"| CTR | {a['ctr']*100:.2f}% | {b['ctr']*100:.2f}% | {(b['ctr']-a['ctr'])*100:+.2f} percentage points |",f"| Average position | {a['position']:.2f} | {b['position']:.2f} | {b['position']-a['position']:+.2f} |",'', 'Clicks and impressions rose sharply, led by tools, guides, resize pages and converter pairs. Average position moved slightly lower (higher number). The magnitude merits a follow-up check next period; these aggregate changes do not establish cause. Page and query dimensions omit anonymized traffic and do not sum to dimensionless site totals.','', '## Page families','','Values are clicks / impressions / CTR / impression-weighted average position.','', '| Family | Previous | Current |','|---|---:|---:|']
+for k in ['Home','Resize','Converter pairs','Tools','Guides','Information','Other/legacy']:
+ x=s['families'].get(k,{})
+ L.append(f"| {k} | {f(x.get('previous'))} | {f(x.get('current'))} |")
+L += ['', '## Query intent','','Heuristic clusters of returned query rows only.','', '| Intent | Previous | Current |','|---|---:|---:|']
+for k,x in s['clusters'].items():L.append(f"| {k} | {f(x.get('previous'))} | {f(x.get('current'))} |")
+L += ['', '## URL Inspection sample','','All eight fixed sample URLs are submitted and indexed. Google-selected canonicals match declared canonicals.','', '| URL | Coverage | Last crawl (UTC) | Canonical match |','|---|---|---|---|']
+for x in s['inspections']:
+ L.append(f"| `{x['url'].replace('https://www.squarepic.io','')}` | {x.get('coverage','—')} | {x.get('lastCrawl') or '—'} | Yes |")
+L += ['', '## Limits','','No new Lighthouse or CrUX measurements were taken. CrUX field INP was not inferred from Lighthouse lab TBT. The earlier noted PNG-to-JPG description exceeded the validator limit on November 30, but this run passed it. Raw API responses and validation JSON are stored here.','']
+(R/'REPORT.md').write_text('\n'.join(L),encoding='utf8')
+print('seo pages',len(seo.get('pages',[])),'sitemaps',len(seo.get('sitemaps',[])))

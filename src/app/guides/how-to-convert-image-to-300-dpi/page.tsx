@@ -10,7 +10,7 @@ const PATH = "/guides/how-to-convert-image-to-300-dpi";
 const TITLE = "How to Convert Image to 300 DPI for Printing";
 const DESCRIPTION = "Learn how to convert any 72 DPI image to 300 DPI for physical printing. Calculate exact pixels and print dimensions without Photoshop or cloud uploads.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
 });
 
 export default function ConvertTo300DpiGuide() {
@@ -37,19 +37,19 @@ export default function ConvertTo300DpiGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-12"
+        dateModified="2026-12-24"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>
           &larr; All guides
         </Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -64,7 +64,9 @@ export default function ConvertTo300DpiGuide() {
             { id: "dpi-vs-ppi", label: "DPI vs PPI: What Is the Difference?", level: 2 },
             { id: "the-math", label: "The 300 DPI Print Size Formula", level: 2 },
             { id: "how-to-convert", label: "How to Convert Images to 300 DPI Free", level: 2 },
+            { id: "metadata-vs-resampling", label: "Changing DPI metadata vs resampling pixels", level: 2 },
             { id: "what-if-too-small", label: "What if My Image Doesn't Have Enough Pixels?", level: 2 },
+            { id: "check-before-printing", label: "Check a print file before ordering", level: 2 },
           ]}
         />
 
@@ -83,7 +85,7 @@ export default function ConvertTo300DpiGuide() {
         <p className="mb-4">
           To find out how large your image can be printed at 300 DPI without pixelation, use this formula:
         </p>
-        <div className="p-4 rounded-xl border border-white/10 bg-white/5 font-mono text-sm text-[#e6edf5] mb-6">
+        <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--hover)] font-mono text-sm text-[var(--text-primary)] mb-6">
           Print Width (Inches) = Width in Pixels ÷ 300<br />
           Print Height (Inches) = Height in Pixels ÷ 300
         </div>
@@ -110,11 +112,32 @@ export default function ConvertTo300DpiGuide() {
           <li>Click <strong>Download 300 DPI Print Image</strong> to save your print-ready file.</li>
         </ol>
 
+        <h2 id="metadata-vs-resampling" className={heading}>Changing DPI metadata vs resampling pixels</h2>
+        <p className="mb-4">
+          There are two different operations people both call &ldquo;converting to 300 DPI,&rdquo; and confusing them causes most print problems. Changing the density tag rewrites the number stored inside the file header. The pixel grid stays exactly the same: a 1200 x 1800 image is still 1200 x 1800 pixels. Print software that reads the tag now treats the file as 4 x 6 inches at 300 DPI instead of 16.7 x 25 inches at 72 DPI. This is the correct fix when your image already contains enough pixels for the desired print size.
+        </p>
+        <p className="mb-4">
+          Resampling, by contrast, changes the pixel count. It adds or removes pixels so the image holds more or fewer samples. Enlarging a 600 x 900 photo to 1200 x 1800 doubles its dimensions, but the new pixels are calculated from the old ones; the file contains more pixels, not more captured detail. Shrinking a huge photo reduces the pixel count and can make it sharper per inch, though fine detail is discarded.
+        </p>
+        <p className="mb-6">
+          SquarePic&apos;s <Link href="/dpi-converter" className={link}>DPI converter</Link> writes the requested density into the file without resampling, so the image does not become blurry or change size during conversion. If you need additional pixels for a larger print, enlarge deliberately with the <Link href="/upscaler" className={link}>upscaler</Link>, check the result, then set the DPI tag. Doing both in the right order avoids printing a file whose label claims 300 DPI while its actual pixel dimensions are still too small.
+        </p>
+
         <h2 id="what-if-too-small" className={heading}>What if My Image Doesn&apos;t Have Enough Pixels?</h2>
         <p className="mb-6">
-          If your original photo is only 1920 × 1080 pixels, printing it at 8 × 10 inches gives an effective resolution of only 192 DPI, which may look soft.
-          Before converting the DPI, use our free <Link href="/upscaler" className={link}>4K Image Upscaler</Link> to enlarge your photo to 2x or 4x resolution using optical bicubic sampling.
+          If your original photo is only 1920 x 1080 pixels, printing it at 8 x 10 inches gives an effective resolution of only about 192 DPI, which may look soft.
+          Start by deciding how the print will be viewed. A poster on a wall is seen from several feet away, so a lower effective PPI can still look acceptable. A small photo held in the hand needs a higher density. Use the <Link href="/image-size-calculator" className={link}>image size calculator</Link> to compare the source ratio with the print shape, because cropping a 16:9 file into an 8 x 10 frame throws away pixels along the sides and lowers the effective resolution further.
+          If the gap is modest, enlarge the photo with the free <Link href="/upscaler" className={link}>image upscaler</Link> at 2x and inspect faces, lettering and high-contrast edges at 100%. If the source is very small or the enlargement required is large, order a small proof first or look for a higher-resolution original. Extra pixels calculated by interpolation cannot recover detail the camera never recorded.
         </p>
+
+        <h2 id="check-before-printing" className={heading}>Check a print file before ordering</h2>
+        <ul className="list-disc pl-5 space-y-2 mb-6">
+          <li>Confirm the pixel dimensions match the print width and height multiplied by the lab&apos;s requested PPI. For a 6 x 4 inch print at 300 PPI that means at least 1800 x 1200 pixels in the correct orientation.</li>
+          <li>Check the aspect ratio. A file that does not match the paper shape will be cropped or given white borders by the lab unless you prepare the crop yourself with the <Link href="/cropper" className={link}>cropper</Link>.</li>
+          <li>Export in the format the printer accepts. JPEG is common for photo labs; PNG is useful for graphics with sharp text. Repeatedly saving a JPEG lowers quality each time, so export once from the edited original.</li>
+          <li>Inspect the final file in a print preview that reads the DPI tag. Turn off automatic scaling to confirm the intended physical size appears without a warning.</li>
+          <li>Keep a copy of the master file at full resolution. If you later need a larger print, you can start again from the best source rather than from a compressed upload.</li>
+        </ul>
 
         <WorkedExample tool="dpi-converter" tutorial />
         <RelatedGuides current={PATH} />

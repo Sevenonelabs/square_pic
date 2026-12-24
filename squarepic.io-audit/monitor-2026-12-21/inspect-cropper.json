@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "data": {
+    "url": "https://www.squarepic.io/cropper",
+    "verdict": "PASS",
+    "indexed": true,
+    "indexStatus": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-13T07:47:17Z",
+      "pageFetchState": "SUCCESSFUL",
+      "googleCanonical": "https://www.squarepic.io/cropper",
+      "userCanonical": "https://www.squarepic.io/cropper",
+      "sitemap": [
+        "https://www.squarepic.io/sitemap.xml"
+      ],
+      "referringUrls": [
+        "https://www.squarepic.io/resize/twitch",
+        "https://www.squarepic.io/?q={search_term_string}"
+      ],
+      "crawledAs": "MOBILE"
+    },
+    "mobileUsability": {
+      "verdict": "VERDICT_UNSPECIFIED"
+    },
+    "richResults": {
+      "verdict": "PASS",
+      "detectedItems": [
+        {
+          "richResultType": "Breadcrumbs",
+          "items": [
+            {
+              "name": "Unnamed item"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "meta": {
+    "command": "inspect",
+    "durationMs": 8646
+  }
+}

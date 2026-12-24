@@ -15,8 +15,8 @@ export const metadata = pageMetadata({
   image: "/og/og-upscaler.png",
 });
 
-const heading = "text-[1.25rem] font-extrabold text-[#e6edf5] mt-10 mb-3";
-const subHeading = "text-[1.05rem] font-bold text-[#e6edf5] mt-6 mb-2";
+const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
+const subHeading = "text-[1.05rem] font-bold text-[var(--text-primary)] mt-6 mb-2";
 const linkStyle = "text-[var(--accent)] hover:underline";
 
 const questions = [
@@ -57,7 +57,7 @@ export default function UpscalerPage() {
       <WorkedExample tool="upscaler" />
       <ToolSynergyBanner current="/upscaler" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[#8d9aaa] leading-relaxed">
+      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>Compare actual 2× and 4× downloads</h2>
         <UpscaleOutputExample />
 

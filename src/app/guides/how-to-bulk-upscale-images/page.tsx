@@ -10,7 +10,7 @@ const PATH = "/guides/how-to-bulk-upscale-images";
 const TITLE = "How to Bulk Upscale Images to 4K Online";
 const DESCRIPTION = "Learn how to batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps or cloud queues.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-upscaler.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-12",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
 });
 
 export default function BulkUpscaleGuide() {
@@ -37,19 +37,19 @@ export default function BulkUpscaleGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-upscaler.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-12"
+        dateModified="2026-12-24"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>
           &larr; All guides
         </Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -66,6 +66,8 @@ export default function BulkUpscaleGuide() {
             { id: "aspect-ratio-handling", label: "Handling Mixed Aspect Ratios", level: 2 },
             { id: "step-by-step", label: "Step-by-Step Bulk Upscaling Workflow", level: 2 },
             { id: "compression-tips", label: "Optimizing Format & File Sizes After Upscaling", level: 2 },
+            { id: "planning-batches", label: "Planning batches that stay within browser memory", level: 2 },
+            { id: "quality-check", label: "Quality checks for an upscaled batch", level: 2 },
           ]}
         />
 
@@ -134,6 +136,25 @@ export default function BulkUpscaleGuide() {
         </h2>
         <p>
           Scaling photos to 4K multiplies total pixel count by up to 16x. If you plan to deploy these images to a website, pass them through the <Link href="/compressor" className={link}>SquarePic Image Compressor</Link> to reduce file size by 50% to 70% while retaining full 4K sharpness.
+        </p>
+
+        <h2 id="planning-batches" className={heading}>Planning batches that stay within browser memory</h2>
+        <p>
+          Because every file is decoded and redrawn in your browser, the practical limit for one batch depends on your device rather than on a server quota. A laptop with plenty of free memory can handle larger groups than a phone or a low-memory tablet. The batch tool accepts up to 50 images at a time, but a sensible approach for a large catalog is to sort files into groups with similar source dimensions and target scaling before you begin.
+        </p>
+        <p className="mt-3">
+          SquarePic caps output at 40 million pixels and 16,384 pixels along either edge. A 4000 x 3000 source already holds 12 million pixels; enlarging it 2x would ask for 48 million and fail the cap. Check each group against that limit. Mixed folders are easier to handle by splitting small thumbnails, medium web images and large camera files into separate runs. Process one group, download the ZIP, and close or reload the tab before starting the next to release memory.
+        </p>
+        <p className="mt-3">
+          Keep the downloaded archive organized with clear folder names and avoid overwriting the originals. If a batch includes both transparent logos and photographs, export them separately: PNG preserves transparency and crisp edges for logos, while JPEG is smaller for photos. A ZIP archive is a container, not a compression format for images inside it; the individual exports still take the space they need.
+        </p>
+
+        <h2 id="quality-check" className={heading}>Quality checks for an upscaled batch</h2>
+        <p>
+          After the queue finishes, spot-check rather than assuming every file matched the expectation. Open at least one small image, one typical product shot and one image with text or fine patterns. View them at 100% and check that the overall sharpening level did not create pale halos around dark edges. A subtle setting is usually safer for a mixed folder because a stronger setting that looks good on buildings can exaggerate grain on skin or fabric.
+        </p>
+        <p className="mt-3">
+          Confirm that the output dimensions follow the rule you selected. With multiplier scaling, width and height should both multiply by the same factor while keeping the aspect ratio. With the 4K preset, the long edge should be capped at 3840 pixels where the source allows it. If a file was already larger, it should not have been enlarged beyond the stated limits. Keep a simple note of the batch settings so a later export can match the first one. For a single image that needs careful inspection, the <Link href="/guides/how-to-enlarge-a-photo" className={link}>enlarge a photo guide</Link> walks through the tradeoffs in more detail, and the <Link href="/guides/how-to-sharpen-blurry-photos" className={link}>sharpening guide</Link> explains radius and threshold when edges look too harsh.
         </p>
 
         <WorkedExample tool="batch-upscaler" tutorial />

@@ -13,7 +13,7 @@ const PUBLISHED = "2026-10-09";
 const MODIFIED = "2026-12-01";
 const DESCRIPTION = "Choose a square image size in pixels. Calculate padding, crop loss and enlargement for your photo, then compare square dimensions and print sizes.";
 const link = "text-[var(--accent)] hover:underline";
-const heading = "text-xl font-extrabold text-[#e6edf5] mt-8 mb-3";
+const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export const metadata = pageMetadata({ title: TITLE, appendBrand: false, description: DESCRIPTION, path: PATH, article: true, publishedTime: PUBLISHED, modifiedTime: MODIFIED });
 
@@ -22,9 +22,9 @@ export default function SquareImageSizeGuide() {
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: "Square image size", url: `${SITE_URL}${PATH}` }]} />
       <ArticleSchema title={TITLE} description={DESCRIPTION} url={`${SITE_URL}${PATH}`} imageUrl={`${SITE_URL}/og/og-home.png`} datePublished={PUBLISHED} dateModified={MODIFIED} authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[#8d9aaa] leading-relaxed">
+      <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>&larr; All guides</Link>
-        <h1 className="text-[1.8rem] font-extrabold text-[#e6edf5] tracking-tight mt-4 mb-3">{TITLE}</h1>
+        <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">{TITLE}</h1>
         <p className="mb-6">Published October 9, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
         <p className="mb-6">A square image size has equal width and height. Both 400 × 400 and 1200 × 1200 pixels are square because they have a 1:1 aspect ratio. There is no single standard pixel size for every square photo. Choose the dimensions your destination asks for, then check whether your original has enough detail.</p>
 
@@ -32,14 +32,14 @@ export default function SquareImageSizeGuide() {
         <div className="overflow-x-auto my-4">
           <table className="w-full border-collapse text-left">
             <caption className="text-left mb-3">Calculated dimensions for square canvases</caption>
-            <thead><tr className="border-b border-white/10"><th scope="col" className="py-2 pr-4">Width × height</th><th scope="col" className="pr-4">Megapixels</th><th scope="col">At 300 PPI</th></tr></thead>
+            <thead><tr className="border-b border-[var(--border)]"><th scope="col" className="py-2 pr-4">Width × height</th><th scope="col" className="pr-4">Megapixels</th><th scope="col">At 300 PPI</th></tr></thead>
             <tbody>{[
               ["400 × 400", "0.16 MP", "1.33 × 1.33 in"],
               ["800 × 800", "0.64 MP", "2.67 × 2.67 in"],
               ["1080 × 1080", "1.17 MP", "3.6 × 3.6 in"],
               ["1200 × 1200", "1.44 MP", "4 × 4 in"],
               ["2400 × 2400", "5.76 MP", "8 × 8 in"],
-            ].map(([size, pixels, inches]) => <tr key={size} className="border-b border-white/10"><th scope="row" className="py-3 pr-4 font-semibold text-[#e6edf5]">{size}</th><td className="pr-4">{pixels}</td><td>{inches}</td></tr>)}</tbody>
+            ].map(([size, pixels, inches]) => <tr key={size} className="border-b border-[var(--border)]"><th scope="row" className="py-3 pr-4 font-semibold text-[var(--text-primary)]">{size}</th><td className="pr-4">{pixels}</td><td>{inches}</td></tr>)}</tbody>
           </table>
         </div>
         <p>Doubling the width and height of a square gives you four times as many pixels. For platform-specific upload sizes, check the <Link href="/guides/social-media-image-sizes-2027" className={link}>social media dimensions guide</Link> and the destination&apos;s current instructions. A square source file can still appear inside a circular avatar or a differently shaped preview.</p>
@@ -59,7 +59,7 @@ export default function SquareImageSizeGuide() {
 
         <h2 id="source" className={heading}>Choose a size your source can support</h2>
         <p>Consider a 1200 × 800 photo. Fitting it into a 1200 × 1200 canvas at 100% Zoom and 0% Outer Border keeps the photo at 1200 × 800 and adds 200 pixels above and below. The canvas has more pixels, but the photo itself has not gained detail.</p>
-        <figure className="my-5 rounded-xl border border-white/10 p-4">
+        <figure className="my-5 rounded-xl border border-[var(--border)] p-4">
           <svg viewBox="0 0 360 310" role="img" aria-labelledby="square-size-title square-size-description" className="w-full max-w-[360px] mx-auto h-auto">
             <title id="square-size-title">Square image size of 1200 by 1200 pixels with a landscape photo</title>
             <desc id="square-size-description">A 1200 by 800 photo fits inside the square with 200 pixels of padding above and below. The source keeps its dimensions.</desc>
@@ -90,14 +90,14 @@ export default function SquareImageSizeGuide() {
         <p className="mt-3">For detailed framing instructions, see <Link href="/guides/make-image-square-without-cropping" className={link}>how to make an image square without cropping</Link>. Original size uses the longer source dimension, capped at 4096 pixels. A larger original can therefore produce a smaller export.</p>
 
         <h2 id="questions" className={heading}>Common size questions</h2>
-        <h3 className="font-bold text-[#e6edf5] mt-4 mb-2">Is 1080 × 1080 the same as 1:1?</h3>
+        <h3 className="font-bold text-[var(--text-primary)] mt-4 mb-2">Is 1080 × 1080 the same as 1:1?</h3>
         <p>1080 × 1080 is one pixel size with a 1:1 ratio. The ratio describes shape; the dimensions describe the number of pixels on each edge.</p>
-        <h3 className="font-bold text-[#e6edf5] mt-4 mb-2">Does a square image have a fixed file size?</h3>
+        <h3 className="font-bold text-[var(--text-primary)] mt-4 mb-2">Does a square image have a fixed file size?</h3>
         <p>No. Two 1080-pixel squares can have different byte sizes because their content, formats and compression differ. Choose dimensions first, then use the <Link href="/compressor" className={link}>image compressor</Link> if you need to meet a file-size limit.</p>
-        <h3 className="font-bold text-[#e6edf5] mt-4 mb-2">Should I choose 1080 or 1200 pixels?</h3>
+        <h3 className="font-bold text-[var(--text-primary)] mt-4 mb-2">Should I choose 1080 or 1200 pixels?</h3>
         <p>Use the dimensions requested by your destination. A 1200-pixel square has about 23% more pixels than a 1080-pixel square, but enlarging a small photo to reach it adds no captured detail. The planner above shows whether your chosen edge enlarges the photo or its cropped region.</p>
         <p className="mt-6 text-sm">Calculation method: the fit scale uses the longer source edge; the centered crop uses the shorter edge. These match SquarePic&apos;s framing behavior at the stated settings. Print sizes use pixels divided by PPI. Reviewed October 9, 2026.</p>
-        <Link href="/" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--accent)] text-black font-bold">Choose your square size</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--primary)] text-[var(--primary-fg)] font-bold">Choose your square size</Link>
         <SquareOutputExample kind="product" />
         <RelatedGuides current="square-image-size" />
       </article>

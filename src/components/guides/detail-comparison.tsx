@@ -7,10 +7,10 @@ export function DetailComparison({ examples }: { examples: { label: string; widt
   const [index, setIndex] = useState(0);
   const { label, width, height, files } = examples[index];
   return (
-    <figure className="rounded-xl border border-white/10 p-3">
-      <label className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-white">
+    <figure className="rounded-xl border border-[var(--border)] p-3">
+      <label className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-[var(--text-primary)]">
         Compare the center at 2×
-        <select className="rounded-lg border border-white/15 bg-[#101720] p-2" value={index} onChange={e => setIndex(Number(e.target.value))}>
+        <select className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-stage)] p-2" value={index} onChange={e => setIndex(Number(e.target.value))}>
           {examples.map(({ label }, i) => <option key={label} value={i}>{label}</option>)}
         </select>
       </label>

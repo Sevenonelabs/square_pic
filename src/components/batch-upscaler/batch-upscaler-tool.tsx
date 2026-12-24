@@ -4,7 +4,9 @@ import { isImageFile } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
 import { downloadBlob, downloadImage, canvasBlob } from "@/lib/image-export";
 import { useState, useRef, useCallback } from "react";
-import { motion } from "motion/react";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import { trackToolEvent } from "@/lib/analytics";
 import JSZip from "jszip";
 import { formatBytes, truncateMiddle, loadImage } from "@/lib/compressor-utils";
@@ -285,180 +287,133 @@ export function BatchUpscalerTool() {
 
   return (
     <div className="max-w-[1200px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            Batch Non-AI Upscaler
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            4K UHD Presets
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            One-Click ZIP Export
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.7rem] sm:text-xs font-medium bg-white/[0.04] text-[#8d9aaa] border border-white/5">
-            100% In-Browser Privacy
-          </span>
-        </div>
-        <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold text-[#e6edf5] tracking-tight leading-snug mb-1">
-          Batch Image Upscaler
-        </h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[700px] leading-relaxed mb-0 line-clamp-2 sm:line-clamp-none">
-          Enlarge multiple photos, product listings, and digital graphics to 2x, 4x, or 4K Ultra HD simultaneously.
-          Zero server queues, no per-image credits, and fast ZIP archiving.
-        </p>
-      </motion.div>
-
-      {/* Global Configuration Bar */}
-      <div className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-2.5 sm:p-3 mb-2 sm:mb-2.5 shrink-0 flex flex-wrap items-center justify-between gap-3">
-        {/* Scale Selector */}
-        <div className="flex flex-col gap-1">
-          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
-            Target Scale
-          </label>
-          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
-            {(
-              [
-                { key: 2, label: "2x HD" },
-                { key: 3, label: "3x" },
-                { key: 4, label: "4x Super" },
-                { key: "4k", label: "4K UHD" },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.key}
-                onClick={() => handleScaleChange(opt.key)}
-                className={`px-2.5 py-1 rounded text-xs font-bold transition-all ${
-                  scaleOption === opt.key
-                    ? "bg-[var(--accent)] text-black"
-                    : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Sharpening Level */}
-        <div className="flex flex-col gap-1">
-          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
-            Clarity / Sharpen
-          </label>
-          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
-            {(["off", "subtle", "crisp", "ultra"] as const).map((lvl) => (
-              <button
-                key={lvl}
-                onClick={() => setSharpenLevel(lvl)}
-                className={`px-2 py-1 rounded text-xs font-semibold capitalize transition-all ${
-                  sharpenLevel === lvl
-                    ? "bg-[var(--accent)]/15 border border-[var(--accent)] text-[var(--accent)]"
-                    : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                }`}
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Export Format */}
-        <div className="flex flex-col gap-1">
-          <label className="text-[0.65rem] sm:text-xs font-bold text-[#8d9aaa] uppercase tracking-wider">
-            Output Format
-          </label>
-          <div className="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
-            {(["png", "jpeg", "webp"] as const).map((fmt) => (
-              <button
-                key={fmt}
-                onClick={() => setFormat(fmt)}
-                className={`px-2.5 py-1 rounded text-xs font-bold uppercase transition-all ${
-                  format === fmt
-                    ? "bg-[var(--accent)] text-black"
-                    : "text-[#8d9aaa] hover:text-[#e6edf5]"
-                }`}
-              >
-                {fmt}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {notice && (
-        <div className="mb-2 p-2.5 rounded-lg bg-[#f43f5e]/10 border border-[#f43f5e]/20 text-[#f43f5e] text-xs shrink-0">
-          {notice}
-        </div>
-      )}
-
       {/* Dropzone / Upload area */}
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              if (e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full max-w-[380px] mx-auto border-2 border-dashed border-[rgba(255,255,255,0.12)] hover:border-[var(--accent)]/60 bg-[rgba(255,255,255,0.015)] hover:bg-[var(--accent)]/[0.03] rounded-xl py-3 px-4 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-1.5"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
+        <>
+          <ToolPageHeader
+            title="Batch Image Upscaler"
+            description="Enlarge multiple photos or graphics to 2×, 3×, 4× or 4K at once. Everything runs in your browser, then downloads as a ZIP."
+          />
+          {notice && (
+            <div role="alert" className="mx-auto mb-4 max-w-[660px] rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">
+              {notice}
+            </div>
+          )}
+          <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+            <UploadComposer
+              inputRef={fileInputRef}
               multiple
               accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={(e) => {
-                if (e.target.files && e.target.files.length > 0) addFiles(e.target.files);
-              }}
+              onFiles={(files) => { if (files.length > 0) addFiles(files); }}
+              title="Upload images to upscale in bulk"
+              hint="Up to 50 photos · PNG, JPG or WebP · up to 30 MB each"
+              buttonLabel="Choose images"
             />
-            <div className="w-8 h-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-              </svg>
-            </div>
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop multiple images or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] m-0">
-              Up to 50 photos • PNG, JPG, WebP
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5">
             <button
               type="button"
               onClick={handleTrySamples}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[var(--accent)] border border-[var(--accent)]/30 transition-all cursor-pointer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
             >
-              <span>🖼</span> Try with sample batch (2 photos)
+              <ImageSquareIcon aria-hidden="true" size={16} />
+              Try with a sample batch (2 photos)
             </button>
-            <div className="inline-flex items-center gap-2.5 text-[0.7rem] text-[#8d9aaa]">
-              <span>✓ Multi-Image Processing</span>
-              <span>•</span>
-              <span>✓ Shared Presets</span>
-              <span>•</span>
-              <span>✓ ZIP Archiving</span>
-            </div>
           </div>
-        </div>
+        </>
       ) : (
-        <div className="w-full flex flex-col gap-4 pt-2 pb-12">
+        <div className="w-full flex flex-col gap-4 pb-12">
+          {notice && (
+            <div role="alert" className="rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">
+              {notice}
+            </div>
+          )}
+
+          {/* Shared settings */}
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-4">
+            <div className="flex flex-col gap-1.5">
+              <span className="setting-label">Target scale</span>
+              <div className="flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
+                {(
+                  [
+                    { key: 2, label: "2x HD" },
+                    { key: 3, label: "3x" },
+                    { key: 4, label: "4x" },
+                    { key: "4k", label: "4K UHD" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    aria-pressed={scaleOption === opt.key}
+                    onClick={() => handleScaleChange(opt.key)}
+                    className={`h-8 rounded-lg px-3 text-[13px] font-medium transition-colors ${
+                      scaleOption === opt.key
+                        ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="setting-label">Clarity</span>
+              <div className="flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
+                {(["off", "subtle", "crisp", "ultra"] as const).map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    aria-pressed={sharpenLevel === lvl}
+                    onClick={() => setSharpenLevel(lvl)}
+                    className={`h-8 rounded-lg px-3 text-[13px] font-medium capitalize transition-colors ${
+                      sharpenLevel === lvl
+                        ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {lvl}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="setting-label">Format</span>
+              <div className="flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
+                {(["png", "jpeg", "webp"] as const).map((fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    aria-pressed={format === fmt}
+                    onClick={() => setFormat(fmt)}
+                    className={`h-8 rounded-lg px-3 text-[13px] font-medium uppercase transition-colors ${
+                      format === fmt
+                        ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {fmt}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {format !== "png" && (
+              <div className="flex min-w-[180px] flex-1 flex-col gap-1.5">
+                <span className="setting-label">Quality · {jpegQuality}%</span>
+                <input type="range" min={50} max={100} value={jpegQuality} aria-label="Output quality" onChange={(event) => setJpegQuality(Number(event.target.value))} />
+              </div>
+            )}
+          </div>
+
           {/* Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] px-5 py-4 rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-5 py-4 rounded-xl">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-[#e6edf5]">
+              <span className="text-sm font-bold text-[var(--text-primary)]">
                 {items.length} {items.length === 1 ? "Image" : "Images"} queued
               </span>
-              <span className="text-xs text-[#8d9aaa]">
+              <span className="text-xs text-[var(--text-tertiary)]">
                 ({doneCount} of {items.length} completed)
               </span>
             </div>
@@ -477,7 +432,7 @@ export function BatchUpscalerTool() {
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isProcessing}
-                className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#e6edf5] border border-white/10 cursor-pointer disabled:opacity-50"
+                className="px-3 py-2 rounded-lg bg-[var(--hover)] hover:bg-[var(--hover-strong)] text-xs font-semibold text-[var(--text-primary)] border border-[var(--border)] cursor-pointer disabled:opacity-50"
               >
                 + Add More
               </button>
@@ -485,7 +440,7 @@ export function BatchUpscalerTool() {
               <button
                 onClick={clearAll}
                 disabled={isProcessing}
-                className="px-3 py-2 rounded-lg bg-transparent hover:bg-white/5 text-xs font-semibold text-[#f43f5e] border border-transparent cursor-pointer disabled:opacity-50"
+                className="px-3 py-2 rounded-lg bg-transparent hover:bg-[var(--hover)] text-xs font-semibold text-[var(--danger)] border border-transparent cursor-pointer disabled:opacity-50"
               >
                 Clear All
               </button>
@@ -493,7 +448,7 @@ export function BatchUpscalerTool() {
               <button
                 onClick={startBatchUpscale}
                 disabled={isProcessing || doneCount === items.length}
-                className="px-5 py-2.5 rounded-lg bg-[var(--accent)] hover:brightness-110 active:brightness-95 text-xs font-extrabold text-black cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg bg-[var(--primary)] hover:brightness-110 active:brightness-95 text-xs font-extrabold text-[var(--primary-fg)] cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isProcessing ? (
                   <>
@@ -513,7 +468,7 @@ export function BatchUpscalerTool() {
               {anyDone && (
                 <button
                   onClick={downloadAllZip}
-                  className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-black cursor-pointer shadow-lg flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-[var(--primary-fg)] cursor-pointer shadow-lg flex items-center gap-1.5 transition-all"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -529,24 +484,24 @@ export function BatchUpscalerTool() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-xl p-3.5 flex flex-col gap-3 transition-all hover:bg-[rgba(255,255,255,0.03)]"
+                className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3.5 flex flex-col gap-3 transition-all hover:bg-[var(--hover)]"
               >
                 {/* Header row */}
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#e6edf5] truncate flex-1" title={item.name}>
+                  <span className="text-xs font-bold text-[var(--text-primary)] truncate flex-1" title={item.name}>
                     {truncateMiddle(item.name, 22)}
                   </span>
                   <button
                     onClick={() => removeItem(item.id)}
                     disabled={item.status === "upscaling"}
-                    className="w-5 h-5 rounded-full bg-black/40 text-[#8d9aaa] hover:text-[#f43f5e] flex items-center justify-center border-none cursor-pointer text-xs"
+                    className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--text-tertiary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--danger)]"
                   >
                     ✕
                   </button>
                 </div>
 
                 {/* Thumbnail */}
-                <div className="relative aspect-[16/10] bg-black/60 rounded-lg overflow-hidden border border-white/5 flex items-center justify-center">
+                <div className="relative aspect-[16/10] bg-black/60 rounded-lg overflow-hidden border border-[var(--border-subtle)] flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.src} alt={item.name} className="w-full h-full object-contain" />
                   {item.status === "upscaling" && (
@@ -555,17 +510,17 @@ export function BatchUpscalerTool() {
                     </div>
                   )}
                   {item.status === "done" && (
-                    <div className="absolute top-2 right-2 bg-emerald-500/90 text-black text-[0.68rem] font-extrabold px-1.5 py-0.5 rounded shadow">
+                    <div className="absolute top-2 right-2 bg-emerald-500/90 text-[var(--primary-fg)] text-[0.68rem] font-extrabold px-1.5 py-0.5 rounded shadow">
                       ✓ Done
                     </div>
                   )}
                 </div>
 
                 {/* Dimensions info */}
-                <div className="text-[0.75rem] text-[#8d9aaa] flex flex-col gap-1">
+                <div className="text-[0.75rem] text-[var(--text-tertiary)] flex flex-col gap-1">
                   <div className="flex justify-between">
                     <span>Original:</span>
-                    <span className="text-[#c4cfdb] font-mono">
+                    <span className="text-[var(--text-secondary)] font-mono">
                       {item.originalWidth} × {item.originalHeight}px ({formatBytes(item.size)})
                     </span>
                   </div>
@@ -581,20 +536,19 @@ export function BatchUpscalerTool() {
                 {item.status === "done" && item.upscaledBlob ? (
                   <button
                     onClick={() => {
-                      const ext = format === "jpeg" ? "jpg" : format;
                       const base = item.name.substring(0, item.name.lastIndexOf(".")) || item.name;
                       const tag = scaleOption === "4k" ? "4k" : `${scaleOption}x`;
                       downloadImage(item.upscaledBlob!, `${base}_${tag}`);
                     }}
-                    className="w-full py-1.5 rounded-md bg-[var(--accent)] text-black text-xs font-bold hover:brightness-110 active:brightness-95 transition-all flex items-center justify-center gap-1.5"
+                    className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]"
                   >
                     Download ({format.toUpperCase()})
                   </button>
                 ) : (
-                  <div className="text-center text-[0.72rem] text-[#8d9aaa] py-1">
+                  <div className="text-center text-[0.72rem] text-[var(--text-tertiary)] py-1">
                     {item.status === "ready" && "Ready to upscale"}
                     {item.status === "upscaling" && "Upscaling in progress..."}
-                    {item.status === "error" && <span className="text-[#f43f5e]">{item.error || "Failed"}</span>}
+                    {item.status === "error" && <span className="text-[var(--danger)]">{item.error || "Failed"}</span>}
                   </div>
                 )}
               </div>

@@ -1,0 +1,312 @@
+{
+  "periods": {
+    "previous": [
+      "2026-10-17",
+      "2026-11-13"
+    ],
+    "current": [
+      "2026-11-14",
+      "2026-12-11"
+    ]
+  },
+  "totals": {
+    "previous": {
+      "clicks": 539,
+      "impressions": 33027,
+      "ctr": 0.016319980621915402,
+      "position": 10.509068338026463
+    },
+    "current": {
+      "clicks": 4108,
+      "impressions": 79809,
+      "ctr": 0.05147289152852435,
+      "position": 10.039544412284329
+    }
+  },
+  "families": {
+    "Home": {
+      "previous": {
+        "clicks": 346,
+        "impressions": 20804,
+        "ctr": 0.01663141703518554,
+        "position": 6.851855412420688
+      },
+      "current": {
+        "clicks": 608,
+        "impressions": 26532,
+        "ctr": 0.02291572440826172,
+        "position": 7.314337403889643
+      }
+    },
+    "Tools": {
+      "previous": {
+        "clicks": 118,
+        "impressions": 5968,
+        "ctr": 0.019772117962466487,
+        "position": 18.014745308310992
+      },
+      "current": {
+        "clicks": 2980,
+        "impressions": 26115,
+        "ctr": 0.11411066436913651,
+        "position": 9.129312655561938
+      }
+    },
+    "Resize": {
+      "previous": {
+        "clicks": 33,
+        "impressions": 2979,
+        "ctr": 0.011077542799597181,
+        "position": 8.62101376300772
+      },
+      "current": {
+        "clicks": 170,
+        "impressions": 9786,
+        "ctr": 0.017371755569180462,
+        "position": 11.058246474555487
+      }
+    },
+    "Guides": {
+      "previous": {
+        "clicks": 34,
+        "impressions": 2710,
+        "ctr": 0.012546125461254613,
+        "position": 19.650922509225094
+      },
+      "current": {
+        "clicks": 201,
+        "impressions": 17190,
+        "ctr": 0.011692844677137871,
+        "position": 11.396102385107621
+      }
+    },
+    "Information": {
+      "previous": {
+        "clicks": 5,
+        "impressions": 374,
+        "ctr": 0.013368983957219251,
+        "position": 6.205882352941177
+      },
+      "current": {
+        "clicks": 9,
+        "impressions": 396,
+        "ctr": 0.022727272727272728,
+        "position": 5.702020202020202
+      }
+    },
+    "Converter pairs": {
+      "previous": {
+        "clicks": 5,
+        "impressions": 969,
+        "ctr": 0.005159958720330237,
+        "position": 20.756449948400412
+      },
+      "current": {
+        "clicks": 20,
+        "impressions": 2078,
+        "ctr": 0.009624639076034648,
+        "position": 26.39749759384023
+      }
+    },
+    "Other/legacy": {
+      "previous": {
+        "clicks": 0,
+        "impressions": 90,
+        "ctr": 0.0,
+        "position": 14.688888888888888
+      },
+      "current": {
+        "clicks": 161,
+        "impressions": 2103,
+        "ctr": 0.07655729909652877,
+        "position": 19.715644317641466
+      }
+    }
+  },
+  "clusters": {
+    "Brand variants": {
+      "previous": {
+        "clicks": 117,
+        "impressions": 3480,
+        "ctr": 0.03362068965517241,
+        "position": 5.7362068965517246
+      },
+      "current": {
+        "clicks": 191,
+        "impressions": 3342,
+        "ctr": 0.057151406343506884,
+        "position": 5.496708557749851
+      }
+    },
+    "Platform sizes/content": {
+      "previous": {
+        "clicks": 10,
+        "impressions": 634,
+        "ctr": 0.015772870662460567,
+        "position": 14.370662460567823
+      },
+      "current": {
+        "clicks": 52,
+        "impressions": 3341,
+        "ctr": 0.01556420233463035,
+        "position": 14.394791978449566
+      }
+    },
+    "Square image intent": {
+      "previous": {
+        "clicks": 66,
+        "impressions": 10972,
+        "ctr": 0.006015311702515494,
+        "position": 7.743346700692673
+      },
+      "current": {
+        "clicks": 121,
+        "impressions": 15230,
+        "ctr": 0.00794484569927774,
+        "position": 7.972554169402495
+      }
+    },
+    "Upscaling": {
+      "previous": {
+        "clicks": 32,
+        "impressions": 892,
+        "ctr": 0.03587443946188341,
+        "position": 31.881165919282513
+      },
+      "current": {
+        "clicks": 1217,
+        "impressions": 7203,
+        "ctr": 0.16895737886991533,
+        "position": 9.08357628765792
+      }
+    },
+    "Conversion": {
+      "previous": {
+        "clicks": 4,
+        "impressions": 876,
+        "ctr": 0.0045662100456621,
+        "position": 19.786529680365298
+      },
+      "current": {
+        "clicks": 146,
+        "impressions": 2016,
+        "ctr": 0.07242063492063493,
+        "position": 20.972718253968253
+      }
+    },
+    "Compression": {
+      "previous": {
+        "clicks": 1,
+        "impressions": 295,
+        "ctr": 0.003389830508474576,
+        "position": 61.6406779661017
+      },
+      "current": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0.0,
+        "position": 57.42857142857143
+      }
+    },
+    "Other reported queries": {
+      "previous": {
+        "clicks": 10,
+        "impressions": 942,
+        "ctr": 0.010615711252653927,
+        "position": 22.434182590233547
+      },
+      "current": {
+        "clicks": 117,
+        "impressions": 2901,
+        "ctr": 0.04033092037228542,
+        "position": 20.794208893485006
+      }
+    },
+    "Sizes/calculator": {
+      "previous": {
+        "clicks": 2,
+        "impressions": 681,
+        "ctr": 0.002936857562408223,
+        "position": 41.732745961820854
+      },
+      "current": {
+        "clicks": 10,
+        "impressions": 1110,
+        "ctr": 0.009009009009009009,
+        "position": 22.434234234234236
+      }
+    },
+    "Cropping": {
+      "previous": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0.0,
+        "position": 13.6
+      },
+      "current": {
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0.0,
+        "position": 21.12
+      }
+    }
+  },
+  "inspections": [
+    {
+      "url": "https://www.squarepic.io/about",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-03T16:46:42Z",
+      "googleCanonical": "https://www.squarepic.io/about",
+      "userCanonical": "https://www.squarepic.io/about"
+    },
+    {
+      "url": "https://www.squarepic.io/image-size-calculator",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-10T17:48:27Z",
+      "googleCanonical": "https://www.squarepic.io/image-size-calculator",
+      "userCanonical": "https://www.squarepic.io/image-size-calculator"
+    },
+    {
+      "url": "https://www.squarepic.io/converter/png-to-jpg",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-11T16:51:49Z",
+      "googleCanonical": "https://www.squarepic.io/converter/png-to-jpg",
+      "userCanonical": "https://www.squarepic.io/converter/png-to-jpg"
+    },
+    {
+      "url": "https://www.squarepic.io/cropper",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-13T07:47:17Z",
+      "googleCanonical": "https://www.squarepic.io/cropper",
+      "userCanonical": "https://www.squarepic.io/cropper"
+    },
+    {
+      "url": "https://www.squarepic.io/guides/instagram-reels-stories-guide",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-05T03:11:44Z",
+      "googleCanonical": "https://www.squarepic.io/guides/instagram-reels-stories-guide",
+      "userCanonical": "https://www.squarepic.io/guides/instagram-reels-stories-guide"
+    },
+    {
+      "url": "https://www.squarepic.io/",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-12T16:15:28Z",
+      "googleCanonical": "https://www.squarepic.io/",
+      "userCanonical": "https://www.squarepic.io/"
+    },
+    {
+      "url": "https://www.squarepic.io/resize/linkedin",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-02T17:11:57Z",
+      "googleCanonical": "https://www.squarepic.io/resize/linkedin",
+      "userCanonical": "https://www.squarepic.io/resize/linkedin"
+    },
+    {
+      "url": "https://www.squarepic.io/upscaler",
+      "coverage": "Submitted and indexed",
+      "lastCrawl": "2026-12-13T23:21:54Z",
+      "googleCanonical": "https://www.squarepic.io/upscaler",
+      "userCanonical": "https://www.squarepic.io/upscaler"
+    }
+  ]
+}

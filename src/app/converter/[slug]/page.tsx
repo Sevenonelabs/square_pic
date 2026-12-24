@@ -15,7 +15,7 @@ const retired = ["png", "jpg", "webp"].flatMap((input) => [`${input}-to-gif`, `$
 const label = (format: string) => format === "jpg" ? "JPEG" : format === "webp" ? "WebP" : format.toUpperCase();
 const pairName = (slug: string) => slug.split("-to-").map(label).join(" to ");
 const link = "text-[var(--accent)] underline";
-const heading = "mt-7 mb-2 text-xl font-bold text-[#e6edf5]";
+const heading = "mt-7 mb-2 text-xl font-bold text-[var(--text-primary)]";
 
 function conversion(slug: string) {
   if (Object.hasOwn(CONVERSIONS, slug)) return CONVERSIONS[slug as keyof typeof CONVERSIONS];
@@ -77,7 +77,7 @@ export default async function FormatToFormatPage({ params }: Props) {
         backLink={{ href: "/converter", label: "← All image conversions" }}
       />
       <ConversionExample slug={slug} />
-      <section className="mx-auto w-full max-w-[760px] px-5 pb-10 leading-relaxed text-[#abb8c7]">
+      <section className="mx-auto w-full max-w-[760px] px-5 pb-10 leading-relaxed text-[var(--text-secondary)]">
         <h2 className={heading}>{guide.heading}</h2>
         <p>{guide.example}</p>
         <p className="mt-3">{guide.check}</p>

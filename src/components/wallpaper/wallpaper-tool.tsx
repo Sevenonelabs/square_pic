@@ -1,4 +1,7 @@
 "use client";
+import { ImageSquareIcon } from "@phosphor-icons/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
@@ -23,7 +26,6 @@ export function WallpaperTool() {
 
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
 
   // Wallpaper settings
   const [selectedPreset, setSelectedPreset] = useState<WallpaperPreset>(WALLPAPER_PRESETS[0]); // 4K UHD
@@ -55,7 +57,6 @@ export function WallpaperTool() {
       }
       setError("");
       setFileName(file.name);
-      setFileSize(file.size);
 
       loadImage(
         file,
@@ -71,20 +72,10 @@ export function WallpaperTool() {
     [loadImage]
   );
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files[0];
-      if (file) handleFileUpload(file);
-    },
-    [handleFileUpload]
-  );
-
   const handleClear = useCallback(() => {
     clearImage();
     setImage(null);
     setFileName("");
-    setFileSize(0);
     setError("");
   }, [clearImage]);
 
@@ -229,7 +220,7 @@ export function WallpaperTool() {
       const outName = `${baseName}-${targetWidth}x${targetHeight}.${ext}`;
 
       downloadBlob(blob, outName);
-      trackToolEvent("download", "wallpaper-resizer" as any, exportFormat);
+      trackToolEvent("download", "wallpaper-resizer", exportFormat);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Export failed.");
     } finally {
@@ -239,104 +230,56 @@ export function WallpaperTool() {
 
   return (
     <div className="w-full max-w-[1280px] mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      {/* Hero Header */}
-      <div className="text-center mb-3 sm:mb-4 shrink-0">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider mb-1.5">
-          Free 4K / Ultrawide Wallpaper Creator • Zero Quality Loss
-        </div>
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-[#e6edf5] tracking-tight leading-snug">
-          4K Wallpaper Resizer & Cropper
-        </h1>
-        <p className="mt-1 text-xs sm:text-sm text-[#8d9aaa] max-w-xl mx-auto line-clamp-2 sm:line-clamp-none">
-          Resize, crop, and fit photos for 4K UHD, 21:9 Ultrawide, 2K, and mobile wallpapers. Choose fill crop or signature blurred ambient background fill.
-        </p>
-      </div>
+      {!image && (
+        <ToolPageHeader
+          title="4K Wallpaper Resizer & Cropper"
+          description="Resize, crop and fit photos for 4K UHD, 21:9 ultrawide, 2K and mobile wallpapers. Choose a fill crop or a softly blurred ambient background."
+        />
+      )}
 
       {!image ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full">
-          {/* Upload Area */}
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className="group relative cursor-pointer rounded-xl border-2 border-dashed border-white/15 bg-white/[0.02] hover:bg-white/[0.04] hover:border-[var(--accent)]/50 transition-all duration-200 py-3 px-4 text-center max-w-[380px] mx-auto w-full flex flex-col items-center justify-center gap-1.5"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleFileUpload(file);
-              }}
-            />
-
-            <div className="size-8 mx-auto rounded-lg bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:scale-105 transition-transform">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-              </svg>
-            </div>
-
-            <p className="text-xs sm:text-sm font-bold text-[#e6edf5] mb-0">
-              Drop image or <span className="text-[var(--accent)] underline">browse</span>
-            </p>
-            <p className="text-[0.7rem] text-[#8d9aaa] mb-0 max-w-[300px]">
-              Resize to 4K / Ultrawide • 100% Private
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-black font-bold text-xs hover:opacity-90 transition-opacity"
-            >
-              Select Wallpaper Image
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleSample();
-              }}
-              className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-xs font-semibold text-[#c4cfdb] hover:bg-white/10 transition-colors"
-            >
-              Try with Demo Photo
-            </button>
-          </div>
+        <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
+          <UploadComposer
+            inputRef={fileInputRef}
+            accept="image/png,image/jpeg,image/webp"
+            onFiles={(files) => { if (files[0]) handleFileUpload(files[0]); }}
+            title="Upload a photo for your wallpaper"
+            hint="PNG, JPG or WebP · fits 4K, ultrawide and mobile screens"
+          />
+          <button type="button" onClick={handleSample} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]">
+            <ImageSquareIcon aria-hidden="true" size={16} />
+            Try with a sample photo
+          </button>
         </div>
       ) : (
         /* Workspace */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
           {/* Left Column: Live Canvas Preview & Screen Mockups - STICKY */}
           <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start flex flex-col gap-4">
-            <div className="flex items-center justify-between border border-white/10 bg-[#0c0d12] rounded-xl px-4 py-3">
+            <div className="flex items-center justify-between border border-[var(--border)] bg-[var(--bg-elevated)] rounded-xl px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-400" />
-                <span className="text-xs font-semibold text-[#c4cfdb] truncate max-w-[180px] sm:max-w-xs">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] truncate max-w-[180px] sm:max-w-xs">
                   {fileName}
                 </span>
-                <span className="text-xs text-[#8d9aaa]">
+                <span className="text-xs text-[var(--text-tertiary)]">
                   ({origW} × {origH} px) → ({targetWidth} × {targetHeight} px)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleClear}
-                className="text-xs font-semibold text-[#8d9aaa] hover:text-rose-400 transition-colors"
+                className="text-xs font-semibold text-[var(--text-tertiary)] hover:text-rose-400 transition-colors"
               >
                 Change Image
               </button>
             </div>
 
             {/* Canvas Monitor Mockup */}
-            <div className="border border-white/10 bg-[#07080b] rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+            <div className="border border-[var(--border)] bg-[var(--bg-base)] rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
               {/* Screen Mockup Toggle */}
-              <div className="absolute top-4 left-4 z-20 flex items-center rounded-lg border border-white/10 bg-black/70 backdrop-blur-md p-1 gap-1">
-                <span className="text-[0.68rem] text-[#8d9aaa] px-2 font-medium">Overlay:</span>
+              <div className="absolute top-4 left-4 z-20 flex items-center rounded-lg border border-[var(--border)] bg-black/70 backdrop-blur-md p-1 gap-1">
+                <span className="text-[0.68rem] text-[var(--text-tertiary)] px-2 font-medium">Overlay:</span>
                 {(["none", "windows", "macos", "mobile"] as MockupType[]).map((m) => (
                   <button
                     key={m}
@@ -344,8 +287,8 @@ export function WallpaperTool() {
                     onClick={() => setMockup(m)}
                     className={`px-2.5 py-1 rounded text-xs font-semibold capitalize transition-colors ${
                       mockup === m
-                        ? "bg-[var(--accent)] text-black"
-                        : "text-[#8d9aaa] hover:text-white"
+                        ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+                        : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {m}
@@ -355,7 +298,7 @@ export function WallpaperTool() {
 
               {/* Monitor Frame */}
               <div className="w-full flex flex-col items-center justify-center pt-8 pb-2">
-                <div className="relative max-w-full rounded-xl overflow-hidden shadow-2xl border-4 border-[#1c1e24] bg-black">
+                <div className="relative max-w-full rounded-xl overflow-hidden shadow-[var(--shadow-md)] border-4 border-[#1c1e24] bg-black">
                   <canvas
                     ref={previewCanvasRef}
                     className="max-h-[320px] md:max-h-[380px] w-auto max-w-full object-contain block"
@@ -363,18 +306,18 @@ export function WallpaperTool() {
 
                   {/* Windows 11 Taskbar Mockup Overlay */}
                   {mockup === "windows" && (
-                    <div className="absolute bottom-0 inset-x-0 h-8 bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center justify-between px-3 pointer-events-none">
+                    <div className="absolute bottom-0 inset-x-0 h-8 bg-black/60 backdrop-blur-md border-t border-[var(--border)] flex items-center justify-between px-3 pointer-events-none">
                       <div className="flex items-center gap-2">
-                        <span className="text-[0.65rem] text-[#8d9aaa]">22°C Clear</span>
+                        <span className="text-[0.65rem] text-[var(--text-tertiary)]">22°C Clear</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <div className="size-4 rounded bg-[#00a4ef]/80" />
-                        <div className="size-3.5 rounded bg-white/20" />
-                        <div className="size-3.5 rounded bg-white/20" />
-                        <div className="size-3.5 rounded bg-white/20" />
-                        <div className="size-3.5 rounded bg-white/20" />
+                        <div className="size-3.5 rounded bg-[var(--hover-strong)]" />
+                        <div className="size-3.5 rounded bg-[var(--hover-strong)]" />
+                        <div className="size-3.5 rounded bg-[var(--hover-strong)]" />
+                        <div className="size-3.5 rounded bg-[var(--hover-strong)]" />
                       </div>
-                      <div className="text-[0.65rem] text-right text-[#c4cfdb]">
+                      <div className="text-[0.65rem] text-right text-[var(--text-secondary)]">
                         <div>12:00 PM</div>
                       </div>
                     </div>
@@ -384,7 +327,7 @@ export function WallpaperTool() {
                   {mockup === "macos" && (
                     <>
                       {/* Top Menu Bar */}
-                      <div className="absolute top-0 inset-x-0 h-5 bg-black/50 backdrop-blur-md flex items-center justify-between px-3 text-[0.65rem] text-[#e6edf5] pointer-events-none">
+                      <div className="absolute top-0 inset-x-0 h-5 bg-black/50 backdrop-blur-md flex items-center justify-between px-3 text-[0.65rem] text-white pointer-events-none">
                         <div className="flex items-center gap-2.5 font-medium">
                           <span></span>
                           <span>Finder</span>
@@ -392,18 +335,18 @@ export function WallpaperTool() {
                           <span>Edit</span>
                           <span>View</span>
                         </div>
-                        <div className="flex items-center gap-2 text-[#abb8c7]">
+                        <div className="flex items-center gap-2 text-white/80">
                           <span>100%</span>
                           <span>Thu 12:00 PM</span>
                         </div>
                       </div>
 
                       {/* Floating Glass Bottom Dock */}
-                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 h-8 px-2.5 rounded-xl bg-white/15 backdrop-blur-lg border border-white/20 flex items-center gap-1.5 pointer-events-none shadow-xl">
+                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 h-8 px-2.5 rounded-xl bg-[var(--hover-strong)] backdrop-blur-lg border border-[var(--border-strong)] flex items-center gap-1.5 pointer-events-none shadow-xl">
                         {[1, 2, 3, 4, 5, 6].map((i) => (
                           <div
                             key={i}
-                            className="size-5 rounded-lg bg-white/30 border border-white/30"
+                            className="size-5 rounded-lg bg-white/30 border border-[var(--border-strong)]"
                           />
                         ))}
                       </div>
@@ -438,10 +381,10 @@ export function WallpaperTool() {
 
             {/* Warning if original image is smaller than target */}
             {isUpscaling && (
-              <div className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 text-xs text-[#c4cfdb]">
+              <div className="flex items-start gap-3 p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 text-xs text-[var(--text-secondary)]">
                 <span className="text-base text-amber-400">💡</span>
                 <div>
-                  <strong className="text-amber-300">Resolution Note:</strong> Your original image ({origW} × {origH}) is smaller than the target {targetWidth} × {targetHeight} wallpaper.
+                  <strong className="text-[var(--warning)]">Resolution Note:</strong> Your original image ({origW} × {origH}) is smaller than the target {targetWidth} × {targetHeight} wallpaper.
                   {" "}
                   <Link href="/upscaler" className="text-[var(--accent)] font-bold hover:underline">
                     Use our 4K Image Upscaler
@@ -455,10 +398,10 @@ export function WallpaperTool() {
           {/* Right Column: Preset Selection & Customization Controls */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* 1. Wallpaper Presets */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3 flex items-center justify-between">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3 flex items-center justify-between">
                 <span>1. Resolution Preset</span>
-                <span className="text-xs text-[#8d9aaa] font-normal">
+                <span className="text-xs text-[var(--text-tertiary)] font-normal">
                   {targetWidth} × {targetHeight} px
                 </span>
               </h2>
@@ -474,23 +417,23 @@ export function WallpaperTool() {
                     }}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       !isCustom && selectedPreset.id === preset.id
-                        ? "border-[var(--accent)] bg-[var(--accent)]/10 text-white"
-                        : "border-white/5 bg-white/[0.02] text-[#abb8c7] hover:bg-white/[0.04]"
+                        ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--hover)]"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[#e6edf5]">{preset.name}</div>
-                    <div className="text-[0.68rem] text-[#8d9aaa] mt-0.5">{preset.aspectRatio} • {preset.description}</div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">{preset.name}</div>
+                    <div className="text-[0.68rem] text-[var(--text-tertiary)] mt-0.5">{preset.aspectRatio} • {preset.description}</div>
                   </button>
                 ))}
               </div>
 
               {/* Custom Resolution Toggle */}
-              <div className="pt-2 border-t border-white/5">
+              <div className="pt-2 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => setIsCustom(!isCustom)}
                   className={`text-xs font-bold flex items-center gap-1.5 transition-colors ${
-                    isCustom ? "text-[var(--accent)]" : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                    isCustom ? "text-[var(--accent)]" : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <span>{isCustom ? "✓ Custom Dimensions Active" : "+ Custom Width & Height"}</span>
@@ -499,25 +442,25 @@ export function WallpaperTool() {
                 {isCustom && (
                   <div className="grid grid-cols-2 gap-3 mt-3">
                     <div>
-                      <label className="text-[0.7rem] text-[#8d9aaa] block mb-1">Width (px)</label>
+                      <label className="text-[0.7rem] text-[var(--text-tertiary)] block mb-1">Width (px)</label>
                       <input
                         type="number"
                         min={100}
                         max={8192}
                         value={customWidth}
                         onChange={(e) => setCustomWidth(Number(e.target.value))}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-[#e6edf5] focus:outline-none focus:border-[var(--accent)]"
+                        className="w-full bg-[var(--hover)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                       />
                     </div>
                     <div>
-                      <label className="text-[0.7rem] text-[#8d9aaa] block mb-1">Height (px)</label>
+                      <label className="text-[0.7rem] text-[var(--text-tertiary)] block mb-1">Height (px)</label>
                       <input
                         type="number"
                         min={100}
                         max={8192}
                         value={customHeight}
                         onChange={(e) => setCustomHeight(Number(e.target.value))}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-[#e6edf5] focus:outline-none focus:border-[var(--accent)]"
+                        className="w-full bg-[var(--hover)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                       />
                     </div>
                   </div>
@@ -526,8 +469,8 @@ export function WallpaperTool() {
             </div>
 
             {/* 2. Fit & Background Fill Strategy */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3">
                 2. Framing & Background Fill
               </h2>
 
@@ -544,23 +487,23 @@ export function WallpaperTool() {
                     onClick={() => setFitMode(mode.id as WallpaperFitMode)}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       fitMode === mode.id
-                        ? "border-[var(--accent)] bg-[var(--accent)]/10 text-white"
-                        : "border-white/5 bg-white/[0.02] text-[#abb8c7] hover:bg-white/[0.04]"
+                        ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--hover)]"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[#e6edf5]">{mode.title}</div>
-                    <div className="text-[0.68rem] text-[#8d9aaa] mt-0.5">{mode.desc}</div>
+                    <div className="text-xs font-bold text-[var(--text-primary)]">{mode.title}</div>
+                    <div className="text-[0.68rem] text-[var(--text-tertiary)] mt-0.5">{mode.desc}</div>
                   </button>
                 ))}
               </div>
 
               {/* Mode Specific Controls */}
               {fitMode === "blur" && (
-                <div className="space-y-3 pt-2 border-t border-white/5">
+                <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
                   <div>
-                    <div className="flex justify-between text-xs text-[#8d9aaa] mb-1">
+                    <div className="flex justify-between text-xs text-[var(--text-tertiary)] mb-1">
                       <span>Blur Radius</span>
-                      <strong className="text-white">{blurRadius}px</strong>
+                      <strong className="text-[var(--text-primary)]">{blurRadius}px</strong>
                     </div>
                     <input
                       type="range"
@@ -573,9 +516,9 @@ export function WallpaperTool() {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs text-[#8d9aaa] mb-1">
+                    <div className="flex justify-between text-xs text-[var(--text-tertiary)] mb-1">
                       <span>Desktop Icon Legibility (Darken)</span>
-                      <strong className="text-white">{blurDarken}%</strong>
+                      <strong className="text-[var(--text-primary)]">{blurDarken}%</strong>
                     </div>
                     <input
                       type="range"
@@ -590,11 +533,11 @@ export function WallpaperTool() {
               )}
 
               {fitMode === "crop" && (
-                <div className="space-y-3 pt-2 border-t border-white/5">
+                <div className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
                   <div>
-                    <div className="flex justify-between text-xs text-[#8d9aaa] mb-1">
+                    <div className="flex justify-between text-xs text-[var(--text-tertiary)] mb-1">
                       <span>Pan Position (Horizontal)</span>
-                      <strong className="text-white">{panX}%</strong>
+                      <strong className="text-[var(--text-primary)]">{panX}%</strong>
                     </div>
                     <input
                       type="range"
@@ -607,9 +550,9 @@ export function WallpaperTool() {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-xs text-[#8d9aaa] mb-1">
+                    <div className="flex justify-between text-xs text-[var(--text-tertiary)] mb-1">
                       <span>Pan Position (Vertical)</span>
-                      <strong className="text-white">{panY}%</strong>
+                      <strong className="text-[var(--text-primary)]">{panY}%</strong>
                     </div>
                     <input
                       type="range"
@@ -624,8 +567,8 @@ export function WallpaperTool() {
               )}
 
               {fitMode === "solid" && (
-                <div className="pt-2 border-t border-white/5">
-                  <label className="text-xs text-[#8d9aaa] block mb-2">Border Color</label>
+                <div className="pt-2 border-t border-[var(--border-subtle)]">
+                  <label className="text-xs text-[var(--text-tertiary)] block mb-2">Border Color</label>
                   <div className="flex items-center gap-2">
                     {["#000000", "#050508", "#0f172a", "#1e293b"].map((c) => (
                       <button
@@ -633,7 +576,7 @@ export function WallpaperTool() {
                         type="button"
                         onClick={() => setSolidColor(c)}
                         className={`size-7 rounded-lg border transition-transform ${
-                          solidColor === c ? "scale-110 border-[var(--accent)]" : "border-white/20"
+                          solidColor === c ? "scale-110 border-[var(--accent)]" : "border-[var(--border-strong)]"
                         }`}
                         style={{ backgroundColor: c }}
                       />
@@ -650,28 +593,28 @@ export function WallpaperTool() {
             </div>
 
             {/* 3. Export Settings & Download */}
-            <div className="border border-white/10 bg-[#0c0d12] rounded-2xl p-5">
-              <h2 className="text-base font-extrabold text-[#e6edf5] mb-3">
+            <div className="border border-[var(--border)] bg-[var(--bg-elevated)] rounded-2xl p-5">
+              <h2 className="text-base font-extrabold text-[var(--text-primary)] mb-3">
                 3. Export Wallpaper
               </h2>
 
               <div className="grid grid-cols-2 gap-3 mb-4">
                 <div>
-                  <label className="text-xs text-[#8d9aaa] mb-1 block">Format</label>
+                  <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Format</label>
                   <select
                     value={exportFormat}
                     onChange={(e) => setExportFormat(e.target.value as "png" | "jpeg" | "webp")}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-[#e6edf5] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full bg-[var(--hover)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                   >
-                    <option value="png" className="bg-[#121318]">PNG (Lossless - Best for OLED)</option>
-                    <option value="jpeg" className="bg-[#121318]">JPG (High Quality 95%)</option>
-                    <option value="webp" className="bg-[#121318]">WebP (Compact size)</option>
+                    <option value="png" className="bg-[var(--bg-elevated)]">PNG (Lossless - Best for OLED)</option>
+                    <option value="jpeg" className="bg-[var(--bg-elevated)]">JPG (High Quality 95%)</option>
+                    <option value="webp" className="bg-[var(--bg-elevated)]">WebP (Compact size)</option>
                   </select>
                 </div>
 
                 {exportFormat !== "png" && (
                   <div>
-                    <label className="text-xs text-[#8d9aaa] mb-1 block">Quality: {exportQuality}%</label>
+                    <label className="text-xs text-[var(--text-tertiary)] mb-1 block">Quality: {exportQuality}%</label>
                     <input
                       type="range"
                       min={80}
@@ -694,7 +637,7 @@ export function WallpaperTool() {
                 type="button"
                 onClick={handleDownload}
                 disabled={rendering}
-                className="w-full py-3.5 px-4 rounded-xl bg-[var(--accent)] text-black font-extrabold text-base hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[var(--accent)]/10"
+                className="w-full py-3.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-fg)] font-extrabold text-base hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-[var(--shadow-sm)]"
               >
                 {rendering ? (
                   <>

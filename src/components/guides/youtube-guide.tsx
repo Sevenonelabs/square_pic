@@ -24,9 +24,9 @@ export function YouTubeGuide() {
   return <>
     <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: title, url: `${SITE_URL}${path}` }]} />
     <ArticleSchema title={title} description="YouTube thumbnail and banner dimensions, safe areas and upload limits with official sources." url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${previewImage}`} datePublished={reference.updated} dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
-    <article className="max-w-[800px] w-full mx-auto px-4 py-8 text-[#abb8c7] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#e6edf5] [&_h2]:mt-8 [&_h2]:mb-3">
+    <article className="max-w-[800px] w-full mx-auto px-4 py-8 text-[var(--text-secondary)] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:mt-8 [&_h2]:mb-3">
       <Link href="/guides" className={`${link} inline-flex min-h-11 items-center mb-4`}>&larr; All guides</Link>
-      <h1 className="text-3xl font-extrabold text-[#e6edf5] mb-4">{title}</h1>
+      <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-4">{title}</h1>
       <p>Updated <time dateTime="2026-12-12">December 12, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
       <p>Use a different export for your channel banner and each video thumbnail. YouTube&apos;s current thumbnail recommendation is larger than the older 1280 x 720 preset still found in many guides.</p>
       <h2>YouTube image sizes at a glance</h2>
@@ -41,6 +41,11 @@ export function YouTubeGuide() {
       <h2>Profile picture and Shorts</h2>
       <p>The channel-branding article says a profile picture renders at 98 x 98 pixels and should be no larger than 15 MB. An 800 x 800 square is a working canvas, not a published minimum. Center the face or logo for the circular crop.</p>
       <p className="mt-3">YouTube&apos;s thumbnail article lists 2160 x 3840 at 9:16 for Shorts artwork. Cover controls and visible crops vary by publishing flow and device. Check YouTube Studio&apos;s current options for your account before preparing a separate cover.</p>
+      <h2>Make thumbnail text readable at small sizes</h2>
+      <p>Thumbnails usually appear much smaller than the 3840 x 2160 recommendation suggests. A face, a product and two or three large words are easier to recognize in a crowded sidebar than a detailed scene with tiny labels. Use bold shapes with clear separation between text and background, and avoid placing important elements near the bottom-right corner where the duration badge can cover them.</p>
+      <p className="mt-3">Export a thumbnail from the original photo rather than from the finished video preview if possible. A video player overlay or an earlier compression pass can add blur before you start. Compare the result at a small preview size on desktop and mobile, and check the file size limit for the device you use to upload. The <Link href="/guides/how-to-compress-image-to-target-size" className="underline">file-size compression guide</Link> explains how to meet a cap without changing dimensions unless necessary.</p>
+      <h2>Keep separate masters for channel art</h2>
+      <p>Store the banner, profile picture and thumbnail sources separately. A banner often works best as a wide background with a centered logo, while a thumbnail is a close-up with a clear subject. If you later change your channel name or style, edit the master files and export each placement again. Keep a full-resolution copy outside the upload folder so you are not forced to start from a platform-compressed version.</p>
       <h2>Prepare and check your export</h2>
       <ol className="list-decimal pl-5 space-y-2">
         <li>Open the <Link href="/resize/youtube" className={link}>YouTube image resizer</Link> and choose the intended placement.</li>

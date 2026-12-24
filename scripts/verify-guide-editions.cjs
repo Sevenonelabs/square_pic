@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- Standalone CommonJS Node verification script. */
 // Run against a production server. Playwright must be available via NODE_PATH.
 // NODE_PATH=<bundled node_modules> node scripts/verify-guide-editions.cjs http://localhost:4187
 const assert = require('node:assert/strict');

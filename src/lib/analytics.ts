@@ -28,4 +28,8 @@ export function trackToolEvent(
     ...(format ? { output_format: format } : {}),
     ...(context ? { editor_mode: context.mode, ...(context.source ? { input_source: context.source } : {}) } : {}),
   }); } catch { }
+  if (action === "download" || action === "download_zip") {
+    // Lets the post-export ad slot appear at the moment of highest intent.
+    window.dispatchEvent(new CustomEvent("squarepic:download", { detail: { tool } }));
+  }
 }

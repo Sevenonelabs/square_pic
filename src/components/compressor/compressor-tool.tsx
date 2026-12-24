@@ -5,6 +5,8 @@ import { downloadBlob, downloadImage } from "@/lib/image-export";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import { trackToolEvent } from "@/lib/analytics";
 import JSZip from "jszip";
 import { formatBytes, truncateMiddle, compressFile, createCompressorPreview, type CompressionSettings, type FileItem } from "@/lib/compressor-utils";
@@ -27,7 +29,7 @@ export function TryCompressionExample() {
       >
         Try this photo
       </button>
-      {example.error && <p role="alert" className="mt-2 text-sm text-[#f43f5e]">{example.error}</p>}
+      {example.error && <p role="alert" className="mt-2 text-sm text-[var(--danger)]">{example.error}</p>}
     </div>
   );
 }
@@ -212,45 +214,28 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
 
   const tool = (
     <div className="max-w-[960px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      {notice && <p role="alert" className="text-xs sm:text-sm text-[#f43f5e] mb-2 shrink-0">{notice}</p>}
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        <h1 ref={headingRef} tabIndex={-1} className="scroll-mt-[calc(var(--site-header)+16px)] text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">Free Image Compressor for JPG, PNG & WebP</h1>
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[600px] leading-relaxed line-clamp-2 sm:line-clamp-none">
-          Reduce JPG, PNG or WebP inputs to lossy JPEG or WebP. JPEG fills transparent pixels with white; WebP preserves alpha. Target size may reduce dimensions. PNG input is transcoded, not compressed losslessly.
-        </p>
-      </motion.div>
+      {notice && <p role="alert" className="mx-auto mb-4 max-w-[680px] rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">{notice}</p>}
+      {files.length === 0 && (
+        <ToolPageHeader
+          headingRef={headingRef}
+          headingTabIndex={-1}
+          title="Free Image Compressor for JPG, PNG & WebP"
+          description="Shrink JPG, PNG or WebP images by quality or target size. Export JPEG or WebP, individually or as a ZIP — all in your browser."
+        />
+      )}
 
-      <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : "mb-4"}>
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-          className={`border-2 border-dashed rounded-xl py-3 px-4 text-center cursor-pointer transition-all mb-2 w-full max-w-[380px] mx-auto flex flex-col items-center justify-center gap-1.5 ${
-            files.length > 0
-              ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
-              : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
-          }`}
-        >
-          <span className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-            <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </span>
-          <span className="text-xs sm:text-sm font-bold">Drop images or <span className="text-[var(--accent)] underline">browse</span></span>
-          <span className="text-[0.7rem] text-[#8d9aaa]">Max {MAX_SIZE_MB}MB • 100% In-Browser Privacy</span>
-        </motion.button>
-        <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
-      </div>
+      {files.length === 0 && (
+        <div className="mx-auto w-full max-w-[660px] pb-10">
+          <UploadComposer
+            inputRef={inputRef}
+            multiple
+            onFiles={(list) => { if (list.length) addFiles(list); }}
+            title="Upload images to compress"
+            hint={`PNG, JPG or WebP · up to ${MAX_SIZE_MB} MB each · batch supported`}
+            buttonLabel="Choose images"
+          />
+        </div>
+      )}
 
       {files.length > 0 && (
         <motion.div
@@ -259,20 +244,41 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
           transition={{ duration: 0.3 }}
           className="w-full"
         >
-          <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 items-start pt-2 pb-12">
+          <input ref={inputRef} type="file" hidden multiple accept="image/*" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="mb-4 flex flex-wrap items-center justify-between gap-3"
+          >
+            <span className="text-sm text-[var(--text-tertiary)]">{files.length} file{files.length !== 1 ? "s" : ""}</span>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => inputRef.current?.click()}
+                className="h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--hover)] px-4 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
+                + Select images
+              </button>
+              {anyDone && (
+                <button type="button" onClick={downloadZip}
+                  className="h-10 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]">
+                  Download ZIP
+                </button>
+              )}
+            </div>
+          </motion.div>
+          <div className="grid grid-cols-1 gap-6 pb-12 md:grid-cols-[300px_1fr] md:items-start">
             <motion.div
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-4 md:sticky md:top-[calc(var(--site-header)+12px)] self-start"
+              className="self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:sticky md:top-[calc(var(--site-header)+12px)]"
             >
-              <div className="text-[0.875rem] tracking-[0.12em] uppercase font-bold text-[#8d9aaa] mb-3">Settings</div>
+              <div className="setting-label mb-3">Settings</div>
 
-              <div className="flex gap-1 bg-[rgba(0,0,0,0.25)] p-[3px] rounded-md border border-[rgba(255,255,255,0.06)] mb-3">
+              <div className="mb-4 flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
                 {(["slider", "size"] as const).map((m) => (
                   <button key={m} onClick={() => { invalidateResults(); setMode(m); }}
-                    className={`flex-1 bg-transparent border-none text-[0.875rem] font-semibold px-2 py-1.5 rounded-sm cursor-pointer transition-all ${
-                      mode === m ? "bg-[rgba(255,255,255,0.08)] text-white" : "text-[#8d9aaa] hover:text-[#e6edf5]"
+                    className={`flex-1 bg-transparent border-none text-[0.875rem] font-semibold px-2 py-1.5 rounded-lg cursor-pointer transition-all ${
+                      mode === m ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]" : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {m === "slider" ? "Quality Slider" : "Target Size"}
@@ -282,7 +288,7 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
 
               {mode === "slider" ? (
                 <div className="mb-3">
-                  <div className="flex items-center justify-between text-[0.875rem] text-[#8d9aaa] font-semibold mb-1.5">
+                  <div className="flex items-center justify-between text-[0.875rem] text-[var(--text-tertiary)] font-semibold mb-1.5">
                     <span>Quality</span>
                     <span>{sliderQuality}%</span>
                   </div>
@@ -294,10 +300,10 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                   <div className="flex flex-wrap gap-2">
                     <input type="number" min={1} value={targetSizeValue}
                       aria-label="Target size" onChange={(e) => { invalidateResults(); setTargetSizeValue(Number(e.target.value)); }}
-                      className="min-w-0 flex-1 bg-[rgba(0,0,0,0.25)] border border-[rgba(255,255,255,0.06)] rounded-md px-2 py-1.5 text-[0.875rem] text-[#e6edf5] outline-none focus:border-[var(--accent)]" />
+                      className="h-10 min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]" />
                     <select value={targetSizeUnit}
                       aria-label="Target size unit" onChange={(e) => { invalidateResults(); setTargetSizeUnit(e.target.value as "KB" | "MB"); }}
-                      className="bg-[rgba(0,0,0,0.25)] border border-[rgba(255,255,255,0.06)] rounded-md px-2 py-1.5 text-[0.875rem] text-[#e6edf5] outline-none"
+                      className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 text-sm text-[var(--text-primary)] outline-none"
                     >
                       <option value="KB">KB</option>
                       <option value="MB">MB</option>
@@ -308,8 +314,8 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                       <button key={v} onClick={() => { invalidateResults(); setTargetSizeValue(v); setTargetSizeUnit("KB"); }}
                         className={`text-[0.875rem] font-bold px-2 py-1 rounded-sm border transition-all ${
                           targetSizeValue === v && targetSizeUnit === "KB"
-                            ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                            : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:text-[#e6edf5]"
+                            ? "border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                         }`}
                       >{v}KB</button>
                     ))}
@@ -317,8 +323,8 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                       <button key={`${v}MB`} onClick={() => { invalidateResults(); setTargetSizeValue(v); setTargetSizeUnit("MB"); }}
                         className={`text-[0.875rem] font-bold px-2 py-1 rounded-sm border transition-all ${
                           targetSizeValue === v && targetSizeUnit === "MB"
-                            ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                            : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:text-[#e6edf5]"
+                            ? "border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                         }`}
                       >{v}MB</button>
                     ))}
@@ -327,14 +333,14 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
               )}
 
               <div className="mb-3">
-                <span className="text-[0.875rem] font-semibold text-[#8d9aaa] block mb-1.5 uppercase tracking-[0.08em]">Output Format</span>
+                <span className="mb-1.5 block text-[13px] font-medium text-[var(--text-tertiary)]">Output format</span>
                 <div className="flex gap-1">
                   {(["jpeg", "webp"] as const).map((fmt) => (
                     <button key={fmt} onClick={() => { invalidateResults(); setTargetFormat(fmt); }}
                       className={`flex-1 text-[0.875rem] font-bold px-2 py-1.5 rounded-sm border transition-all ${
                         targetFormat === fmt
-                          ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                          : "bg-transparent border-[rgba(255,255,255,0.06)] text-[#8d9aaa] hover:text-[#e6edf5]"
+                          ? "border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]"
+                          : "bg-transparent border-[var(--border-subtle)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                       }`}
                     >{fmt.toUpperCase()}</button>
                   ))}
@@ -342,12 +348,12 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
               </div>
 
               <button onClick={runCompression} disabled={compressing || files.length === 0}
-                className="w-full bg-[var(--accent)] text-black border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 shadow-[0_4px_16px_var(--accent-glow)]"
+                className="w-full bg-[var(--primary)] text-[var(--primary-fg)] border-none py-2.5 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 shadow-[var(--shadow-sm)]"
               >
                 {compressing ? "Compressing..." : "Compress All"}
               </button>
               <button onClick={clearAll}
-                className="w-full bg-transparent border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] py-1.5 rounded-md text-sm font-semibold cursor-pointer mt-2 hover:text-[#f43f5e] hover:border-[rgba(244,63,94,0.2)]">
+                className="mt-2 h-9 w-full cursor-pointer rounded-full text-[13px] font-medium text-[var(--text-tertiary)] transition-colors hover:bg-[var(--danger)]/10 hover:text-[var(--danger)]">
                 Clear All Files
               </button>
             </motion.div>
@@ -364,17 +370,17 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.05 * i, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3 flex flex-col gap-2 transition-all hover:bg-[rgba(255,255,255,0.04)]"
+                  className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 flex flex-col gap-2 transition-colors hover:bg-[var(--hover)]"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[0.875rem] font-bold text-[#e6edf5] truncate flex-1" title={item.name}>{truncateMiddle(item.name)}</span>
-                    <span className="text-[0.875rem] text-[#8d9aaa] shrink-0">{formatBytes(item.size)}</span>
+                    <span className="text-[0.875rem] font-bold text-[var(--text-primary)] truncate flex-1" title={item.name}>{truncateMiddle(item.name)}</span>
+                    <span className="text-[0.875rem] text-[var(--text-tertiary)] shrink-0">{formatBytes(item.size)}</span>
                     <button onClick={() => removeFile(item)}
-                      className="bg-[rgba(0,0,0,0.6)] border-none text-[#8d9aaa] w-5 h-5 rounded-full flex items-center justify-center cursor-pointer transition-all hover:text-[#f43f5e] shrink-0">
+                      className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--text-tertiary)] transition-colors hover:bg-[var(--hover)] hover:text-[var(--danger)]">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                     </button>
                   </div>
-                  <div className="relative w-full aspect-[16/10] rounded-md overflow-hidden bg-black border border-[rgba(255,255,255,0.05)]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-stage)]">
                     {item.previewSrc && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={item.previewSrc} className="w-full h-full object-cover" alt={item.name} loading="lazy" decoding="async" />
@@ -385,16 +391,16 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                       </div>
                     )}
                   </div>
-                  <div className="text-[0.875rem] text-center text-[#8d9aaa]">
-                    New Size: <strong className="text-[#e6edf5]">
-                      {item.status === "compressing" ? "..." : item.status === "done" && item.newSize !== null ? formatBytes(item.newSize) : item.status === "error" ? <span className="text-[#f43f5e]">Failed</span> : "--"}
+                  <div className="text-[0.875rem] text-center text-[var(--text-tertiary)]">
+                    New Size: <strong className="text-[var(--text-primary)]">
+                      {item.status === "compressing" ? "..." : item.status === "done" && item.newSize !== null ? formatBytes(item.newSize) : item.status === "error" ? <span className="text-[var(--danger)]">Failed</span> : "--"}
                     </strong>
                     {item.status === "done" && item.newSize !== null && item.size > 0 && (
-                      <span className={`${item.newSize <= item.size ? "text-[#10b981]" : "text-[#8d9aaa]"} font-extrabold ml-1`}>{item.newSize <= item.size ? "-" : "+"}{Math.abs(Math.round(((item.size - item.newSize) / item.size) * 100))}%</span>
+                      <span className={`${item.newSize <= item.size ? "text-[var(--success)]" : "text-[var(--text-tertiary)]"} font-extrabold ml-1`}>{item.newSize <= item.size ? "-" : "+"}{Math.abs(Math.round(((item.size - item.newSize) / item.size) * 100))}%</span>
                     )}
                   </div>
-                  {item.width && <p className="text-sm text-[#8d9aaa]" role="status">Output: {item.width} x {item.height} px. {item.compressedBlob?.type === "image/webp" ? "Transparency preserved." : "White background."}</p>}
-                  {item.error && <p role="alert" className="text-sm text-[#f43f5e]">{item.error}</p>}
+                  {item.width && <p className="text-sm text-[var(--text-tertiary)]" role="status">Output: {item.width} x {item.height} px. {item.compressedBlob?.type === "image/webp" ? "Transparency preserved." : "White background."}</p>}
+                  {item.error && <p role="alert" className="text-sm text-[var(--danger)]">{item.error}</p>}
                   <button
                     onClick={() => {
                       if (!item.compressedBlob) return;
@@ -404,7 +410,7 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
                       trackToolEvent("download", "compressor", ext);
                     }}
                     disabled={item.status !== "done"}
-                    className="w-full bg-[var(--accent)] text-black border-none py-1.5 rounded-md text-[0.875rem] font-extrabold cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
+                    className="h-9 w-full rounded-full bg-[var(--primary)] text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Download
                   </button>
@@ -412,36 +418,16 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
               ))}
 
               <div onClick={() => inputRef.current?.click()}
-                className="border-2 border-dashed border-[rgba(255,255,255,0.06)] rounded-lg flex flex-col items-center justify-center cursor-pointer p-5 gap-1.5 min-h-[180px] transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
+                className="border-2 border-dashed border-[var(--border-subtle)] rounded-lg flex flex-col items-center justify-center cursor-pointer p-5 gap-1.5 min-h-[180px] transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" className="opacity-80">
                   <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" />
                 </svg>
-                <span className="text-[0.875rem] font-bold text-[#e6edf5]">Add Images</span>
+                <span className="text-[0.875rem] font-bold text-[var(--text-primary)]">Add Images</span>
               </div>
             </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-between gap-3 mb-3"
-          >
-            <span className="text-[0.875rem] text-[#8d9aaa] font-semibold">{files.length} file{files.length !== 1 ? "s" : ""}</span>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={() => inputRef.current?.click()}
-                className="bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] px-3 py-1.5 rounded-md text-[0.875rem] font-semibold cursor-pointer hover:text-[#e6edf5]">
-                + Select Images
-              </button>
-              {anyDone && (
-                <button onClick={downloadZip}
-                  className="bg-[var(--accent)] text-black px-3 py-1.5 rounded-md text-[0.875rem] font-extrabold cursor-pointer hover:brightness-110 active:brightness-125 shadow-[0_4px_12px_var(--accent-glow)]">
-                  Download ZIP
-                </button>
-              )}
-            </div>
-          </motion.div>
         </motion.div>
       )}
     </div>

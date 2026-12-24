@@ -24,8 +24,8 @@ const SOURCES = {
   stickers: "https://support.discord.com/hc/en-us/articles/4402687377815-Tips-for-Sticker-Creators-FAQ",
 };
 const linkClass = "text-[var(--accent)] hover:underline";
-const headingClass = "text-[1.2rem] font-extrabold text-[#e6edf5] mt-8 mb-3";
-const paragraphClass = "text-[1rem] text-[#8d9aaa] leading-relaxed mb-4";
+const headingClass = "text-[1.2rem] font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+const paragraphClass = "text-[1rem] text-[var(--text-tertiary)] leading-relaxed mb-4";
 
 export const metadata: Metadata = pageMetadata({
   title: "Discord Banner Size 2027: Server & Invite", description: DESCRIPTION, path: PATH,
@@ -62,11 +62,11 @@ export default function DiscordImageSizesPage() {
       <div className="mb-8">
         <span className="text-[1rem] font-bold tracking-[0.12em] text-[var(--accent)]">Discord</span>
         <h1 className="text-[1.8rem] font-extrabold tracking-tight mt-3 mb-2"><PlatformIcon platform="discord" />{" "}{TITLE}</h1>
-        <p className="text-[1rem] text-[#8d9aaa]">Published October 9, 2026 · Updated December 12, 2026 · by <Link href="/author/sevenonelabs" className={linkClass}>SevenOneLabs</Link></p>
+        <p className="text-[1rem] text-[var(--text-tertiary)]">Published October 9, 2026 · Updated December 12, 2026 · by <Link href="/author/sevenonelabs" className={linkClass}>SevenOneLabs</Link></p>
         <ShareButtons path={PATH} title={TITLE} />
       </div>
-      <p className={paragraphClass}>A Discord server banner uses a 16:9 image of at least <strong className="text-[#e6edf5]">960 × 540 pixels</strong>.
-        The invite splash is a different upload at <strong className="text-[#e6edf5]">1920 × 1080</strong>.
+      <p className={paragraphClass}>A Discord server banner uses a 16:9 image of at least <strong className="text-[var(--text-primary)]">960 × 540 pixels</strong>.
+        The invite splash is a different upload at <strong className="text-[var(--text-primary)]">1920 × 1080</strong>.
         Choose the placement first: a picture above the channel list, a background behind an invite, and a personal profile banner use different settings.</p>
       <nav aria-label="In this Discord guide" className="flex flex-wrap gap-x-4 gap-y-2 text-[1rem] mb-6">
         <a href="#server-banner" className={linkClass}>Server banner size</a>
@@ -78,13 +78,13 @@ export default function DiscordImageSizesPage() {
       <h2 className={headingClass} id="discord-image-sizes-and-placements"><PlatformTitle title={"Discord image sizes and placements"} /></h2>
       <div className="overflow-x-auto mb-6">
         <table className="w-full text-[1rem] border-collapse">
-          <caption className="text-left text-[#8d9aaa] mb-3">Specifications checked against Discord Help on October 9, 2026. Icon sizes are working presets.</caption>
-          <thead><tr className="border-b border-white/10">
-            {["Image", "Pixels", "Ratio", "Placement and access"].map(label => <th key={label} scope="col" className="text-left text-[#e6edf5] py-2 pr-3">{label}</th>)}
+          <caption className="text-left text-[var(--text-tertiary)] mb-3">Specifications checked against Discord Help on October 9, 2026. Icon sizes are working presets.</caption>
+          <thead><tr className="border-b border-[var(--border)]">
+            {["Image", "Pixels", "Ratio", "Placement and access"].map(label => <th key={label} scope="col" className="text-left text-[var(--text-primary)] py-2 pr-3">{label}</th>)}
           </tr></thead>
-          <tbody>{IMAGE_SIZES.map(([name, size, ratio, note]) => <tr key={name} className="border-b border-white/5">
+          <tbody>{IMAGE_SIZES.map(([name, size, ratio, note]) => <tr key={name} className="border-b border-[var(--border-subtle)]">
             <th scope="row" className="text-left text-[var(--accent)] font-semibold py-3 pr-3">{name}</th>
-            <td className="text-[#8d9aaa] py-3 pr-3">{size}</td><td className="text-[#8d9aaa] py-3 pr-3">{ratio}</td><td className="text-[#8d9aaa] py-3">{note}</td>
+            <td className="text-[var(--text-tertiary)] py-3 pr-3">{size}</td><td className="text-[var(--text-tertiary)] py-3 pr-3">{ratio}</td><td className="text-[var(--text-tertiary)] py-3">{note}</td>
           </tr>)}</tbody>
         </table>
       </div>
@@ -105,7 +105,7 @@ export default function DiscordImageSizesPage() {
         The <a href={SOURCES.invites} className={linkClass}>official invite-background guide</a> explains the upload and private-window preview.</p>
       <h2 id="splash-not-showing" className={headingClass}>Why is my server splash not showing on an invite link?</h2>
       <p className={paragraphClass}>Start by identifying the preview you are looking at. An invite background, a channel-list banner, and a Server Profile header are separate placements. A missing image does not by itself prove the file is the wrong size.</p>
-      <ol className="text-[1rem] text-[#8d9aaa] leading-relaxed list-decimal pl-5 space-y-3 mb-4">
+      <ol className="text-[1rem] text-[var(--text-tertiary)] leading-relaxed list-decimal pl-5 space-y-3 mb-4">
         <li>Check the saved upload in Server Settings. Discord&apos;s invite-background article places it under Overview → Server Invite Background. Uploading to Server Banner Background changes a different image.</li>
         <li>Confirm that the server still has the invite-background perk in its current Boost settings. A personal Nitro subscription does not replace the server&apos;s Boost level.</li>
         <li>Open the actual invite URL in a private browser window. Compare the background behind the invite pop-up with the preview in settings; do not judge it only from a link card in chat.</li>
@@ -125,7 +125,7 @@ export default function DiscordImageSizesPage() {
         Do not use chat attachment limits as the limits for these assets.</p>
       <h2 id="resize-workflow" className={headingClass}><PlatformTitle title={"How to resize a Discord banner or splash with SquarePic"} /></h2>
       <p className={paragraphClass}>Review method: SevenOneLabs compares the linked Discord Help references with SquarePic&apos;s presets and decoded downloads. The guide separates server access from image dimensions; the upload preview remains a separate check.</p>
-      <ol className="text-[1rem] text-[#8d9aaa] leading-relaxed list-decimal pl-5 space-y-2 mb-4">
+      <ol className="text-[1rem] text-[var(--text-tertiary)] leading-relaxed list-decimal pl-5 space-y-2 mb-4">
         <li>Open the <Link href="/resize/discord?preset=serverBanner#resizer" className={linkClass}>960 × 540 server-banner editor</Link> or the <Link href="/resize/discord?preset=serverSplash#resizer" className={linkClass}>1920 × 1080 invite-background editor</Link>.</li>
         <li>Select your source image. The chosen Discord preset is already selected; confirm its export dimensions.</li>
         <li>Choose Solid or Blur to fit the photo with background at 100% zoom. Choose Crop to fill the frame by trimming edges.</li>
@@ -136,12 +136,12 @@ export default function DiscordImageSizesPage() {
         Check the final file size after processing.</p>
       <h2 className={headingClass} id="frequently-asked-questions">Frequently asked questions</h2>
       {FAQ_QUESTIONS.map(({ question, answer }) => <section key={question} className="mb-5">
-        <h3 className="text-[1rem] font-bold text-[#e6edf5] mb-2">{question}</h3>
+        <h3 className="text-[1rem] font-bold text-[var(--text-primary)] mb-2">{question}</h3>
         <p className={paragraphClass}>{answer}</p>
       </section>)}
       <ResizeExample platform="discord" tutorial />
       <RelatedGuides current="discord-image-sizes-2027" />
-      <Link href="/resize/discord?preset=serverBanner#resizer" className="inline-flex bg-[var(--accent)] text-black px-6 py-3 rounded-md font-bold mt-6">Prepare a Discord server banner</Link>
+      <Link href="/resize/discord?preset=serverBanner#resizer" className="inline-flex bg-[var(--primary)] text-[var(--primary-fg)] px-6 py-3 rounded-md font-bold mt-6">Prepare a Discord server banner</Link>
     </article>
   </>;
 }

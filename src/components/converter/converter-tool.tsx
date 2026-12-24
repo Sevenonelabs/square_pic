@@ -1,10 +1,11 @@
 "use client";
-import Link from "next/link";
 import { isImageFile, matchesImageFormat } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
 
 import { useState, useRef, useCallback } from "react";
 import { motion } from "motion/react";
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
+import { UploadComposer } from "@/components/ui/upload-composer";
 import { convertImage } from "@/lib/convert-image";
 import { formatBytes, loadImage } from "@/lib/compressor-utils";
 import { downloadImage, OUTPUT_FORMATS, type OutputFormat } from "@/lib/image-export";
@@ -163,85 +164,56 @@ export function ConverterTool({
 
   return (
     <div className="max-w-[960px] w-full mx-auto px-3 sm:px-4 md:px-5 py-4 sm:py-6">
-      <motion.div
-        initial={{ opacity: 0.99 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl border border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.015)] p-3 sm:p-4 mb-3 sm:mb-4 shrink-0"
-      >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/20 to-transparent" />
-        {backLink && (
-          <Link href={backLink.href} className="text-[var(--accent)] underline inline-flex items-center gap-1 text-xs sm:text-sm mb-1.5 font-semibold hover:opacity-90">
-            {backLink.label}
-          </Link>
-        )}
-        {showHeading && (
-          <h1 className="text-[1.35rem] sm:text-[1.65rem] font-extrabold tracking-tight mb-1 leading-snug">
-            {title || "Free Image Converter for JPG, PNG, WebP & ICO"}
-          </h1>
-        )}
-        <p className="text-xs sm:text-[0.92rem] text-[#8d9aaa] max-w-[650px] leading-relaxed line-clamp-2 sm:line-clamp-none">
-          {subtitle || "Export JPEG, PNG, WebP or a single-size ICO. JPEG fills transparency with white. ICO fits within 256 pixels without stretching. Other exports keep source dimensions."}
-        </p>
-      </motion.div>
+      {files.length === 0 && (
+        <ToolPageHeader
+          showHeading={showHeading}
+          backLink={backLink}
+          title={title || "Free Image Converter for JPG, PNG, WebP & ICO"}
+          description={subtitle || "Export JPEG, PNG, WebP or a single-size ICO. JPEG fills transparency with white, while other exports keep the source dimensions."}
+        />
+      )}
 
-      <p className="text-xs text-[#8d9aaa] mb-2 shrink-0" role="status">{notice || "Still images only. Choose Convert All to compare file sizes before downloading."}</p>
-      <div className={files.length === 0 ? "flex flex-col items-center justify-center gap-3 py-4 sm:py-6 max-w-xl mx-auto w-full" : ""}>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              inputRef.current?.click();
-            }
-          }}
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-          className={`border-2 border-dashed rounded-xl py-3 px-4 text-center cursor-pointer transition-all mb-2 w-full max-w-[380px] mx-auto flex flex-col items-center justify-center gap-1.5 ${
-            files.length > 0
-              ? "border-[rgba(255,255,255,0.06)] bg-[rgba(0,0,0,0.15)]"
-              : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.015)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5"
-          }`}
-        >
-          <div className="w-8 h-8 mx-auto flex items-center justify-center rounded-lg bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)]">
-            <svg aria-hidden="true" className="w-4 h-4 text-[var(--accent)] opacity-80" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-          <p className="text-xs sm:text-sm font-bold mb-0">Drop images or <span className="text-[var(--accent)] underline">browse</span></p>
-          <p className="text-[0.7rem] text-[#8d9aaa] mb-0">{inputFormat ? (inputFormat === "jpg" ? "JPG or JPEG" : inputFormat.toUpperCase()) : "Browser-readable images"} · Up to 30 MB each · Processed locally</p>
-          <input ref={inputRef} type="file" hidden multiple accept={inputFormat ? `image/${inputFormat === "jpg" ? "jpeg" : inputFormat}` : "image/*"} onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
-        </motion.div>
-      </div>
+      {notice && (
+        <p role="status" className="mx-auto mb-4 max-w-[680px] rounded-2xl border border-[var(--danger)]/25 bg-[var(--danger)]/10 px-4 py-3 text-sm text-[var(--danger)]">{notice}</p>
+      )}
+      {files.length === 0 && (
+        <div className="mx-auto w-full max-w-[660px] pb-10">
+          <UploadComposer
+            inputRef={inputRef}
+            multiple
+            accept={inputFormat ? `image/${inputFormat === "jpg" ? "jpeg" : inputFormat}` : "image/*"}
+            onFiles={(list) => { if (list.length) addFiles(list); }}
+            title="Upload images to convert"
+            hint={`${inputFormat ? (inputFormat === "jpg" ? "JPG or JPEG" : inputFormat.toUpperCase()) : "Browser-readable images"} · up to 30 MB each · batch supported`}
+            buttonLabel="Choose images"
+          />
+        </div>
+      )}
 
       {files.length > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="space-y-2 flex-1 min-h-0 overflow-y-auto"
+          className="flex flex-1 min-h-0 flex-col gap-2 overflow-y-auto"
         >
+          <input ref={inputRef} type="file" hidden multiple accept={inputFormat ? `image/${inputFormat === "jpg" ? "jpeg" : inputFormat}` : "image/*"} onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
           {files.map((item, i) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.05 * i, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.06)] rounded-lg p-3 transition-all hover:bg-[rgba(255,255,255,0.04)] flex-wrap relative"
+              className="relative flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 transition-colors hover:bg-[var(--hover)]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.src} className="w-12 h-12 rounded-md object-cover bg-black/30 border border-[rgba(255,255,255,0.06)] shrink-0" alt={item.name} />
+              <img src={item.src} className="size-12 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] object-cover" alt={item.name} />
               <div className="flex-1 min-w-0 basis-[120px]">
-                <div className="text-[0.875rem] font-bold text-[#e6edf5] truncate max-w-[200px]">{item.name}</div>
-                <div className="text-sm text-[#abb8c7]">
+                <div className="text-[0.875rem] font-bold text-[var(--text-primary)] truncate max-w-[200px]">{item.name}</div>
+                <div className="text-sm text-[var(--text-secondary)]">
                   {formatBytes(item.size)}
                   {item.convertedBlob && (
-                    <span role="status" className="block text-[#e6edf5]">
+                    <span role="status" className="block text-[var(--text-primary)]">
                       → {formatBytes(item.convertedBlob.size)} ({sizeChange(item.size, item.convertedBlob.size)})
                     </span>
                   )}
@@ -253,7 +225,7 @@ export function ConverterTool({
                   <button
                     disabled={converting}
                     onClick={() => setOpenFormatId(openFormatId === item.id ? null : item.id)}
-                    className="bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.08)] text-[#e6edf5] font-bold rounded-md px-3 py-1.5 text-[0.875rem] cursor-pointer flex items-center gap-1.5 min-w-[72px] transition-all hover:bg-[rgba(255,255,255,0.09)]"
+                    className="flex h-9 min-w-[76px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]"
                   >
                     {item.targetFormat.toUpperCase()}
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="6 9 12 15 18 9" /></svg>
@@ -263,10 +235,10 @@ export function ConverterTool({
                     <>
                       <div className="fixed inset-0 z-40"
                     onClick={() => setOpenFormatId(null)} />
-                      <div ref={formatRef} className="absolute z-50 top-full mt-1.5 right-0 w-[220px] bg-[rgba(10,14,22,0.98)] border border-[rgba(255,255,255,0.12)] rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-[25px] p-2 overflow-hidden">
+                      <div ref={formatRef} className="absolute right-0 top-full z-50 mt-1.5 w-[220px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-menu)] p-2 shadow-[var(--shadow-lg)]">
                         {FORMAT_CATEGORIES.map((cat) => (
                           <div key={cat.label}>
-                            <div className="text-[0.875rem] font-bold text-[#8d9aaa] uppercase tracking-[0.1em] px-2 py-1.5">{cat.label}</div>
+                            <div className="px-2 py-1.5 text-xs font-medium text-[var(--text-tertiary)]">{cat.label}</div>
                             <div className="grid grid-cols-2 gap-1 mb-1">
                               {cat.formats.map((fmt) => (
                                 <button
@@ -276,8 +248,8 @@ export function ConverterTool({
                                   onClick={() => { updateItem(item.id, { targetFormat: fmt.value as Format }); setOpenFormatId(null); }}
                                   className={`text-[0.875rem] font-bold px-2 py-1.5 rounded-md border cursor-pointer text-center transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
                                     item.targetFormat === fmt.value
-                                      ? "bg-[var(--accent)]/10 border-[var(--accent)]/20 text-[var(--accent)]"
-                                      : "bg-[rgba(255,255,255,0.04)] border-transparent text-[#e6edf5] hover:bg-[rgba(255,255,255,0.08)]"
+                                      ? "border-[var(--accent)]/25 bg-[var(--accent-soft)] text-[var(--accent)]"
+                                      : "bg-[var(--hover)] border-transparent text-[var(--text-primary)] hover:bg-[var(--hover-strong)]"
                                   }`}
                                 >{fmt.label}</button>
                               ))}
@@ -290,18 +262,18 @@ export function ConverterTool({
                 </div>
 
                 {(item.targetFormat === "jpeg" || item.targetFormat === "webp") && (
-                  <div className="flex items-center gap-1.5 bg-[rgba(0,0,0,0.2)] border border-[rgba(255,255,255,0.06)] rounded-md px-2 py-1">
-                    <span className="text-[0.875rem] text-[#8d9aaa] font-bold uppercase tracking-wide">Q</span>
+                  <div className="flex items-center gap-1.5 bg-[var(--bg-sunken)] border border-[var(--border-subtle)] rounded-md px-2 py-1">
+                    <span className="text-[0.875rem] text-[var(--text-tertiary)] font-bold uppercase tracking-wide">Q</span>
                     <input
                       aria-label="Output quality" disabled={converting} type="range" min={10} max={100} value={Math.round(item.quality * 100)}
                       onChange={(e) => updateItem(item.id, { quality: Number(e.target.value) / 100 })}
-                      className="w-16 h-[2px] appearance-none bg-[rgba(255,255,255,0.08)] outline-none"
+                      className="h-6 w-16"
                     />
-                    <span className="text-[0.875rem] text-[#8d9aaa] font-semibold w-7 text-right">{Math.round(item.quality * 100)}%</span>
+                    <span className="text-[0.875rem] text-[var(--text-tertiary)] font-semibold w-7 text-right">{Math.round(item.quality * 100)}%</span>
                   </div>
                 )}
 
-                <button aria-label={`Remove ${item.name}`} onClick={() => removeFile(item.id)} className="bg-transparent border-none text-[#8d9aaa] cursor-pointer p-1.5 rounded-sm transition-all hover:text-[#f43f5e]">
+                <button aria-label={`Remove ${item.name}`} onClick={() => removeFile(item.id)} className="bg-transparent border-none text-[var(--text-tertiary)] cursor-pointer p-1.5 rounded-sm transition-all hover:text-[var(--danger)]">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
@@ -313,11 +285,11 @@ export function ConverterTool({
                     Converting...
                   </div>
                 )}
-                {item.status === "done" && <span className="text-[0.875rem] font-bold text-[#10b981]">Done</span>}
-                {item.status === "error" && <span className="text-[0.875rem] font-bold text-[#f43f5e]" role="alert">{item.error || "Conversion failed"}</span>}
+                {item.status === "done" && <span className="text-[0.875rem] font-bold text-[var(--success)]">Done</span>}
+                {item.status === "error" && <span className="text-[0.875rem] font-bold text-[var(--danger)]" role="alert">{item.error || "Conversion failed"}</span>}
                 {item.status === "done" && (
                   <button onClick={() => downloadFile(item)}
-                    className="bg-[var(--accent)] text-black px-3 py-1 rounded-md text-[0.875rem] font-extrabold cursor-pointer transition-all hover:brightness-110 shadow-[0_2px_8px_var(--accent-glow)]"
+                    className="h-9 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]"
                   >
                     Download
                   </button>
@@ -327,24 +299,24 @@ export function ConverterTool({
           ))}
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <span className="text-[0.875rem] text-[#8d9aaa] font-semibold">{files.length} file{files.length !== 1 ? "s" : ""}</span>
+            <span className="text-[0.875rem] text-[var(--text-tertiary)] font-semibold">{files.length} file{files.length !== 1 ? "s" : ""}</span>
             <div className="flex flex-wrap gap-2">
               <button onClick={() => inputRef.current?.click()}
-                className="bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] px-3 py-1.5 rounded-md text-[0.875rem] font-semibold cursor-pointer hover:text-[#e6edf5]">
+                className="h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--hover)] px-4 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
                 + Select Images
               </button>
               {anyDone && (
                 <button onClick={downloadAll}
-                  className="bg-[var(--accent)] text-black px-4 py-1.5 rounded-md text-[0.875rem] font-extrabold cursor-pointer hover:brightness-110 active:brightness-125 shadow-[0_4px_12px_var(--accent-glow)]">
+                  className="h-10 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]">
                   Download All
                 </button>
               )}
               <button onClick={clearAll}
-                className="bg-transparent border border-[rgba(255,255,255,0.06)] text-[#8d9aaa] px-3 py-1.5 rounded-md text-[0.875rem] font-semibold cursor-pointer hover:text-[#f43f5e]">
+                className="h-10 rounded-full px-4 text-[13px] font-medium text-[var(--text-tertiary)] transition-colors hover:bg-[var(--danger)]/10 hover:text-[var(--danger)]">
                 Clear All
               </button>
               <button onClick={startConversion} disabled={converting}
-                className="bg-[var(--accent)] text-black px-4 py-1.5 rounded-md text-[0.875rem] font-extrabold cursor-pointer transition-all hover:brightness-110 active:brightness-125 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 shadow-[0_4px_12px_var(--accent-glow)]">
+                className="h-10 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-40">
                 {converting ? "Converting..." : "Convert All"}
               </button>
             </div>
