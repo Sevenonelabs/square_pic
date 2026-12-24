@@ -1,18 +1,17 @@
 # SquarePic production
 
-Production is this Next.js application on Vercel at https://www.squarepic.io.
-GitHub's `master` branch is the source of truth for production. Vercel's
-`squarepic-next` project tracks `master` and deploys it on push. Commit and
-push release changes to `master` so each production deployment can be traced
-to its Git commit.
-The sibling `Phase_3 - Copy` Vite/Hostinger application is a legacy checkout.
-Its FTP workflow is manual only and must not serve the production domain.
-Apache `.htaccess` changes do not apply to Vercel.
+[SquarePic](https://www.squarepic.io) runs on our VPS. Deploy through
+[Coolify deployment logs](https://coolify.dynamitedocs.com/project/ezwp2owsw6rhsrf76rrnposo/environment/e4k6ccpwmvki5tnrbipmhlnh/application/7wcmpgzlvnpxly1htsilfjhp/deployment)
+under **SquarePic → production → SquarePic** on server `localhost`.
+Coolify builds `Sevenonelabs/square_pic` from `codex/squarepic-vps`.
+Push only that branch for a VPS release. Pushing `master` can trigger a
+separate Vercel build. Do not use the Vercel CLI or the legacy Hostinger
+FTP workflow for production.
 
-`src/lib/constants.ts` supplies the application origin. If `SITE_URL` is set
-in Vercel, use `https://www.squarepic.io` without a trailing slash. Vercel's
-domain configuration should redirect apex and HTTP traffic to that origin.
-Next also redirects apex requests for all paths to the www host.
+Manage secrets in the application's **Environment Variables** in Coolify.
+If set, `SITE_URL` must be `https://www.squarepic.io` without a trailing slash.
+Keep both domains routed to the VPS. HTTP and apex requests should redirect
+to HTTPS on `www.squarepic.io` while preserving the path.
 
 ## Release checks
 
@@ -28,7 +27,46 @@ social images and their dimensions, JSON-LD, and llms.txt links. The GitHub
 SEO workflow runs it on pull requests and pushes to `master`. Configure the
 `validate` check as required in branch protection if release gating is needed.
 
-After a Vercel release, run:
+## Deploy through Coolify
+
+Commit the intended changes on local `master` and confirm the working tree
+is clean. Review the commits going into production before merging. Stop if
+a command fails or the branch contains unrelated changes.
+
+```sh
+git fetch origin
+git log --oneline origin/codex/squarepic-vps..master
+git switch codex/squarepic-vps
+git merge --ff-only origin/codex/squarepic-vps
+git merge --no-edit master
+git diff --stat master HEAD
+```
+
+Preserve the VPS branch's `Dockerfile`, `.dockerignore`, and conditional
+standalone output in `next.config.ts`. The Dockerfile builds with
+`STANDALONE_BUILD=1` and checks the homepage on container port 3000.
+Review any other differences before pushing.
+
+```sh
+git rev-parse HEAD
+git push origin codex/squarepic-vps
+git switch master
+```
+
+1. Save the SHA printed above. In Coolify, check **Deployment Logs** for
+   that SHA. If no deployment is queued, running or successful for it,
+   click **Redeploy** once.
+2. Confirm the import log shows the expected branch and SHA. Wait for the
+   new container to pass its health check and for **Rolling update completed**.
+3. Verify the public site below. Report the deployed SHA and Coolify log link.
+   If the build fails, inspect the logs and confirm which version is serving
+   traffic. If a live regression requires rollback, use **Rollback** to select
+   the previous known-good image if available, then repeat the live checks.
+
+## Verify production
+
+Check a page or asset specific to the release on https://www.squarepic.io.
+Run the live SEO checks after the traffic switch.
 
 ```sh
 pnpm check:seo --base https://www.squarepic.io --output seo-validation.json
@@ -36,8 +74,7 @@ pnpm check:seo --base https://www.squarepic.io --output seo-validation.json
 
 Check HTTP, apex, and www redirects for the home page and a nested page.
 Open the site in a browser and confirm GA4 collection requests succeed with
-no CSP violations. Vercel Analytics and Speed Insights endpoints return 404
-under `next start`; verify those integrations on Vercel.
+no CSP violations.
 
 The CSP lives in `next.config.ts`. The Next application has no competing
 HTML meta policy. Existing inline allowances are preserved for Next's
@@ -53,7 +90,7 @@ URLs. Titles and captions were removed according to
 
 AdSense is off by default. To enable placements, set `ADSENSE_PUBLISHER_ID`
 to your `ca-pub-…` ID and `ADSENSE_GUIDE_SLOT_ID` to the numeric ID of a
-responsive display ad unit in Vercel, then redeploy. Optionally set
+responsive display ad unit in Coolify's **Environment Variables**, then redeploy. Optionally set
 `ADSENSE_HOME_SLOT_ID` to a separate unit for the homepage; it falls back to
 the guide slot when unset.
 
@@ -113,9 +150,6 @@ sharing recovery and native dialog focus in Chromium, Firefox and WebKit.
 Set `BROWSER_ENGINE=firefox` or `BROWSER_ENGINE=webkit` to run the complete tool
 regression suite in another engine. WebKit on Windows is a lab check; an actual
 iPhone/Safari device pass remains separate.
-
-Configure production secrets through Vercel's environment settings. Record the
-Git commit SHA when reporting which release is live.
 
 Compare finalized 28-day periods before and after release. Record clicks,
 impressions, CTR, and weighted average position for `/resize/`, converter

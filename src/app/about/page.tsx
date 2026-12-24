@@ -37,6 +37,7 @@ export default function AboutPage() {
         <p>Loading a page makes network requests. Read our <Link href="/privacy">privacy policy</Link> for information about analytics, third-party services and the contact form.</p>
         <h2>How to check our results</h2>
         <p>Our <Link href="/converter#benchmark">ten-photo format comparison</Link> includes each original, the converted files and a measurement spreadsheet. The public <a href="https://github.com/Sevenonelabs/square_pic">SquarePic repository</a> shows how the editor draws and exports images.</p>
+        <p>Our <Link href="/editorial-standards">editorial standards</Link> explain how tools are tested, how guide sources are checked and how advertising stays separate from editorial work. Recent tool and guide changes are recorded on the <Link href="/updates">updates page</Link>.</p>
         <p>Spot an incorrect size or a different result? <Link href="/support#contact-form">Report it to SevenOneLabs</Link> with the page, browser, source dimensions, settings and expected result. A public sample filename is enough to reproduce an example. Please keep private photos out of your message.</p>
       </article>
     </>

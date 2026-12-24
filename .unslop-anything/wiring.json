@@ -1,0 +1,5762 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/app/4k-wallpaper-resizer/page.tsx",
+      "file": "src/app/4k-wallpaper-resizer/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/4k-wallpaper-resizer",
+      "line": 12,
+      "file": "src/app/4k-wallpaper-resizer/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/about/page.tsx",
+      "file": "src/app/about/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 29,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/#fit-crop-comparison",
+      "line": 32,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 34,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 34,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 34,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 37,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 39,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic",
+      "line": 39,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/editorial-standards",
+      "line": 40,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/updates",
+      "line": 40,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 41,
+      "file": "src/app/about/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/author/sevenonelabs/page.tsx",
+      "file": "src/app/author/sevenonelabs/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs",
+      "line": 49,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic/commits/master/",
+      "line": 49,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 50,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 52,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 53,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/editorial-standards",
+      "line": 53,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/updates",
+      "line": 53,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic",
+      "line": 76,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 78,
+      "file": "src/app/author/sevenonelabs/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/batch-upscaler/page.tsx",
+      "file": "src/app/batch-upscaler/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/batch-upscaler",
+      "line": 12,
+      "file": "src/app/batch-upscaler/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/compressor/page.tsx",
+      "file": "src/app/compressor/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg",
+      "line": 33,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 34,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 66,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 175,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-feed-sizes-2027",
+      "line": 175,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/linkedin-image-sizes-2027",
+      "line": 175,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "example",
+      "line": 28,
+      "file": "src/app/compressor/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/contact/page.tsx",
+      "file": "src/app/contact/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 31,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support",
+      "line": 37,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/faq",
+      "line": 37,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 37,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/terms",
+      "line": 37,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form-heading",
+      "line": 42,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/contact",
+      "line": 11,
+      "file": "src/app/contact/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/converter/page.tsx",
+      "file": "src/app/converter/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 41,
+      "file": "src/app/converter/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "-to-",
+      "line": 43,
+      "file": "src/app/converter/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/converter",
+      "line": 13,
+      "file": "src/app/converter/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/converter/[slug]/converter-data.ts",
+      "file": "src/app/converter/[slug]/converter-data.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/converter/[slug]/page.tsx",
+      "file": "src/app/converter/[slug]/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/converter",
+      "line": 55,
+      "file": "src/app/converter/[slug]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 87,
+      "file": "src/app/converter/[slug]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 88,
+      "file": "src/app/converter/[slug]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 89,
+      "file": "src/app/converter/[slug]/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/cropper/page.tsx",
+      "file": "src/app/cropper/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=stories#resizer",
+      "line": 118,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=cover#resizer",
+      "line": 120,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=personalCover#resizer",
+      "line": 120,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 145,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 145,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-feed-sizes-2027",
+      "line": 145,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/linkedin-image-sizes-2027",
+      "line": 145,
+      "file": "src/app/cropper/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/dpi-converter/page.tsx",
+      "file": "src/app/dpi-converter/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "(inches) Pixels",
+      "line": 29,
+      "file": "src/app/dpi-converter/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/dpi-converter",
+      "line": 12,
+      "file": "src/app/dpi-converter/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/editorial-standards/page.tsx",
+      "file": "src/app/editorial-standards/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 42,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 56,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic",
+      "line": 59,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 71,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/updates",
+      "line": 102,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 104,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:support@squarepic.io",
+      "line": 105,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 114,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.",
+      "line": 57,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://",
+      "line": 57,
+      "file": "src/app/editorial-standards/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/error.tsx",
+      "file": "src/app/error.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reset",
+      "line": 21,
+      "file": "src/app/error.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/faq/page.tsx",
+      "file": "src/app/faq/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 123,
+      "file": "src/app/faq/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/feed.xml/route.ts",
+      "file": "src/app/feed.xml/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/globals.css",
+      "file": "src/app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/discord-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 61,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 65,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#server-banner",
+      "line": 72,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#invite-splash",
+      "line": 73,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#splash-not-showing",
+      "line": 74,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#resize-workflow",
+      "line": 75,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 99,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://support.discord.com/hc/en-us/requests/new",
+      "line": 116,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 122,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/discord?preset=serverBanner#resizer",
+      "line": 129,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/discord?preset=serverSplash#resizer",
+      "line": 129,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 135,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter",
+      "line": 135,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/discord?preset=serverBanner#resizer",
+      "line": 144,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "discord-image-sizes-and-placements",
+      "line": 78,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "server-banner",
+      "line": 91,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "invite-splash",
+      "line": 101,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "splash-not-showing",
+      "line": 106,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "profile-banners-icons-emoji-and-stickers",
+      "line": 117,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "resize-workflow",
+      "line": 126,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "frequently-asked-questions",
+      "line": 137,
+      "file": "src/app/guides/discord-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/facebook-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/facebook-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "facebook",
+      "line": 6,
+      "file": "src/app/guides/facebook-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-bulk-upscale-images/page.tsx",
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 45,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 52,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/batch-upscaler",
+      "line": 103,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/batch-upscaler",
+      "line": 115,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 138,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 157,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-sharpen-blurry-photos",
+      "line": 157,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "e-commerce-requirements",
+      "line": 74,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "batch-challenges",
+      "line": 86,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "aspect-ratio-handling",
+      "line": 96,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "step-by-step",
+      "line": 110,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "compression-tips",
+      "line": 134,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "planning-batches",
+      "line": 141,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "quality-check",
+      "line": 152,
+      "file": "src/app/guides/how-to-bulk-upscale-images/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-compress-image-to-target-size/page.tsx",
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 46,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 53,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 60,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 113,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor#example",
+      "line": 124,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 135,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 135,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 136,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 138,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-convert-image-to-300-dpi",
+      "line": 139,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 146,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 154,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-sharpen-blurry-photos",
+      "line": 166,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "size-vs-quality",
+      "line": 76,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "quality-vs-target",
+      "line": 87,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "choose-format",
+      "line": 99,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "workflow",
+      "line": 111,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "worked-example",
+      "line": 122,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "common-limits",
+      "line": 130,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "mistakes",
+      "line": 142,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "faq",
+      "line": 151,
+      "file": "src/app/guides/how-to-compress-image-to-target-size/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx",
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 45,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 52,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/dpi-converter",
+      "line": 107,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/dpi-converter",
+      "line": 123,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 123,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 129,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 130,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 136,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "dpi-vs-ppi",
+      "line": 73,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "the-math",
+      "line": 84,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-to-convert",
+      "line": 101,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "metadata-vs-resampling",
+      "line": 115,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "what-if-too-small",
+      "line": 126,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "check-before-printing",
+      "line": 133,
+      "file": "src/app/guides/how-to-convert-image-to-300-dpi/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx",
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 46,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 53,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/photo-enhancer",
+      "line": 110,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/photo-enhancer",
+      "line": 136,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 136,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/sharpen-image",
+      "line": 157,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 165,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 169,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "why-non-ai",
+      "line": 74,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "core-techniques",
+      "line": 87,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-to-steps",
+      "line": 105,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "resolution-vs-quality",
+      "line": 129,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "when-to-stop",
+      "line": 139,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "faq",
+      "line": 152,
+      "file": "src/app/guides/how-to-enhance-photo-without-ai/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-enlarge-a-photo/page.tsx",
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 25,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 27,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#planner",
+      "line": 29,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 41,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 60,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html",
+      "line": 70,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 73,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/change-print-dimensions-and-resolution.html",
+      "line": 76,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/square-image-size",
+      "line": 78,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled",
+      "line": 84,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 85,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 85,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 95,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "target",
+      "line": 40,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "planner",
+      "line": 56,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "steps",
+      "line": 58,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "quality",
+      "line": 67,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "print",
+      "line": 75,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "alternatives",
+      "line": 80,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "questions",
+      "line": 87,
+      "file": "src/app/guides/how-to-enlarge-a-photo/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-make-4k-wallpaper/page.tsx",
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 45,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 52,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/4k-wallpaper-resizer",
+      "line": 95,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 112,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 120,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "wallpaper-dimensions",
+      "line": 72,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "blur-fill",
+      "line": 81,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-to-resize",
+      "line": 92,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "choose-framing",
+      "line": 104,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "check-before-saving",
+      "line": 115,
+      "file": "src/app/guides/how-to-make-4k-wallpaper/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx",
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 46,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 53,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/sharpen-image",
+      "line": 125,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 163,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 163,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/photo-enhancer",
+      "line": 163,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 173,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "types-of-blur",
+      "line": 75,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-unsharp-mask-works",
+      "line": 84,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "parameters",
+      "line": 94,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "step-by-step",
+      "line": 120,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "limits",
+      "line": 146,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "fix-source",
+      "line": 153,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "output-choices",
+      "line": 166,
+      "file": "src/app/guides/how-to-sharpen-blurry-photos/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-upscale-pixel-art/page.tsx",
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 46,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 53,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/pixel-art-upscaler",
+      "line": 147,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-convert-image-to-300-dpi",
+      "line": 170,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-vectorize-image-to-svg",
+      "line": 173,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "why-photo-upscalers-fail",
+      "line": 76,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "nearest-neighbor-magic",
+      "line": 84,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "integer-scaling-rule",
+      "line": 92,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "game-engine-import",
+      "line": 103,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "palette-inspection",
+      "line": 137,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "step-by-step-upscale",
+      "line": 145,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "common-mistakes",
+      "line": 154,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "sharing-and-print",
+      "line": 165,
+      "file": "src/app/guides/how-to-upscale-pixel-art/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx",
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 45,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 52,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-to-svg",
+      "line": 126,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 135,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 141,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-sharpen-blurry-photos",
+      "line": 141,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-upscale-pixel-art",
+      "line": 152,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "what-is-vectorization",
+      "line": 75,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-potrace-works",
+      "line": 83,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "monochrome-vs-color",
+      "line": 94,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "best-image-types",
+      "line": 103,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "fine-tuning-parameters",
+      "line": 114,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "how-to-vectorize",
+      "line": 124,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "prepare-source",
+      "line": 133,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "checking-output",
+      "line": 144,
+      "file": "src/app/guides/how-to-vectorize-image-to-svg/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/instagram-feed-sizes-2027/page.tsx",
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 19,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 21,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=square#resizer",
+      "line": 51,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=portrait#resizer",
+      "line": 51,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=landscape#resizer",
+      "line": 51,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=stories#resizer",
+      "line": 51,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=profile#resizer",
+      "line": 51,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram",
+      "line": 52,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://help.instagram.com/1631821640426723",
+      "line": 52,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 55,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-reels-stories-guide",
+      "line": 58,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "choose-a-working-canvas",
+      "line": 50,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "fit-the-whole-photo-or-crop-the-edges",
+      "line": 53,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "check-a-carousel-and-profile-preview",
+      "line": 57,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "export-once-from-the-original",
+      "line": 59,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "plan-for-the-grid",
+      "line": 61,
+      "file": "src/app/guides/instagram-feed-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/instagram-reels-stories-guide/page.tsx",
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 44,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 46,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-feed-sizes-2027",
+      "line": 87,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 100,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.facebook.com/business/ads/facebook-instagram-reels-ads",
+      "line": 110,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 114,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/instagram?preset=stories#resizer",
+      "line": 117,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "are-instagram-reels-and-stories-the-same-size",
+      "line": 85,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "dimensions-and-formats-at-a-glance",
+      "line": 88,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "text-safe-zones-for-stories-and-reels",
+      "line": 101,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "why-reel-covers-look-different-in-the-profile-grid",
+      "line": 112,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "prepare-a-still-image-at-1080-1920",
+      "line": 115,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "common-sizing-mistakes",
+      "line": 123,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "frequently-asked-questions",
+      "line": 130,
+      "file": "src/app/guides/instagram-reels-stories-guide/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/layout.tsx",
+      "file": "src/app/guides/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/linkedin-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 18,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 20,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin",
+      "line": 21,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/help/linkedin/answer/a568217/",
+      "line": 50,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/help/linkedin/answer/a563309/",
+      "line": 51,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=personalCover#resizer",
+      "line": 54,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=cover#resizer",
+      "line": 55,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=landscape#resizer",
+      "line": 56,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/linkedin?preset=square#resizer",
+      "line": 57,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 64,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 67,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "official-recommendations-and-limits",
+      "line": 49,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "working-presets-in-squarepic",
+      "line": 52,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "fit-a-landscape-photo-without-stretching",
+      "line": 59,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "download-and-check-the-destination",
+      "line": 63,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "protect-cover-safe-areas",
+      "line": 65,
+      "file": "src/app/guides/linkedin-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/make-image-square-without-cropping/page.tsx",
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 31,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 33,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 35,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#steps",
+      "line": 39,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#crop-or-fit",
+      "line": 40,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#dimensions",
+      "line": 41,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#export",
+      "line": 42,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#choose-background",
+      "line": 43,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 80,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/cropper",
+      "line": 100,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 119,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/square-image-size",
+      "line": 122,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 123,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 123,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 127,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-reels-stories-guide",
+      "line": 133,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 135,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "steps",
+      "line": 78,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "crop-or-fit",
+      "line": 88,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "dimensions",
+      "line": 102,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-example-title",
+      "line": 106,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-example-desc",
+      "line": 107,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "export",
+      "line": 121,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "choose-background",
+      "line": 129,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "will-instagram-still-crop-the-result",
+      "line": 132,
+      "file": "src/app/guides/make-image-square-without-cropping/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/page.tsx",
+      "file": "src/app/guides/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 50,
+      "file": "src/app/guides/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 55,
+      "file": "src/app/guides/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support",
+      "line": 113,
+      "file": "src/app/guides/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/editorial-standards",
+      "line": 115,
+      "file": "src/app/guides/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/updates",
+      "line": 117,
+      "file": "src/app/guides/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/pinterest-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/pinterest-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "pinterest",
+      "line": 6,
+      "file": "src/app/guides/pinterest-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/social-media-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/social-media-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/square-image-size/page.tsx",
+      "file": "src/app/guides/square-image-size/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 26,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 28,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 45,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#planner",
+      "line": 47,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 76,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 77,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printed-image-resolution.html",
+      "line": 81,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 81,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 85,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 90,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 96,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 100,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "pixels",
+      "line": 31,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "planner",
+      "line": 57,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "source",
+      "line": 60,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-size-title",
+      "line": 64,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-size-description",
+      "line": 65,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "print",
+      "line": 79,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "export",
+      "line": 83,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "questions",
+      "line": 92,
+      "file": "src/app/guides/square-image-size/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/tiktok-image-sizes-2027/page.tsx",
+      "file": "src/app/guides/tiktok-image-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "tiktok",
+      "line": 6,
+      "file": "src/app/guides/tiktok-image-sizes-2027/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/youtube-banner-thumbnail-sizes-2027/page.tsx",
+      "file": "src/app/guides/youtube-banner-thumbnail-sizes-2027/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/guides/[category]/feed.xml/route.ts",
+      "file": "src/app/guides/[category]/feed.xml/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/image-size-calculator/layout.tsx",
+      "file": "src/app/image-size-calculator/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/image-size-calculator/page.tsx",
+      "file": "src/app/image-size-calculator/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/examples/lab/coffee.png",
+      "line": 235,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/examples/lab/instagram-fit.webp",
+      "line": 235,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 316,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 317,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo#planner",
+      "line": 318,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 322,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchW",
+      "line": 95,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur recordCalculation",
+      "line": 96,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchH",
+      "line": 106,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur recordCalculation",
+      "line": 107,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSearchW",
+      "line": 117,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTargetWidth",
+      "line": 143,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur recordCalculation",
+      "line": 144,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedPlatform",
+      "line": 202,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "image-width",
+      "line": 94,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "image-height",
+      "line": 105,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "target-width",
+      "line": 142,
+      "file": "src/app/image-size-calculator/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/image-to-svg/page.tsx",
+      "file": "src/app/image-to-svg/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/image-to-svg",
+      "line": 12,
+      "file": "src/app/image-to-svg/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/layout.tsx",
+      "file": "src/app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/manifest.webmanifest",
+      "line": 59,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 69,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "ga-config",
+      "line": 65,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 72,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/",
+      "line": 27,
+      "file": "src/app/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/loading.tsx",
+      "file": "src/app/loading.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/not-found.tsx",
+      "file": "src/app/not-found.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 20,
+      "file": "src/app/not-found.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter",
+      "line": 23,
+      "file": "src/app/not-found.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 26,
+      "file": "src/app/not-found.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/page.tsx",
+      "file": "src/app/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides/square-image-size#planner",
+      "line": 56,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 136,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 158,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 213,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "fit-crop-comparison",
+      "line": 42,
+      "file": "src/app/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/photo-enhancer/page.tsx",
+      "file": "src/app/photo-enhancer/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/photo-enhancer",
+      "line": 12,
+      "file": "src/app/photo-enhancer/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/pixel-art-upscaler/page.tsx",
+      "file": "src/app/pixel-art-upscaler/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/pixel-art-upscaler",
+      "line": 12,
+      "file": "src/app/pixel-art-upscaler/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/privacy/page.tsx",
+      "file": "src/app/privacy/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://myadcenter.google.com/",
+      "line": 63,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://policies.google.com/technologies/partner-sites",
+      "line": 63,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/faq",
+      "line": 88,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support",
+      "line": 88,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 91,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic",
+      "line": 94,
+      "file": "src/app/privacy/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/resize/resize-tool.tsx",
+      "file": "src/app/resize/resize-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onStateChange update",
+      "line": 81,
+      "file": "src/app/resize/resize-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/resize/[platform]/page.tsx",
+      "file": "src/app/resize/[platform]/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#resizer",
+      "line": 152,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/discord-image-sizes-2027",
+      "line": 155,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.linkedin.com/help/linkedin/answer/a563309/image-specifications-for-your-linkedin-pages-and-career-pages",
+      "line": 164,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/linkedin-image-sizes-2027",
+      "line": 167,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#resizer",
+      "line": 174,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 176,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 177,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://help.twitch.tv/s/article/channel-page-setup?language=en_US",
+      "line": 191,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://help.twitch.tv/s/article/how-to-edit-info-panels?language=en_US",
+      "line": 192,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/discord-image-sizes-2027",
+      "line": 268,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-feed-sizes-2027",
+      "line": 277,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 280,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 288,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "#resizer",
+      "line": 299,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "resizer",
+      "line": 136,
+      "file": "src/app/resize/[platform]/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sharpen-image/page.tsx",
+      "file": "src/app/sharpen-image/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/sharpen-image",
+      "line": 12,
+      "file": "src/app/sharpen-image/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sitemap-images/route.ts",
+      "file": "src/app/sitemap-images/route.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/app/sitemap.ts",
+      "file": "src/app/sitemap.ts",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/compressor",
+      "line": 7,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/converter",
+      "line": 8,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/cropper",
+      "line": 9,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/upscaler",
+      "line": 10,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/photo-enhancer",
+      "line": 11,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/batch-upscaler",
+      "line": 12,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/sharpen-image",
+      "line": 13,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/dpi-converter",
+      "line": 14,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/4k-wallpaper-resizer",
+      "line": 15,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/pixel-art-upscaler",
+      "line": 16,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/image-to-svg",
+      "line": 17,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides",
+      "line": 18,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/square-image-size",
+      "line": 19,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 20,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-enhance-photo-without-ai",
+      "line": 21,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-sharpen-blurry-photos",
+      "line": 22,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-bulk-upscale-images",
+      "line": 23,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-convert-image-to-300-dpi",
+      "line": 24,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-make-4k-wallpaper",
+      "line": 25,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-upscale-pixel-art",
+      "line": 26,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-vectorize-image-to-svg",
+      "line": 27,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 28,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 29,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 30,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/instagram-feed-sizes-2027",
+      "line": 31,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/instagram-reels-stories-guide",
+      "line": 32,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/linkedin-image-sizes-2027",
+      "line": 33,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/youtube-banner-thumbnail-sizes-2027",
+      "line": 34,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/tiktok-image-sizes-2027",
+      "line": 35,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/facebook-image-sizes-2027",
+      "line": 36,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/pinterest-image-sizes-2027",
+      "line": 37,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/discord-image-sizes-2027",
+      "line": 38,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/image-size-calculator",
+      "line": 39,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/about",
+      "line": 40,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/author/sevenonelabs",
+      "line": 41,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/editorial-standards",
+      "line": 42,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/updates",
+      "line": 43,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/contact",
+      "line": 44,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/faq",
+      "line": 45,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/support",
+      "line": 46,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/privacy",
+      "line": 47,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/terms",
+      "line": 48,
+      "file": "src/app/sitemap.ts"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/support/page.tsx",
+      "file": "src/app/support/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/faq",
+      "line": 82,
+      "file": "src/app/support/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 82,
+      "file": "src/app/support/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/terms",
+      "line": 82,
+      "file": "src/app/support/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form",
+      "line": 79,
+      "file": "src/app/support/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/terms/page.tsx",
+      "file": "src/app/terms/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/support",
+      "line": 87,
+      "file": "src/app/terms/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 90,
+      "file": "src/app/terms/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic",
+      "line": 93,
+      "file": "src/app/terms/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/updates/page.tsx",
+      "file": "src/app/updates/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/editorial-standards",
+      "line": 32,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 44,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/compressor",
+      "line": 69,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/photo-enhancer",
+      "line": 92,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/batch-upscaler",
+      "line": 92,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/sharpen-image",
+      "line": 93,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/dpi-converter",
+      "line": 93,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/4k-wallpaper-resizer",
+      "line": 94,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/pixel-art-upscaler",
+      "line": 94,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-to-svg",
+      "line": 95,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 118,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 132,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 162,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/editorial-standards",
+      "line": 170,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 191,
+      "file": "src/app/updates/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/app/upscaler/page.tsx",
+      "file": "src/app/upscaler/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/4k-wallpaper-resizer",
+      "line": 66,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo#planner",
+      "line": 67,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/photo-enhancer",
+      "line": 74,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/pixel-art-upscaler",
+      "line": 74,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/batch-upscaler",
+      "line": 74,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "route",
+      "value": "/upscaler",
+      "line": 14,
+      "file": "src/app/upscaler/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/ad-choices-button.tsx",
+      "file": "src/components/ads/ad-choices-button.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reopen",
+      "line": 13,
+      "file": "src/components/ads/ad-choices-button.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/ad-consent-banner.tsx",
+      "file": "src/components/ads/ad-consent-banner.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 37,
+      "file": "src/components/ads/ad-consent-banner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick choose",
+      "line": 45,
+      "file": "src/components/ads/ad-consent-banner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick choose",
+      "line": 52,
+      "file": "src/components/ads/ad-consent-banner.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "ad-consent-title",
+      "line": 32,
+      "file": "src/components/ads/ad-consent-banner.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/ad-unit.tsx",
+      "file": "src/components/ads/ad-unit.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/adsense-loader.tsx",
+      "file": "src/components/ads/adsense-loader.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/guide-in-article-ads.tsx",
+      "file": "src/components/ads/guide-in-article-ads.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/guide-rail-ad.tsx",
+      "file": "src/components/ads/guide-rail-ad.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ads/post-export-ad.tsx",
+      "file": "src/components/ads/post-export-ad.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/batch-upscaler/batch-upscaler-tool.tsx",
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 307,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySamples",
+      "line": 314,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleScaleChange",
+      "line": 347,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSharpenLevel",
+      "line": 368,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFormat",
+      "line": 389,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setJpegQuality",
+      "line": 405,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange if",
+      "line": 428,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick fileInputRef.current.click",
+      "line": 433,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick clearAll",
+      "line": 441,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick startBatchUpscale",
+      "line": 449,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick downloadAllZip",
+      "line": 470,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeItem",
+      "line": 495,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick const",
+      "line": 538,
+      "file": "src/components/batch-upscaler/batch-upscaler-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/compressor/compressor-tool.tsx",
+      "file": "src/components/compressor/compressor-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick example.run",
+      "line": 26,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 232,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange if",
+      "line": 247,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick inputRef.current.click",
+      "line": 256,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick downloadZip",
+      "line": 261,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick invalidateResults",
+      "line": 279,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange invalidateResults",
+      "line": 296,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange invalidateResults",
+      "line": 302,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange invalidateResults",
+      "line": 305,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick invalidateResults",
+      "line": 314,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick invalidateResults",
+      "line": 323,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick invalidateResults",
+      "line": 339,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick runCompression",
+      "line": 350,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick clearAll",
+      "line": 355,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeFile",
+      "line": 378,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 405,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick inputRef.current.click",
+      "line": 420,
+      "file": "src/components/compressor/compressor-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/contact-form.tsx",
+      "file": "src/components/contact-form.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/Sevenonelabs/square_pic/issues",
+      "line": 50,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "subject",
+      "line": 38,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "message",
+      "line": 42,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit openDraft",
+      "line": 34,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick copySupportEmail",
+      "line": 49,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-subject",
+      "line": 38,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-message",
+      "line": 42,
+      "file": "src/components/contact-form.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/converter/converter-tool.tsx",
+      "file": "src/components/converter/converter-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 185,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange if",
+      "line": 200,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpenFormatId",
+      "line": 227,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpenFormatId",
+      "line": 237,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick updateItem",
+      "line": 248,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateItem",
+      "line": 269,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeFile",
+      "line": 276,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick downloadFile",
+      "line": 291,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick inputRef.current.click",
+      "line": 304,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick downloadAll",
+      "line": 309,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick clearAll",
+      "line": 314,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick startConversion",
+      "line": 318,
+      "file": "src/components/converter/converter-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/cropper/cropper-tool.tsx",
+      "file": "src/components/cropper/cropper-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 514,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handleCanvasPointerDown",
+      "line": 530,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove handlePointerMove",
+      "line": 531,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerUp handlePointerUp",
+      "line": 532,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave handlePointerUp",
+      "line": 533,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleRatioChange",
+      "line": 550,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applyZoom",
+      "line": 564,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange applyZoom",
+      "line": 568,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applyZoom",
+      "line": 570,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExpFormat",
+      "line": 588,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExpQuality",
+      "line": 604,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleExport",
+      "line": 608,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick clearImage",
+      "line": 614,
+      "file": "src/components/cropper/cropper-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/dpi-converter/dpi-converter-tool.tsx",
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 690,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "opMode",
+      "line": 473,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "opMode",
+      "line": 498,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 253,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSample",
+      "line": 257,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClear",
+      "line": 279,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPreviewTab",
+      "line": 292,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPreviewTab",
+      "line": 303,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTargetDpi",
+      "line": 428,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 450,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpMode",
+      "line": 466,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOpMode",
+      "line": 477,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpMode",
+      "line": 491,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOpMode",
+      "line": 502,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExportFormat",
+      "line": 528,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExportQuality",
+      "line": 544,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownload",
+      "line": 559,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setUnit",
+      "line": 599,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setUnit",
+      "line": 608,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCategoryFilter",
+      "line": 623,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedPrintSpec",
+      "line": 644,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 691,
+      "file": "src/components/dpi-converter/dpi-converter-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/editor/canvas.tsx",
+      "file": "src/components/editor/canvas.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFile handleFile",
+      "line": 209,
+      "file": "src/components/editor/canvas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleReset",
+      "line": 213,
+      "file": "src/components/editor/canvas.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/editor/drop-zone.tsx",
+      "file": "src/components/editor/drop-zone.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown handleKeyDown",
+      "line": 44,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragEnter e.preventDefault",
+      "line": 45,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragOver e.preventDefault",
+      "line": 46,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragLeave if",
+      "line": 47,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDrop handleDrop",
+      "line": 48,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openPicker",
+      "line": 49,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleChange",
+      "line": 77,
+      "file": "src/components/editor/drop-zone.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/editor/square-image-tool.tsx",
+      "file": "src/components/editor/square-image-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onStateChange update",
+      "line": 37,
+      "file": "src/components/editor/square-image-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/enhancer/photo-enhancer-tool.tsx",
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 245,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySample",
+      "line": 251,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsZoomed",
+      "line": 272,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDisplayMode",
+      "line": 291,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown startDrag",
+      "line": 319,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTouchStart isZoomed",
+      "line": 320,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTouchStart isZoomed",
+      "line": 345,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reset",
+      "line": 378,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick selectPreset",
+      "line": 403,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowAdvanced",
+      "line": 420,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 438,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 454,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 470,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 486,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 502,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 518,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExpFormat",
+      "line": 536,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExpQuality",
+      "line": 559,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleExport",
+      "line": 566,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopy",
+      "line": 577,
+      "file": "src/components/enhancer/photo-enhancer-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/detail-comparison.tsx",
+      "file": "src/components/guides/detail-comparison.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setIndex",
+      "line": 13,
+      "file": "src/components/guides/detail-comparison.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/format-benchmark.tsx",
+      "file": "src/components/guides/format-benchmark.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/examples/lab/measurements.csv",
+      "line": 53,
+      "file": "src/components/guides/format-benchmark.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "benchmark",
+      "line": 32,
+      "file": "src/components/guides/format-benchmark.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "sources",
+      "line": 54,
+      "file": "src/components/guides/format-benchmark.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/framing-example.tsx",
+      "file": "src/components/guides/framing-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/examples/portrait-source.webp",
+      "line": 9,
+      "file": "src/components/guides/framing-example.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/examples/portrait-source.webp",
+      "line": 16,
+      "file": "src/components/guides/framing-example.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg",
+      "line": 31,
+      "file": "src/components/guides/framing-example.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/image-planning-calculators.tsx",
+      "file": "src/components/guides/image-planning-calculators.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 52,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 85,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 16,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setWidth",
+      "line": 28,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setHeight",
+      "line": 29,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEdge",
+      "line": 30,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setWidth",
+      "line": 68,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setHeight",
+      "line": 69,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInchesWide",
+      "line": 70,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInchesHigh",
+      "line": 71,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPpi",
+      "line": 72,
+      "file": "src/components/guides/image-planning-calculators.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/output-example.tsx",
+      "file": "src/components/guides/output-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/placement-planner.tsx",
+      "file": "src/components/guides/placement-planner.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelected",
+      "line": 35,
+      "file": "src/components/guides/placement-planner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setWidth",
+      "line": 40,
+      "file": "src/components/guides/placement-planner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setHeight",
+      "line": 43,
+      "file": "src/components/guides/placement-planner.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/platform-planning-guide.tsx",
+      "file": "src/components/guides/platform-planning-guide.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 66,
+      "file": "src/components/guides/platform-planning-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 68,
+      "file": "src/components/guides/platform-planning-guide.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/platform-reference.tsx",
+      "file": "src/components/guides/platform-reference.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/related-guides.tsx",
+      "file": "src/components/guides/related-guides.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides/social-media-image-sizes-2027",
+      "line": 42,
+      "file": "src/components/guides/related-guides.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/share-buttons.tsx",
+      "file": "src/components/guides/share-buttons.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick copyLink",
+      "line": 50,
+      "file": "src/components/guides/share-buttons.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick share",
+      "line": 51,
+      "file": "src/components/guides/share-buttons.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus event.currentTarget.select",
+      "line": 53,
+      "file": "src/components/guides/share-buttons.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/social-media-guide.tsx",
+      "file": "src/components/guides/social-media-guide.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 37,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 39,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/downloads/squarepic-social-media-image-sizes-2026-cheat-sheet.pdf",
+      "line": 45,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/instagram-reels-stories-guide",
+      "line": 62,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/square-image-size",
+      "line": 66,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 66,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 67,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/image-size-calculator",
+      "line": 67,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "top",
+      "line": 36,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "download-heading",
+      "line": 42,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "review-heading",
+      "line": 48,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "prepare-photo-heading",
+      "line": 65,
+      "file": "src/components/guides/social-media-guide.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/square-output-example.tsx",
+      "file": "src/components/guides/square-output-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/table-of-contents.tsx",
+      "file": "src/components/guides/table-of-contents.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/upscale-output-example.tsx",
+      "file": "src/components/guides/upscale-output-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/vector-example.tsx",
+      "file": "src/components/guides/vector-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/worked-example.tsx",
+      "file": "src/components/guides/worked-example.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/converter#sources",
+      "line": 11,
+      "file": "src/components/guides/worked-example.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/converter#benchmark",
+      "line": 138,
+      "file": "src/components/guides/worked-example.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guides/youtube-guide.tsx",
+      "file": "src/components/guides/youtube-guide.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/guides",
+      "line": 28,
+      "file": "src/components/guides/youtube-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/author/sevenonelabs",
+      "line": 30,
+      "file": "src/components/guides/youtube-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 46,
+      "file": "src/components/guides/youtube-guide.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/resize/youtube",
+      "line": 51,
+      "file": "src/components/guides/youtube-guide.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/brand-mark.tsx",
+      "file": "src/components/layout/brand-mark.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/deferred-google-analytics.tsx",
+      "file": "src/components/layout/deferred-google-analytics.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/footer.tsx",
+      "file": "src/components/layout/footer.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://www.7shivam1.blog",
+      "line": 29,
+      "file": "src/components/layout/footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/support#contact-form",
+      "line": 72,
+      "file": "src/components/layout/footer.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/navbar.tsx",
+      "file": "src/components/layout/navbar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 107,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 274,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onNavigate",
+      "line": 49,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onNavigate",
+      "line": 107,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCollapse",
+      "line": 114,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 123,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setQuery",
+      "line": 139,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onNavigate",
+      "line": 153,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNavigate onNavigate",
+      "line": 172,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNavigate onNavigate",
+      "line": 188,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter setSidebarHovered",
+      "line": 254,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave setSidebarHovered",
+      "line": 255,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocusCapture setSidebarHovered",
+      "line": 256,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlurCapture if",
+      "line": 257,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCollapse closeSidebar",
+      "line": 261,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openSidebar",
+      "line": 266,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 274,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 282,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 298,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNavigate setOpen",
+      "line": 302,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setOpen",
+      "line": 302,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "mobile-navigation",
+      "line": 301,
+      "file": "src/components/layout/navbar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/theme-toggle.tsx",
+      "file": "src/components/layout/theme-toggle.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 31,
+      "file": "src/components/layout/theme-toggle.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 51,
+      "file": "src/components/layout/theme-toggle.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/tool-as-hero-layout.tsx",
+      "file": "src/components/layout/tool-as-hero-layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 281,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setError",
+      "line": 303,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 340,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFile handleFile",
+      "line": 363,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySample",
+      "line": 374,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySample",
+      "line": 401,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStateChange onStateChange",
+      "line": 414,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError setError",
+      "line": 414,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 429,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStateChange",
+      "line": 449,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 466,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStateChange",
+      "line": 473,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 489,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit e.preventDefault",
+      "line": 503,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSquareEdge",
+      "line": 515,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStateChange",
+      "line": 542,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSocialPlatform",
+      "line": 556,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStateChange",
+      "line": 585,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStateChange",
+      "line": 600,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStateChange",
+      "line": 608,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExportFormat",
+      "line": 625,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleOpenExportModal",
+      "line": 634,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel setExportModal",
+      "line": 654,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 655,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 657,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExportModal",
+      "line": 666,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownload",
+      "line": 690,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleShareNative",
+      "line": 696,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyImage",
+      "line": 707,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyLink",
+      "line": 721,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-edge",
+      "line": 507,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "square-edge-help",
+      "line": 528,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "export-title",
+      "line": 662,
+      "file": "src/components/layout/tool-as-hero-layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/tool-links.tsx",
+      "file": "src/components/layout/tool-links.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setQuery",
+      "line": 46,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCategory",
+      "line": 58,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCategory",
+      "line": 69,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "tools",
+      "line": 30,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "more-tools-title",
+      "line": 36,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "resize-images",
+      "line": 132,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "convert-images",
+      "line": 148,
+      "file": "src/components/layout/tool-links.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/tool-synergy-banner.tsx",
+      "file": "src/components/layout/tool-synergy-banner.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/pixel-art/pixel-art-tool.tsx",
+      "file": "src/components/pixel-art/pixel-art-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 321,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadSample",
+      "line": 327,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadSample",
+      "line": 330,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClear",
+      "line": 349,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setScale",
+      "line": 367,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScale",
+      "line": 393,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFlipH",
+      "line": 419,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFlipV",
+      "line": 429,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRotation",
+      "line": 439,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setShowGrid",
+      "line": 466,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScanlines",
+      "line": 484,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOutlineColor",
+      "line": 504,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOutline",
+      "line": 512,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBackground",
+      "line": 534,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExportFormat",
+      "line": 555,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownload",
+      "line": 575,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownloadAssetPack",
+      "line": 586,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyClipboard",
+      "line": 594,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewportZoom",
+      "line": 619,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewportZoom",
+      "line": 626,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCompareMode",
+      "line": 635,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCompareMode",
+      "line": 645,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handlePointerDown",
+      "line": 661,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove handlePointerMove",
+      "line": 662,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerUp handlePointerUp",
+      "line": 663,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handlePointerDown",
+      "line": 702,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick navigator.clipboard.writeText",
+      "line": 745,
+      "file": "src/components/pixel-art/pixel-art-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/platform-icon.tsx",
+      "file": "src/components/platform-icon.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "sp-ig-grad",
+      "line": 33,
+      "file": "src/components/platform-icon.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/schema-scripts.tsx",
+      "file": "src/components/schema-scripts.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sharpen/sharpen-tool.tsx",
+      "file": "src/components/sharpen/sharpen-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 243,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySample",
+      "line": 249,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsZoomed",
+      "line": 271,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDisplayMode",
+      "line": 290,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown startDrag",
+      "line": 318,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTouchStart isZoomed",
+      "line": 319,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTouchStart isZoomed",
+      "line": 342,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reset",
+      "line": 375,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick selectPreset",
+      "line": 400,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 431,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 451,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateOption",
+      "line": 470,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExpFormat",
+      "line": 489,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExpQuality",
+      "line": 512,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleExport",
+      "line": 519,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopy",
+      "line": 530,
+      "file": "src/components/sharpen/sharpen-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/tool-glyph.tsx",
+      "file": "src/components/tool-glyph.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/tool-page-header.tsx",
+      "file": "src/components/ui/tool-page-header.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/upload-composer.tsx",
+      "file": "src/components/ui/upload-composer.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown handleKeyDown",
+      "line": 70,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragEnter event.preventDefault",
+      "line": 71,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragOver event.preventDefault",
+      "line": 72,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDragLeave if",
+      "line": 73,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDrop handleDrop",
+      "line": 74,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openPicker",
+      "line": 75,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleChange",
+      "line": 99,
+      "file": "src/components/ui/upload-composer.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/upscaler/upscaler-tool.tsx",
+      "file": "src/components/upscaler/upscaler-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles handleFile",
+      "line": 242,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrySample",
+      "line": 248,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown const",
+      "line": 285,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown startDrag",
+      "line": 301,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTouchStart startDrag",
+      "line": 302,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setError",
+      "line": 420,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setError",
+      "line": 438,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setError",
+      "line": 498,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleUpscale",
+      "line": 524,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDisplayMode",
+      "line": 554,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExpFormat",
+      "line": 572,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExpQuality",
+      "line": 594,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleExport",
+      "line": 602,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopy",
+      "line": 611,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reset",
+      "line": 626,
+      "file": "src/components/upscaler/upscaler-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vectorizer/vectorizer-tool.tsx",
+      "file": "src/components/vectorizer/vectorizer-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 277,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadSample",
+      "line": 283,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadSample",
+      "line": 286,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClear",
+      "line": 305,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleApplyPreset",
+      "line": 323,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 344,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 354,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setThreshold",
+      "line": 382,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setThreshold",
+      "line": 388,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFillColor",
+      "line": 411,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setInvert",
+      "line": 423,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setColorCount",
+      "line": 445,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTurdsize",
+      "line": 476,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAlphamax",
+      "line": 495,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBackgroundColor",
+      "line": 509,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBackgroundColor",
+      "line": 519,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownloadSvg",
+      "line": 541,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownloadHighResPng",
+      "line": 549,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopySvgCode",
+      "line": 558,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyDataUri",
+      "line": 565,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyReactJsx",
+      "line": 572,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCodeDrawerTab",
+      "line": 582,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCodeDrawerTab",
+      "line": 589,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setZoom",
+      "line": 617,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setZoom",
+      "line": 624,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCompareMode",
+      "line": 633,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCompareMode",
+      "line": 643,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handlePointerDown",
+      "line": 659,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove handlePointerMove",
+      "line": 660,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerUp handlePointerUp",
+      "line": 661,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handlePointerDown",
+      "line": 692,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick codeDrawerTab",
+      "line": 783,
+      "file": "src/components/vectorizer/vectorizer-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/wallpaper/wallpaper-tool.tsx",
+      "file": "src/components/wallpaper/wallpaper-tool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/upscaler",
+      "line": 389,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFiles if",
+      "line": 245,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSample",
+      "line": 249,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClear",
+      "line": 271,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMockup",
+      "line": 287,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedPreset",
+      "line": 414,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsCustom",
+      "line": 434,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomWidth",
+      "line": 451,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomHeight",
+      "line": 462,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFitMode",
+      "line": 487,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBlurRadius",
+      "line": 513,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBlurDarken",
+      "line": 528,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPanX",
+      "line": 547,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPanY",
+      "line": 562,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSolidColor",
+      "line": 577,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSolidColor",
+      "line": 587,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExportFormat",
+      "line": 606,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExportQuality",
+      "line": 623,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDownload",
+      "line": 638,
+      "file": "src/components/wallpaper/wallpaper-tool.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/data/guides.ts",
+      "file": "src/data/guides.ts",
+      "line": 1
+    },
+    {
+      "kind": "route",
+      "value": "/guides/square-image-size",
+      "line": 31,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-enlarge-a-photo",
+      "line": 39,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/make-image-square-without-cropping",
+      "line": 47,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/instagram-reels-stories-guide",
+      "line": 55,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-enhance-photo-without-ai",
+      "line": 63,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-sharpen-blurry-photos",
+      "line": 71,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-bulk-upscale-images",
+      "line": 79,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-convert-image-to-300-dpi",
+      "line": 87,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-make-4k-wallpaper",
+      "line": 95,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-upscale-pixel-art",
+      "line": 103,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-vectorize-image-to-svg",
+      "line": 111,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "route",
+      "value": "/guides/how-to-compress-image-to-target-size",
+      "line": 119,
+      "file": "src/data/guides.ts"
+    },
+    {
+      "kind": "file",
+      "value": "src/data/platform-seo.ts",
+      "file": "src/data/platform-seo.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/social-icons.ts",
+      "file": "src/data/social-icons.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/tool-catalog.ts",
+      "file": "src/data/tool-catalog.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/tool-navigation.ts",
+      "file": "src/data/tool-navigation.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/ad-consent.ts",
+      "file": "src/lib/ad-consent.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/adsense-client.ts",
+      "file": "src/lib/adsense-client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/adsense.ts",
+      "file": "src/lib/adsense.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/analytics.ts",
+      "file": "src/lib/analytics.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/async-utils.ts",
+      "file": "src/lib/async-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/compressor-utils.ts",
+      "file": "src/lib/compressor-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/constants.ts",
+      "file": "src/lib/constants.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/convert-image.ts",
+      "file": "src/lib/convert-image.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/crop-image.ts",
+      "file": "src/lib/crop-image.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/dpi-utils.ts",
+      "file": "src/lib/dpi-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/editor-renderer.ts",
+      "file": "src/lib/editor-renderer.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/encoders.ts",
+      "file": "src/lib/encoders.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/enhancer-utils.ts",
+      "file": "src/lib/enhancer-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/image-export.ts",
+      "file": "src/lib/image-export.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/image-input.ts",
+      "file": "src/lib/image-input.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/image-planning.ts",
+      "file": "src/lib/image-planning.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/pixel-art-utils.ts",
+      "file": "src/lib/pixel-art-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Bitmap.js",
+      "file": "src/lib/potrace/Bitmap.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/bitmapToPathList.js",
+      "file": "src/lib/potrace/bitmapToPathList.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Curve.js",
+      "file": "src/lib/potrace/Curve.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/getPaths.js",
+      "file": "src/lib/potrace/getPaths.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/getSVG.js",
+      "file": "src/lib/potrace/getSVG.js",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "svg",
+      "line": 45,
+      "file": "src/lib/potrace/getSVG.js"
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/imageDecoder.js",
+      "file": "src/lib/potrace/imageDecoder.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/index.js",
+      "file": "src/lib/potrace/index.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Path.js",
+      "file": "src/lib/potrace/Path.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Point.js",
+      "file": "src/lib/potrace/Point.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/processPath.js",
+      "file": "src/lib/potrace/processPath.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Quad.js",
+      "file": "src/lib/potrace/Quad.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/Sum.js",
+      "file": "src/lib/potrace/Sum.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/potrace/utils.js",
+      "file": "src/lib/potrace/utils.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/seo.ts",
+      "file": "src/lib/seo.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/sharpen-utils.ts",
+      "file": "src/lib/sharpen-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/theme-store.ts",
+      "file": "src/lib/theme-store.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/ui-store.ts",
+      "file": "src/lib/ui-store.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/upscaler-utils.ts",
+      "file": "src/lib/upscaler-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/use-image-loader.ts",
+      "file": "src/lib/use-image-loader.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/use-object-urls.ts",
+      "file": "src/lib/use-object-urls.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/vectorizer-utils.ts",
+      "file": "src/lib/vectorizer-utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/wallpaper-utils.ts",
+      "file": "src/lib/wallpaper-utils.ts",
+      "line": 1
+    }
+  ]
+}

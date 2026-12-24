@@ -84,6 +84,9 @@ export function ToolAsHeroLayout({
   const [modalLoading, setModalLoading] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [undoState, setUndoState] = useState<EditorState | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const undoButtonRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState<string | null>(null);
   const workspaceRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -122,6 +125,7 @@ export function ToolAsHeroLayout({
       setUploading(true);
       loadImage(file, (img) => {
         setUploading(false);
+        setUndoState(null);
         trackToolEvent("upload_accepted", toolName, undefined, { mode: state.mode, source: "upload" });
         onStateChange({ image: img });
       }, () => {
@@ -139,10 +143,23 @@ export function ToolAsHeroLayout({
     const nextMode = mode ?? state.mode;
     loadImage("/examples/portrait-source.webp", (img) => {
       setUploading(false);
+      setUndoState(null);
       trackToolEvent("upload_accepted", toolName, undefined, { mode: nextMode, source: "sample" });
       onStateChange({ image: img, mode: nextMode });
     }, () => { setUploading(false); setError("The sample could not be opened. Upload your own image to try the editor."); });
   };
+
+  const handleNewImageRequest = useCallback(() => {
+    if (!state.image) return;
+    setUndoState(state);
+    onStateChange({ image: null });
+  }, [state, onStateChange]);
+
+  const handleUndoNewImage = useCallback(() => {
+    if (!undoState) return;
+    onStateChange(undoState);
+    setUndoState(null);
+  }, [undoState, onStateChange]);
 
   const getFullBlob = useCallback(async (): Promise<Blob | null> => {
     if (!editorRef.current) return null;
@@ -210,7 +227,7 @@ export function ToolAsHeroLayout({
   const handleCopyLink = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setToast("Link copied to clipboard");
+      setToast("Page link copied to clipboard");
       trackEvent("share", `${downloadEventName}-link`);
     } catch {
       setError("Could not copy the link. Copy the address from your browser instead.");
@@ -243,6 +260,14 @@ export function ToolAsHeroLayout({
     toastTimer.current = setTimeout(() => setToast(null), 2500);
     return () => clearTimeout(toastTimer.current);
   }, [toast]);
+
+  useEffect(() => {
+    if (!undoState) return;
+    undoButtonRef.current?.focus({ preventScroll: true });
+    clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndoState(null), 8000);
+    return () => clearTimeout(undoTimer.current);
+  }, [undoState]);
 
   useEffect(() => {
     if (!hasImage) return;
@@ -316,7 +341,7 @@ export function ToolAsHeroLayout({
           ) : (
             <span className="mb-5 inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--shadow-sm)]">
               <ShieldCheckIcon aria-hidden="true" size={15} weight="fill" className="text-[var(--accent)]" />
-              100% in your browser · No uploads · Free
+              100% in your browser. No uploads. Free.
             </span>
           )}
           <Heading className="m-0 max-w-[760px] text-balance text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)]">
@@ -385,7 +410,7 @@ export function ToolAsHeroLayout({
                         height={480}
                         loading="lazy"
                         decoding="async"
-                        className="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.04]"
+                        className="size-full object-cover"
                       />
                     </span>
                     <span className="mt-1.5 block px-0.5 pb-0.5 text-center text-[13px] font-semibold leading-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
@@ -411,11 +436,11 @@ export function ToolAsHeroLayout({
         <div className="editor-shell relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 shadow-[var(--shadow-sm)] md:p-3">
           <div className="editor-stage flex w-full flex-row gap-3 max-md:flex-col max-md:gap-2">
             <div className="editor-preview relative flex min-h-0 min-w-0 flex-1 items-center justify-center">
-              <EditorCanvas ref={editorRef} state={state} onStateChange={onStateChange} toolName={toolName} onError={setError} />
+              <EditorCanvas ref={editorRef} state={state} onStateChange={onStateChange} toolName={toolName} onError={setError} onRequestNewImage={handleNewImageRequest} />
             </div>
 
             <aside className="editor-controls flex w-[324px] shrink-0 flex-col gap-3 pt-1 max-md:w-full max-md:pt-0 xl:w-[340px]">
-              <div className="editor-settings tool-scrollbar flex flex-col gap-5" role="region" aria-labelledby={settingsTitleId} tabIndex={0}>
+              <div className="editor-settings tool-scrollbar flex flex-col gap-4" role="region" aria-labelledby={settingsTitleId} tabIndex={0}>
                 <SettingsHeading className="sr-only" id={settingsTitleId}>Image settings</SettingsHeading>
 
                 <div>
@@ -464,7 +489,7 @@ export function ToolAsHeroLayout({
                             aria-label={`Background ${c}`}
                             aria-pressed={state.backgroundColor === c}
                             onClick={() => onStateChange({ backgroundColor: c })}
-                            className="background-swatch aspect-square w-full cursor-pointer rounded-lg border-2 transition-transform hover:scale-110"
+                            className="background-swatch aspect-square w-full cursor-pointer border-2"
                             data-background-swatch={c.toLowerCase()}
                           />
                         ))}
@@ -612,7 +637,7 @@ export function ToolAsHeroLayout({
               </div>
 
               {/* Export stays outside the scrolling settings. */}
-              <div className="editor-export shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+              <div className="editor-export shrink-0 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 max-md:order-first">
                 <div className="mb-2.5 flex items-center justify-between gap-2">
                   <p className="m-0 min-w-0 text-xs leading-snug text-[var(--text-tertiary)]" role="status">
                     Output: <span className="font-medium tabular-nums text-[var(--text-primary)]">{exportWidth} x {exportHeight} px</span>
@@ -652,6 +677,27 @@ export function ToolAsHeroLayout({
         <dialog ref={dialogRef} aria-labelledby="export-title"
           className="editor-dialog fixed z-50 w-[calc(100%_-_24px)] max-h-[90dvh] max-w-lg border-none bg-transparent p-0 text-inherit"
           onCancel={() => setExportModal({ open: false, blob: null, url: "" })}
+          onKeyDown={(e) => {
+            if (e.key !== "Tab") return;
+            const dialog = dialogRef.current;
+            if (!dialog) return;
+            const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            )).filter((el) => el.getClientRects().length > 0);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey) {
+              if (active === first || !dialog.contains(active)) {
+                e.preventDefault();
+                last.focus();
+              }
+            } else if (active === last || !dialog.contains(active)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }}
           onClick={(e) => { if (e.target === e.currentTarget) setExportModal({ open: false, blob: null, url: "" }); }}>
           <div
             onClick={(e) => e.stopPropagation()}
@@ -721,7 +767,7 @@ export function ToolAsHeroLayout({
                     onClick={handleCopyLink}
                     className="h-9 shrink-0 rounded-full bg-[var(--bg-elevated)] px-3.5 text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--hover-strong)]"
                   >
-                    Copy Link
+                    Copy page link
                   </button>
                 </div>
               </div>
@@ -730,8 +776,22 @@ export function ToolAsHeroLayout({
         </dialog>
       )}
 
+      {undoState && (
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-3 border border-[var(--border)] bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-fg)] shadow-[var(--shadow-md)]">
+          <span>Image removed. Nothing was uploaded.</span>
+          <button
+            ref={undoButtonRef}
+            type="button"
+            onClick={handleUndoNewImage}
+            className="inline-flex min-h-9 shrink-0 items-center bg-[var(--bg-elevated)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]"
+          >
+            Undo
+          </button>
+        </div>
+      )}
+
       {toast && (
-        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 animate-fade-up rounded-full bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-fg)] shadow-[var(--shadow-md)]">
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-24px)] -translate-x-1/2 bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-fg)] shadow-[var(--shadow-md)]">
           {toast}
         </div>
       )}

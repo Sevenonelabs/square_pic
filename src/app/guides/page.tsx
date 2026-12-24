@@ -111,6 +111,10 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
           <p className="text-[1rem] text-[var(--text-tertiary)]">
             Have a suggestion for a new guide?{" "}
             <Link href="/support" className="text-[var(--accent)] no-underline hover:underline">Let us know</Link>.
+            {" "}See how we check sources in our{" "}
+            <Link href="/editorial-standards" className="text-[var(--accent)] no-underline hover:underline">editorial standards</Link>{" "}
+            and what changed recently on the{" "}
+            <Link href="/updates" className="text-[var(--accent)] no-underline hover:underline">updates page</Link>.
           </p>
         </div>
       </div>

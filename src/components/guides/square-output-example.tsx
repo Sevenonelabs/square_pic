@@ -44,12 +44,12 @@ export function SquareOutputExample({
   kind?: "portrait" | "product";
 }) {
   return (
-    <figure className="my-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 md:p-6 shadow-lg">
+    <figure className="my-6">
       {EXAMPLES.filter((example) => !kind || example.kind === kind).map((example) => (
         <div key={example.kind} className="mb-6 last:mb-0">
           <div className="flex items-center justify-between mb-3">
-            <p className="font-extrabold text-[var(--text-primary)] text-base m-0">{example.title}</p>
-            <span className="text-xs text-[var(--text-tertiary)]">Outer Border 0% • Zoom 100%</span>
+            <p className="font-semibold text-[var(--text-primary)] text-base m-0">{example.title}</p>
+            <span className="text-xs text-[var(--text-tertiary)]">Outer border 0%, zoom 100%</span>
           </div>
           <div className={compact ? "grid grid-cols-2 gap-4" : "grid grid-cols-1 sm:grid-cols-3 gap-4"}>
             {[
@@ -60,8 +60,8 @@ export function SquareOutputExample({
               .filter(({ file }) => !compact || file !== "source")
               .map(({ file, tag, label, alt, width, height }) => (
                 <div key={file} className="flex flex-col">
-                  <div className="relative aspect-square flex items-center justify-center bg-[var(--bg-stage)] rounded-xl overflow-hidden border border-[var(--border)] shadow-inner group">
-                    <span className="absolute top-2 left-2 z-10 text-[0.7rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-white border border-white/15">
+                  <div className="relative aspect-square flex items-center justify-center bg-[var(--bg-stage)] overflow-hidden border border-[var(--border)]">
+                    <span className="absolute top-2 left-2 z-10 text-[0.7rem] font-semibold px-2 py-0.5 bg-black/70 text-white border border-white/15">
                       {tag}
                     </span>
                     <ExampleImage
@@ -70,16 +70,23 @@ export function SquareOutputExample({
                       width={width}
                       height={height}
                       sizes={compact ? "(max-width: 767px) 45vw, 400px" : "(max-width: 639px) 100vw, 33vw"}
-                      className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <p className="text-xs md:text-sm font-semibold text-[var(--text-secondary)] mt-2.5 m-0 text-center">{label}</p>
-                  <a download href={`/examples/${example.asset}-${file}.webp`} className="py-2 text-center text-sm text-[var(--accent)] underline">Download {tag.toLowerCase()}</a>
+                  <a
+                    download
+                    href={`/examples/${example.asset}-${file}.webp`}
+                    aria-label={`Download ${example.kind} ${tag.toLowerCase()}`}
+                    className="inline-flex min-h-6 items-center justify-center py-2 text-center text-sm text-[var(--accent)] underline"
+                  >
+                    Download {tag.toLowerCase()}
+                  </a>
                 </div>
               ))}
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mt-3">
-            {compact && <a download className="mr-3 text-[var(--accent)] underline" href={`/examples/${example.asset}-source.webp`}>Download original</a>}
+            {compact && <a download className="mr-3 inline-flex min-h-6 items-center text-[var(--accent)] underline" href={`/examples/${example.asset}-source.webp`}>Download original</a>}
             Photo by <a href={example.link} className="text-[var(--text-secondary)] underline hover:text-[var(--accent)]">{example.credit} on Unsplash</a>
           </p>
         </div>

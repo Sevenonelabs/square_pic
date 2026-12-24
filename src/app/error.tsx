@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Error({
   reset,
 }: {
@@ -8,21 +10,27 @@ export default function Error({
 }) {
   return (
     <div className="max-w-[680px] w-full mx-auto px-5 py-20 text-center">
-      <div className="w-14 h-14 mx-auto mb-4 flex items-center justify-center rounded-full bg-[var(--danger)]/10 border border-[var(--danger)]/20">
-        <svg aria-hidden="true" className="w-6 h-6 text-[var(--danger)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-        </svg>
-      </div>
-      <h1 className="text-[1.5rem] font-extrabold tracking-tight mb-2">Something went wrong</h1>
-      <p className="text-[0.9rem] text-[var(--text-tertiary)] max-w-[400px] mx-auto mb-6 leading-relaxed">
-        An unexpected error occurred. Please try again.
+      <h1 className="text-[1.5rem] font-semibold tracking-tight mb-2 text-[var(--text-primary)]">
+        The editor stopped unexpectedly
+      </h1>
+      <p className="text-[0.9rem] text-[var(--text-tertiary)] max-w-[420px] mx-auto mb-6 leading-relaxed">
+        A part of this page failed to render. Your images were processed on this device and were never uploaded.
       </p>
-      <button
-        onClick={() => reset()}
-        className="bg-[var(--primary)] text-[var(--primary-fg)] border-none px-5 py-2 rounded-lg font-extrabold text-sm cursor-pointer transition-all hover:brightness-110 active:brightness-125 shadow-[var(--shadow-sm)]"
-      >
-        Try Again
-      </button>
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+        <button
+          type="button"
+          onClick={() => reset()}
+          className="min-h-11 bg-[var(--primary)] text-[var(--primary-fg)] border-none px-5 py-2.5 font-semibold text-sm cursor-pointer transition-colors hover:bg-[var(--primary-hover)]"
+        >
+          Reload the editor
+        </button>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center text-sm text-[var(--text-secondary)] underline underline-offset-2 hover:text-[var(--text-primary)]"
+        >
+          Back to the square image editor
+        </Link>
+      </div>
     </div>
   );
 }

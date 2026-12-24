@@ -21,6 +21,7 @@ interface Props {
   state: EditorState;
   onStateChange: (update: Partial<EditorState>) => void;
   onError: (message: string | null) => void;
+  onRequestNewImage?: () => void;
   toolName?: "square" | "resizer";
 }
 
@@ -44,7 +45,7 @@ function computeDisplaySize(
 }
 
 const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
-  function EditorCanvasInner({ state, onStateChange, onError, toolName = "square" }, ref) {
+  function EditorCanvasInner({ state, onStateChange, onError, onRequestNewImage, toolName = "square" }, ref) {
     const { loadImage, clearImage } = useImageLoader();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -182,14 +183,18 @@ const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
     );
 
     const handleReset = useCallback(() => {
+      onError(null);
+      if (onRequestNewImage) {
+        onRequestNewImage();
+        return;
+      }
       clearImage();
       const s = renderState.current;
       if (s.image) {
         URL.revokeObjectURL(s.image.src);
       }
-      onError(null);
       onStateChange({ image: null });
-    }, [onStateChange, onError, clearImage]);
+    }, [onRequestNewImage, onStateChange, onError, clearImage]);
 
     return (
       <div
@@ -211,7 +216,7 @@ const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
           <button
             type="button"
             onClick={handleReset}
-            className="absolute right-3 top-3 z-20 inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 px-3.5 text-[13px] font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] backdrop-blur-md transition-colors hover:bg-[var(--bg-elevated)]"
+            className="absolute right-3 top-3 z-20 inline-flex h-11 items-center border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--hover)] md:h-9"
           >
             New Image
           </button>
