@@ -6,12 +6,8 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { DeferredGoogleAnalytics } from "@/components/layout/deferred-google-analytics";
-import { PostExportAd } from "@/components/ads/post-export-ad";
-import { AdConsentBanner } from "@/components/ads/ad-consent-banner";
-import { AdSenseLoader } from "@/components/ads/adsense-loader";
 import { OrgSchema } from "@/components/schema-scripts";
 import { SITE_URL } from "@/lib/constants";
-import { getAdPublisher, getAdSettings } from "@/lib/adsense";
 import { pageMetadata } from "@/lib/seo";
 
 const HOME_TITLE = "Make a Square Image Without Cropping";
@@ -43,15 +39,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  other: {
-    "google-adsense-account": getAdPublisher(),
-  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const ads = getAdSettings();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -71,12 +63,9 @@ export default function RootLayout({
         <div className="app-main">
           <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col min-w-0">
             {children}
-            {ads ? <PostExportAd settings={{ publisher: ads.publisher, slot: ads.exportSlot }} /> : null}
           </main>
           <Footer />
         </div>
-        {ads ? <AdSenseLoader publisher={ads.publisher} /> : null}
-        {ads ? <AdConsentBanner /> : null}
         {process.env.VERCEL === "1" && <Analytics />}
         {process.env.VERCEL === "1" && <SpeedInsights />}
       </body>

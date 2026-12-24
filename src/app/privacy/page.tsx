@@ -2,18 +2,15 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/schema-scripts";
-import { AdChoicesButton } from "@/components/ads/ad-choices-button";
-import { getAdSettings } from "@/lib/adsense";
 import { SITE_URL as SITE } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   "title": "Privacy Policy",
-  "description": "Read how SquarePic processes images in your browser and how analytics, advertising, and cookies relate to your privacy choices.",
+  "description": "Read how SquarePic processes images in your browser, what analytics we use, and how cookies and privacy choices work.",
   "path": "/privacy"
 });
 
 export default function PrivacyPage() {
-  const adsEnabled = getAdSettings() !== null;
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "Privacy Policy", url: `${SITE}/privacy` }]} />
@@ -34,7 +31,7 @@ export default function PrivacyPage() {
       <section className="mb-6">
         <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[var(--border-subtle)] flex items-center gap-2">
           <span className="bg-[var(--primary)] text-[var(--primary-fg)] text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">2</span>
-          Local Storage
+          Local storage
         </h2>
         <p className="text-[0.95rem] text-[var(--text-tertiary)] leading-relaxed mb-4">
           We use localStorage to remember your accent color preference (theme). This data stays on your device and is never sent to our servers. Analytics services may use cookies and their own browser storage. These are separate from local image processing.
@@ -54,19 +51,11 @@ export default function PrivacyPage() {
       <section className="mb-6">
         <h2 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[var(--accent)] mb-2 pb-1.5 border-b border-[var(--border-subtle)] flex items-center gap-2">
           <span className="bg-[var(--primary)] text-[var(--primary-fg)] text-[0.875rem] font-extrabold w-4 h-4 inline-flex items-center justify-center rounded-sm shrink-0">4</span>
-          Advertising and Google AdSense
+          Advertising
         </h2>
         <p className="text-[0.95rem] text-[var(--text-tertiary)] leading-relaxed mb-2">
-          If SquarePic serves ads through Google AdSense, your browser may share the page URL, IP address, and browser or device identifiers with Google and its advertising partners. These third parties may set or read cookies and use web beacons, IP addresses, or other identifiers to collect information. They may use it to serve ads, measure ad performance, prevent fraud, and personalize ads where your settings and consent allow it.
+          SquarePic does not display ads and does not load any advertising scripts. If advertising is introduced in the future, this policy will be updated before ads go live, and visitors in the EEA, UK and Switzerland would be asked for consent before any ad cookies are set.
         </p>
-        <p className="text-[0.95rem] text-[var(--text-tertiary)] leading-relaxed">
-          You can manage personalized Google ads in <a href="https://myadcenter.google.com/" className="text-[var(--accent)] underline">My Ad Center</a> and manage cookies in your browser settings. Visitors in the EEA, UK and Switzerland choose whether to accept ad cookies before any ad loads; declining keeps ads off. Learn more about <a href="https://policies.google.com/technologies/partner-sites" className="text-[var(--accent)] underline">how Google uses data from sites that use its services</a>.
-        </p>
-        {adsEnabled ? (
-          <p className="mt-2">
-            <AdChoicesButton />
-          </p>
-        ) : null}
       </section>
 
       <section className="mb-6">

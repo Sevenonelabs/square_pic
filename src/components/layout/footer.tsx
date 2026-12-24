@@ -26,7 +26,7 @@ export function Footer() {
             Free image tools that run entirely in your browser. No uploads, no watermarks, no sign-up.
           </p>
           <p className="m-0 max-w-xs text-sm leading-relaxed text-[var(--text-tertiary)] max-md:max-w-none">
-            Managed by <a href="https://www.7shivam1.blog" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] underline transition-colors hover:text-[var(--text-primary)]">Shivam</a>.
+            By <a href="/author/sevenonelabs" className="text-[var(--text-secondary)] underline transition-colors hover:text-[var(--text-primary)]">SevenOneLabs</a>
           </p>
         </div>
 

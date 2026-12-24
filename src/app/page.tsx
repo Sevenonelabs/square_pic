@@ -4,11 +4,8 @@ import { ShareButtons } from "@/components/guides/share-buttons";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { SquareOutputExample } from "@/components/guides/square-output-example";
 import { JsonLd } from "@/components/schema-scripts";
-import { AdUnit } from "@/components/ads/ad-unit";
-import { getAdSettings } from "@/lib/adsense";
 
 export default function Home() {
-  const ads = getAdSettings();
   return (
     <>
       <JsonLd data={{
@@ -35,8 +32,6 @@ export default function Home() {
       <div className="mx-auto w-full max-w-[1000px] px-4 pb-4">
         <ShareButtons path="/" title="Make an image square without cropping with SquarePic" />
       </div>
-
-      {ads ? <AdUnit publisher={ads.publisher} slot={ads.homeSlot} className="w-full max-w-[900px] mx-auto px-4 my-6" /> : null}
 
       <section aria-labelledby="fit-crop-comparison" className="mx-auto mt-4 w-full min-w-0 max-w-[1000px] px-4">
         <h2 id="fit-crop-comparison" className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">Keep the whole photo or crop the edges</h2>

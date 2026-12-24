@@ -1,45 +1,485 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getImageProps, type ImageProps } from "next/image";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
+import { ToolGlyph } from "@/components/tool-glyph";
+import { SquareOutputExample } from "@/components/guides/square-output-example";
+import { TOOL_CATALOG } from "@/data/tool-catalog";
 import { FOUNDER_NAME, FOUNDER_URL, SITE_URL as SITE } from "@/lib/constants";
 
+const DESCRIPTION =
+  "SquarePic is a free browser image editor built by SevenOneLabs and managed by Shivam (7shivam1.blog). Fit, crop, upscale, compress, and convert photos locally on your device.";
+
 export const metadata: Metadata = pageMetadata({
-  "title": "About SquarePic",
-  "description": "Meet SquarePic, the free image editor from SevenOneLabs, managed by Shivam (7shivam1.blog). Resize, crop, compress, and convert photos locally in your browser.",
-  "path": "/about"
+  title: "About SquarePic",
+  description: DESCRIPTION,
+  path: "/about",
 });
+
+function ExampleImage(props: ImageProps) {
+  const { style, ...image } = getImageProps(props).props;
+  void style;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img {...image} alt={props.alt} />;
+}
+
+function toolIcon(href: string) {
+  return TOOL_CATALOG.find((tool) => tool.href === href)?.icon ?? "";
+}
+
+const TOOLS = [
+  {
+    href: "/",
+    title: "Square Image",
+    desc: "Fit a rectangular photo into a square with blur, solid, or transparent padding.",
+    badge: "Start here",
+  },
+  {
+    href: "/cropper",
+    title: "Image Cropper",
+    desc: "Frame precisely with free-form cropping or preset aspect ratios.",
+  },
+  {
+    href: "/upscaler",
+    title: "4K Image Upscaler",
+    desc: "Enlarge 2×, 3×, 4× or up to a 3840 px edge — entirely in the browser.",
+  },
+  {
+    href: "/compressor",
+    title: "Image Compressor",
+    desc: "Shrink by quality or aim for an exact file-size target.",
+  },
+];
+
+const HERO_FRAMES = [
+  {
+    src: "/examples/portrait-source.webp",
+    tag: "Original",
+    label: "900 × 1350 portrait",
+    alt: "Original portrait photo of a man in a white shirt against a gray background",
+    width: 900,
+    height: 1350,
+    aspect: "aspect-[2/3]",
+  },
+  {
+    src: "/examples/portrait-fit.webp",
+    tag: "Fit",
+    label: "1350 × 1350 square",
+    alt: "The full portrait fitted into a square with background added on both sides",
+    width: 1350,
+    height: 1350,
+    aspect: "aspect-square",
+  },
+  {
+    src: "/examples/portrait-crop.webp",
+    tag: "Crop",
+    label: "1350 × 1350 square",
+    alt: "The portrait cropped to a square with the top and bottom trimmed",
+    width: 1350,
+    height: 1350,
+    aspect: "aspect-square",
+  },
+];
+
+const PROOF_LINKS = [
+  {
+    href: "/converter#benchmark",
+    title: "Format comparison",
+    desc: "Ten public photos, their converted files, and a measurement spreadsheet.",
+    external: false,
+  },
+  {
+    href: "/editorial-standards",
+    title: "Editorial standards",
+    desc: "How tools are tested and how guide sources are checked and dated.",
+    external: false,
+  },
+  {
+    href: "https://github.com/Sevenonelabs/square_pic",
+    title: "Open source",
+    desc: "The editor's drawing, encoding, and export code is public on GitHub.",
+    external: true,
+  },
+  {
+    href: "/updates",
+    title: "Updates & corrections",
+    desc: "Recent tool changes and confirmed corrections, recorded in one place.",
+    external: false,
+  },
+];
+
+const eyebrow = "m-0 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
+const h2 = "m-0 text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--text-primary)]";
 
 export default function AboutPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: SITE }, { name: "About", url: `${SITE}/about` }]} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About SquarePic", description: "SquarePic is a free online tool that crops and creates images into square format for social media. Make any image square for Instagram and social media.", url: `${SITE}/about` }} />
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": `${SITE}/author/sevenonelabs#organization`,
-        name: "SevenOneLabs",
-        url: `${SITE}/author/sevenonelabs`,
-        sameAs: ["https://github.com/Sevenonelabs"],
-        founder: { "@type": "Person", name: FOUNDER_NAME, url: FOUNDER_URL },
-      }} />
-      <article className="max-w-[680px] w-full mx-auto px-4 py-10 space-y-5 leading-relaxed text-[var(--text-secondary)] [&_a]:text-[var(--accent)] [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:pt-4">
-        <h1 className="text-3xl text-[var(--text-primary)] font-extrabold tracking-tight">About SquarePic</h1>
-        <p>SquarePic is a free browser image editor built by <Link href="/author/sevenonelabs">SevenOneLabs</Link> and managed by {FOUNDER_NAME} (<a href={FOUNDER_URL} target="_blank" rel="noopener noreferrer">7shivam1.blog</a>). Its starting point is a practical question. How do you fit a rectangular photo into a square without cutting off the subject?</p>
-        <h2>Who manages SquarePic</h2>
-        <p>{FOUNDER_NAME} manages SquarePic and SevenOneLabs. He also writes about software and the web at <a href={FOUNDER_URL} target="_blank" rel="noopener noreferrer">www.7shivam1.blog</a>. The tools are built around a simple preference: image editing should happen on your own device, with clear results you can verify before downloading.</p>
-        <p>Try the <Link href="/#fit-crop-comparison">portrait example</Link>. A centered square crop of a 900 × 1350 portrait discards 225 rows at each end before resizing. Fitting the entire photo into a 1350 × 1350 square adds 225 pixels on either side. You can download both versions to judge the framing.</p>
-        <h2>What the editor can change</h2>
-        <p>Use the <Link href="/cropper">cropper</Link> for framing, the <Link href="/upscaler">upscaler</Link> for pixel dimensions and the <Link href="/compressor">compressor</Link> for upload limits. If a printer asks for 300 DPI, check the pixel count first. Changing the density tag alone leaves the picture unchanged.</p>
-        <h2>Where your photo goes</h2>
-        <p>The tools decode and process selected files in your browser. Images stay on your device unless you choose to share them. Large exports can run out of memory, especially on a phone. Save your work before closing the tab and keep your original.</p>
-        <p>Loading a page makes network requests. Read our <Link href="/privacy">privacy policy</Link> for information about analytics, third-party services and the contact form.</p>
-        <h2>How to check our results</h2>
-        <p>Our <Link href="/converter#benchmark">ten-photo format comparison</Link> includes each original, the converted files and a measurement spreadsheet. The public <a href="https://github.com/Sevenonelabs/square_pic">SquarePic repository</a> shows how the editor draws and exports images.</p>
-        <p>Our <Link href="/editorial-standards">editorial standards</Link> explain how tools are tested, how guide sources are checked and how advertising stays separate from editorial work. Recent tool and guide changes are recorded on the <Link href="/updates">updates page</Link>.</p>
-        <p>Spot an incorrect size or a different result? <Link href="/support#contact-form">Report it to SevenOneLabs</Link> with the page, browser, source dimensions, settings and expected result. A public sample filename is enough to reproduce an example. Please keep private photos out of your message.</p>
-      </article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About SquarePic",
+          description: DESCRIPTION,
+          url: `${SITE}/about`,
+          dateModified: "2026-12-24",
+          isPartOf: { "@type": "WebSite", name: "SquarePic", url: SITE },
+          mainEntity: { "@id": `${SITE}/author/sevenonelabs#organization` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": `${SITE}/author/sevenonelabs#organization`,
+          name: "SevenOneLabs",
+          url: `${SITE}/author/sevenonelabs`,
+          logo: `${SITE}/images/logo-256.png`,
+          sameAs: ["https://github.com/Sevenonelabs"],
+          founder: { "@type": "Person", name: FOUNDER_NAME, url: FOUNDER_URL },
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "support@squarepic.io",
+            url: `${SITE}/support#contact-form`,
+          },
+        }}
+      />
+
+      <div className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-8 max-md:pt-6">
+        {/* Hero */}
+        <section
+          aria-labelledby="about-title"
+          className="grid gap-10 border-b border-[var(--border-subtle)] pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center"
+        >
+          <div>
+            <p className={eyebrow}>About SquarePic</p>
+            <h1
+              id="about-title"
+              className="mb-4 mt-3 text-balance text-[clamp(2rem,4.4vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]"
+            >
+              Fit the whole photo. Keep it on your device.
+            </h1>
+            <p className="m-0 max-w-[560px] text-pretty text-[17px] leading-relaxed text-[var(--text-secondary)]">
+              SquarePic is a free browser image editor built by{" "}
+              <Link href="/author/sevenonelabs" className="font-medium text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]">
+                SevenOneLabs
+              </Link>{" "}
+              and managed by {FOUNDER_NAME}. It started with one practical question: how do you fit a
+              rectangular photo into a square without cutting off the subject? The answer is a preview
+              you can check before downloading — with no uploads, no account, and no watermark.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/"
+                className="inline-flex min-h-11 items-center gap-2 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-fg)] no-underline transition-colors hover:bg-[var(--primary-hover)]"
+              >
+                Make a square image
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <a
+                href="#portrait-example"
+                className="inline-flex min-h-11 items-center gap-2 border border-[var(--border-strong)] px-5 text-sm font-semibold text-[var(--text-primary)] no-underline transition-colors hover:bg-[var(--hover)]"
+              >
+                Compare fit vs. crop
+              </a>
+            </div>
+
+            <ul className="m-0 mt-8 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[13px] text-[var(--text-secondary)]">
+              {["Runs in your browser", "Open source", "Free, no sign-up"].map((fact) => (
+                <li key={fact} className="flex items-center gap-2">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="size-3.5 shrink-0 text-[var(--accent)]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 8.5l3 3 7-7" />
+                  </svg>
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <figure className="m-0 border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+            <div className="grid grid-cols-[0.82fr_1fr_1fr] items-end gap-3">
+              {HERO_FRAMES.map((frame) => (
+                <div key={frame.tag}>
+                  <div className={`relative ${frame.aspect} overflow-hidden border border-[var(--border)] bg-[var(--bg-stage)]`}>
+                    <span className="absolute left-2 top-2 z-10 bg-black/70 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      {frame.tag}
+                    </span>
+                    <ExampleImage
+                      src={frame.src}
+                      alt={frame.alt}
+                      width={frame.width}
+                      height={frame.height}
+                      sizes="(max-width: 1023px) 30vw, 150px"
+                      className="size-full object-cover"
+                    />
+                  </div>
+                  <p className="m-0 mt-2 text-[11px] font-medium leading-snug text-[var(--text-secondary)]">{frame.label}</p>
+                </div>
+              ))}
+            </div>
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--text-tertiary)]">
+              <span>One portrait, two valid answers: pad to fit or crop to fill.</span>
+              <a
+                href="https://unsplash.com/photos/man-wearing-white-v-neck-shirt-iFgRcqHznqg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--text-tertiary)] underline hover:text-[var(--text-primary)]"
+              >
+                Photo: Joseph Gonzalez
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* Tools */}
+        <section id="tools" aria-labelledby="tools-title" className="scroll-mt-8 py-12">
+          <div className="mb-7 max-w-[620px]">
+            <p className={eyebrow}>The toolkit</p>
+            <h2 id="tools-title" className={`${h2} mt-3`}>
+              Four tools, one browser tab
+            </h2>
+            <p className="m-0 mt-3 text-[15px] leading-relaxed text-[var(--text-tertiary)]">
+              Pick a tool, drop in a photo, and check the live preview before exporting. The editor
+              handles the everyday jobs without sending your files anywhere.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TOOLS.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="group flex flex-col border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
+              >
+                <div className="mb-4 flex items-start justify-between gap-2">
+                  <span className="grid size-10 shrink-0 place-items-center bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <ToolGlyph path={toolIcon(tool.href)} size={20} />
+                  </span>
+                  {tool.badge && (
+                    <span className="border border-[var(--accent)]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                      {tool.badge}
+                    </span>
+                  )}
+                </div>
+                <h3 className="m-0 text-[15px] font-semibold leading-snug text-[var(--text-primary)]">
+                  {tool.title}
+                </h3>
+                <p className="m-0 mb-5 mt-1.5 flex-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">
+                  {tool.desc}
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent)]">
+                  Open tool
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                    &rarr;
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Privacy */}
+        <section
+          aria-labelledby="privacy-title"
+          className="grid gap-5 border border-[var(--border)] bg-[var(--bg-surface)] p-6 md:grid-cols-[auto_1fr] md:gap-6 md:p-8"
+        >
+          <span className="grid size-12 place-items-center bg-[var(--accent-soft)] text-[var(--accent)]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M8.5 12l2.5 2.5 4.5-5" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="privacy-title" className={`${h2} mb-3`}>
+              Your photos stay on your device
+            </h2>
+            <p className="m-0 max-w-[720px] text-[15px] leading-relaxed text-[var(--text-secondary)]">
+              SquarePic decodes, edits, and exports images in your browser using HTML5 Canvas. Your
+              files are not uploaded to a server, and you do not need an account to use any tool.
+            </p>
+            <p className="m-0 mt-3 max-w-[720px] text-[13px] leading-relaxed text-[var(--text-tertiary)]">
+              Large exports can run out of memory, especially on a phone — save your work before
+              closing the tab and keep your original. Loading any page makes network requests; read
+              our{" "}
+              <Link href="/privacy" className="text-[var(--accent)] underline">
+                privacy policy
+              </Link>{" "}
+              for how analytics and third-party services are handled.
+            </p>
+          </div>
+        </section>
+
+        {/* Portrait example */}
+        <section id="portrait-example" aria-labelledby="example-title" className="scroll-mt-8 py-12">
+          <div className="mx-auto max-w-[760px]">
+            <div className="mb-2 max-w-[680px]">
+              <p className={eyebrow}>Worked example</p>
+              <h2 id="example-title" className={`${h2} mt-3`}>
+                See why fit and crop give different results
+              </h2>
+              <p className="m-0 mt-3 text-[15px] leading-relaxed text-[var(--text-tertiary)]">
+                Take a 900 × 1350 portrait. A centered square crop trims 225 rows from the top and
+                bottom before resizing. Fitting the entire photo into a 1350 × 1350 square adds 225
+                pixels on each side instead. Download both versions below and judge the framing
+                yourself.
+              </p>
+            </div>
+            <SquareOutputExample compact kind="portrait" />
+          </div>
+        </section>
+
+        {/* Founder and proof */}
+        <section
+          aria-labelledby="team-title"
+          className="grid gap-8 border-t border-[var(--border-subtle)] pt-12 lg:grid-cols-[0.85fr_1.15fr]"
+        >
+          <div className="self-start border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <p className={eyebrow}>Who builds it</p>
+            <div className="mt-5 flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="grid size-12 shrink-0 place-items-center bg-[var(--primary)] text-lg font-semibold text-[var(--primary-fg)]"
+              >
+                S
+              </span>
+              <div>
+                <h2 id="team-title" className="m-0 text-lg font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+                  {FOUNDER_NAME}
+                </h2>
+                <p className="m-0 text-[13px] text-[var(--text-tertiary)]">Founder, SevenOneLabs</p>
+              </div>
+            </div>
+            <p className="m-0 mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              SquarePic is designed, built, and maintained by SevenOneLabs, the studio run by{" "}
+              {FOUNDER_NAME}. He writes about software and the web at{" "}
+              <a
+                href={FOUNDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-2 hover:decoration-[var(--accent)]"
+              >
+                7shivam1.blog
+              </a>
+              , and the editor&apos;s source stays public.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <Link href="/author/sevenonelabs" className="text-[var(--accent)] no-underline hover:underline">
+                About SevenOneLabs &rarr;
+              </Link>
+              <a
+                href="https://github.com/Sevenonelabs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] no-underline hover:underline"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h2 className={`${h2} mb-6`}>How to check our results</h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {PROOF_LINKS.map((item) => {
+                const inner = (
+                  <>
+                    <h3 className="m-0 flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                      {item.title}
+                      <span aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
+                        &rarr;
+                      </span>
+                    </h3>
+                    <p className="m-0 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{item.desc}</p>
+                  </>
+                );
+                return item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group block border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)]"
+                  >
+                    {inner}
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="m-0 mt-5 text-[13px] leading-relaxed text-[var(--text-tertiary)]">
+              Spot an incorrect size or a result that looks wrong?{" "}
+              <Link href="/support#contact-form" className="font-medium text-[var(--accent)] underline">
+                Report it to SevenOneLabs
+              </Link>{" "}
+              with the page, browser, source dimensions, settings, and expected result. A public
+              sample filename is enough to reproduce an example — please keep private photos out of
+              your message.
+            </p>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section
+          aria-labelledby="cta-title"
+          className="mt-12 flex flex-col items-start justify-between gap-5 bg-[var(--primary)] p-6 text-[var(--primary-fg)] md:flex-row md:items-center md:p-8"
+        >
+          <div>
+            <h2 id="cta-title" className="m-0 text-[clamp(1.25rem,2.2vw,1.6rem)] font-semibold tracking-[-0.02em]">
+              Try it with one photo
+            </h2>
+            <p className="m-0 mt-1.5 max-w-[460px] text-sm leading-relaxed text-[var(--primary-fg)]/75">
+              Drop in an image, pick fit or crop, and check the preview before you download.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-4">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2 bg-[var(--primary-fg)] px-5 text-sm font-semibold text-[var(--primary)] no-underline transition-opacity hover:opacity-90"
+            >
+              Open the square editor
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              href="/#tools"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--primary-fg)]/85 underline decoration-[var(--primary-fg)]/35 underline-offset-4 transition-colors hover:text-[var(--primary-fg)] hover:decoration-[var(--primary-fg)]"
+            >
+              Browse all tools
+            </Link>
+          </div>
+        </section>
+
+        <p className="m-0 mt-6 text-xs text-[var(--text-tertiary)]">
+          Last reviewed December 24, 2026 · Built by SevenOneLabs.
+        </p>
+      </div>
     </>
   );
 }

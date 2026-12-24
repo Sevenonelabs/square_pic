@@ -108,11 +108,10 @@ export default function EditorialStandardsPage() {
 
         <h2 className={heading}>Advertising and independence</h2>
         <p>
-          SquarePic is free and may be supported by advertising through Google AdSense. Ad placements are labelled
+          SquarePic does not display ads. If advertising is introduced later, placements will be labelled
           &ldquo;Advertisement&rdquo;, stay outside the editing canvas and never change tool results, guide
-          recommendations or source citations. Visitors in the EEA, UK and Switzerland choose whether to allow ad
-          cookies, and declining leaves ads off. Read the <Link href="/privacy">privacy policy</Link> for details about
-          analytics, advertising and consent.
+          recommendations or source citations. Read the <Link href="/privacy">privacy policy</Link> for details about
+          analytics and privacy choices.
         </p>
         <p className="mt-3">
           We do not accept payment for links, rankings or positive coverage in guides.

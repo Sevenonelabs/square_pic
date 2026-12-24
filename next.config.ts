@@ -1,23 +1,15 @@
 import type { NextConfig } from "next";
 import path from "path";
 import socialGuides from "./src/data/guide-editions-2027.json";
-import { getAdPublisher } from "./src/lib/adsense";
-
-// Client-side navigation keeps the original document's policy.
-// Allow Google's ad hosts whenever the account ID is available so the
-// verification tag and consent-gated loader are not blocked by CSP.
-const adHosts = getAdPublisher()
-  ? " https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://fundingchoicesmessages.google.com"
-  : "";
 
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com${adHosts}`,
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net https://*.googleusercontent.com${adHosts}`,
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.g.doubleclick.net${adHosts}`,
-  adHosts ? `frame-src${adHosts}` : "frame-src 'none'",
+  "img-src 'self' blob: data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in https://*.googleusercontent.com",
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.google.co.in",
+  "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

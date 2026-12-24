@@ -30,8 +30,7 @@ const UPDATES: Update[] = [
     body: (
       <>
         Published the <Link href="/editorial-standards">editorial standards</Link> and this updates log, and removed the
-        timed bookmark prompt and third-party favorites badge so pages stay focused on the tools and guides. Added
-        AdSense account verification metadata for production.
+        timed bookmark prompt and third-party favorites badge so pages stay focused on the tools and guides.
       </>
     ),
   },
