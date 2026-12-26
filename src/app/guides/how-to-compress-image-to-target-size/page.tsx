@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   image: "/og/og-compressor.png",
   article: true,
   publishedTime: "2026-12-24",
-  modifiedTime: "2026-12-24",
+  modifiedTime: "2026-12-26",
 });
 
 export default function CompressToTargetSizeGuide() {
@@ -38,7 +38,7 @@ export default function CompressToTargetSizeGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-compressor.png`}
         datePublished="2026-12-24"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -50,7 +50,7 @@ export default function CompressToTargetSizeGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published December 24, 2026 � Updated December 24, 2026 � By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published December 24, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -92,9 +92,36 @@ export default function CompressToTargetSizeGuide() {
           <li><strong>Quality Slider:</strong> You pick a value from 5% to 95%. Higher values keep more detail and produce a larger file; lower values shrink the file more aggressively. This mode is best when you want to compare several versions visually and choose the point where quality still looks acceptable.</li>
           <li><strong>Target Size:</strong> You enter a limit in KB or MB and choose JPEG or WebP output. The compressor searches for the highest quality setting that fits the goal. If quality alone is not enough to reach the target, it reduces the pixel dimensions as well. If the goal cannot be reached, the tool reports an error rather than pretending it succeeded.</li>
         </ul>
-        <p>
+        <p className="mb-4">
           Use Target Size when a website, application or client has a hard limit. Use the Quality Slider when there is no fixed number and you simply want a sensible balance between sharpness and download speed. For example, a portfolio photo might look fine at 75% quality, while a scanned document with small type may need a higher setting and a larger file.
         </p>
+        <div className="overflow-x-auto my-4">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">SquarePic compressor modes compared</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Mode</th>
+                <th scope="col" className="py-2 pr-3">What you set</th>
+                <th scope="col" className="py-2 pr-3">Resizes pixels?</th>
+                <th scope="col" className="py-2">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-[var(--border-subtle)]">
+                <th scope="row" className="py-2.5 pr-3 font-semibold text-[var(--text-primary)]">Quality Slider</th>
+                <td className="py-2.5 pr-3">5% to 95% quality</td>
+                <td className="py-2.5 pr-3">No</td>
+                <td className="py-2.5">Manual visual tuning for web photos</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-2.5 pr-3 font-semibold text-[var(--text-primary)]">Target Size</th>
+                <td className="py-2.5 pr-3">Exact KB or MB cap</td>
+                <td className="py-2.5 pr-3">Only if 5% quality exceeds cap (0.8× steps)</td>
+                <td className="py-2.5">Strict portal, form, and email limits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="choose-format" className={heading}>JPEG or WebP? Choose the right output</h2>
         <p>
@@ -105,7 +132,8 @@ export default function CompressToTargetSizeGuide() {
           <li><strong>WebP</strong> usually produces a smaller file than JPEG at a similar visual quality, which is helpful for web pages and strict size limits. It can also preserve transparency, making it suitable for graphics with clear backgrounds. Check that the destination accepts WebP before choosing it; some upload forms still reject the format.</li>
         </ul>
         <p>
-          PNG input does not mean lossless output here: the compressor converts the pixels into a lossy JPEG or WebP file. If you need a lossless PNG, keep the original before compressing. If you need transparency, export WebP and confirm that the recipient supports it.
+          PNG input does not mean lossless output here: the compressor converts the pixels into a lossy JPEG or WebP file. If you need a lossless PNG, keep the original before compressing. If you need transparency, export WebP and confirm that the recipient supports it. For a broader comparison, read{" "}
+          <Link href="/guides/png-vs-jpg-vs-webp-vs-svg" className={link}>PNG vs JPG vs WebP vs SVG</Link>.
         </p>
 
         <h2 id="workflow" className={heading}>Step-by-step: compress an image to a target size</h2>

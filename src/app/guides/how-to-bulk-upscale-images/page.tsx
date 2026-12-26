@@ -118,7 +118,7 @@ export default function BulkUpscaleGuide() {
             Choose your target magnification (2x HD, 3x, 4x, or 4K UHD) and select your sharpening preference (Off, Subtle, Crisp, or Ultra).
           </li>
           <li>
-            Select your preferred output format (PNG for lossless graphics or JPEG with quality tuning for web listings).
+            Select your preferred output format (PNG for lossless graphics, or JPEG/WebP with quality tuning for web listings).
           </li>
           <li>
             Click <strong>Upscale All Images</strong>. The background processing queue executes with progress indicators for each photo.
@@ -143,7 +143,7 @@ export default function BulkUpscaleGuide() {
           SquarePic caps output at 40 million pixels and 16,384 pixels along either edge. A 4000 x 3000 source already holds 12 million pixels; enlarging it 2x would ask for 48 million and fail the cap. Check each group against that limit. Mixed folders are easier to handle by splitting small thumbnails, medium web images and large camera files into separate runs. Process one group, download the ZIP, and close or reload the tab before starting the next to release memory.
         </p>
         <p className="mt-3">
-          Keep the downloaded archive organized with clear folder names and avoid overwriting the originals. If a batch includes both transparent logos and photographs, export them separately: PNG preserves transparency and crisp edges for logos, while JPEG is smaller for photos. A ZIP archive is a container, not a compression format for images inside it; the individual exports still take the space they need.
+          Keep the downloaded archive organized with clear folder names and avoid overwriting the originals. If a batch includes both transparent logos and photographs, export them separately: PNG preserves transparency and crisp edges for logos, while JPEG or WebP is smaller for photos. A ZIP archive is a container, not a compression format for images inside it; the individual exports still take the space they need.
         </p>
 
         <h2 id="quality-check" className={heading}>Quality checks for an upscaled batch</h2>

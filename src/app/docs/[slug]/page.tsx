@@ -80,6 +80,7 @@ export default async function ToolDocPage({ params }: Props) {
           headline: `${doc.title} Documentation`,
           description: doc.summary,
           url: `${SITE}/docs/${doc.slug}`,
+          dateModified: "2026-12-26",
           author: { "@type": "Organization", name: "SevenOneLabs", url: `${SITE}/author/sevenonelabs` },
           isPartOf: { "@type": "WebSite", name: "SquarePic", url: SITE },
         }}
@@ -135,6 +136,9 @@ export default async function ToolDocPage({ params }: Props) {
           </div>
           <p className="m-0 max-w-[740px] text-[15px] leading-relaxed text-[var(--text-secondary)]">
             {doc.summary}
+          </p>
+          <p className="m-0 mt-2 text-xs text-[var(--text-tertiary)]">
+            Updated <time dateTime="2026-12-26">December 26, 2026</time> · Checked against SquarePic source code
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -365,23 +369,28 @@ export default async function ToolDocPage({ params }: Props) {
               </section>
             )}
 
-            {doc.relatedGuide && (
+            {(doc.relatedGuide || (doc.relatedGuides && doc.relatedGuides.length > 0)) && (
               <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-                <p className="m-0 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                <p className="m-0 mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   <BookOpenTextIcon size={15} aria-hidden="true" />
-                  In-Depth Guide
+                  Related Guides
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-                  <p className="m-0 text-sm font-medium text-[var(--text-primary)]">
-                    {doc.relatedGuide.label}
-                  </p>
-                  <Link
-                    href={doc.relatedGuide.href}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] no-underline hover:underline"
-                  >
-                    Read guide
-                    <ArrowRightIcon size={14} aria-hidden="true" />
-                  </Link>
+                <div className="space-y-2.5">
+                  {[
+                    ...(doc.relatedGuide ? [doc.relatedGuide] : []),
+                    ...(doc.relatedGuides ?? []),
+                  ].map((guide) => (
+                    <div key={guide.href} className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="m-0 text-sm font-medium text-[var(--text-primary)]">{guide.label}</p>
+                      <Link
+                        href={guide.href}
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] no-underline hover:underline"
+                      >
+                        Read guide
+                        <ArrowRightIcon size={14} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  ))}
                 </div>
               </section>
             )}

@@ -13,10 +13,10 @@ export const metadata: Metadata = pageMetadata({
   "image": "/og/og-social-media-image-sizes.png"
 });
 
-const ALL_CATEGORIES = ["All", "Photo Editing", "Social Media", "Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok", "Pinterest", "Discord"] as const;
+const ALL_CATEGORIES = ["All", "Photo Editing", "Formats & Specs", "Social Media", "Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok", "Pinterest", "Discord"] as const;
 
 function categorySlug(cat: string): string {
-  return cat.toLowerCase().replaceAll(" ", "-");
+  return cat.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-");
 }
 
 export default async function GuidesPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
@@ -46,16 +46,21 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3.5 mb-2.5 sm:mb-3.5 shrink-0">
+        <div className="grid sm:grid-cols-3 gap-2.5 sm:gap-3.5 mb-2.5 sm:mb-3.5 shrink-0">
           <Link href="/guides/social-media-image-sizes-2027" className="border border-[var(--accent)]/25 bg-[var(--accent)]/5 p-3.5 sm:p-4 rounded-lg hover:bg-[var(--accent)]/10 transition-colors">
             <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Find your image size</span>
-            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Social media image sizes and free PDF</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">13 platforms, source links and an update date.</p>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Social media sizes &amp; PDF</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">13 platforms, source links, and update date.</p>
           </Link>
-          <Link href="/guides/make-image-square-without-cropping" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg hover:bg-[var(--hover)] transition-colors">
-            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Start with a photo</span>
-            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Make a square without losing the edges</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">Follow visual examples and choose fit or crop.</p>
+          <Link href="/guides/png-vs-jpg-vs-webp-vs-svg" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg hover:bg-[var(--hover)] transition-colors">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Pick a format</span>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">PNG vs JPG vs WebP vs SVG</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">Compare transparency, size, and print rules.</p>
+          </Link>
+          <Link href="/image-size-calculator" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg hover:bg-[var(--hover)] transition-colors">
+            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Run the math</span>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Image size calculator</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">Ratios, proportional resize, and 300 PPI print.</p>
           </Link>
         </div>
 
@@ -101,7 +106,10 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
                   </h2>
                   <p className="text-[1rem] text-[var(--text-tertiary)] leading-relaxed m-0">{g.description}</p>
                 </div>
-                <span className="text-sm text-[var(--text-secondary)] font-semibold shrink-0 pt-1">{g.readTime}</span>
+                <div className="flex items-center justify-between gap-2 pt-1 text-xs text-[var(--text-secondary)]">
+                  <span className="font-semibold">{g.readTime} read</span>
+                  <time dateTime={g.date}>Updated {g.date}</time>
+                </div>
               </div>
             </Link>
           ))}
@@ -111,9 +119,9 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
           <p className="text-[1rem] text-[var(--text-tertiary)]">
             Have a suggestion for a new guide?{" "}
             <Link href="/support" className="text-[var(--accent)] no-underline hover:underline">Let us know</Link>.
-            {" "}See how we check sources in our{" "}
-            <Link href="/editorial-standards" className="text-[var(--accent)] no-underline hover:underline">editorial standards</Link>{" "}
-            and what changed recently on the{" "}
+            {" "}Read tool specs in the{" "}
+            <Link href="/docs" className="text-[var(--accent)] no-underline hover:underline">documentation</Link>, see how we check sources in our{" "}
+            <Link href="/editorial-standards" className="text-[var(--accent)] no-underline hover:underline">editorial standards</Link>, and check recent changes on the{" "}
             <Link href="/updates" className="text-[var(--accent)] no-underline hover:underline">updates page</Link>.
           </p>
         </div>

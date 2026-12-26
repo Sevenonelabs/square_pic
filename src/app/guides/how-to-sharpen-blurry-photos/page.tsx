@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-photo-enhancer.png",
   article: true,
-  modifiedTime: "2026-12-24",
+  modifiedTime: "2026-12-26",
   publishedTime: "2026-11-28",
 });
 
@@ -38,7 +38,7 @@ export default function SharpenPhotoGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-photo-enhancer.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -50,7 +50,7 @@ export default function SharpenPhotoGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -110,11 +110,39 @@ export default function SharpenPhotoGuide() {
           </div>
 
           <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
-            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Threshold (0 to 40)</h3>
+            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">Threshold (0 to 50)</h3>
             <p className="text-sm text-[var(--text-tertiary)] m-0">
-              The noise gate. Pixels whose difference is smaller than the threshold are left untouched. Setting threshold to 3–6 prevents film grain or sky sensor noise from becoming rough and gritty.
+              The noise gate. Pixels whose difference is smaller than the threshold stay untouched. Setting threshold to 3 to 6 prevents grain in skies or flat walls from turning rough.
             </p>
           </div>
+        </div>
+        <div className="overflow-x-auto my-5">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">SquarePic sharpening presets compared</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Preset</th>
+                <th scope="col" className="py-2 pr-3">Amount</th>
+                <th scope="col" className="py-2 pr-3">Radius</th>
+                <th scope="col" className="py-2">Threshold</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Camera Blur", "130%", "2 px", "4"],
+                ["Soft Scans", "95%", "1 px", "3"],
+                ["Text Clarity", "180%", "1 px", "1"],
+                ["Subtle Pop", "60%", "1 px", "6"],
+              ].map(([name, amount, radius, threshold]) => (
+                <tr key={name} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{name}</th>
+                  <td className="py-2 pr-3">{amount}</td>
+                  <td className="py-2 pr-3">{radius}</td>
+                  <td className="py-2">{threshold}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <h2 id="step-by-step" className={heading}>
@@ -130,9 +158,10 @@ export default function SharpenPhotoGuide() {
           <li>
             Select a preset matching your image type:
             <ul className="list-disc pl-5 mt-1 space-y-1 text-sm">
-              <li><strong>Soft Focus:</strong> Radius 2px, Amount 130%, Threshold 4.</li>
-              <li><strong>Sharpen Scans:</strong> Radius 1px, Amount 95%, Threshold 3.</li>
-              <li><strong>Text & Line Art:</strong> Radius 1px, Amount 180%, Threshold 1.</li>
+              <li><strong>Camera Blur:</strong> Radius 2 px, Amount 130%, Threshold 4.</li>
+              <li><strong>Soft Scans:</strong> Radius 1 px, Amount 95%, Threshold 3.</li>
+              <li><strong>Text Clarity:</strong> Radius 1 px, Amount 180%, Threshold 1.</li>
+              <li><strong>Subtle Pop:</strong> Radius 1 px, Amount 60%, Threshold 6.</li>
             </ul>
           </li>
           <li>

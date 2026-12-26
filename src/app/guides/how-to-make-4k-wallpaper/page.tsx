@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-26",
 });
 
 export default function Make4kWallpaperGuide() {
@@ -37,7 +37,7 @@ export default function Make4kWallpaperGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +49,7 @@ export default function Make4kWallpaperGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -61,7 +61,7 @@ export default function Make4kWallpaperGuide() {
 
         <TableOfContents
           items={[
-            { id: "wallpaper-dimensions", label: "Common Wallpaper Dimensions in 2026", level: 2 },
+            { id: "wallpaper-dimensions", label: "Common wallpaper dimensions", level: 2 },
             { id: "blur-fill", label: "The Solution for Non-Widescreen Photos: Blur Fill", level: 2 },
             { id: "how-to-resize", label: "How to Create a 4K Wallpaper Online Free", level: 2 },
             { id: "choose-framing", label: "Blur Fill or Fill & Crop? Match the photo to the screen", level: 2 },
@@ -69,14 +69,42 @@ export default function Make4kWallpaperGuide() {
           ]}
         />
 
-        <h2 id="wallpaper-dimensions" className={heading}>Common Wallpaper Dimensions in 2026</h2>
-        <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>4K UHD:</strong> 3840 × 2160 (16:9 aspect ratio) - The gold standard for modern 4K desktop displays and TVs.</li>
-          <li><strong>Ultrawide QHD:</strong> 3440 × 1440 (21:9 aspect ratio) - Popular for 34-inch curved gaming and productivity displays.</li>
-          <li><strong>Super Ultrawide:</strong> 5120 × 1440 (32:9 aspect ratio) - Dual QHD monitors (like 49-inch curved displays).</li>
-          <li><strong>2K QHD:</strong> 2560 × 1440 (16:9 aspect ratio) - Standard for competitive esports monitors and 27-inch iMacs.</li>
-          <li><strong>iPhone 16 / 15 Pro Max:</strong> 1290 × 2796 (9:19.5 aspect ratio) - Apple flagship OLED lock screens.</li>
-        </ul>
+        <h2 id="wallpaper-dimensions" className={heading}>Common wallpaper dimensions</h2>
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">Display presets in SquarePic&apos;s 4K Wallpaper Resizer</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Preset</th>
+                <th scope="col" className="py-2 pr-3">Pixels</th>
+                <th scope="col" className="py-2 pr-3">Ratio</th>
+                <th scope="col" className="py-2">Common display</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Full HD", "1920 × 1080", "16:9", "Standard 1080p laptop or monitor"],
+                ["2K QHD", "2560 × 1440", "16:9", "1440p monitor or 27-inch display"],
+                ["4K UHD", "3840 × 2160", "16:9", "4K desktop monitor or TV"],
+                ["4K DCI", "4096 × 2160", "17:9", "Cinema 4K production display"],
+                ["Ultrawide QHD", "3440 × 1440", "21:9", "34-inch curved ultrawide monitor"],
+                ["Super Ultrawide", "5120 × 1440", "32:9", "49-inch dual-QHD display"],
+                ["Dual 4K", "7680 × 2160", "32:9", "Side-by-side dual 4K monitors"],
+                ["iPhone Pro Max", "1290 × 2796", "9:19.5", "6.7-inch OLED lock screen"],
+                ["iPhone Pro", "1179 × 2556", "9:19.5", "6.1-inch OLED lock screen"],
+                ["Android QHD+", "1440 × 3200", "9:20", "High-DPI Android phones"],
+                ["iPad Pro 12.9", "2048 × 2732", "3:4", "Tablet retina display"],
+              ].map(([name, px, ratio, use]) => (
+                <tr key={name} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{name}</th>
+                  <td className="py-2 pr-3">{px}</td>
+                  <td className="py-2 pr-3">{ratio}</td>
+                  <td className="py-2">{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="blur-fill" className={heading}>The Solution for Non-Widescreen Photos: Blur Fill</h2>
         <p className="mb-4">
@@ -86,7 +114,7 @@ export default function Make4kWallpaperGuide() {
           Instead of cropping out 60% of your photo or living with black sidebars, use <strong>Ambient Blur Fill</strong>. The tool places your complete photo in the center at 100% sharpness, while smoothly expanding a blurred, color-matched version of your image to fill the 3840 × 2160 widescreen canvas.
         </p>
         <p className="mb-6">
-          SquarePic also applies a subtle dark tint to the blurred background, keeping your desktop shortcuts and Windows/macOS icons easily readable.
+          Adjust the blur radius (5 to 60 px) and darken overlay (0 to 60%) so desktop icons stay readable against the background. Avoid Stretch mode for photographs because it distorts faces and objects.
         </p>
 
         <h2 id="how-to-resize" className={heading}>How to Create a 4K Wallpaper Online Free</h2>

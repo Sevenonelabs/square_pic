@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-26",
 });
 
 export default function UpscalePixelArtGuide() {
@@ -38,7 +38,7 @@ export default function UpscalePixelArtGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -50,7 +50,7 @@ export default function UpscalePixelArtGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -86,19 +86,41 @@ export default function UpscalePixelArtGuide() {
           Nearest-neighbor scaling duplicates the exact color of the original pixel without calculating any color averages. Instead of interpolating, it turns each 1×1 pixel block into an exact 2×2, 4×4, 8×8, or 16×16 square block.
         </p>
         <p className="mb-4">
-          In web programming, this is achieved by setting `imageSmoothingEnabled = false` on an HTML5 canvas, and applying `image-rendering: pixelated;` in CSS.
+          In web programming, nearest-neighbor rendering uses <code>imageSmoothingEnabled = false</code> on an HTML5 canvas and <code>image-rendering: pixelated;</code> in CSS.
         </p>
 
-        <h2 id="integer-scaling-rule" className={heading}>The Golden Rule of Integer Scaling</h2>
+        <h2 id="integer-scaling-rule" className={heading}>The rule of integer scaling</h2>
         <p className="mb-4">
-          To prevent uneven pixel shimmer (where some pixel columns are 3 pixels wide while others are 4 pixels wide), always scale pixel art by <strong>whole integer multiples</strong>:
+          To prevent uneven pixel shimmer (where some columns are 3 pixels wide and others are 4), always scale pixel art by whole integer multiples:
         </p>
-        <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>2x Scale:</strong> 16×16 px becomes 32×32 px (subtle magnification)</li>
-          <li><strong>4x Scale:</strong> 16×16 px becomes 64×64 px (standard retro icon)</li>
-          <li><strong>8x Scale:</strong> 32×32 px becomes 256×256 px (crisp high-DPI web avatar)</li>
-          <li><strong>16x Scale:</strong> 32×32 px becomes 512×512 px (hero art & poster asset)</li>
-        </ul>
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">Output dimensions for common sprite sizes</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Scale</th>
+                <th scope="col" className="py-2 pr-3">From 16 × 16</th>
+                <th scope="col" className="py-2 pr-3">From 32 × 32</th>
+                <th scope="col" className="py-2">Common use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["2×", "32 × 32 px", "64 × 64 px", "Subtle preview scaling"],
+                ["4×", "64 × 64 px", "128 × 128 px", "Retro UI icon or tile"],
+                ["8×", "128 × 128 px", "256 × 256 px", "High-DPI avatar or store card"],
+                ["16×", "256 × 256 px", "512 × 512 px", "Hero sprite or social profile"],
+              ].map(([scale, s16, s32, use]) => (
+                <tr key={scale} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{scale}</th>
+                  <td className="py-2 pr-3">{s16}</td>
+                  <td className="py-2 pr-3">{s32}</td>
+                  <td className="py-2">{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="game-engine-import" className={heading}>Preparing Sprites for Unity, Godot & Web</h2>
         <p className="mb-4">
@@ -106,7 +128,7 @@ export default function UpscalePixelArtGuide() {
         </p>
         <div className="space-y-4 my-4">
           <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
-            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🎮 Unity Settings</h3>
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">Unity settings</h3>
             <div className={codeBlock}>
               Texture Type: Sprite (2D and UI)<br />
               Filter Mode: Point (no filter)<br />
@@ -115,7 +137,7 @@ export default function UpscalePixelArtGuide() {
           </div>
 
           <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
-            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🚀 Godot 4 Settings</h3>
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">Godot 4 settings</h3>
             <div className={codeBlock}>
               FileSystem &gt; Select Texture &gt; Import Tab<br />
               Texture Filter: Nearest<br />
@@ -124,7 +146,7 @@ export default function UpscalePixelArtGuide() {
           </div>
 
           <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4">
-            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">🌐 CSS Image Rendering</h3>
+            <h3 className="font-bold text-[var(--text-primary)] text-sm mb-1">CSS image rendering</h3>
             <div className={codeBlock}>
               img.sprite &#123;<br />
               &nbsp;&nbsp;image-rendering: pixelated;<br />

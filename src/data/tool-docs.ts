@@ -51,6 +51,10 @@ export interface ToolDoc {
     label: string;
     href: string;
   };
+  relatedGuides?: {
+    label: string;
+    href: string;
+  }[];
 }
 
 export const TOOL_DOCS: ToolDoc[] = [
@@ -341,7 +345,7 @@ export const TOOL_DOCS: ToolDoc[] = [
     overview:
       "Standard camera photos rarely match 16:9 desktop monitors or tall smartphone screens. The 4K Wallpaper Resizer prepares crisp backgrounds for 4K TVs, ultrawide displays, laptops, and phones without awkward stretching.",
     howItWorks:
-      "The tool configures a canvas at exact display pixel dimensions (such as 3840 × 2160 or 3440 × 1440) and renders your source image with high-quality canvas smoothing, optional ambient blur with darken control, solid framing, or pan-adjustable cover cropping.",
+      "The tool configures a canvas at exact display pixel dimensions (such as 3840 × 2160 or 3440 × 1440, clamped to 100 to 8192 px per side) and renders your source image with high-quality canvas smoothing, optional ambient blur with darken control, solid framing, pan-adjustable cover cropping, or stretch fill.",
     formats: {
       input: "JPEG, PNG, WebP, AVIF",
       output: "PNG, JPEG, WebP",
@@ -354,34 +358,34 @@ export const TOOL_DOCS: ToolDoc[] = [
     },
     useCases: [
       "Turning vertical phone photos into 16:9 desktop or 4K TV wallpapers with ambient blur.",
-      "Framing landscape shots for 21:9 ultrawide monitors (3440 × 1440) with pan control.",
-      "Sizing lock-screen wallpapers for modern tall mobile displays.",
+      "Framing landscape shots for 21:9 ultrawide (3440 × 1440) or 32:9 dual-monitor setups.",
+      "Sizing lock-screen wallpapers for iPhone, Android QHD+, and iPad Pro displays.",
     ],
     alternativeTools: [
       {
         label: "4K Image Upscaler",
         href: "/docs/4k-image-upscaler",
-        reason: "if your source photo is small and needs 2×–4× sharpening before becoming a wallpaper.",
+        reason: "if your source photo is small and needs 2× to 4× sharpening before becoming a wallpaper.",
       },
     ],
     controls: [
       {
         name: "Display Presets",
-        options: "4K UHD · QHD · 1080p · Ultrawide 21:9 · Mobile",
+        options: "Desktop · Ultrawide · Mobile & Tablet",
         description:
-          "Select 3840 × 2160, 2560 × 1440, 1920 × 1080, 3440 × 1440, or phone screen dimensions.",
+          "Desktop: 4K UHD (3840 × 2160), 2K QHD (2560 × 1440), Full HD (1920 × 1080), 4K DCI (4096 × 2160). Ultrawide: 3440 × 1440, 5120 × 1440, Dual 4K (7680 × 2160), Dual 1080p (3840 × 1080). Mobile: iPhone Pro Max (1290 × 2796), iPhone Pro (1179 × 2556), Android QHD+ (1440 × 3200), iPad Pro 12.9 (2048 × 2732).",
       },
       {
         name: "Fit Mode",
-        options: "Blur · Crop · Solid",
+        options: "Blur · Crop · Solid · Stretch",
         description:
-          "Choose Blur (ambient blurred backdrop with blur radius and darken sliders), Crop (fill frame with X/Y pan adjustment), or Solid (custom background color).",
+          "Choose Blur (blurred backdrop with 5 to 60 px blur radius and 0 to 60% darken slider), Crop (fill frame with 0 to 100% X/Y pan), Solid (custom background color), or Stretch (not recommended for photos because it distorts proportions).",
       },
       {
         name: "Export Format & Quality",
         options: "PNG · JPEG · WebP",
         description:
-          "Download as lossless PNG or JPEG/WebP with adjustable quality (default 95%).",
+          "Download as lossless PNG or JPEG/WebP with adjustable quality.",
       },
     ],
     steps: [
@@ -496,6 +500,12 @@ export const TOOL_DOCS: ToolDoc[] = [
       label: "How to convert image to 300 DPI for printing",
       href: "/guides/how-to-convert-image-to-300-dpi",
     },
+    relatedGuides: [
+      {
+        label: "Resolution vs DPI vs PPI explained",
+        href: "/guides/image-resolution-vs-dpi-vs-ppi",
+      },
+    ],
   },
   {
     slug: "image-size-calculator",
@@ -503,64 +513,81 @@ export const TOOL_DOCS: ToolDoc[] = [
     toolHref: "/image-size-calculator",
     category: "edit",
     summary:
-      "Calculate proportional width and height, simplify aspect ratios, and find matching social platform presets.",
+      "Calculate aspect ratios, megapixels, proportional width or height, print sizes at 72/200/300 PPI, and matching platform presets.",
     overview:
-      "Before resizing or cropping a batch of images, it helps to know the exact numbers. The Image Size Calculator computes aspect ratios, proportional dimensions, megapixel counts, and matching platform presets instantaneously.",
+      "Before resizing or cropping a set of images, check the exact pixel math. The Image Size Calculator simplifies aspect ratios, calculates proportional width or height in either direction, converts pixels to physical print sizes in inches and cm, estimates uncompressed RGBA canvas memory, and matches presets across 13 social platforms.",
     howItWorks:
-      "Pure client-side math using greatest-common-divisor ratio simplification and proportional scaling formulas—no image upload or server call required.",
+      "Pure client-side math using greatest-common-divisor (GCD) ratio simplification, proportional rounding, PPI division, and width × height × 4 bytes for uncompressed RGBA memory. No image upload or server call happens.",
     formats: {
-      input: "Numeric dimensions (width, height, target edge, or aspect ratio)",
-      output: "Calculated pixel dimensions, simplified aspect ratio, and matching presets",
+      input: "Whole pixel dimensions from 1 to 100,000 px",
+      output: "Calculated pixel dimensions, ratio, MP, print size (in/cm), and matching presets",
     },
     batchSupported: false,
     useCases: [
-      "Finding the exact proportional height when resizing a 4000×3000 image to 1200 px wide.",
-      "Checking which social media placements share your photo's native aspect ratio.",
-      "Planning print or banner dimensions before opening an editor.",
+      "Finding the exact proportional height or width when resizing a 1200 × 800 photo.",
+      "Checking physical print dimensions in inches and cm at 72, 200, or 300 PPI.",
+      "Finding social media placements that share your photo's native aspect ratio.",
     ],
     alternativeTools: [
       {
         label: "300 DPI Converter",
         href: "/docs/300-dpi-converter",
-        reason: "if you want to calculate physical print sizes in inches/cm from an actual image file.",
+        reason: "if you want to embed 300 DPI density metadata inside an actual PNG or JPEG file.",
       },
     ],
     controls: [
       {
-        name: "Original Dimensions",
-        options: "Width × Height (px)",
+        name: "Quick Size Chips",
+        options: "1080×1080 · 1080×1350 · 1080×1920 · 1200×630 · 1920×1080 · 3840×2160",
         description:
-          "Enter source width and height in pixels to detect the simplified aspect ratio and total megapixels.",
+          "Load common social, web, and 4K dimensions with one click.",
       },
       {
-        name: "Proportional Target Resize",
-        options: "Target Width or Height",
+        name: "Original Dimensions",
+        options: "Width × Height (1 to 100,000 px)",
         description:
-          "Enter a new target width or height to compute the exact matching dimension without distortion.",
+          "Enter source width and height to view the simplified aspect ratio, orientation, total pixels/MP, shape preview box, 300 PPI print size, and uncompressed RGBA memory.",
+      },
+      {
+        name: "Proportional Resize Lock",
+        options: "Set width · Set height",
+        description:
+          "Choose whether to lock a new width or a new height to compute the matching dimension and scale factor without distortion.",
       },
       {
         name: "Matching Platform Presets",
-        options: "Auto-matched list",
+        options: "Exact match & same-ratio list",
         description:
-          "Automatically lists social media presets that share the same aspect ratio as your dimensions.",
+          "Lists exact-dimension matches and same-ratio presets across 13 social platforms.",
       },
     ],
     steps: [
-      "Enter your original image width and height in pixels.",
-      "Inspect the simplified aspect ratio (e.g., 16:9, 4:3, 3:2).",
-      "Enter a new target width or height to calculate the proportional counterpart.",
+      "Enter your original image width and height in pixels, or click a quick preset chip.",
+      "Review the simplified aspect ratio, megapixels, shape preview, and 72/200/300 PPI print sizes.",
+      "Toggle Set width or Set height to compute a proportional resize dimension.",
+      "Click any matching platform preset to open the editor preloaded with those dimensions.",
     ],
     tips: [
       "Use the calculator before exporting large print or banner assets to avoid unexpected cropping.",
     ],
     limits: [
-      "Calculates pixel geometry and aspect ratios only; does not predict compressed KB/MB file size.",
+      "Calculates pixel geometry, print size, and uncompressed canvas RAM only. It does not predict compressed JPG or WebP byte size.",
     ],
     faqs: [
       {
         question: "Can the calculator predict exact KB or MB file size?",
         answer:
-          "No—file size depends on image complexity, format, and compression quality. Use the Image Compressor to target an exact KB/MB size.",
+          "No. Compressed file size depends on image complexity, format, and quality setting. The RGBA figure estimates uncompressed canvas memory in RAM. Use the Image Compressor to reach an exact KB or MB target.",
+      },
+    ],
+    relatedGuide: {
+      label: "Image aspect ratios explained (1:1, 4:5, 16:9, 9:16, 21:9)",
+      href: "/guides/aspect-ratio-guide",
+    },
+    relatedGuides: [
+      {
+        label: "Square image size in pixels and 1:1 ratio",
+        href: "/guides/square-image-size",
       },
     ],
   },
@@ -570,14 +597,14 @@ export const TOOL_DOCS: ToolDoc[] = [
     toolHref: "/compressor",
     category: "optimize",
     summary:
-      "Reduce image file sizes by quality percentage or target a specific KB/MB file size limit locally in your browser.",
+      "Shrink PNG, JPG, and WebP images (up to 30 MB each) by quality slider or target KB/MB size. Export JPEG or WebP in single or batch mode.",
     overview:
-      "Large image files slow down websites and bounce off email or form upload limits. The Image Compressor shrinks JPEG, WebP, and PNG files individually or in batches right in your browser, including an automated target-size mode for strict KB limits.",
+      "Large image files slow down websites and bounce off email or form upload limits. The Image Compressor re-encodes PNG, JPEG, and WebP images into smaller JPEG or WebP files right in your browser, individually or in batches, with an automated target-size mode for strict KB limits.",
     howItWorks:
-      "SquarePic re-encodes the image via HTML5 Canvas `toBlob` at your chosen quality. In Target Size mode, it runs a binary search over quality levels (and optional dimension scaling when quality alone cannot hit a very small cap) until the encoded byte size fits under your target limit.",
+      "SquarePic decodes each file locally and re-encodes it through HTML5 Canvas `toBlob` into JPEG (with white background fill for transparency) or WebP. In Quality Slider mode, it encodes once at 5% to 95%. In Target Size mode, it runs an 8-step binary search between 5% and 95% quality. If even 5% exceeds the target, it scales dimensions by 0.8× per pass until the file fits or hits a 1×1 minimum.",
     formats: {
-      input: "JPEG, PNG, WebP, AVIF, BMP",
-      output: "JPEG, WebP, PNG",
+      input: "PNG, JPEG, WebP (up to 30 MB each)",
+      output: "JPEG, WebP (lossy export)",
     },
     batchSupported: true,
     visualExample: {
@@ -596,54 +623,67 @@ export const TOOL_DOCS: ToolDoc[] = [
       {
         label: "Image Converter",
         href: "/docs/image-converter",
-        reason: "if you need to convert to ICO favicons or want per-file format conversion.",
+        reason: "if you need lossless PNG output, 256×256 ICO favicons, or per-file format conversion.",
       },
     ],
     controls: [
       {
         name: "Compression Mode",
-        options: "Quality Slider · Target File Size (KB / MB)",
+        options: "Quality Slider (5% to 95%) · Target Size (KB / MB)",
         description:
-          "Choose manual quality percentage or let binary search hit an exact KB or MB cap.",
+          "Pick a fixed quality percentage or let binary search target an exact KB or MB cap.",
       },
       {
         name: "Output Format",
-        options: "WebP · JPEG · PNG",
+        options: "JPEG · WebP",
         description:
-          "WebP typically gives the smallest size; JPEG is universally compatible for photos; PNG is lossless.",
+          "WebP usually produces smaller files at similar visual quality and keeps transparency. JPEG works on older forms and fills transparency with white.",
       },
       {
-        name: "Before / After Size Readout",
-        options: "Live byte comparison",
+        name: "Batch Queue & ZIP Export",
+        options: "Individual download · Download ZIP",
         description:
-          "Compare original vs. compressed byte size and percentage saved before downloading.",
+          "Compare original vs. compressed size and output dimensions for each file, then download individually or as a single ZIP.",
       },
     ],
     steps: [
-      "Drop one or more images into the compressor.",
-      "Select Quality mode or enter a Target Size in KB or MB.",
-      "Compare the visual preview and file-size savings.",
-      "Download the compressed file (or export multiple files).",
+      "Drop one or more PNG, JPG, or WebP images (up to 30 MB each) into the compressor.",
+      "Choose Quality Slider mode or switch to Target Size and enter a KB or MB limit.",
+      "Select JPEG or WebP output and run compression.",
+      "Check both the final byte size and pixel dimensions, then download individually or as a ZIP.",
     ],
     tips: [
-      "Converting a large PNG photograph to JPEG or WebP often cuts file size by 70–90% with minimal visible difference.",
-      "For strict government or portal upload limits (e.g., 100 KB or 200 KB), use Target Size mode.",
+      "Keep your original file before compressing because both JPEG and WebP exports are lossy.",
+      "For strict government or portal upload limits (e.g., 100 KB or 200 KB), use Target Size mode and check the resulting pixel dimensions.",
+      "Canvas re-encoding strips original camera EXIF and GPS metadata from the exported file.",
     ],
     limits: [
-      "Standard Canvas PNG encoding is lossless; use JPEG or WebP for aggressive byte-size reduction.",
-      "Very small KB targets on huge images may trigger automatic proportional downscaling in Target Size mode.",
+      "Maximum input file size: 30 MB per file.",
+      "Outputs JPEG or WebP only (does not export lossless PNG).",
+      "Very small KB targets can trigger automatic 0.8× proportional downscaling steps when 5% quality is still too large.",
     ],
     faqs: [
       {
-        question: "Why did a PNG file barely shrink in Quality mode?",
+        question: "Can I export a compressed PNG from the Image Compressor?",
         answer:
-          "Standard Canvas PNG encoding is lossless, so quality sliders primarily affect JPEG and WebP. Switch output format to WebP or JPEG for dramatic size reductions on photos.",
+          "No. This tool exports lossy JPEG or WebP. Use the Image Converter if you need a lossless PNG copy.",
+      },
+      {
+        question: "Why did my image dimensions shrink in Target Size mode?",
+        answer:
+          "When lowering quality down to 5% still cannot fit inside your KB or MB limit, the compressor reduces width and height by 20% per step until the file fits.",
       },
     ],
     relatedGuide: {
       label: "How to compress an image to a target file size",
       href: "/guides/how-to-compress-image-to-target-size",
     },
+    relatedGuides: [
+      {
+        label: "Remove EXIF and GPS metadata from photos",
+        href: "/guides/how-to-remove-exif-metadata-from-photos",
+      },
+    ],
   },
   {
     slug: "image-converter",
@@ -721,6 +761,20 @@ export const TOOL_DOCS: ToolDoc[] = [
           "Because JPEG has no alpha channel, transparent pixels are automatically filled with a clean white background.",
       },
     ],
+    relatedGuide: {
+      label: "PNG vs JPG vs WebP vs SVG: which image format to use",
+      href: "/guides/png-vs-jpg-vs-webp-vs-svg",
+    },
+    relatedGuides: [
+      {
+        label: "How to convert WebP to JPG or PNG",
+        href: "/guides/how-to-convert-webp-to-jpg-or-png",
+      },
+      {
+        label: "How to create a favicon ICO from PNG or JPG",
+        href: "/guides/how-to-create-a-favicon-ico",
+      },
+    ],
   },
   {
     slug: "svg-vectorizer",
@@ -760,34 +814,34 @@ export const TOOL_DOCS: ToolDoc[] = [
     controls: [
       {
         name: "Tracing Presets & Mode",
-        options: "Presets · Monochrome · Color",
+        options: "Logo & Badge · Clean Silhouette · Detailed Line Art · 4-Tone Poster · Vibrant Illustration",
         description:
-          "Apply quick tracing profiles or switch between Monochrome (single-path/black-and-white) and Color (multi-layer swatches) tracing.",
+          "Pick one of five built-in presets or switch manually between Monochrome and Color tracing (2, 4, 8, or 16 palette colors).",
       },
       {
         name: "Brightness Threshold",
-        options: "0–255 or Auto (Otsu)",
+        options: "0 to 255 or Auto (Otsu)",
         description:
-          "In Monochrome mode, set a manual brightness cutoff or click Auto (Otsu) to compute the optimal threshold automatically.",
+          "In Monochrome mode, set a manual brightness cutoff or use Auto (Otsu) to compute the cutoff automatically.",
       },
       {
         name: "Despeckle (Turdsize) & Curve Optimization",
-        options: "Speck radius (px) · Optcurve",
+        options: "Turdsize 0 to 100 · Alphamax 0.0 to 1.34 · Opttolerance 0.1 to 1.0",
         description:
-          "Filter out stray noise specks up to N pixels in radius and tune Bezier curve smoothing.",
+          "Suppress stray specks, tune corner sharpness vs. smooth arcs, and control Bezier optimization tolerance.",
       },
       {
-        name: "Split Comparison View",
-        options: "SVG · Split slider",
+        name: "Split View & Exports",
+        options: "SVG · 4K PNG · Copy SVG · Copy React JSX",
         description:
-          "Toggle between full SVG view and a Split slider comparing the original raster image against the traced SVG.",
+          "Compare original raster vs. traced vector with a split slider, inspect generated code, and download as SVG or 4K PNG.",
       },
     ],
     steps: [
       "Upload a high-contrast logo, sketch, or icon.",
-      "Choose Monochrome or Color mode (or pick a tracing preset).",
-      "Adjust Brightness Threshold (or Auto Otsu) and Despeckle until edges look clean.",
-      "Inspect the split comparison view and download the `.svg` file.",
+      "Pick a tracing preset or choose Monochrome or Color mode (2, 4, 8, or 16 colors).",
+      "Adjust Brightness Threshold (or Auto Otsu), Despeckle, and Alphamax until edges look clean.",
+      "Inspect the split comparison view, then download `.svg`, 4K PNG, or copy SVG / React JSX code.",
     ],
     tips: [
       "Works best on logos, line art, icons, and signatures with clear contrast.",
@@ -818,9 +872,9 @@ export const TOOL_DOCS: ToolDoc[] = [
     overview:
       "Small images look blurry or blocky when printed or displayed on modern high-DPI screens. The 4K Image Upscaler scales images up to 4× or 3840 px locally without uploading private photos to an AI cloud server or inventing fake textures.",
     howItWorks:
-      "Uses high-quality HTML5 Canvas resampling paired with selectable unsharp-mask edge enhancement (`Off`, `Subtle`, `Crisp`, `Ultra`) to preserve crispness without altering facial features or adding AI hallucinations. Enforces a browser safety cap of 40 million pixels or 16,384 px per side.",
+      "Uses high-quality HTML5 Canvas resampling paired with a 3×3 box-average unsharp sharpening pass (`Off` = 0, `Subtle` = 0.35, `Crisp` = 0.65, `Ultra` = 1.0). Enforces limits of 8× max scale, 40 million output pixels, and 16,384 px per side.",
     formats: {
-      input: "JPEG, PNG, WebP, AVIF",
+      input: "JPEG, PNG, WebP (up to 30 MB)",
       output: "PNG, JPEG, WebP",
     },
     batchSupported: false,
@@ -884,6 +938,8 @@ export const TOOL_DOCS: ToolDoc[] = [
       "If you are enlarging pixel art or retro game sprites, use the dedicated Pixel Art Upscaler instead so edges stay razor-sharp.",
     ],
     limits: [
+      "Maximum enlargement factor: 8× (for the 4K 3840 px preset, start with a long edge of at least 480 px).",
+      "Maximum input file size: 30 MB.",
       "Browser safety cap: 40 million total pixels or 16,384 px per side.",
       "Non-AI deterministic resampling preserves real geometry and does not invent missing textures.",
     ],
@@ -911,7 +967,7 @@ export const TOOL_DOCS: ToolDoc[] = [
     howItWorks:
       "Files are queued and processed up to two at a time in browser memory with your chosen scale factor and sharpen level to keep RAM usage predictable, then bundled client-side using JSZip into a single downloadable archive.",
     formats: {
-      input: "Multiple JPEG, PNG, or WebP files",
+      input: "Multiple JPEG, PNG, or WebP files (up to 30 MB each)",
       output: "Individual PNG, JPEG, WebP files or a bulk ZIP archive",
     },
     batchSupported: true,
@@ -964,6 +1020,8 @@ export const TOOL_DOCS: ToolDoc[] = [
       "On mobile devices or older laptops, keep batches to 10–20 large images at a time to avoid browser memory limits.",
     ],
     limits: [
+      "Maximum enlargement factor: 8× (for the 4K 3840 px preset, start with a long edge of at least 480 px).",
+      "Maximum input file size: 30 MB per file.",
       "Each image is still subject to browser Canvas limits (40 MP / 16,384 px per side).",
       "Very large batches in PNG format consume more browser RAM when building the ZIP.",
     ],
@@ -1017,15 +1075,15 @@ export const TOOL_DOCS: ToolDoc[] = [
     controls: [
       {
         name: "Enhancement Presets",
-        options: "Auto · High Clarity · etc.",
+        options: "Auto Enhance · High Clarity · Vivid & Punchy · Subtle Retouch · Custom",
         description:
-          "One-click starting points that set balanced slider values.",
+          "Four built-in starting points (Auto Enhance enables Auto Levels with Clarity 45, Contrast 12, Saturation 15, Denoise 10). Moving any slider switches to Custom.",
       },
       {
-        name: "5 Adjustment Sliders",
-        options: "Clarity · Contrast · Brightness · Saturation · Denoise",
+        name: "Auto Levels & 5 Sliders",
+        options: "Clarity 0 to 100 · Brightness/Contrast/Saturation -100 to 100 · Denoise 0 to 100",
         description:
-          "Fine-tune micro-edge contrast, tonal range, exposure, color richness, and grain reduction.",
+          "Toggle histogram Auto Levels (0.5% clip) and fine-tune micro-edge contrast, exposure, tonal range, color richness, and grain reduction.",
       },
       {
         name: "Split Comparison View",
@@ -1074,7 +1132,7 @@ export const TOOL_DOCS: ToolDoc[] = [
     overview:
       "Camera handshake, downscaling, or lens softness can leave edges looking mushy. The Sharpen Image tool uses an unsharp-mask convolution kernel to boost local edge contrast cleanly while protecting smooth areas from grain.",
     howItWorks:
-      "Computes a Gaussian-blurred reference copy of the image and adds back the high-frequency edge difference scaled by your Amount and Radius settings, with Thresholding to avoid amplifying smooth-sky or skin noise.",
+      "Runs a separable two-pass box blur (horizontal then vertical) over the image buffer to create an unsharp reference copy, then adds back the high-frequency difference scaled by Amount and Radius. Pixels with differences below Threshold stay untouched to prevent amplifying flat-area noise.",
     formats: {
       input: "JPEG, PNG, WebP, AVIF",
       output: "PNG, JPEG, WebP",
@@ -1106,16 +1164,22 @@ export const TOOL_DOCS: ToolDoc[] = [
     ],
     controls: [
       {
-        name: "Sharpen Amount",
-        options: "Strength slider",
+        name: "Sharpen Presets",
+        options: "Camera Blur · Soft Scans · Text Clarity · Subtle Pop",
         description:
-          "Controls how strongly edge contrast is boosted.",
+          "Camera Blur (130%, 2 px, threshold 4), Soft Scans (95%, 1 px, threshold 3), Text Clarity (180%, 1 px, threshold 1), Subtle Pop (60%, 1 px, threshold 6).",
+      },
+      {
+        name: "Sharpen Amount",
+        options: "0% to 250%",
+        description:
+          "Controls how strongly edge contrast is boosted along detected transitions.",
       },
       {
         name: "Radius & Threshold",
-        options: "Radius · Threshold sliders",
+        options: "Radius 1 to 5 px · Threshold 0 to 50",
         description:
-          "Radius sets edge halo width; Threshold protects flat areas from grain.",
+          "Radius sets edge band width in pixels. Threshold skips differences below the cutoff so skies and skin stay smooth.",
       },
     ],
     steps: [
@@ -1205,9 +1269,9 @@ export const TOOL_DOCS: ToolDoc[] = [
       },
       {
         name: "Split Comparison & Export",
-        options: "PNG · WebP · Multi-scale ZIP",
+        options: "PNG · WebP · Asset Pack ZIP (1×, 2×, 4×, 8×, 16×)",
         description:
-          "Compare original vs. upscaled with a split slider, and export as PNG, WebP, or a multi-scale ZIP.",
+          "Compare original vs. upscaled with a split slider. Download PNG, WebP, or an Asset Pack ZIP containing 1×, 2×, 4×, 8×, and 16× exports together.",
       },
     ],
     steps: [

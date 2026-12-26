@@ -35,21 +35,28 @@ const WORKFLOW_MATRIX = [
     output: "PNG, JPEG, WebP",
   },
   {
+    goal: "Calculate ratio, proportional size, or 300 PPI print inches",
+    docHref: "/docs/image-size-calculator",
+    toolHref: "/image-size-calculator",
+    toolName: "Image Size Calculator",
+    output: "Calculations & presets",
+  },
+  {
     goal: "Hit an exact KB or MB upload limit",
     docHref: "/docs/image-compressor",
     toolHref: "/compressor",
     toolName: "Image Compressor",
-    output: "JPEG, WebP, PNG",
+    output: "JPEG, WebP",
   },
   {
-    goal: "Convert formats or create a 256×256 ICO favicon",
+    goal: "Convert WebP, PNG, JPG, or build a 256×256 ICO favicon",
     docHref: "/docs/image-converter",
     toolHref: "/converter",
     toolName: "Image Converter",
     output: "PNG, JPEG, WebP, ICO",
   },
   {
-    goal: "Tag 300 DPI print metadata & check print sizes",
+    goal: "Tag 300 DPI print metadata and check print sizes",
     docHref: "/docs/300-dpi-converter",
     toolHref: "/dpi-converter",
     toolName: "300 DPI Converter",
@@ -60,7 +67,21 @@ const WORKFLOW_MATRIX = [
     docHref: "/docs/svg-vectorizer",
     toolHref: "/image-to-svg",
     toolName: "SVG Vectorizer",
-    output: "SVG",
+    output: "SVG, 4K PNG, React JSX",
+  },
+  {
+    goal: "Fix blurry scans or soft-focus photos",
+    docHref: "/docs/sharpen-image",
+    toolHref: "/sharpen-image",
+    toolName: "Sharpen Image",
+    output: "PNG, JPEG, WebP",
+  },
+  {
+    goal: "Fit any photo to 4K, ultrawide, or phone wallpaper",
+    docHref: "/docs/4k-wallpaper-resizer",
+    toolHref: "/4k-wallpaper-resizer",
+    toolName: "4K Wallpaper Resizer",
+    output: "PNG, JPEG, WebP",
   },
   {
     goal: "Enlarge multiple photos at once into a ZIP",
@@ -75,6 +96,39 @@ const WORKFLOW_MATRIX = [
     toolHref: "/pixel-art-upscaler",
     toolName: "Pixel Art Upscaler",
     output: "PNG, WebP, ZIP",
+  },
+];
+
+const TROUBLESHOOTING = [
+  {
+    issue: "Output exceeds 40 million pixels or 16,384 px per side",
+    cause: "HTML5 Canvas enforces browser memory and dimension caps.",
+    fix: "Choose a lower scale factor (2× instead of 4×), or crop the image before upscaling.",
+  },
+  {
+    issue: "Transparent PNG turned white after export",
+    cause: "JPEG does not support an alpha transparency channel, so SquarePic fills transparent pixels with white.",
+    fix: "Switch output format to PNG or WebP to keep transparency.",
+  },
+  {
+    issue: "Image Compressor shrunk pixel dimensions automatically",
+    cause: "In Target Size mode, 5% quality still exceeded the KB/MB cap, so the tool scaled dimensions by 0.8× per pass.",
+    fix: "Increase the target size, choose WebP instead of JPEG, or crop away unused background first.",
+  },
+  {
+    issue: "300 DPI tag is missing or not updated in WebP",
+    cause: "WebP does not use standard PNG pHYs or JPEG JFIF APP0 density chunks.",
+    fix: "Export as PNG or JPEG from the 300 DPI Converter when submitting to print labs.",
+  },
+  {
+    issue: "4K preset shows an 8× limit error",
+    cause: "Source photo's longer edge is under 480 px, which requires more than 8× scaling to reach 3840 px.",
+    fix: "Use 2× or 4× instead, or start from a larger source image.",
+  },
+  {
+    issue: "Batch tab slows down or runs out of memory on mobile",
+    cause: "Large PNGs stay decoded in browser RAM while building a ZIP archive.",
+    fix: "Split large jobs into batches of 10 to 20 files, or export JPEG/WebP instead of PNG.",
   },
 ];
 
@@ -140,8 +194,8 @@ export default function DocsIndexPage() {
             SquarePic Tool Documentation
           </h1>
           <p className="m-0 max-w-[680px] text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Reference manuals for all {TOOL_DOCS.length} SquarePic browser image tools—covering controls, supported
-            formats, local processing architecture, visual examples, and practical limits.
+            Reference manuals for all {TOOL_DOCS.length} SquarePic browser image tools. Each page covers exact controls,
+            supported formats, local Canvas behavior, visual examples, and known limits. Updated December 26, 2026.
           </p>
         </header>
 
@@ -314,14 +368,54 @@ export default function DocsIndexPage() {
               </h2>
             </div>
             <p className="m-0 text-sm leading-relaxed text-[var(--text-tertiary)]">
-              Enhancement, sharpening, and upscaling tools use deterministic pixel math—never generative AI—so faces and
-              text are never hallucinated. When you need print resolution tags, the{" "}
+              Enhancement, sharpening, and upscaling tools use deterministic pixel math rather than generative AI, so faces and
+              text are not fabricated. When you need print resolution tags, the{" "}
               <Link href="/docs/300-dpi-converter" className="text-[var(--accent)] no-underline hover:underline">
                 300 DPI Converter
               </Link>{" "}
               explicitly writes PNG <code className="text-xs">pHYs</code> or JPEG <code className="text-xs">JFIF APP0</code> density headers.
             </p>
           </div>
+        </section>
+
+        <section aria-labelledby="troubleshooting-heading" className="mt-12 border-t border-[var(--border-subtle)] pt-10">
+          <h2 id="troubleshooting-heading" className="m-0 mb-2 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            Common errors and fixes
+          </h2>
+          <p className="m-0 mb-4 text-sm text-[var(--text-tertiary)]">
+            Quick solutions for browser memory caps, transparency changes, DPI headers, and compression scaling.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-tertiary)]">
+                  <th className="px-4 py-3 font-semibold">Symptom</th>
+                  <th className="px-4 py-3 font-semibold">Why it happens</th>
+                  <th className="px-4 py-3 font-semibold">How to fix it</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {TROUBLESHOOTING.map((row) => (
+                  <tr key={row.issue}>
+                    <th scope="row" className="px-4 py-3 font-semibold text-[var(--text-primary)]">{row.issue}</th>
+                    <td className="px-4 py-3 text-[var(--text-tertiary)]">{row.cause}</td>
+                    <td className="px-4 py-3 text-[var(--text-secondary)]">{row.fix}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 text-sm text-[var(--text-tertiary)]">
+            Looking for step-by-step tutorials instead of reference specs? Browse all{" "}
+            <Link href="/guides" className="text-[var(--accent)] no-underline hover:underline">
+              SquarePic guides
+            </Link>{" "}
+            or try the{" "}
+            <Link href="/image-size-calculator" className="text-[var(--accent)] no-underline hover:underline">
+              Image Size Calculator
+            </Link>
+            .
+          </p>
         </section>
       </div>
     </>

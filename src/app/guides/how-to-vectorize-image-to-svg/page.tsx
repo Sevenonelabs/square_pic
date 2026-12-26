@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-26",
 });
 
 export default function VectorizeImageGuide() {
@@ -37,7 +37,7 @@ export default function VectorizeImageGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +49,7 @@ export default function VectorizeImageGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -82,7 +82,7 @@ export default function VectorizeImageGuide() {
 
         <h2 id="how-potrace-works" className={heading}>How the Potrace Algorithm Traces Curves</h2>
         <p className="mb-4">
-          Potrace, developed by mathematician Peter Selinger, is the gold standard for bitmap vector tracing. The process occurs in four phases:
+          Potrace, created by Peter Selinger, traces raster bitmaps into smooth vector outlines in four steps:
         </p>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
           <li><strong>Binarization (Otsu Threshold):</strong> Converts colored pixels into pure foreground and background layers.</li>
@@ -102,7 +102,7 @@ export default function VectorizeImageGuide() {
 
         <h2 id="best-image-types" className={heading}>Which Images Vectorize Best?</h2>
         <p className="mb-4">
-          Vectorization delivers extraordinary results for graphics with defined edges:
+          Tracing works best on graphics with clear edges and flat colors:
         </p>
         <ul className="list-disc pl-5 space-y-2 mb-6">
           <li><strong>Logos and Brand Marks:</strong> Perfect for recreating lost vector assets from raster scans.</li>
@@ -111,14 +111,45 @@ export default function VectorizeImageGuide() {
           <li><strong>Stencils and Decals:</strong> Ready for Cricut cutters, laser engravers, vinyl plotters, and CNC machines.</li>
         </ul>
 
-        <h2 id="fine-tuning-parameters" className={heading}>Fine-Tuning Thresholds and Curve Smoothness</h2>
+        <h2 id="fine-tuning-parameters" className={heading}>Presets and tracing parameters</h2>
         <p className="mb-4">
-          In SquarePic&apos;s SVG Vectorizer, you can fine-tune several key parameters:
+          Start with one of the five built-in presets in SquarePic&apos;s SVG Vectorizer, then adjust individual sliders if needed:
         </p>
+        <div className="overflow-x-auto mb-5">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">SquarePic SVG Vectorizer preset profiles</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Preset</th>
+                <th scope="col" className="py-2 pr-3">Mode</th>
+                <th scope="col" className="py-2 pr-3">Threshold</th>
+                <th scope="col" className="py-2 pr-3">Despeckle</th>
+                <th scope="col" className="py-2">Alphamax</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Logo & Badge", "Monochrome", "Auto (Otsu)", "2", "1.0"],
+                ["Clean Silhouette", "Monochrome", "Auto (Otsu)", "5", "1.25"],
+                ["Detailed Line Art", "Monochrome", "120", "1", "0.5"],
+                ["4-Tone Poster", "Color (4)", "Auto (Otsu)", "2", "1.0"],
+                ["Vibrant Illustration", "Color (8)", "Auto (Otsu)", "3", "1.1"],
+              ].map(([name, mode, thr, turd, alpha]) => (
+                <tr key={name} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{name}</th>
+                  <td className="py-2 pr-3">{mode}</td>
+                  <td className="py-2 pr-3">{thr}</td>
+                  <td className="py-2 pr-3">{turd}</td>
+                  <td className="py-2">{alpha}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>Brightness Threshold:</strong> Controls where the cutoff between foreground and background lies. Lower values produce thinner lines; higher values produce bolder silhouettes.</li>
-          <li><strong>Despeckle / Turdsize:</strong> Suppresses stray dust and compression artifacts smaller than the specified pixel radius.</li>
-          <li><strong>Corner Smoothness (Alphamax):</strong> Controls whether sharp corners are preserved (0.1) or rounded into flowing arcs (1.3).</li>
+          <li><strong>Brightness threshold (0 to 255 or Auto Otsu):</strong> Lower values produce thinner lines; higher values make silhouettes bolder.</li>
+          <li><strong>Despeckle / Turdsize (0 to 100):</strong> Filters out dust specks and compression noise smaller than the chosen radius.</li>
+          <li><strong>Corner smoothness / Alphamax (0.0 to 1.34):</strong> Lower values keep sharp corners; higher values round corners into smooth arcs.</li>
         </ul>
 
         <h2 id="how-to-vectorize" className={heading}>How to Vectorize an Image Free with SquarePic</h2>

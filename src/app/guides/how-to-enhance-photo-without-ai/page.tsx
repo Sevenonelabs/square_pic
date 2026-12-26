@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-photo-enhancer.png",
   article: true,
-  modifiedTime: "2026-12-24",
+  modifiedTime: "2026-12-26",
   publishedTime: "2026-11-28",
 });
 
@@ -38,7 +38,7 @@ export default function EnhancePhotoGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-photo-enhancer.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -50,7 +50,7 @@ export default function EnhancePhotoGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -87,9 +87,9 @@ export default function EnhancePhotoGuide() {
         <h2 id="core-techniques" className={heading}>
           Core Non-AI Optical Techniques
         </h2>
-        <h3 className="text-lg font-bold text-[var(--text-primary)] mt-4 mb-2">1. Dynamic Range Auto-Levels (Histogram Stretching)</h3>
+        <h3 className="text-lg font-bold text-[var(--text-primary)] mt-4 mb-2">1. Dynamic range auto-levels (histogram stretching)</h3>
         <p>
-          Most flat or dull images suffer from compressed dynamic range—their darkest shadows are muddy gray and their brightest highlights never reach true white. By calculating the luminance histogram and stretching the 1st percentile to black (0) and 99th percentile to white (255), the photo gains immediate punch and visual contrast without clipping highlights.
+          Flat or dull photos often have muddy shadows and muted highlights. SquarePic&apos;s Auto Levels stretches the luminance histogram by clipping 0.5% at each end and mapping the remaining range across 0 to 255, adding contrast without losing key highlight detail.
         </p>
 
         <h3 className="text-lg font-bold text-[var(--text-primary)] mt-4 mb-2">2. High-Pass Micro-Clarity</h3>
@@ -113,18 +113,44 @@ export default function EnhancePhotoGuide() {
             Upload your source PNG, JPG, or WebP photo.
           </li>
           <li>
-            Start with the <strong>Auto Enhance</strong> preset for a balanced combination of auto-levels, subtle clarity, and rich saturation.
-          </li>
-          <li>
-            For architectural photos or diagrams with sharp text, switch to <strong>High Clarity</strong>.
-          </li>
-          <li>
-            Open the <strong>Fine-Tune Adjustments</strong> drawer if you want custom control over contrast, brightness, and noise reduction.
-          </li>
-          <li>
-            Inspect the result using the interactive split slider, then download as lossless PNG, optimized WebP, or high-res JPG.
+            Start with one of the four built-in presets, or move any slider to switch to <strong>Custom</strong>.
           </li>
         </ol>
+        <div className="overflow-x-auto my-5">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">SquarePic Photo Enhancer preset values</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Preset</th>
+                <th scope="col" className="py-2 pr-2">Auto levels</th>
+                <th scope="col" className="py-2 pr-2">Clarity</th>
+                <th scope="col" className="py-2 pr-2">Contrast</th>
+                <th scope="col" className="py-2 pr-2">Saturation</th>
+                <th scope="col" className="py-2">Denoise</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Auto Enhance", "On", "45", "12", "15", "10"],
+                ["High Clarity", "Off", "80", "15", "5", "0"],
+                ["Vivid & Punchy", "On", "40", "18", "35", "5"],
+                ["Subtle Retouch", "On", "25", "6", "8", "15"],
+              ].map(([name, auto, clarity, contrast, sat, denoise]) => (
+                <tr key={name} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{name}</th>
+                  <td className="py-2 pr-2">{auto}</td>
+                  <td className="py-2 pr-2">{clarity}</td>
+                  <td className="py-2 pr-2">{contrast}</td>
+                  <td className="py-2 pr-2">{sat}</td>
+                  <td className="py-2">{denoise}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm mb-4">
+          Slider ranges: Clarity and Denoise run from 0 to 100. Brightness, Contrast, and Saturation run from -100 to 100. Compare the result with the split slider, then download as PNG, WebP, or JPG.
+        </p>
 
         <h2 id="resolution-vs-quality" className={heading}>
           Quality Enhancement vs Resolution Scaling

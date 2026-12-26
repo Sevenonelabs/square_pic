@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-home.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-26",
 });
 
 export default function ConvertTo300DpiGuide() {
@@ -37,7 +37,7 @@ export default function ConvertTo300DpiGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-home.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +49,7 @@ export default function ConvertTo300DpiGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -90,13 +90,40 @@ export default function ConvertTo300DpiGuide() {
           Print Height (Inches) = Height in Pixels ÷ 300
         </div>
         <p className="mb-4">
-          For example:
+          For example, here are the pixel dimensions needed for standard photo and ISO paper prints at 300 PPI:
         </p>
-        <ul className="list-disc pl-5 space-y-2 mb-6">
-          <li><strong>4 × 6 inch photo:</strong> Requires 1200 × 1800 pixels.</li>
-          <li><strong>8 × 10 inch photo:</strong> Requires 2400 × 3000 pixels.</li>
-          <li><strong>16 × 20 inch poster:</strong> Requires 4800 × 6000 pixels.</li>
-        </ul>
+        <div className="overflow-x-auto mb-6">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="text-left mb-2 font-semibold text-[var(--text-primary)]">Required pixels at 300 DPI (before bleed or margins)</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)]">
+                <th scope="col" className="py-2 pr-3">Print size</th>
+                <th scope="col" className="py-2 pr-3">Metric</th>
+                <th scope="col" className="py-2 pr-3">Pixels at 300 DPI</th>
+                <th scope="col" className="py-2">Ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["4 × 6 in", "10.2 × 15.2 cm", "1200 × 1800 px", "2:3"],
+                ["5 × 7 in", "12.7 × 17.8 cm", "1500 × 2100 px", "5:7"],
+                ["8 × 10 in", "20.3 × 25.4 cm", "2400 × 3000 px", "4:5"],
+                ["8.5 × 11 in (Letter)", "21.6 × 27.9 cm", "2550 × 3300 px", "17:22"],
+                ["A4 (ISO)", "21.0 × 29.7 cm", "2480 × 3508 px", "1:1.414"],
+                ["A3 (ISO)", "29.7 × 42.0 cm", "3508 × 4961 px", "1:1.414"],
+                ["16 × 20 in", "40.6 × 50.8 cm", "4800 × 6000 px", "4:5"],
+                ["24 × 36 in", "61.0 × 91.4 cm", "7200 × 10800 px", "2:3"],
+              ].map(([size, cm, px, ratio]) => (
+                <tr key={size} className="border-b border-[var(--border-subtle)]">
+                  <th scope="row" className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{size}</th>
+                  <td className="py-2 pr-3">{cm}</td>
+                  <td className="py-2 pr-3">{px}</td>
+                  <td className="py-2">{ratio}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="how-to-convert" className={heading}>How to Convert Images to 300 DPI Free</h2>
         <p className="mb-4">
@@ -120,7 +147,7 @@ export default function ConvertTo300DpiGuide() {
           Resampling, by contrast, changes the pixel count. It adds or removes pixels so the image holds more or fewer samples. Enlarging a 600 x 900 photo to 1200 x 1800 doubles its dimensions, but the new pixels are calculated from the old ones; the file contains more pixels, not more captured detail. Shrinking a huge photo reduces the pixel count and can make it sharper per inch, though fine detail is discarded.
         </p>
         <p className="mb-6">
-          SquarePic&apos;s <Link href="/dpi-converter" className={link}>DPI converter</Link> writes the requested density into the file without resampling, so the image does not become blurry or change size during conversion. If you need additional pixels for a larger print, enlarge deliberately with the <Link href="/upscaler" className={link}>upscaler</Link>, check the result, then set the DPI tag. Doing both in the right order avoids printing a file whose label claims 300 DPI while its actual pixel dimensions are still too small.
+          SquarePic&apos;s <Link href="/dpi-converter" className={link}>300 DPI Converter</Link> supports both modes. Choose <strong>Metadata-only</strong> to rewrite the PNG <code>pHYs</code> or JPEG <code>JFIF APP0</code> density header (1 to 2400 DPI) without altering pixels. Choose <strong>Resample</strong> when you want to scale pixel dimensions to match a physical print size in inches or centimeters. Note that WebP does not use standard PNG or JPEG DPI chunks, so export as PNG or JPEG for print labs. For more detail, read <Link href="/guides/image-resolution-vs-dpi-vs-ppi" className={link}>resolution vs DPI vs PPI</Link>.
         </p>
 
         <h2 id="what-if-too-small" className={heading}>What if My Image Doesn&apos;t Have Enough Pixels?</h2>
