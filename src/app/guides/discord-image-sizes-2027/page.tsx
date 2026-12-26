@@ -1,4 +1,4 @@
-import { ResizeExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import { PlacementPlanner } from "@/components/guides/placement-planner";
 import { PlatformTitle } from "@/components/platform-icon";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -26,6 +26,12 @@ const SOURCES = {
 const linkClass = "text-[var(--accent)] hover:underline";
 const headingClass = "text-[1.2rem] font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 const paragraphClass = "text-[1rem] text-[var(--text-tertiary)] leading-relaxed mb-4";
+
+const DISCORD_FILES = [
+  { src: "/examples/guides/discord-library-source.webp", label: "Original 3:2", width: 900, height: 600, size: "178.5 KiB", alt: "Historic wood-paneled study room library at Abbotsford House in 3:2 ratio" },
+  { src: "/examples/guides/discord-library-banner.webp", label: "Server banner (960 × 540)", width: 960, height: 540, size: "139.3 KiB", alt: "Study room cropped to a 16:9 Discord server banner at 960 by 540 pixels" },
+  { src: "/examples/guides/discord-library-splash.webp", label: "Invite splash (1920 × 1080)", width: 1920, height: 1080, size: "280.5 KiB", alt: "Study room exported at 1920 by 1080 pixels for a Discord Server Invite Background" },
+];
 
 export const metadata: Metadata = pageMetadata({
   title: "Discord Banner Size 2027: Server & Invite", description: DESCRIPTION, path: PATH,
@@ -103,6 +109,13 @@ export default function DiscordImageSizesPage() {
         The perk starts at Boost Level 1 and continues at higher levels. GIF animation is not supported here.
         Keep essential detail away from the middle where the invite pop-up covers the background.
         The <a href={SOURCES.invites} className={linkClass}>official invite-background guide</a> explains the upload and private-window preview.</p>
+      <OutputExample files={DISCORD_FILES}>
+        Same 3:2 interior exported for both 16:9 Discord placements: a <strong>960 × 540</strong> server banner above the channel list and a <strong>1920 × 1080</strong> invite splash behind the pop-up card. Notice how the busy fireplace center sits behind the modal—keep outer walls interesting so the invite screen still frames nicely.{" "}
+        <Link href="/resize/discord?preset=serverSplash#resizer" className={linkClass}>Open Discord resizer</Link>.
+        <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+          Photo: <a href="https://commons.wikimedia.org/wiki/File:Abbotsford_House_Study_Room.jpg" className="underline hover:text-[var(--accent)]">Abbotsford House Study Room</a> by Michael D Beckwith (CC0).
+        </span>
+      </OutputExample>
       <h2 id="splash-not-showing" className={headingClass}>Why is my server splash not showing on an invite link?</h2>
       <p className={paragraphClass}>Start by identifying the preview you are looking at. An invite background, a channel-list banner, and a Server Profile header are separate placements. A missing image does not by itself prove the file is the wrong size.</p>
       <ol className="text-[1rem] text-[var(--text-tertiary)] leading-relaxed list-decimal pl-5 space-y-3 mb-4">
@@ -139,7 +152,6 @@ export default function DiscordImageSizesPage() {
         <h3 className="text-[1rem] font-bold text-[var(--text-primary)] mb-2">{question}</h3>
         <p className={paragraphClass}>{answer}</p>
       </section>)}
-      <ResizeExample platform="discord" tutorial />
       <RelatedGuides current="discord-image-sizes-2027" />
       <Link href="/resize/discord?preset=serverBanner#resizer" className="inline-flex bg-[var(--primary)] text-[var(--primary-fg)] px-6 py-3 rounded-md font-bold mt-6">Prepare a Discord server banner</Link>
     </article>

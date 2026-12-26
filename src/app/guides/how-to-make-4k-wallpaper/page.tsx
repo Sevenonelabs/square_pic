@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,12 @@ const TITLE = "How to Make a 4K Wallpaper from Any Photo";
 const DESCRIPTION = "Learn how to turn any photo into a 4K UHD or 21:9 Ultrawide wallpaper without black bars or distorted stretching using blur background fill and cropping.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const WALLPAPER_FILES = [
+  { src: "/examples/guides/wallpaper-nebula-source.jpg", label: "Original (1.39:1)", width: 900, height: 649, size: "296.6 KiB", alt: "NASA Spitzer infrared view of the Milky Way galactic center in a near-4:3 aspect ratio" },
+  { src: "/examples/guides/wallpaper-nebula-blur.webp", label: "16:9 Blur Fill", width: 1920, height: 1080, size: "431.8 KiB", alt: "Milky Way photo fitted to 1920 by 1080 Full HD using ambient blur fill sides" },
+  { src: "/examples/guides/wallpaper-nebula-crop.webp", label: "16:9 Fill & Crop", width: 1920, height: 1080, size: "487.3 KiB", alt: "Milky Way photo cropped to fill the full 1920 by 1080 widescreen frame" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -116,6 +122,13 @@ export default function Make4kWallpaperGuide() {
         <p className="mb-6">
           Adjust the blur radius (5 to 60 px) and darken overlay (0 to 60%) so desktop icons stay readable against the background. Avoid Stretch mode for photographs because it distorts faces and objects.
         </p>
+        <OutputExample files={WALLPAPER_FILES}>
+          <strong>Blur Fill</strong> keeps every vertical edge of the original Milky Way frame while seamlessly extending the colors to 1920 × 1080 (radius 24 px, darken 20%). <strong>Fill &amp; Crop</strong> fills the entire monitor edge to edge by trimming the top and bottom.{" "}
+          <Link href="/4k-wallpaper-resizer" className={link}>Try both modes in the 4K Wallpaper Resizer</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Source image: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_IR_Spitzer.jpg" className="underline hover:text-[var(--accent)]">Milky Way IR Spitzer</a> by NASA/JPL-Caltech/S. Stolovy (Public domain).
+          </span>
+        </OutputExample>
 
         <h2 id="how-to-resize" className={heading}>How to Create a 4K Wallpaper Online Free</h2>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
@@ -154,7 +167,6 @@ export default function Make4kWallpaperGuide() {
           Once saved, set the image as your background and look at a few real windows on top of it. A wallpaper that looks striking by itself can still be distracting while reading text. Slightly darker blur fills and calmer edge areas usually work better for daily use. Re-export with a different preset if the first version feels busy; the original file stays untouched on your device.
         </p>
 
-        <WorkedExample tool="4k-wallpaper-resizer" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

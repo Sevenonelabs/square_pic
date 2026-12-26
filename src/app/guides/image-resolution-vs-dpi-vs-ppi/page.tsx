@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -13,6 +14,11 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-26";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const DPI_COMPARISON_FILES = [
+  { src: "/examples/guides/brick-72dpi.png", label: "72 DPI PNG (pHYs: 2,835)", width: 512, height: 512, size: "104.2 KiB", alt: "Grayscale brick wall texture tagged at 72 DPI" },
+  { src: "/examples/guides/brick-300dpi.png", label: "300 DPI PNG (pHYs: 11,811)", width: 512, height: 512, size: "104.2 KiB", alt: "Identical grayscale brick wall texture tagged at 300 DPI" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -142,6 +148,11 @@ export default function ResolutionDpiPpiGuide() {
         <p className="mb-6">
           That means saving a website banner at 300 DPI does not make it sharper online, and it does not make the download larger if the pixel dimensions stayed the same. Focus on pixel width and height for screens, and save DPI tagging for print labs.
         </p>
+
+        <OutputExample files={DPI_COMPARISON_FILES}>
+          Both files contain the exact same 512 × 512 pixel grid and identical 104.2 KiB (106,655 byte) size. Updating only the PNG <code>pHYs</code> density header from 2,835 px/m (72 DPI) to 11,811 px/m (300 DPI) changes the physical print size from 7.11 × 7.11 in to 1.71 × 1.71 in without altering a single screen pixel.
+          <span className="mt-2 block">Texture by CC0Textures (CC0) · <Link href="/converter#sources" className={link}>Test sources</Link></span>
+        </OutputExample>
 
         <h2 id="viewing-distance" className={heading}>
           Recommended PPI by print distance

@@ -1,8 +1,7 @@
-import { ResizeExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import { PlatformTitle } from "@/components/platform-icon";
 import { TableOfContents } from "@/components/guides/table-of-contents";
 import { PlatformIcon } from "@/components/platform-icon";
-import { FramingExample } from "@/components/guides/framing-example";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, ArticleSchema, FAQPageSchema } from "@/components/schema-scripts";
@@ -14,6 +13,11 @@ const PATH = "/guides/instagram-reels-stories-guide";
 const TITLE = "Instagram Reels & Stories Dimensions and Safe Zones";
 const heading = "text-[1.2rem] font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 const linkStyle = "text-[var(--accent)] hover:underline";
+
+const IG_REELS_FILES = [
+  { src: "/examples/guides/ig-reels-source.webp", label: "Original 2:3 (600 × 900)", width: 600, height: 900, size: "176.7 KiB", alt: "Vertical waterfall photograph in 2:3 portrait ratio at 600 by 900 pixels" },
+  { src: "/examples/guides/ig-reels-9x16.webp", label: "9:16 Cover crop (1080 × 1920)", width: 1080, height: 1920, size: "248.8 KiB", alt: "Same waterfall cropped to fill a 1080 by 1920 Instagram Reels and Stories vertical canvas" },
+];
 
 export const metadata = pageMetadata({
   title: "Instagram Reels & Stories Sizes and Safe Zones",
@@ -108,7 +112,13 @@ export default function InstagramReelsStoriesPage() {
           <li>For an ad, inspect the selected placement in Ads Manager and use Meta&apos;s current safe-zone checker. Do not assume an organic preview matches an ad.</li>
         </ul>
         <p className="mt-4">Consult Meta&apos;s <a href="https://www.facebook.com/business/ads/facebook-instagram-reels-ads" className={linkStyle}>Reels ad guidance</a> and the current Ads Manager preview for advertising requirements. The reference can require sign-in. The 1080 × 1920 canvas here is a working recommendation; this guide does not assert universal organic or video upload limits.</p>
-        <FramingExample vertical />
+        <OutputExample files={IG_REELS_FILES}>
+          Converting a 2:3 portrait photo into a full-bleed 9:16 Stories/Reels canvas trims the left and right rock edges slightly while keeping the waterfall centered away from top and bottom UI controls.{" "}
+          <Link href="/resize/instagram?preset=stories#resizer" className={linkStyle}>Open 9:16 Stories/Reels editor</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Chinese_tuin_Het_Verborgen_Rijk_van_Ming_in_de_Hortus_Haren._19-05-2024._(d.j.b)_02.jpg" className="underline hover:text-[var(--accent)]">Hortus Haren waterfall</a> by Dominicus Johannes Bergsma (CC BY-SA 4.0).
+          </span>
+        </OutputExample>
         <h2 className={heading} id="why-reel-covers-look-different-in-the-profile-grid">Why Reel covers look different in the profile grid</h2>
         <p>A vertical cover contains more height than a shorter grid thumbnail can show. Put the title, face, and logo in a central area that still reads when the top and bottom are removed. Preview the cover in Instagram&apos;s current grid view before posting; do not rely on a fixed square thumbnail specification.</p>
         <p className="mt-3">If a square version is also needed elsewhere, create it separately. Our <Link href="/guides/make-image-square-without-cropping" className={linkStyle}>square-photo tutorial</Link> explains how padding preserves the whole picture and how cropping changes the visible area.</p>
@@ -130,7 +140,6 @@ export default function InstagramReelsStoriesPage() {
         <h2 className={heading} id="frequently-asked-questions">Frequently asked questions</h2>
         <div className="space-y-5">{FAQ_QUESTIONS.map((q) => <div key={q.question}><h3 className="font-extrabold text-[var(--text-primary)] mb-1">{q.question}</h3><p>{q.answer}</p></div>)}</div>
         <div className="mt-8"><ShareButtons path={PATH} title={TITLE} /></div>
-        <ResizeExample platform="reels" tutorial />
         <RelatedGuides current="instagram-reels-stories-guide" />
       </article>
     </>

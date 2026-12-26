@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,12 @@ const TITLE = "How to Sharpen Photos and Scans Without Halos";
 const DESCRIPTION = "Learn how to sharpen photos and scanned text with unsharp masking. Compare presets, check for halos and spot motion blur that sharpening cannot fix.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const SHARPEN_FILES = [
+  { src: "/examples/guides/sharpen-soft.png", label: "Soft focus source", width: 900, height: 600, size: "516.9 KiB", alt: "Ornate white clock tower against blue sky with soft focus blur" },
+  { src: "/examples/guides/sharpen-balanced.png", label: "Camera Blur preset", width: 900, height: 600, size: "899.7 KiB", alt: "Clock tower sharpened with SquarePic Camera Blur preset (130%, radius 2 px, threshold 4)" },
+  { src: "/examples/guides/sharpen-strong.png", label: "Over-sharpened (halos)", width: 900, height: 600, size: "1109.7 KiB", alt: "Clock tower over-sharpened at 250%, radius 4 px, threshold 0 showing bright edge halos against the sky" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -144,6 +150,13 @@ export default function SharpenPhotoGuide() {
             </tbody>
           </table>
         </div>
+        <OutputExample files={SHARPEN_FILES}>
+          Processed with SquarePic&apos;s unsharp mask engine on a softly blurred copy of the clock tower. <strong>Camera Blur</strong> (130%, radius 2 px, threshold 4) restores crisp numerals and stonework cleanly. Pushing to 250% at radius 4 px with threshold 0 creates bright halo rims against the blue sky and boosts noise.{" "}
+          <Link href="/sharpen-image" className={link}>Try these settings in the Image Sharpener</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Source photo: <a href="https://commons.wikimedia.org/wiki/File:Basilica_of_Our_Lady_of_the_Angels,_Cartago_03.jpg" className="underline hover:text-[var(--accent)]">Basilica of Our Lady of the Angels, Cartago</a> by Bernard Gagnon (CC0).
+          </span>
+        </OutputExample>
 
         <h2 id="step-by-step" className={heading}>
           How to Sharpen an Image Online Free
@@ -202,7 +215,6 @@ export default function SharpenPhotoGuide() {
           Keep the unsharpened source next to the finished file. If the export looks harsh, you can return to the original and try a gentler radius or higher threshold instead of trying to undo sharpening on the already processed image. Every subsequent save adds another generation of lossy compression. When the destination enforces a file-size cap, resize and sharpen first, then follow the <Link href="/guides/how-to-compress-image-to-target-size" className={link}>target-size compression guide</Link> for the final export.
         </p>
 
-        <WorkedExample tool="sharpen-image" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

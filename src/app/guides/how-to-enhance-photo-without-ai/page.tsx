@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,12 @@ const TITLE = "How to Enhance Photo Quality Without AI";
 const DESCRIPTION = "Learn how to improve photo clarity, dynamic range, and colors without AI hallucinations or waxy skin. Practical guide to non-AI image enhancement.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const ENHANCE_FILES = [
+  { src: "/examples/guides/enhance-source.jpg", label: "Flat original", width: 900, height: 600, size: "150.8 KiB", alt: "Flat overcast photograph of historic stone towers in the Caucasus mountains before enhancement" },
+  { src: "/examples/guides/enhance-auto.jpg", label: "Auto Enhance preset", width: 900, height: 600, size: "202.6 KiB", alt: "Same Caucasus stone towers after SquarePic Auto Enhance levels, clarity, and subtle saturation" },
+  { src: "/examples/guides/enhance-vivid.jpg", label: "Vivid & Punchy preset", width: 900, height: 600, size: "205.5 KiB", alt: "Same Caucasus stone towers after SquarePic Vivid & Punchy preset with stronger contrast and color" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -101,6 +107,13 @@ export default function EnhancePhotoGuide() {
         <p>
           High-ISO photos often exhibit sensor noise in flat skies and shadows. A subtle bilateral or threshold-gated smoothing pass cleans smooth gradients before clarity is applied, ensuring digital noise is never amplified.
         </p>
+        <OutputExample files={ENHANCE_FILES}>
+          Deterministic enhancement using SquarePic&apos;s browser canvas engine—zero AI synthesis or texture hallucination. <strong>Auto Enhance</strong> expands the tonal range and lifts warm sunlit stone against cool misty peaks; <strong>Vivid &amp; Punchy</strong> pushes contrast and saturation further.{" "}
+          <Link href="/photo-enhancer" className={link}>Try these presets in the Photo Enhancer</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Source photo: <a href="https://commons.wikimedia.org/wiki/File:Caucasus,_Ingushetia,_%D0%98%D0%BD%D0%B3%D1%83%D1%88%D1%81%D0%BA%D0%B8%D0%B5_%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8_%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%BE%D0%B2%D1%8B%D0%B5_%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%BD%D0%B0_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82%D0%B5,_%D0%B3%D0%BE%D1%80%D1%8B_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D0%B0.jpg" className="underline hover:text-[var(--accent)]">Ingush towers in the Caucasus</a> by Vyacheslav Argenberg (CC BY 4.0).
+          </span>
+        </OutputExample>
 
         <h2 id="how-to-steps" className={heading}>
           Step-by-Step Enhancement Workflow
@@ -194,7 +207,6 @@ export default function EnhancePhotoGuide() {
         <p>
           Use PNG when you want a lossless copy for further editing or for graphics containing text. Choose JPEG for sharing photographs where a smaller file is needed, and WebP when you want a compact web image. Either lossy format discards some data, so export again from your original if you later need a different size or quality. If the final destination has a strict file-size limit, read the guide on <Link href="/guides/how-to-compress-image-to-target-size" className={link}>compressing an image to a target size</Link>.</p>
 
-        <WorkedExample tool="photo-enhancer" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

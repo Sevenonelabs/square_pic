@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
+import { sample } from "@/components/guides/worked-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -13,6 +15,17 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-26";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const RASTER_COMPARISON_FILES = [
+  sample("astronaut-export.png", "PNG (exact)", "NASA portrait of astronaut Eileen Collins in an orange suit"),
+  sample("astronaut-export.jpg", "JPEG · Q80 (34.69 dB)", "NASA portrait of astronaut Eileen Collins in an orange suit"),
+  sample("astronaut-export.webp", "WebP · Q80 (35.59 dB)", "NASA portrait of astronaut Eileen Collins in an orange suit"),
+];
+
+const VECTOR_BADGE_FILES = [
+  { src: "/examples/guides/format-badge-source.png", label: "Raster PNG", width: 512, height: 512, size: "16.3 KiB", alt: "Square geometric checkmark badge exported as a 512 by 512 transparent PNG" },
+  { src: "/examples/guides/format-badge.svg", label: "Vector SVG", width: 512, height: 512, size: "0.4 KiB", alt: "The same geometric checkmark badge stored as clean SVG shapes" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -136,6 +149,14 @@ export default function ImageFormatsGuide() {
             </tbody>
           </table>
         </div>
+
+        <OutputExample files={RASTER_COMPARISON_FILES}>
+          Same 512 × 512 astronaut portrait exported from <Link href="/converter#benchmark" className={link}>SquarePic&apos;s format benchmark</Link>. WebP used the fewest bytes (31.4 KiB) and stayed closer to the source pixels than JPEG (higher PSNR means lower error). PNG preserved every pixel exactly at 562.2 KiB — nearly 18× larger than WebP.
+          <span className="mt-2 block"><Link href="/converter#sources" className={link}>Photo credits and test method</Link></span>
+        </OutputExample>
+        <OutputExample files={VECTOR_BADGE_FILES} showTransparency>
+          For flat icons and logos, vector SVG stores four shape instructions in 0.4 KiB (452 bytes) — roughly 37× smaller than the matching 512 × 512 PNG — and stays sharp at any display size. The checkerboard represents transparency.
+        </OutputExample>
 
         <h2 id="when-to-use-each" className={heading}>
           When to use each format

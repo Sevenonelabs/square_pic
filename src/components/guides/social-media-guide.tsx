@@ -1,4 +1,4 @@
-import { ResizeExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import {
   ArrowLeftIcon,
@@ -21,6 +21,11 @@ import { GUIDES } from "@/data/guides";
 
 const year = 2027;
 const previewImage = socialGuides["social-media-image-sizes"].image;
+const SOCIAL_RATIO_FILES = [
+  { src: "/examples/guides/social-bridge-16x9.webp", label: "16:9 Landscape (960 × 540)", width: 960, height: 540, size: "68.2 KiB", alt: "Cable-stayed Aare bridge cropped to 16:9 landscape for banners and thumbnails" },
+  { src: "/examples/guides/social-bridge-1x1.webp", label: "1:1 Square fit (720 × 720)", width: 720, height: 720, size: "54.3 KiB", alt: "Same bridge fitted inside a 1:1 square with solid light top and bottom bands" },
+  { src: "/examples/guides/social-bridge-9x16.webp", label: "9:16 Vertical fit (540 × 960)", width: 540, height: 960, size: "39.4 KiB", alt: "Same bridge fitted into a 9:16 vertical Story frame with blurred background fill" },
+];
 
 export function socialGuideMetadata() {
   return pageMetadata({
@@ -59,7 +64,12 @@ export function SocialMediaGuide() {
         <p className="text-base leading-relaxed text-[var(--text-secondary)] mt-3">For 2027 campaigns, retain your original artwork and make separate exports for each placement. Start with the sizes below, then recheck the platform source when scheduling a campaign. This edition does not predict unannounced 2027 changes.</p>
       </section>
       <PlacementPlanner />
-      <ResizeExample platform="pinterest" tutorial />
+      <OutputExample files={SOCIAL_RATIO_FILES}>
+        One 3:2 master photograph exported for three common placement families: <strong>16:9</strong> horizontal banner/thumbnail, <strong>1:1</strong> square feed post, and <strong>9:16</strong> vertical Story canvas. Keep a clean master so every placement gets its own intentional crop or fit.
+        <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+          Photo: <a href="https://commons.wikimedia.org/wiki/File:A5_Aarebruecke.jpg" className="underline hover:text-[var(--accent)]">A5 Aarebruecke</a> by Ikiwaner (CC BY-SA 3.0).
+        </span>
+      </OutputExample>
       <nav aria-label="Jump to platform" className="flex flex-wrap gap-2 mb-8">
         {reference.platforms.map((platform) => (
           <a

@@ -1,4 +1,4 @@
-import { VectorExample } from "@/components/guides/vector-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,11 @@ const TITLE = "How to Vectorize an Image to SVG Curves (Potrace Guide)";
 const DESCRIPTION = "Turn PNGs, JPGs, and raster logos into scalable SVG paths with Potrace edge tracing, color quantization, and Bézier curve optimization.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const VECTOR_EAGLE_FILES = [
+  { src: "/examples/guides/vector-eagle-source.png", label: "Raster PNG (512 × 512)", width: 512, height: 512, size: "45.6 KiB", alt: "Black-and-white eagle emblem stored as a 512 by 512 raster PNG" },
+  { src: "/examples/guides/vector-eagle-traced.svg", label: "Traced SVG (Potrace)", width: 512, height: 512, size: "4.0 KiB", alt: "Same eagle emblem traced into smooth scalable SVG Bézier paths by Potrace" },
+];
 
 export const metadata = pageMetadata({
   title: "How to Vectorize an Image to SVG With Potrace",
@@ -90,6 +95,10 @@ export default function VectorizeImageGuide() {
           <li><strong>Polygon Optimization:</strong> Reduces thousands of jagged pixel steps into clean polygon vertices.</li>
           <li><strong>Bezier Curve Fitting:</strong> Calculates optimal smooth cubic splines and corners with minimal anchor points.</li>
         </ol>
+        <OutputExample files={VECTOR_EAGLE_FILES} showTransparency>
+          SquarePic&apos;s built-in <strong>Eagle</strong> sample traced with <strong>Monochrome</strong> mode, Auto Otsu threshold, despeckle <code>2</code>, and alphamax <code>1.0</code>. The resulting SVG cuts file size from <strong>45.6 KiB</strong> to <strong>4.0 KiB</strong> (over 11× smaller) and scales crisply to any print size.{" "}
+          <Link href="/image-to-svg" className={link}>Try tracing it in the SVG Vectorizer</Link>.
+        </OutputExample>
 
         <h2 id="monochrome-vs-color" className={heading}>Silhouette vs Multi-Color Quantization</h2>
         <p className="mb-4">
@@ -183,7 +192,6 @@ export default function VectorizeImageGuide() {
           Test the SVG at the sizes you actually plan to use: a 24-pixel navigation icon, a 512-pixel app icon and a large print. Thin strokes that disappear at tiny sizes or heavy shapes that close up at small sizes need design adjustments in the source artwork. Before publishing, confirm your usage rights for the original image and any logo or character it contains. A vector copy does not change copyright. If the graphic is a pixel-art sprite that should keep crisp square pixels rather than smooth curves, the <Link href="/guides/how-to-upscale-pixel-art" className={link}>pixel art scaling guide</Link> is the better route.
         </p>
 
-        <VectorExample />
         <RelatedGuides current={PATH} />
       </article>
     </>

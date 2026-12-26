@@ -1,4 +1,4 @@
-import { ResizeExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { PlatformIcon } from "@/components/platform-icon";
@@ -14,6 +14,11 @@ import socialGuides from "@/data/guide-editions-2027.json";
 
 const slug = "youtube-banner-thumbnail-sizes";
 const year = 2027;
+const YOUTUBE_FILES = [
+  { src: "/examples/guides/yt-banner-source.webp", label: "Original 3:2", width: 900, height: 600, size: "141.0 KiB", alt: "Close-up black-and-white photo of hands playing an acoustic resonator guitar at 900 by 600 pixels" },
+  { src: "/examples/guides/yt-banner-thumb.webp", label: "16:9 Crop (1280 × 720)", width: 1280, height: 720, size: "148.5 KiB", alt: "Same guitar photo cropped to fill a 16:9 YouTube thumbnail canvas at 1280 by 720 pixels" },
+  { src: "/examples/guides/yt-banner-art.webp", label: "16:9 Blur fit (1280 × 720)", width: 1280, height: 720, size: "134.3 KiB", alt: "Same guitar photo fitted inside a 16:9 canvas with blurred side bands preserving the full neck and body" },
+];
 const previewImage = socialGuides["youtube-banner-thumbnail-sizes"].image;
 export function youtubeGuideMetadata() {
   return pageMetadata({ title: `YouTube Banner & Thumbnail Sizes ${year}`, description: `YouTube image sizes for ${year}. Check current thumbnail and banner recommendations, safe areas and upload limits against YouTube Help.`, path: `/guides/${slug}-${year}`, image: previewImage, article: true, publishedTime: reference.updated, modifiedTime: "2026-12-12" });
@@ -40,6 +45,13 @@ export function YouTubeGuide() {
       <h2>Channel banner and safe area</h2>
       <p>Prepare a 2560 x 1440 banner. YouTube allows a minimum 2048 x 1152 upload and a file up to 6 MB. At that minimum size, the safe area for text and logos is 1235 x 338. Scaling that area to a 2560-pixel canvas gives approximately 1544 x 423, but the uploader preview is the final check. The safe area is part of the banner, not a separate cover image.</p>
       <p className="mt-3">Keep your channel name and logo centered. Use the outer area for background artwork because phones, desktop windows and TVs show different crops. Check every device preview before saving.</p>
+      <OutputExample files={YOUTUBE_FILES}>
+        Fitting a 3:2 photo to YouTube&apos;s 16:9 aspect ratio. <strong>16:9 Crop</strong> fills a video thumbnail cleanly edge to edge; <strong>16:9 Blur fit</strong> retains the full original height when you want extra breathing room along the sides.{" "}
+        <Link href="/resize/youtube" className={link}>Open YouTube resizer</Link>.
+        <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+          Photo: <a href="https://commons.wikimedia.org/wiki/File:Man_playing_an_acoustic_brazilian_guitar_(Viol%C3%A3o)_on_Marco_Zero_Square,_Refice,_Pernambuco,_Brazil.jpg" className="underline hover:text-[var(--accent)]">Acoustic guitar, Marco Zero Square</a> by Wilfredo Rodríguez (CC0).
+        </span>
+      </OutputExample>
       <h2>Video thumbnails and upload limits</h2>
       <p>YouTube Help recommends 3840 x 2160 for video thumbnails at 16:9. The minimum width is 640 pixels. JPG and PNG are listed formats. Current limits depend on the upload device: mobile video thumbnails must be under 2 MB, while desktop video, Shorts and podcast thumbnails have a 50 MB limit. Mobile podcast thumbnails have a 10 MB limit.</p>
       <p className="mt-3">Keep the subject and headline readable at a small preview size. The 1280 x 720 editor preset remains a smaller working export; choose custom dimensions to follow the current recommendation. A larger canvas cannot recover detail missing from the original photo.</p>
@@ -59,7 +71,6 @@ export function YouTubeGuide() {
         <li>Export a supported format, then check the file size and the actual upload preview.</li>
       </ol>
       <ShareButtons path={path} title={title} />
-      <ResizeExample platform="youtube" tutorial />
       <RelatedGuides current={`${slug}-${year}`} />
     </article>
   </>;

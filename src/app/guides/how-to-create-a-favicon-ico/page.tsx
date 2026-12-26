@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -15,6 +17,12 @@ const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 const codeBlock =
   "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
+
+const FAVICON_EXAMPLE_FILES = [
+  { src: "/examples/guides/app-icon-source.png", label: "Square PNG (1:1)", width: 256, height: 256, size: "5.6 KiB", alt: "Blue square geometric app icon with a white frame and yellow center dot" },
+  { src: "/examples/guides/app-icon.ico", label: "Square ICO (256 × 256)", width: 256, height: 256, size: "5.6 KiB", alt: "PNG-backed 256 by 256 ICO file generated from the square app icon" },
+  { src: "/examples/guides/app-icon-wide.ico", label: "Uncropped ICO (3:2)", width: 256, height: 171, size: "7.5 KiB", alt: "Rectangular 256 by 171 ICO file generated from an uncropped 3:2 logo" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -126,6 +134,21 @@ export default function CreateFaviconIcoGuide() {
         <h2 id="convert-steps" className={heading}>
           Convert PNG or JPG to ICO
         </h2>
+        <OutputExample files={FAVICON_EXAMPLE_FILES} showTransparency>
+          Both ICO containers are PNG-backed using SquarePic&apos;s encoder. Starting from a 1:1 square PNG keeps the favicon centered and crisp in tabs, while converting a wide 3:2 logo directly produces a shorter 256 × 171 icon.
+          <div className="mt-3 flex flex-wrap items-center gap-5 pt-3 border-t border-[var(--border-subtle)]">
+            <div className="flex items-center gap-2.5">
+              <Image unoptimized src="/examples/guides/app-icon.ico" alt="Square favicon ICO at 16 pixel tab size" width={16} height={16} />
+              <Image unoptimized src="/examples/guides/app-icon.ico" alt="Square favicon ICO at 32 pixels" width={32} height={32} />
+              <span className="text-xs text-[var(--text-tertiary)]">Square 1:1 ICO at 16 &amp; 32 px</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Image unoptimized src="/examples/guides/app-icon-wide.ico" alt="Uncropped 3:2 favicon ICO at 16 pixel tab size" width={16} height={11} />
+              <Image unoptimized src="/examples/guides/app-icon-wide.ico" alt="Uncropped 3:2 favicon ICO at 32 pixels" width={32} height={21} />
+              <span className="text-xs text-[var(--text-tertiary)]">Uncropped 3:2 ICO at 16 &amp; 32 px</span>
+            </div>
+          </div>
+        </OutputExample>
         <ol className="list-decimal pl-5 space-y-2 mb-6">
           <li>
             Open{" "}

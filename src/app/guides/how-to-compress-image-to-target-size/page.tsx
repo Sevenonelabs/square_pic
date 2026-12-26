@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -11,6 +12,11 @@ const TITLE = "How to Compress an Image to a Target File Size";
 const DESCRIPTION = "Compress a JPG, PNG or WebP image to an exact KB or MB target. Compare quality and target-size modes, pick JPEG or WebP, and check the result.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const COMPRESSION_EXAMPLE_FILES = [
+  { src: "/examples/compression-photo-source.jpg", label: "Source JPEG", width: 900, height: 1350, size: "202.4 KB", alt: "Original portrait of a woman in a white shirt against a light gray background" },
+  { src: "/examples/compression-photo-100kb.webp", label: "Exported WebP", width: 900, height: 1350, size: "99.4 KB", alt: "The same portrait after WebP compression to under 100 KB" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -151,6 +157,10 @@ export default function CompressToTargetSizeGuide() {
         <p>
           The <Link href="/compressor#example" className={link}>compressor page&apos;s comparison example</Link> starts with a 900 x 1350 portrait stored as a 202.4 KB JPEG. Setting Target Size to 100 KB with WebP output produced a 99.4 KB WebP file while keeping the same 900 x 1350 pixel dimensions. The image stayed below the limit without resizing because WebP found enough compression headroom at the kept dimensions.
         </p>
+        <OutputExample files={COMPRESSION_EXAMPLE_FILES}>
+          Target Size set to <strong>100 KB</strong> with <strong>WebP</strong> output reduced this JPEG by more than half while preserving its full 900 × 1350 px resolution. Download both files to inspect hair, shirt fabric, and background gradients at 100% zoom.
+          <span className="mt-2 block">Photo by <a href="https://unsplash.com/photos/IF9TK5Uy-KI" className="underline hover:text-[var(--accent)]">Jake Nackos on Unsplash</a>.</span>
+        </OutputExample>
         <p className="mt-3">
           That result is specific to the sample and your browser encoder. A noisy photo with leaves, fabric or grass may need a lower quality setting or reduced dimensions to meet the same 100 KB goal. A clean illustration may reach it easily. Always compare the downloaded file rather than relying on the preview thumbnail.
         </p>

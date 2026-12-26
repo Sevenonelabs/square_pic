@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -12,6 +12,12 @@ const DESCRIPTION = "Upscale pixel art, 8-bit sprites, and Minecraft textures wi
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
+
+const PIXEL_KNIGHT_FILES = [
+  { src: "/examples/guides/pixel-knight-1x.png", label: "Original sprite (1×)", width: 24, height: 24, size: "0.5 KiB", alt: "Original 24 by 24 pixel-art knight sprite with sword and shield" },
+  { src: "/examples/guides/pixel-knight-bilinear-8x.png", label: "Smooth / Bilinear 8×", width: 192, height: 192, size: "28.4 KiB", alt: "Same knight sprite blurred and smudged by standard smooth interpolation at 8x" },
+  { src: "/examples/guides/pixel-knight-nearest-8x.png", label: "Nearest-neighbor 8×", width: 192, height: 192, size: "1.9 KiB", alt: "Same knight sprite scaled 8x cleanly with nearest-neighbor point sampling" },
+];
 
 export const metadata = pageMetadata({
   title: "How to Upscale Pixel Art Without Blur",
@@ -80,6 +86,10 @@ export default function UpscalePixelArtGuide() {
         <p className="mb-4">
           However, pixel art relies on strict mathematical contrasts. When a bicubic algorithm blends a black 1px outline with a bright neon green tunic, it introduces muddy intermediate gray and olive tones. The crisp retro silhouette melts into a blurry halo.
         </p>
+        <OutputExample files={PIXEL_KNIGHT_FILES} showTransparency>
+          SquarePic&apos;s built-in 24 × 24 Knight sprite scaled to 192 × 192 px. Smooth interpolation balloons the PNG to <strong>28.4 KiB</strong> of blended smudges, while nearest-neighbor keeps every pixel razor sharp at just <strong>1.9 KiB</strong>. The checkerboard shows transparency.{" "}
+          <Link href="/pixel-art-upscaler" className={link}>Try this sprite in the Pixel Art Upscaler</Link>.
+        </OutputExample>
 
         <h2 id="nearest-neighbor-magic" className={heading}>The Solution: Nearest-Neighbor Point Sampling</h2>
         <p className="mb-4">
@@ -195,7 +205,6 @@ export default function UpscalePixelArtGuide() {
           Keep a clean master copy of each sprite at its native resolution and store exports in obvious folders such as 2x, 4x, 8x and 16x. When a project changes palette or silhouette, edit the master and re-export the pack rather than editing the enlarged copy. That workflow keeps pixel boundaries consistent and makes future updates much faster. If you need to turn a simple monochrome sprite or icon into smooth scalable curves instead, see the <Link href="/guides/how-to-vectorize-image-to-svg" className={link}>SVG vectorization guide</Link>; that is a different process from preserving a pixel grid.
         </p>
 
-        <WorkedExample tool="pixel-art-upscaler" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

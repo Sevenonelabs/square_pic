@@ -10,7 +10,7 @@ const heading = "text-xl font-extrabold text-[var(--text-primary)] mb-3";
 const link = "text-[var(--accent)] underline underline-offset-4";
 const credits = <Link href="/converter#sources" className={link}>Photo credits and test method</Link>;
 
-function sample(name: string, label: string, subject: string) {
+export function sample(name: string, label: string, subject: string) {
   const { width, height, bytes } = info[name as keyof typeof info];
   return { src: "/examples/lab/" + name, label, alt: subject + " · " + label, width, height, size: (bytes / 1024).toFixed(1) + " KiB" };
 }

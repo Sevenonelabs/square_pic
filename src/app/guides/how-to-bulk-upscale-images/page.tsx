@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,16 @@ const TITLE = "How to Bulk Upscale Images to 4K Online";
 const DESCRIPTION = "Learn how to batch upscale collections of photos, e-commerce listings, and product shots to 4K resolution online free without credit caps or cloud queues.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const BULK_PASTRY_FILES = [
+  { src: "/examples/guides/bulk-pastry-1x.webp", label: "Pastry 1× (3:2)", width: 450, height: 300, size: "34.1 KiB", alt: "Cream-filled Turkish pastry on dark slate at 450 by 300 pixels" },
+  { src: "/examples/guides/bulk-pastry-2x.webp", label: "Pastry 2× Crisp (3:2)", width: 900, height: 600, size: "60.9 KiB", alt: "Same pastry upscaled 2x in a batch to 900 by 600 pixels keeping its 3:2 ratio" },
+];
+
+const BULK_PIANO_FILES = [
+  { src: "/examples/guides/bulk-piano-1x.webp", label: "Piano 1× (4:3)", width: 480, height: 360, size: "63.5 KiB", alt: "Grand piano strings and duplex scaling at 480 by 360 pixels" },
+  { src: "/examples/guides/bulk-piano-2x.webp", label: "Piano 2× Crisp (4:3)", width: 960, height: 720, size: "137.8 KiB", alt: "Same piano detail upscaled 2x in the same batch to 960 by 720 pixels keeping its 4:3 ratio" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -103,6 +113,19 @@ export default function BulkUpscaleGuide() {
           <li><strong>Multiplier Scaling (2x, 3x, 4x):</strong> Scales both width and height by the same factor, perfectly preserving every photo&apos;s native aspect ratio.</li>
           <li><strong>4K UHD Preset:</strong> Targets a 3840 px long edge and preserves the aspect ratio. Separate photos under 480 px on the long edge into a 2× or 4× batch to avoid the 8× limit. Larger originals already at 3840 px or above keep their dimensions within the 40 million pixel and 16,384 px edge limits.</li>
         </ul>
+        <OutputExample files={BULK_PASTRY_FILES}>
+          Item 1 in a mixed-ratio batch at <strong>2× Crisp</strong>: the 3:2 pastry photo doubles from 450 × 300 to 900 × 600 px with zero cropping.{" "}
+          <Link href="/batch-upscaler" className={link}>Open Batch Upscaler</Link>.
+          <span className="mt-1 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:2018-12-20-Turkish_pastry_with_cream_filling-1253.jpg" className="underline hover:text-[var(--accent)]">Turkish pastry</a> by Superbass (CC BY-SA 4.0).
+          </span>
+        </OutputExample>
+        <OutputExample files={BULK_PIANO_FILES}>
+          Item 2 in the same batch: the 4:3 piano photo doubles from 480 × 360 to 960 × 720 px, preserving its different proportions automatically.
+          <span className="mt-1 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:DuplexScaling.jpg" className="underline hover:text-[var(--accent)]">DuplexScaling</a> by Opus33 (Public domain).
+          </span>
+        </OutputExample>
 
         <h2 id="step-by-step" className={heading}>
           Step-by-Step Bulk Upscaling Workflow
@@ -154,7 +177,6 @@ export default function BulkUpscaleGuide() {
           Confirm that the output dimensions follow the rule you selected. With multiplier scaling, width and height should both multiply by the same factor while keeping the aspect ratio. With the 4K preset, the long edge should be capped at 3840 pixels where the source allows it. If a file was already larger, it should not have been enlarged beyond the stated limits. Keep a simple note of the batch settings so a later export can match the first one. For a single image that needs careful inspection, the <Link href="/guides/how-to-enlarge-a-photo" className={link}>enlarge a photo guide</Link> walks through the tradeoffs in more detail, and the <Link href="/guides/how-to-sharpen-blurry-photos" className={link}>sharpening guide</Link> explains radius and threshold when edges look too harsh.
         </p>
 
-        <WorkedExample tool="batch-upscaler" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

@@ -1,4 +1,4 @@
-import { SquareOutputExample } from "@/components/guides/square-output-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -14,6 +14,12 @@ const MODIFIED = "2026-12-26";
 const DESCRIPTION = "A square image has a 1:1 ratio. Compare 1080 × 1080 and 1200 × 1200 pixels, check print sizes and calculate how much of your photo a square crop removes.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const SQUARE_TURBINES_FILES = [
+  { src: "/examples/guides/square-turbines-source.webp", label: "Original 3:2", width: 900, height: 600, size: "40.9 KiB", alt: "Row of offshore wind turbines reflected in calm blue water at 900 by 600 pixels" },
+  { src: "/examples/guides/square-turbines-fit.webp", label: "Solid fit 1080 × 1080", width: 1080, height: 1080, size: "40.6 KiB", alt: "Same wind turbines scene fitted inside a 1080 by 1080 square preserving all outer turbines" },
+  { src: "/examples/guides/square-turbines-crop.webp", label: "Centered crop 1080 × 1080", width: 1080, height: 1080, size: "41.5 KiB", alt: "Centered 1080 by 1080 crop of the wind turbines scene trimming the outer left and right turbines" },
+];
 
 export const metadata = pageMetadata({ title: TITLE, appendBrand: false, description: DESCRIPTION, path: PATH, article: true, publishedTime: PUBLISHED, modifiedTime: MODIFIED });
 
@@ -74,6 +80,12 @@ export default function SquareImageSizeGuide() {
           <figcaption className="text-sm mt-3">Calculated fit example. Padding changes the canvas size while retaining the full scene.</figcaption>
         </figure>
         <p>A centered square crop of the same source keeps only an 800 × 800 region. Exporting that crop at 1200 × 1200 enlarges the retained region by 1.5x. This is why choosing a large square export can soften a cropped photo even when the original width looks sufficient.</p>
+        <OutputExample files={SQUARE_TURBINES_FILES}>
+          Converting a wide 3:2 horizon (900 × 600) to 1080 × 1080. <strong>Solid fit</strong> keeps every wind turbine across the water; <strong>Centered crop</strong> fills the square cleanly but trims the outer left and right turbines (33% of width removed).
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Afsluitdijk_-_wind_turbines.jpg" className="underline hover:text-[var(--accent)]">Afsluitdijk wind turbines</a> by Denkrahm (CC BY 4.0).
+          </span>
+        </OutputExample>
         <p className="mt-3">Check both source dimensions in the <Link href="/image-size-calculator" className={link}>image size calculator</Link>. For fit mode, compare your target edge with the longer source edge. For an edge-to-edge square crop, compare it with the shorter source edge. Extra border and zoom change how much of the canvas the photo occupies.</p>
         <p className="mt-3">If you need a larger export, try the <Link href="/upscaler" className={link}>non-AI image upscaler</Link> on the source photo before framing it. Preview the enlarged image at its intended size to check for softness.</p>
 
@@ -99,7 +111,6 @@ export default function SquareImageSizeGuide() {
         <p>Use the dimensions requested by your destination. A 1200-pixel square has about 23% more pixels than a 1080-pixel square, but enlarging a small photo to reach it adds no captured detail. The planner above shows whether your chosen edge enlarges the photo or its cropped region.</p>
         <p className="mt-6 text-sm">Calculation method: the fit scale uses the longer source edge; the centered crop uses the shorter edge. These match SquarePic&apos;s framing behavior at the stated settings. Print sizes use pixels divided by PPI. Reviewed October 9, 2026.</p>
         <Link href="/" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--primary)] text-[var(--primary-fg)] font-bold">Choose your square size</Link>
-        <SquareOutputExample kind="product" />
         <RelatedGuides current="square-image-size" />
       </article>
     </>

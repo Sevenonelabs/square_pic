@@ -50,7 +50,7 @@ const STATIC_PAGES = [
   { path: "/editorial-standards", priority: 0.4, freq: "monthly" as const, modified: "2026-12-26" },
   { path: "/updates", priority: 0.4, freq: "weekly" as const, modified: "2026-12-24" },
   { path: "/contact", priority: 0.4, freq: "monthly" as const, modified: "2026-12-24" },
-  { path: "/faq", priority: 0.5, freq: "monthly" as const, modified: "2026-10-08" },
+  { path: "/faq", priority: 0.5, freq: "monthly" as const, modified: "2026-12-26" },
   { path: "/support", priority: 0.4, freq: "monthly" as const, modified: "2026-12-24" },
   { path: "/privacy", priority: 0.3, freq: "monthly" as const, modified: "2026-12-26" },
   { path: "/terms", priority: 0.3, freq: "monthly" as const, modified: "2026-12-24" },

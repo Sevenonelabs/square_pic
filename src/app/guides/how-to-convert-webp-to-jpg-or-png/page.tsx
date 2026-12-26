@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -13,6 +14,12 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-26";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const WEBP_CONVERSION_FILES = [
+  { src: "/examples/guides/grass-source.webp", label: "Original WebP (Q80)", width: 512, height: 512, size: "92.3 KiB", alt: "Fine grayscale grass and clover texture saved as WebP" },
+  { src: "/examples/guides/grass-converted.jpg", label: "Converted JPG (Q80)", width: 512, height: 512, size: "96.3 KiB", alt: "The same grass texture converted from WebP to JPG at quality 80" },
+  { src: "/examples/guides/grass-converted.png", label: "Converted PNG (lossless)", width: 512, height: 512, size: "389.3 KiB", alt: "The same grass texture converted from WebP to lossless PNG" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -138,6 +145,11 @@ export default function ConvertWebpGuide() {
             </tbody>
           </table>
         </div>
+
+        <OutputExample files={WEBP_CONVERSION_FILES}>
+          Converting the same fine-detail 512 × 512 grass WebP (92.3 KiB) to JPG at quality 80 raises file size slightly to 96.3 KiB because WebP encodes texture more compactly. Converting to lossless PNG avoids a second lossy pass, but expands the file to 389.3 KiB (over 4× larger).
+          <span className="mt-2 block">Texture by linolafett (CC0) · <Link href="/converter#sources" className={link}>Test sources</Link></span>
+        </OutputExample>
 
         <h2 id="steps" className={heading}>
           Step-by-step conversion in your browser

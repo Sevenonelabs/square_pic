@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -13,6 +14,22 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-26";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const RATIO_DIAGRAM_ITEMS = [
+  { label: "9:16", w: 36, h: 64, x: 10 },
+  { label: "2:3", w: 43, h: 64, x: 57 },
+  { label: "4:5", w: 51, h: 64, x: 111 },
+  { label: "1:1", w: 64, h: 64, x: 173 },
+  { label: "3:2", w: 96, h: 64, x: 248 },
+  { label: "16:9", w: 114, h: 64, x: 355 },
+  { label: "21:9", w: 149, h: 64, x: 480 },
+];
+
+const ASPECT_RATIO_FILES = [
+  { src: "/examples/product-source.webp", label: "Original 3:2", width: 900, height: 600, size: "68.1 KiB", alt: "Overhead espresso cup surrounded by coffee granules on a deep navy background in 3:2 landscape" },
+  { src: "/examples/product-fit.webp", label: "Solid fit 1:1", width: 900, height: 900, size: "43.5 KiB", alt: "Full 3:2 espresso photo fitted inside a 1:1 square with horizontal padding above and below" },
+  { src: "/examples/product-crop.webp", label: "Centered crop 1:1", width: 900, height: 900, size: "55.1 KiB", alt: "Centered 1:1 square crop of the espresso photo with left and right margins trimmed" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -142,6 +159,52 @@ export default function AspectRatioGuide() {
           </table>
         </div>
 
+        <figure className="my-6 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4">
+          <svg
+            viewBox="0 0 640 124"
+            role="img"
+            aria-label="Proportional comparison of common image aspect ratios from 9:16 portrait to 21:9 ultrawide"
+            className="w-full h-auto"
+          >
+            {RATIO_DIAGRAM_ITEMS.map(({ label, w, h, x }) => (
+              <g key={label}>
+                <rect
+                  x={x}
+                  y={16}
+                  width={w}
+                  height={h}
+                  rx={5}
+                  fill="var(--accent-soft)"
+                  stroke="var(--accent)"
+                  strokeWidth={2}
+                />
+                <text
+                  x={x + w / 2}
+                  y={16 + h / 2 + 4}
+                  textAnchor="middle"
+                  fill="var(--text-primary)"
+                  fontSize="11"
+                  fontWeight="700"
+                >
+                  {label}
+                </text>
+                <text
+                  x={x + w / 2}
+                  y={104}
+                  textAnchor="middle"
+                  fill="var(--text-tertiary)"
+                  fontSize="10.5"
+                >
+                  {(w / h).toFixed(2)}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <figcaption className="mt-2 border-t border-[var(--border-subtle)] pt-3 text-xs md:text-sm leading-relaxed text-[var(--text-secondary)]">
+            Seven common aspect ratios drawn at the same height (64 units) with their decimal width-to-height multiplier below each frame. A wider ratio gives more horizontal room; a taller ratio fills more of a phone screen.
+          </figcaption>
+        </figure>
+
         <h2 id="gcd-formula" className={heading}>
           How to calculate aspect ratio with GCD
         </h2>
@@ -168,6 +231,10 @@ export default function AspectRatioGuide() {
           <li><strong>16:9 photo (1920 × 1080) to 4:5 (8 × 10 print):</strong> Keeps 864 × 1080 px and trims 528 px from each side (55% removed).</li>
           <li><strong>9:16 portrait (1080 × 1920) to 16:9 desktop:</strong> Keeps 1080 × 608 px and trims 656 px from top and bottom (68% removed).</li>
         </ul>
+
+        <OutputExample files={ASPECT_RATIO_FILES}>
+          Changing a 3:2 landscape photo (900 × 600) to a 1:1 square (900 × 900). <strong>Solid fit</strong> preserves the full original frame by adding top and bottom padding. <strong>Centered crop</strong> fills the entire square by trimming 150 pixels from each side (33% of the frame width removed).
+        </OutputExample>
 
         <h2 id="convert-without-stretching" className={heading}>
           Three ways to change ratio safely

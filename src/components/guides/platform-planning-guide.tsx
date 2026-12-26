@@ -1,4 +1,4 @@
-import { ResizeExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { PlatformIcon } from "@/components/platform-icon";
@@ -48,6 +48,42 @@ const PLANNING = {
   },
 } as const;
 
+const PLATFORM_EXAMPLES = {
+  facebook: {
+    files: [
+      { src: "/examples/guides/fb-cover-source.webp", label: "Original 3:2", width: 900, height: 598, size: "71.8 KiB", alt: "General Rafael Urdaneta Bridge spanning calm water at 900 by 598 pixels" },
+      { src: "/examples/guides/fb-cover-fit.webp", label: "Solid fit (851 × 315)", width: 851, height: 315, size: "24.9 KiB", alt: "Bridge fitted inside an 851 by 315 Facebook Page cover keeping the full tower height" },
+      { src: "/examples/guides/fb-cover-crop.webp", label: "Centered crop (851 × 315)", width: 851, height: 315, size: "24.4 KiB", alt: "Centered 851 by 315 Facebook cover crop trimming the top of the bridge tower and lower water" },
+    ],
+    note: "Fitting a 3:2 photo into a wide 851 × 315 Page cover preserves the full bridge towers with side padding. Cropping fills the strip edge to edge but trims the top peak of the first tower.",
+    creditLabel: "General Rafael Urdaneta Bridge",
+    creditAuthor: "Wilfredo Rodríguez (CC0)",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
+  },
+  pinterest: {
+    files: [
+      { src: "/examples/guides/pin-flower-source.webp", label: "Original (600 × 788)", width: 600, height: 788, size: "60.7 KiB", alt: "Bright pink Alcea rosea flower photographed against a light background" },
+      { src: "/examples/guides/pin-flower-2x3.webp", label: "2:3 Pin (1000 × 1500)", width: 1000, height: 1500, size: "86.5 KiB", alt: "Flower placed inside a standard 1000 by 1500 Pinterest Pin canvas with soft padding" },
+      { src: "/examples/guides/pin-flower-1x1.webp", label: "1:1 Board cover", width: 1000, height: 1000, size: "84.3 KiB", alt: "Same flower cropped to a centered 1000 by 1000 square board cover" },
+    ],
+    note: "Compare a tall 2:3 standard Pin (1000 × 1500) with a 1:1 square board cover. Returning to the original file for the board cover avoids cropping the petals twice.",
+    creditLabel: "Alcea rosea",
+    creditAuthor: "George Chernilevsky (CC BY 4.0)",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Alcea_rosea_2025_G1.jpg",
+  },
+  tiktok: {
+    files: [
+      { src: "/examples/guides/tt-door-source.webp", label: "Original 2:3", width: 600, height: 890, size: "151.0 KiB", alt: "Colorful painted wooden door mural in Funchal at 600 by 890 pixels" },
+      { src: "/examples/guides/tt-door-fit.webp", label: "9:16 Blur fit (1080 × 1920)", width: 1080, height: 1920, size: "199.1 KiB", alt: "Painted door fitted inside a 1080 by 1920 vertical TikTok frame with matching blurred edges" },
+      { src: "/examples/guides/tt-door-crop.webp", label: "9:16 Crop (1080 × 1920)", width: 1080, height: 1920, size: "207.9 KiB", alt: "Painted door cropped edge to edge to fill a 1080 by 1920 vertical TikTok frame" },
+    ],
+    note: "Comparing Blur fit vs Crop on a 2:3 vertical photo at 1080 × 1920 (9:16). Blur fit preserves the entire doorway border, while Crop fills the full phone screen by trimming the outer frame.",
+    creditLabel: "ArT of opEN doors, Funchal",
+    creditAuthor: "Wikimedia Commons (CC BY-SA 3.0)",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:ArT_of_opEN_doors_project_-_Rua_de_Santa_Maria_-_Funchal_37.jpg",
+  },
+} as const;
+
 export type PlanningPlatform = keyof typeof PLANNING;
 
 export function platformPlanningMetadata(id: PlanningPlatform) {
@@ -75,7 +111,21 @@ export function PlatformPlanningGuide({ id }: { id: PlanningPlatform }) {
       <h2>{platform.name} image sizes for 2027 planning</h2>
       <PlatformReference platform={platform} />
       <PlacementPlanner platform={id} />
-      {page.sections.map((section) => <section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
+      {page.sections.map((section, idx) => (
+        <section key={section.title}>
+          <h2>{section.title}</h2>
+          <p>{section.text}</p>
+          {idx === 0 && (
+            <OutputExample files={[...PLATFORM_EXAMPLES[id].files]}>
+              {PLATFORM_EXAMPLES[id].note}{" "}
+              <Link href={`/resize/${platform.tool}`} className={link}>Open {platform.name} resizer</Link>.
+              <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+                Photo: <a href={PLATFORM_EXAMPLES[id].creditUrl} className="underline hover:text-[var(--accent)]">{PLATFORM_EXAMPLES[id].creditLabel}</a> · {PLATFORM_EXAMPLES[id].creditAuthor}.
+              </span>
+            </OutputExample>
+          )}
+        </section>
+      ))}
       <h2>Resize and check the download</h2>
       <ol className="list-decimal pl-5 space-y-2">
         <li>Open the <Link href={`/resize/${platform.tool}`} className={link}>{platform.name} image resizer</Link> and choose the target placement.</li>
@@ -83,7 +133,6 @@ export function PlatformPlanningGuide({ id }: { id: PlanningPlatform }) {
         <li>Choose fit with padding to keep the whole photo, or crop to fill the frame.</li>
         <li>Export a supported format, check the file dimensions and inspect the destination&apos;s upload preview.</li>
       </ol>
-      <ResizeExample platform={id} tutorial />
       <RelatedGuides current={`${slug}-2027`} />
     </article>
   </>;

@@ -1,8 +1,7 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
-import { UpscaleOutputExample } from "@/components/guides/upscale-output-example";
 import { TableOfContents } from "@/components/guides/table-of-contents";
 import { PrintSizePlanner } from "@/components/guides/image-planning-calculators";
 import { pageMetadata } from "@/lib/seo";
@@ -13,6 +12,12 @@ const TITLE = "How to Enlarge a Photo for Screens and Printing";
 const DESCRIPTION = "Learn how to enlarge a photo for screens or print. Calculate required pixels, check cropping and find a supported scale before exporting your image.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const ENLARGE_FILES = [
+  { src: "/examples/guides/enlarge-lighthouse-1x.webp", label: "Original 1×", width: 450, height: 300, size: "22.8 KiB", alt: "Kołobrzeg lighthouse at twilight at 450 by 300 pixels" },
+  { src: "/examples/guides/enlarge-lighthouse-2x.webp", label: "2× Crisp", width: 900, height: 600, size: "37.4 KiB", alt: "Same lighthouse enlarged 2x to 900 by 600 pixels using SquarePic Crisp sharpening" },
+  { src: "/examples/guides/enlarge-lighthouse-4x.webp", label: "4× Crisp", width: 1800, height: 1200, size: "68.8 KiB", alt: "Same lighthouse enlarged 4x to 1800 by 1200 pixels using SquarePic Crisp sharpening" },
+];
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, image: "/og/og-upscaler.png", article: true, publishedTime: "2026-10-09", modifiedTime: "2026-12-24" });
 
@@ -66,7 +71,13 @@ export default function EnlargePhotoGuide() {
 
         <h2 id="quality" className={heading}>Check quality before saving</h2>
         <p>Look for bright or dark outlines around edges, stronger grain in flat areas, and blocky patterns around text. Those are reasons to reduce sharpening or use a better source. Compare at the same display size first; then open the download at 100% to inspect individual pixels.</p>
-        <UpscaleOutputExample />
+        <OutputExample files={ENLARGE_FILES}>
+          Enlarged from 450 × 300 px with SquarePic&apos;s <strong>Crisp</strong> preset. Download all three files and open them at 100% zoom to compare brickwork, stair edges, and the deep twilight sky.{" "}
+          <Link href="/upscaler" className={link}>Try 2× and 4× in the Upscaler</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Latarnia_morska_w_Kolobrzegu.jpg" className="underline hover:text-[var(--accent)]">Latarnia morska w Kołobrzegu</a> by Jar.ciurus (CC BY 3.0).
+          </span>
+        </OutputExample>
         <p>Smoothing estimates the pixels between existing samples. Sharpening increases local edge contrast. Neither makes small unreadable text reliable. Adobe&apos;s <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html" className={link}>explanation of resampling</a> covers the difference between pixel dimensions and resolution settings.</p>
 
         <p className="mt-3">
@@ -93,7 +104,6 @@ export default function EnlargePhotoGuide() {
         <p>Changing the resolution label alone does not add pixels. At the same pixel dimensions, a higher PPI sets a smaller physical print size. Use the pixel target and source resolution in the planner to decide whether enlargement is needed.</p>
         <p className="mt-6 text-sm">Calculation method: print targets use inches × PPI. Scale and source PPI assume the photo fills the print, with cropping when shapes differ. Output limits match SquarePic&apos;s upscaler. Reviewed October 9, 2026.</p>
         <Link href="/upscaler" className="inline-flex min-h-11 items-center mt-8 px-5 py-3 rounded-md bg-[var(--primary)] text-[var(--primary-fg)] font-bold">Try a 2x enlargement</Link>
-        <WorkedExample tool="upscaler" tutorial />
         <RelatedGuides current="how-to-enlarge-a-photo" />
       </article>
     </>

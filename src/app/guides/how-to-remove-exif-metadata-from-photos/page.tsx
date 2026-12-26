@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OutputExample } from "@/components/guides/output-example";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { TableOfContents } from "@/components/guides/table-of-contents";
@@ -13,6 +14,12 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-26";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const EXIF_STRIP_FILES = [
+  { src: "/examples/guides/gravel-with-exif.jpg", label: "With EXIF + GPS", width: 512, height: 512, size: "90.4 KiB", alt: "Grayscale gravel texture JPEG containing sample EXIF camera and GPS metadata" },
+  { src: "/examples/guides/gravel-clean.jpg", label: "Stripped JPEG · Q80", width: 512, height: 512, size: "82.1 KiB", alt: "The same gravel texture re-encoded to JPEG with EXIF and GPS removed" },
+  { src: "/examples/guides/gravel-clean.png", label: "Stripped PNG (lossless)", width: 512, height: 512, size: "397.3 KiB", alt: "The same gravel texture re-encoded to PNG with EXIF and GPS removed" },
+];
 
 const FAQ_ITEMS = [
   {
@@ -146,9 +153,13 @@ export default function RemoveExifGuide() {
         <h2 id="how-canvas-strips" className={heading}>
           How browser re-encoding removes metadata
         </h2>
-        <p className="mb-6">
+        <p className="mb-4">
           When a SquarePic tool opens your file, the browser decodes only the visible pixel grid onto an HTML5 Canvas element. When you click Download, the browser encodes a brand-new PNG, JPEG, or WebP file directly from those pixels. Original EXIF, GPS, XMP, and thumbnail header blocks are not copied over.
         </p>
+        <OutputExample files={EXIF_STRIP_FILES}>
+          The sample source JPEG embeds synthetic EXIF tags (<code>Make: ExampleCam</code>, <code>Model: Demo-X100</code>, <code>DateTime: 2026:12:01 14:32:08</code>) and GPS coordinates (<code>37°46&apos;29.6&quot;N, 122°25&apos;9.8&quot;W</code>). Download all three files and check them in your OS file inspector: both re-encoded outputs contain zero EXIF or GPS blocks.
+          <span className="mt-2 block">Texture by CC0Textures (CC0) · <Link href="/converter#sources" className={link}>Test sources</Link></span>
+        </OutputExample>
 
         <h2 id="steps" className={heading}>
           Step-by-step: strip EXIF locally

@@ -1,4 +1,4 @@
-import { WorkedExample } from "@/components/guides/worked-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
@@ -11,6 +11,11 @@ const TITLE = "How to Convert Image to 300 DPI for Printing";
 const DESCRIPTION = "Learn how to convert any 72 DPI image to 300 DPI for physical printing. Calculate exact pixels and print dimensions without Photoshop or cloud uploads.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const DPI_EXAMPLE_FILES = [
+  { src: "/examples/guides/dpi-roses-72.png", label: "72 DPI PNG (8.33 × 6.25 in)", width: 600, height: 450, size: "464.4 KiB", alt: "Soft pink garden roses stored as a 600 by 450 PNG tagged at 72 DPI" },
+  { src: "/examples/guides/dpi-roses-300.png", label: "300 DPI PNG (2.00 × 1.50 in)", width: 600, height: 450, size: "464.4 KiB", alt: "Identical 600 by 450 roses PNG updated with a 300 DPI pHYs density header" },
+];
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -149,6 +154,13 @@ export default function ConvertTo300DpiGuide() {
         <p className="mb-6">
           SquarePic&apos;s <Link href="/dpi-converter" className={link}>300 DPI Converter</Link> supports both modes. Choose <strong>Metadata-only</strong> to rewrite the PNG <code>pHYs</code> or JPEG <code>JFIF APP0</code> density header (1 to 2400 DPI) without altering pixels. Choose <strong>Resample</strong> when you want to scale pixel dimensions to match a physical print size in inches or centimeters. Note that WebP does not use standard PNG or JPEG DPI chunks, so export as PNG or JPEG for print labs. For more detail, read <Link href="/guides/image-resolution-vs-dpi-vs-ppi" className={link}>resolution vs DPI vs PPI</Link>.
         </p>
+        <OutputExample files={DPI_EXAMPLE_FILES}>
+          Both downloads are byte-for-byte identical in file size (475,590 bytes) and pixel count (600 × 450). Only the PNG <code>pHYs</code> chunk changed—from <strong>2,835</strong> pixels/m (72 DPI) to <strong>11,811</strong> pixels/m (300 DPI)—which changes the print size from 8.33 × 6.25 in to 2.00 × 1.50 in in print apps that honor the tag.{" "}
+          <Link href="/dpi-converter" className={link}>Convert your image in the 300 DPI tool</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:At_rose_garden_in_Flower_festival_commemorative_park._%E8%8A%B1%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92%E3%81%AE%E3%83%90%E3%83%A9_(6774573542).jpg" className="underline hover:text-[var(--accent)]">Pink roses garden</a> by T.Kiya (CC BY-SA 2.0).
+          </span>
+        </OutputExample>
 
         <h2 id="what-if-too-small" className={heading}>What if My Image Doesn&apos;t Have Enough Pixels?</h2>
         <p className="mb-6">
@@ -166,7 +178,6 @@ export default function ConvertTo300DpiGuide() {
           <li>Keep a copy of the master file at full resolution. If you later need a larger print, you can start again from the best source rather than from a compressed upload.</li>
         </ul>
 
-        <WorkedExample tool="dpi-converter" tutorial />
         <RelatedGuides current={PATH} />
       </article>
     </>

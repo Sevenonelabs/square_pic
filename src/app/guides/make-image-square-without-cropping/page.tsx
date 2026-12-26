@@ -1,6 +1,6 @@
 import { PlatformTitle } from "@/components/platform-icon";
 import { TableOfContents } from "@/components/guides/table-of-contents";
-import { SquareOutputExample } from "@/components/guides/square-output-example";
+import { OutputExample } from "@/components/guides/output-example";
 import Link from "next/link";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { pageMetadata } from "@/lib/seo";
@@ -11,6 +11,12 @@ const PATH = "/guides/make-image-square-without-cropping";
 const TITLE = "How to Make an Image Square Without Cropping";
 const linkStyle = "text-[var(--accent)] hover:underline";
 const headingStyle = "text-[1.2rem] font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+
+const SQUARE_CAKE_FILES = [
+  { src: "/examples/guides/square-cake-source.webp", label: "Original 3:2", width: 900, height: 600, size: "147.2 KiB", alt: "Slice of apple cake with vanilla ice cream on blue gingham cloth in 3:2 landscape" },
+  { src: "/examples/guides/square-cake-blur.webp", label: "Blur fit 1:1", width: 900, height: 900, size: "142.8 KiB", alt: "Full 3:2 cake photo fitted into a 900 by 900 square with soft blurred top and bottom bands" },
+  { src: "/examples/guides/square-cake-solid.webp", label: "Solid fit 1:1", width: 900, height: 900, size: "138.6 KiB", alt: "Full 3:2 cake photo fitted into a 900 by 900 square with clean pale gray-blue solid padding" },
+];
 
 export const metadata = pageMetadata({
   title: "How to Make an Image Square Without Cropping",
@@ -129,11 +135,17 @@ export default function SquarePhotoGuide() {
         <h2 id="choose-background" className={headingStyle}>Choose a background that supports the photo</h2>
         <p className="mb-3">The background is part of the composition, not empty waste space. A Solid fill sampled from a calm area of the photo, such as a wall or sky, often blends more naturally than pure white. For product listings, a clean white or light neutral background can look intentional and consistent across a catalog. For logos and stickers, Transparent plus PNG lets the destination page show whatever color or pattern sits behind the image.</p>
         <p className="mb-3">Blur works well when the photo has color and texture that would look odd as a flat block. Keep the subject centered and avoid zooming in, since the blurred band is built from the same image. If a portrait has important text or a second person near one side, compare Blur with Solid before choosing: a plain background can keep attention on the subject, while a busy blurred edge may compete with it. Preview at the final thumbnail size as well as full size, because small previews make padding feel wider and can change which version looks balanced.</p>
+        <OutputExample files={SQUARE_CAKE_FILES}>
+          Both square exports keep 100% of the plate and cloth at Zoom 100% and Outer Border 0%. <strong>Blur fit</strong> extends the tablecloth pattern naturally, while <strong>Solid fit</strong> (#E9EEF5) creates clean minimalist framing.{" "}
+          <Link href="/" className={linkStyle}>Try Blur and Solid modes in the Square Image Maker</Link>.
+          <span className="mt-2 block text-xs text-[var(--text-tertiary)]">
+            Photo: <a href="https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg" className="underline hover:text-[var(--accent)]">Apple cake with vanilla ice cream</a> by W.carter (CC0).
+          </span>
+        </OutputExample>
         <h2 className={headingStyle} id="will-instagram-still-crop-the-result"><PlatformTitle title={"Will Instagram still crop the result?"} /></h2>
         <p>Your exported file remains square, but feed views, grid previews, and circular profile pictures can display it differently. Inspect the destination&apos;s preview before publishing. For vertical content, use the <Link href="/guides/instagram-reels-stories-guide" className={linkStyle}>Reels and Stories dimensions guide</Link>; a 9:16 Story needs a different canvas from a 1:1 post.</p>
         <p className="mt-6">This guide describes SquarePic&apos;s fit and centered-crop controls. The dimension examples are calculated from the stated source and output sizes, rather than platform display guarantees.</p>
         <Link href="/" className="inline-block mt-6 px-5 py-3 rounded-md bg-[var(--primary)] text-[var(--primary-fg)] font-bold">Make your photo square</Link>
-        <SquareOutputExample />
         <RelatedGuides current="make-image-square-without-cropping" />
       </article>
     </>
