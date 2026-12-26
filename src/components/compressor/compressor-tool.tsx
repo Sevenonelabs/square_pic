@@ -1,7 +1,7 @@
 "use client";
 import { isImageFile } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
-import { downloadBlob, downloadImage } from "@/lib/image-export";
+import { downloadBlob, downloadImage, uniqueArchiveName } from "@/lib/image-export";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
@@ -196,10 +196,7 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
         const ext = item.compressedBlob!.type === "image/webp" ? "webp" : "jpg";
         const cleanName = item.name.substring(0, item.name.lastIndexOf(".")) || item.name;
         const base = `${cleanName}_compressed`;
-        let filename = `${base}.${ext}`;
-        let suffix = 2;
-        while (usedNames.has(filename.toLowerCase())) filename = `${base}_${suffix++}.${ext}`;
-        usedNames.add(filename.toLowerCase());
+        const filename = uniqueArchiveName(usedNames, base, ext);
         zip.file(filename, item.compressedBlob!);
       });
       const content = await zip.generateAsync({ type: "blob" });

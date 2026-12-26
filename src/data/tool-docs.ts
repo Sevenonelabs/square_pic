@@ -909,7 +909,7 @@ export const TOOL_DOCS: ToolDoc[] = [
     overview:
       "When you have a folder of product photos, thumbnails, or scans that all need enlarging, doing them one by one is slow. The Batch Image Upscaler processes an entire queue locally and packages the results into a single ZIP file.",
     howItWorks:
-      "Files are queued and processed sequentially in browser memory with your chosen scale factor and sharpen level to keep RAM usage predictable, then bundled client-side using JSZip into a single downloadable archive.",
+      "Files are queued and processed up to two at a time in browser memory with your chosen scale factor and sharpen level to keep RAM usage predictable, then bundled client-side using JSZip into a single downloadable archive.",
     formats: {
       input: "Multiple JPEG, PNG, or WebP files",
       output: "Individual PNG, JPEG, WebP files or a bulk ZIP archive",
@@ -920,7 +920,7 @@ export const TOOL_DOCS: ToolDoc[] = [
       beforeLabel: "Queued source",
       afterSrc: "/examples/lab/coffee-2x.png",
       afterLabel: "Batch 2× output",
-      caption: "Batch-processed images upscaled sequentially in browser memory and packaged into a ZIP.",
+      caption: "Batch-processed images upscaled in browser memory and packaged into a ZIP.",
     },
     useCases: [
       "Enlarging an entire set of e-commerce product photos or blog thumbnails to 2× or 4K.",
@@ -957,7 +957,7 @@ export const TOOL_DOCS: ToolDoc[] = [
     steps: [
       "Select or drag a set of images into the batch queue.",
       "Choose your target scale factor (2×, 3×, 4×, or 4K), sharpen level, and output format.",
-      "Wait for local sequential processing to finish.",
+      "Wait for the completed count and check any errors before downloading.",
       "Download individual files or click Download All (ZIP).",
     ],
     tips: [

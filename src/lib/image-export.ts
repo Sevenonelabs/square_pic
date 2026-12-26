@@ -49,3 +49,13 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.click();
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 10000);
 }
+
+export function uniqueArchiveName(usedNames: Set<string>, base: string, extension: string) {
+  let filename = `${base}.${extension}`;
+  let suffix = 2;
+  while (usedNames.has(filename.toLowerCase())) {
+    filename = `${base}_${suffix++}.${extension}`;
+  }
+  usedNames.add(filename.toLowerCase());
+  return filename;
+}

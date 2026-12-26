@@ -34,7 +34,7 @@ export default function EditorialStandardsPage() {
           name: TITLE,
           description: DESCRIPTION,
           url: `${SITE_URL}${PATH}`,
-          dateModified: "2026-12-24",
+          dateModified: "2026-12-26",
           isPartOf: { "@type": "WebSite", name: "SquarePic", url: SITE_URL },
         }}
       />
@@ -71,6 +71,17 @@ export default function EditorialStandardsPage() {
           <Link href="/converter#benchmark">ten-photo format comparison</Link> includes originals, converted files and
           measured sizes, and the worked examples in guides reference the same sample images and settings as the live
           editor.
+        </p>
+
+        <h2 className={heading}>Where the example photos come from</h2>
+        <p>
+          Our fit-and-crop examples use a{" "}
+          <a href="https://unsplash.com/photos/woman-in-white-crew-neck-shirt-smiling-IF9TK5Uy-KI">portrait by Jake Nackos</a> and a{" "}
+          <a href="https://unsplash.com/photos/unpaired-red-nike-sneaker-164_6wVEHfI">sneaker photo by Ryan Waring</a>,
+          both published under the <a href="https://unsplash.com/license">Unsplash License</a>.
+          For the ten-photo conversion test, the <Link href="/converter#sources">credits beside the measurements</Link>{" "}
+          identify the creator or source and the usage terms for each original. The downloadable exports let you compare
+          the edited images with those originals.
         </p>
 
         <h2 className={heading}>How guides are researched</h2>

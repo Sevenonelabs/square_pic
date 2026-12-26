@@ -2,7 +2,7 @@
 
 import { isImageFile } from "@/lib/image-input";
 import { useObjectUrls } from "@/lib/use-object-urls";
-import { downloadBlob, downloadImage, canvasBlob } from "@/lib/image-export";
+import { downloadBlob, downloadImage, canvasBlob, uniqueArchiveName } from "@/lib/image-export";
 import { useState, useRef, useCallback } from "react";
 import { ImageSquareIcon } from "@phosphor-icons/react";
 import { ToolPageHeader } from "@/components/ui/tool-page-header";
@@ -69,8 +69,7 @@ export function BatchUpscalerTool() {
       setNotice("");
       const newItems: BatchItem[] = [];
 
-      for (let i = 0; i < fileList.length; i++) {
-        const file = fileList[i];
+      for (const file of Array.from(fileList)) {
         if (!isImageFile(file)) {
           setNotice("Choose valid image files (PNG, JPG, or WebP).");
           continue;
@@ -148,8 +147,15 @@ export function BatchUpscalerTool() {
     }
   }, [computeTarget, scaleOption]);
 
+  function invalidateResults() {
+    setItems((prev) => prev.map((item) => ({
+      ...item, status: "ready", upscaledBlob: null, error: undefined,
+    })));
+  }
+
   const handleScaleChange = useCallback(
     (opt: ScaleOption) => {
+      if (opt === scaleOption) return;
       setScaleOption(opt);
       setItems((prev) =>
         prev.map((item) => {
@@ -160,12 +166,13 @@ export function BatchUpscalerTool() {
             targetHeight: target.height,
             targetScale: target.scale,
             status: "ready",
+            error: undefined,
             upscaledBlob: null,
           };
         })
       );
     },
-    [computeTarget]
+    [computeTarget, scaleOption]
   );
 
   const removeItem = useCallback((id: string) => {
@@ -255,13 +262,14 @@ export function BatchUpscalerTool() {
     setZipProgress(0);
     try {
       const zip = new JSZip();
+      const usedNames = new Set<string>();
       const ext = format === "jpeg" ? "jpg" : format;
       const scaleTag = scaleOption === "4k" ? "4k" : `${scaleOption}x`;
 
       for (let i = 0; i < doneItems.length; i++) {
         const item = doneItems[i];
         const base = item.name.substring(0, item.name.lastIndexOf(".")) || item.name;
-        const filename = `${base}_${scaleTag}.${ext}`;
+        const filename = uniqueArchiveName(usedNames, `${base}_${scaleTag}`, ext);
         zip.file(filename, item.upscaledBlob!);
         setZipProgress(Math.round(((i + 1) / doneItems.length) * 50));
       }
@@ -306,7 +314,7 @@ export function BatchUpscalerTool() {
               accept="image/png,image/jpeg,image/webp"
               onFiles={(files) => { if (files.length > 0) addFiles(files); }}
               title="Upload images to upscale in bulk"
-              hint="Up to 50 photos · PNG, JPG or WebP · up to 30 MB each"
+              hint="Multiple PNG, JPG or WebP files · up to 30 MB each"
               buttonLabel="Choose images"
             />
             <button
@@ -328,7 +336,7 @@ export function BatchUpscalerTool() {
           )}
 
           {/* Shared settings */}
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-4">
+          <fieldset disabled={isProcessing || zipProgress !== null} className="flex min-w-0 flex-wrap items-end gap-x-6 gap-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-4">
             <div className="flex flex-col gap-1.5">
               <span className="setting-label">Target scale</span>
               <div className="flex gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sunken)] p-1">
@@ -365,7 +373,11 @@ export function BatchUpscalerTool() {
                     key={lvl}
                     type="button"
                     aria-pressed={sharpenLevel === lvl}
-                    onClick={() => setSharpenLevel(lvl)}
+                    onClick={() => {
+                      if (lvl === sharpenLevel) return;
+                      setSharpenLevel(lvl);
+                      invalidateResults();
+                    }}
                     className={`h-8 rounded-lg px-3 text-[13px] font-medium capitalize transition-colors ${
                       sharpenLevel === lvl
                         ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
@@ -386,7 +398,11 @@ export function BatchUpscalerTool() {
                     key={fmt}
                     type="button"
                     aria-pressed={format === fmt}
-                    onClick={() => setFormat(fmt)}
+                    onClick={() => {
+                      if (fmt === format) return;
+                      setFormat(fmt);
+                      invalidateResults();
+                    }}
                     className={`h-8 rounded-lg px-3 text-[13px] font-medium uppercase transition-colors ${
                       format === fmt
                         ? "bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]"
@@ -402,10 +418,13 @@ export function BatchUpscalerTool() {
             {format !== "png" && (
               <div className="flex min-w-[180px] flex-1 flex-col gap-1.5">
                 <span className="setting-label">Quality · {jpegQuality}%</span>
-                <input type="range" min={50} max={100} value={jpegQuality} aria-label="Output quality" onChange={(event) => setJpegQuality(Number(event.target.value))} />
+                <input type="range" min={50} max={100} value={jpegQuality} aria-label="Output quality" onChange={(event) => {
+                  setJpegQuality(Number(event.target.value));
+                  invalidateResults();
+                }} />
               </div>
             )}
-          </div>
+          </fieldset>
 
           {/* Action Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-5 py-4 rounded-xl">
@@ -427,6 +446,7 @@ export function BatchUpscalerTool() {
                 className="hidden"
                 onChange={(e) => {
                   if (e.target.files && e.target.files.length > 0) addFiles(e.target.files);
+                  e.target.value = "";
                 }}
               />
               <button
@@ -468,6 +488,7 @@ export function BatchUpscalerTool() {
               {anyDone && (
                 <button
                   onClick={downloadAllZip}
+                  disabled={isProcessing || zipProgress !== null}
                   className="px-4 py-2.5 rounded-lg bg-[var(--accent)] hover:brightness-110 text-xs font-extrabold text-[var(--accent-foreground)] cursor-pointer shadow-lg flex items-center gap-1.5 transition-all"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

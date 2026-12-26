@@ -1,7 +1,7 @@
 import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { PixelArtTool } from "@/components/pixel-art/pixel-art-tool";
-import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
+import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
@@ -15,37 +15,6 @@ export const metadata = pageMetadata({
 
 const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
 const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
-
-const questions = [
-  {
-    question: "Why do standard image upscalers blur pixel art and game sprites?",
-    answer: "Standard upscalers (and typical photo editors) apply bilinear or bicubic filtering to blend adjacent pixels into smooth photographic gradients. For pixel art, retro sprites, and Minecraft textures, this blending erases deliberate block boundaries, producing muddy, smeared colors and blurry halos.",
-  },
-  {
-    question: "What is nearest-neighbor scaling?",
-    answer: "Nearest-neighbor scaling is a point-sampling algorithm that maps each output pixel to the single closest pixel in the original source graphic. Because it never computes color averages between adjacent pixels, every original pixel expands into a crisp, razor-sharp square with 100% color integrity.",
-  },
-  {
-    question: "What scaling presets are best for retro game sprites?",
-    answer: "Whole integer multiples like 2x, 4x, 8x, and 16x are required. Non-integer scaling (such as 1.5x or 2.7x) causes pixel shimmering, where some pixel columns render 2px wide while neighboring columns render 3px wide. Integer multiples ensure every pixel remains identical in proportion.",
-  },
-  {
-    question: "Does this upscaler preserve transparent PNG backgrounds?",
-    answer: "Yes. Alpha transparency channels are preserved losslessly. When you upscale a character sprite, item icon, or tileset with a transparent background, the output retains crisp alpha cutouts without edge bleeding.",
-  },
-  {
-    question: "What is the Multi-Size Asset Pack (ZIP) export?",
-    answer: "The Asset Pack feature exports all standard game engine and web icon resolutions (1x, 2x, 4x, 8x, 16x) packed into a single zip file. This allows indie developers to immediately populate mipmaps, high-DPI retina displays, and web favicons without manual resizing.",
-  },
-  {
-    question: "What does the Palette Inspector do?",
-    answer: "The palette inspector analyzes the uploaded sprite, detects every unique color in the graphic, calculates pixel frequency percentages, and allows one-click copying of exact hexadecimal color codes directly to your clipboard.",
-  },
-  {
-    question: "Are my game sprites uploaded to any remote server?",
-    answer: "No. All scaling algorithms, palette extraction, and ZIP compression execute locally in your web browser using HTML5 Canvas and JavaScript. Your intellectual property, game prototypes, and unreleased sprites never leave your machine.",
-  },
-];
 
 export default function PixelArtUpscalerPage() {
   return (
@@ -62,7 +31,6 @@ export default function PixelArtUpscalerPage() {
         description="Upscale pixel art, game sprites, and retro textures using nearest-neighbor scaling with 2x, 4x, 8x, and 16x integer presets and ZIP asset pack export."
         dateModified="2026-12-12"
       />
-      <FAQPageSchema questions={questions} />
 
       <PixelArtTool />
       <WorkedExample tool="pixel-art-upscaler" />
@@ -71,7 +39,7 @@ export default function PixelArtUpscalerPage() {
 
       <ToolLinks current="/pixel-art-upscaler" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
+      <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>Why Nearest-Neighbor is Critical for Pixel Art & Game Sprites</h2>
         <p>
           In photographic enlargement, algorithms calculate weighted color averages between neighboring pixels to eliminate harsh jagged edges. In pixel art, however, <strong>the pixel grid is the art form itself</strong>. Every individual colored square represents an intentional creative choice.

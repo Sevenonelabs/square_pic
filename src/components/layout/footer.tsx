@@ -1,3 +1,4 @@
+import { FooterBar } from "./footer-bar";
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { TOOL_CATALOG } from "@/data/tool-catalog";
@@ -17,7 +18,7 @@ const NAV = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-base)] px-6 py-4 max-md:px-4 lg:py-2">
+    <FooterBar>
       <div className="mx-auto grid max-w-[1000px] grid-cols-[1fr_auto_1fr] items-start gap-6 max-md:grid-cols-1 max-md:gap-4 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-x-4 lg:gap-y-1">
         <div className="flex flex-col gap-1 lg:contents">
           <span className="flex items-center gap-2 text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
@@ -75,6 +76,6 @@ export function Footer() {
           Contact the SquarePic team
         </Link>
       </p>
-    </footer>
+    </FooterBar>
   );
 }

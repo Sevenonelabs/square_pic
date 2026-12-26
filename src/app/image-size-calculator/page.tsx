@@ -76,15 +76,15 @@ export default function ImageSizeCalculatorPage() {
         { name: "Home", url: SITE },
         { name: "Image Size Calculator", url: `${SITE}/image-size-calculator` },
       ]} />
-      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-12" />
+      <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-26" />
       <section className="max-w-[800px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
         <ToolPageHeader
-          title="Image Size Calculator & Aspect Ratios"
+          title="Image Size Calculator"
           description="Enter pixel dimensions to find the aspect ratio and megapixels. Choose a new width to calculate the proportional height or find a matching preset."
         />
 
         <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 sm:p-5">
-          <h2 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-3">Search by Dimensions</h2>
+          <h2 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-3">Calculate aspect ratio and resize dimensions</h2>
           <div className="flex items-end gap-3 mb-2">
             <div className="flex-1">
               <label htmlFor="image-width" className="text-[13px] font-medium text-[var(--text-tertiary)] mb-1 block">Width (px)</label>
@@ -230,7 +230,7 @@ export default function ImageSizeCalculatorPage() {
 
       <section className="mb-10">
         <h2 className="text-[1.2rem] font-extrabold text-[var(--text-primary)] mb-4">Try a 3:2 photograph</h2>
-        <p className="mb-6">Use the <a download href="/examples/lab/coffee.png" className="text-[var(--accent)] underline">600 × 400 coffee photo</a>. Enter 600 and 400, then set the target width to 1080. The proportional height is 720. To fit that photo on a 1080 × 1350 portrait canvas, add 315 pixels above and below. <a download className="text-[var(--accent)] underline" href="/examples/lab/instagram-fit.webp">Download the fitted example</a>.</p>
+        <p className="mb-6">Use the <a download href="/examples/lab/coffee.png" className="text-[var(--accent)] underline">600 × 400 coffee photo</a>. Enter 600 and 400, then set the target width to 1080. The proportional height is 720. To make a square instead, <Link href="/guides/square-image-size#planner" className="text-[var(--accent)] underline">compare padding and cropping for a 1:1 image</Link>. To fit that photo on a 1080 × 1350 portrait canvas, add 315 pixels above and below. <a download className="text-[var(--accent)] underline" href="/examples/lab/instagram-fit.webp">Download the fitted example</a>.</p>
         <h2 className="text-[1.2rem] font-extrabold text-[var(--text-primary)] mb-4">Why Image Dimensions Matter</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5">

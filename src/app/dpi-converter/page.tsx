@@ -1,7 +1,7 @@
 import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { DpiConverterTool } from "@/components/dpi-converter/dpi-converter-tool";
-import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
+import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
@@ -14,33 +14,6 @@ export const metadata = pageMetadata({
 });
 
 const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
-
-const questions = [
-  {
-    question: "What does DPI mean for digital images and printing?",
-    answer: "DPI stands for Dots Per Inch. It measures the physical resolution or density of an image when transferred to paper. While screens display images using pixel dimensions (regardless of DPI), commercial photo printers and print labs require 300 DPI so every inch contains 300 ink dots for fine photographic detail.",
-  },
-  {
-    question: "Does changing 72 DPI to 300 DPI make an image sharper on screen?",
-    answer: "No. On digital screens, images render strictly based on pixel width and height. Converting metadata from 72 to 300 DPI does not change screen rendering, but it tells printers to condense those pixels into a sharper physical print size without blurry pixelation.",
-  },
-  {
-    question: "How do I calculate physical print size from image pixels?",
-    answer: "Divide pixel width and height by your target DPI: Print Width (inches) = Pixels / 300. For example, a 3000 × 2400 pixel image printed at 300 DPI produces an exact 10 × 8 inch print.",
-  },
-  {
-    question: "Does SquarePic embed real DPI metadata into the file?",
-    answer: "Yes. SquarePic embeds standard pHYs chunks in PNG files and JFIF APP0 density markers in JPEG files. When you open the exported file in Adobe Photoshop, GIMP, InDesign, or Windows file properties, it displays 300 DPI.",
-  },
-  {
-    question: "What if my image doesn't have enough pixels for 300 DPI?",
-    answer: "If your image has lower resolution than required for your desired frame size (e.g. attempting to print an 8×10 with a small 1080p photo), you can upscale it using our non-AI 4K Image Upscaler to multiply pixel count before printing.",
-  },
-  {
-    question: "Are my photos uploaded to a remote server?",
-    answer: "Never. All DPI metadata injection and print calculations execute 100% locally in your web browser. Your private photographs never leave your device.",
-  },
-];
 
 export default function DpiConverterPage() {
   return (
@@ -57,7 +30,6 @@ export default function DpiConverterPage() {
         description="Convert 72 DPI images to 300 DPI print-ready metadata. Calculate exact print dimensions for standard photo frames and posters."
         dateModified="2026-12-12"
       />
-      <FAQPageSchema questions={questions} />
 
       <DpiConverterTool />
       <WorkedExample tool="dpi-converter" />
@@ -66,7 +38,7 @@ export default function DpiConverterPage() {
 
       <ToolLinks current="/dpi-converter" />
 
-      <section className="max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
+      <section className="w-full min-w-0 max-w-[900px] mx-auto px-4 pb-16 text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
         <h2 className={heading}>What a 300 DPI tag tells a printer</h2>
         <p>
           Most images saved from the internet, smartphones, or digital cameras default to 72 or 96 DPI metadata. While 72 DPI looks crisp on phone and laptop displays, submitting a 72 DPI file to professional print labs (such as Shutterfly, Printful, Walgreens, or art galleries) often triggers low-resolution warnings or unexpected formatting issues.

@@ -123,6 +123,17 @@ export function ResizeExample({ platform, tutorial = false }: { platform: string
   );
 }
 
+const conversionChecks: Record<string, string> = {
+  "png-to-jpg": "At quality 80 the coffee photo fits under a 50 KiB upload limit. Inspect the thin rim of the cup before choosing a lower setting. This sample is opaque. For a transparent product cutout, also check how the edge looks on white.",
+  "png-to-webp": "The WebP of the coffee cup is about 38 KiB at quality 80. If you use this export on a storefront, inspect the spoon and saucer at full resolution. To test transparency separately, repeat with your own logo over the storefront background.",
+  "jpg-to-webp": "At quality 80 the launch photo drops from about 110 KiB to 26 KiB. Open the downloads at actual size and compare the tower against the sky before replacing the original on a page.",
+  "jpg-to-png": "The PNG needs about four times the storage of the launch JPEG. Zoom into the sky in both files. Converting preserves the decoded sky for further edits, including any banding already visible.",
+  "webp-to-png": "This 38 KiB WebP expands to about 463 KiB as a PNG. Use the larger copy when an editor requires PNG. The cup still spans the same number of pixels in both files.",
+  "webp-to-jpg": "For a JPG-only upload, the coffee photo converts to roughly 45 KiB at quality 80. The JPEG takes more space than the WebP you started with. Compare it with the upload limit before lowering quality.",
+  "png-to-ico": "The whole coffee photo produces a rectangular icon. To make a square favicon, crop around the cup first. Preview at 16 pixels wide to see whether the handle is still recognizable.",
+  "jpg-to-ico": "The launch scene shrinks from 640 pixels across to 256. At browser-tab size the tower occupies only a sliver of the icon. Crop closely around its silhouette and compare the two icons at the same display size.",
+};
+
 export function ConversionExample({ slug }: { slug: string }) {
   const [from, to] = slug.split("-to-");
   const source = from === "jpg" ? sourceRocket : from === "png" ? sourceCup : sample("coffee-export.webp", "Original WebP", cup);
@@ -131,10 +142,7 @@ export function ConversionExample({ slug }: { slug: string }) {
     <section className={section}>
       <h2 className={heading}>Try this {from.toUpperCase()} file</h2>
       <OutputExample files={[source, result]}>
-        Download the original and select {to.toUpperCase()}.
-        {to === "ico" ? " The longer side shrinks to 256 pixels. Check the icon at toolbar size, where small details can disappear." :
-          to === "png" ? " The larger file stores decoded pixels losslessly. Look closely at edges to see which compression artifacts remain from the original." :
-          " Set quality to 80. Compare the file sizes and inspect the shadows at full size before lowering quality further."}
+        {conversionChecks[slug]}
         <Link className={`mt-2 block ${link}`} href="/converter#benchmark">Compare ten photos across three formats</Link>
       </OutputExample>
     </section>

@@ -20,18 +20,26 @@ with sync_playwright() as p:
  if engine=="chromium":options["executable_path"]=os.getenv("CHROME_PATH","C:/Users/shiva/plugins/claude-seo/ms-playwright/chromium-1243/chrome-win64/chrome.exe")
  b=getattr(p,engine).launch(**options)
  c=b.new_context(viewport={"width":1366,"height":900},accept_downloads=True)
- c.route("**/google-analytics.com/**",lambda route:route.abort())
- c.route("**/googletagmanager.com/**",lambda route:route.abort())
- OBSERVE="""window.auditEvents=[];window.auditBlobs=[];
+ c.route("**google-analytics.com/**",lambda route:route.abort())
+ c.route("**googletagmanager.com/**",lambda route:route.abort())
+ OBSERVE="""localStorage.setItem("squarepic-optional-analytics", "enabled");
+ window.auditEvents=[];window.auditBlobs=[];
  window.dataLayer=window.dataLayer||[];const push=window.dataLayer.push.bind(window.dataLayer);
  window.dataLayer.push=function(...args){args.forEach(a=>{if(a&&a[0]==='event'&&a[1].startsWith('tool_'))auditEvents.push(Array.from(a))});return push(...args)};
  const make=URL.createObjectURL.bind(URL);URL.createObjectURL=function(b){auditBlobs.push({type:b.type,size:b.size});return make(b)};"""
  c.add_init_script(OBSERVE)
  page=c.new_page()
+ def choose_file(file):
+  picker = page.get_by_role("button", name=re.compile(r"^(Choose images?|Upload your image)$", re.I)).first
+  with page.expect_file_chooser() as opened:
+   picker.click()
+  opened.value.set_files(file)
+
  def nav(route,upload=True,fixture=FIXTURE):
-  page.goto(BASE+route,wait_until="networkidle")
+  page.goto(BASE+route,wait_until="domcontentloaded")
+  page.wait_for_function("typeof window.gtag === 'function'")
   page.evaluate("auditEvents=[];auditBlobs=[]")
-  if upload: page.locator('input[type=file]').first.set_input_files(str(fixture))
+  if upload: choose_file(str(fixture))
  def record(name,action,fmt=None,size=None,source=None):
   with page.expect_download() as info:action()
   dl=info.value;dest=OUT/(name+"-"+dl.suggested_filename);dl.save_as(str(dest))
@@ -86,7 +94,7 @@ with sync_playwright() as p:
  assert not page.locator('script[type="application/ld+json"]').evaluate_all("els=>els.some(e=>JSON.parse(e.textContent)['@type']==='WebApplication')")
  # Invalid inputs must produce an error without download.
  nav("/converter",False)
- page.locator('input[type=file]').set_input_files({"name":"broken.png","mimeType":"image/png","buffer":b"not an image"})
+ choose_file({"name":"broken.png","mimeType":"image/png","buffer":b"not an image"})
  page.get_by_role("button",name="Convert All",exact=True).click();expect(page.locator('span[role="alert"]')).to_be_visible()
  event_check("converter",0,1,0)
  nav("/compressor")
@@ -108,12 +116,16 @@ with sync_playwright() as p:
  desktop_page=page
  for width,dpr in [(1366,1),(375,2)]:
   crop_context=b.new_context(viewport={"width":width,"height":900},device_scale_factor=dpr,accept_downloads=True)
+  crop_context.route("**googletagmanager.com/**",lambda route:route.abort())
   crop_context.add_init_script(OBSERVE);page=crop_context.new_page()
   assert page.evaluate("devicePixelRatio")==dpr
   page.set_viewport_size({"width":width,"height":900})
-  nav("/cropper");page.get_by_role("button",name="PNG",exact=True).click()
-  expect(page.get_by_text("Export size:")).to_contain_text("320 x 320")
-  record(f"crop-{width}",lambda:page.get_by_role("button",name="Export Crop",exact=True).click(),"PNG",(320,320),(140,40,460,360))
+  nav("/cropper")
+  page.get_by_role("button",name="1:1",exact=True).click()
+  page.get_by_role("button",name="PNG",exact=True).click()
+  # The 1:1 preset preserves the area of the initial 480 x 320 free crop.
+  expect(page.get_by_text("Export size:")).to_contain_text("392 x 392")
+  record(f"crop-{width}",lambda:page.get_by_role("button",name="Export Crop",exact=True).click(),"PNG",(392,392),(104,4,496,396))
   event_check("cropper")
   page.get_by_role("button",name="16:9",exact=True).click()
   text=page.get_by_text("Export size:").inner_text();w,h=map(int,re.search(r"(\d+) x (\d+)",text).groups())
@@ -177,7 +189,7 @@ with sync_playwright() as p:
  expect(page.get_by_role("button",name="Download & Share",exact=True)).to_be_enabled()
  event_check("square",0,1,0)
  nav("/upscaler",False)
- page.locator('input[type=file]').set_input_files({"name":"broken.png","mimeType":"image/png","buffer":b"bad image"})
+ choose_file({"name":"broken.png","mimeType":"image/png","buffer":b"bad image"})
  expect(page.locator('p[role="alert"]')).to_contain_text("could not be decoded")
  event_check("upscaler",0,1,0)
  c.close();b.close()

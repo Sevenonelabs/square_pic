@@ -1,3 +1,4 @@
+import { AnalyticsPreference } from "@/components/layout/deferred-google-analytics";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mb-8 text-center text-sm text-[var(--text-tertiary)]">
-          Last updated: December 24, 2026 · Operated by SevenOneLabs
+          Last updated: December 26, 2026 · Operated by SevenOneLabs
         </p>
 
         <section className="mb-7">
@@ -56,20 +57,19 @@ export default function PrivacyPage() {
           </p>
           <ul className="mb-4 list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-[var(--text-tertiary)]">
             <li>
-              <strong className="text-[var(--text-primary)]">Usage &amp; Performance Analytics:</strong> We collect aggregated
+              <strong className="text-[var(--text-primary)]">Usage &amp; Performance Analytics:</strong> If you enable analytics, we collect aggregated
               page-view, referrer, browser/device type, approximate country/region, and Core Web Vitals performance metrics
               to understand site reliability and which tools are most helpful.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Non-Personal Tool Events:</strong> When a tool finishes an export,
+              <strong className="text-[var(--text-primary)]">Non-Personal Tool Events:</strong> With analytics enabled,
               an event may record the fixed tool category and output format (for example, &ldquo;PNG&rdquo; or &ldquo;JPEG&rdquo;).
               It never includes your file name, image dimensions, or pixel data.
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Voluntary Support &amp; Contact Messages:</strong> If you email{" "}
-              <a href="mailto:support@squarepic.io" className="text-[var(--accent)] hover:underline">support@squarepic.io</a> or
-              submit the <Link href="/support#contact-form" className="text-[var(--accent)] hover:underline">support contact form</Link>,
-              we receive the name, email address, and message you choose to provide solely to reply to your inquiry or fix a reported issue.
+              <a href="mailto:support@squarepic.io" className="text-[var(--accent)] hover:underline">support@squarepic.io</a> directly or send the draft prepared by our <Link href="/support#contact-form" className="text-[var(--accent)] hover:underline">support contact form</Link>,
+              we receive the email address and message you send solely to reply to your inquiry or fix a reported issue.
             </li>
           </ul>
         </section>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
             Cookies &amp; Browser Local Storage
           </h2>
           <p className={body}>
-            SquarePic uses browser <code className="text-xs">localStorage</code> strictly for essential interface preferences,
+            SquarePic uses browser <code className="text-xs">localStorage</code> for your analytics choice and interface preferences,
             such as remembering your light/dark theme (<code className="text-xs">squarepic-theme</code>) and sidebar state
             (<code className="text-xs">squarepic-sidebar-hidden</code>). This preference data never leaves your device.
           </p>
@@ -91,19 +91,20 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section className="mb-7">
+        <section id="analytics" className="mb-7 scroll-mt-24">
           <h2 className={sectionTitle}>
             <span className={badge}>4</span>
             Third-Party Services &amp; Data Processors
           </h2>
           <p className={body}>
-            We use a limited set of infrastructure and measurement services to host and monitor SquarePic:
+            Optional analytics are off by default. You can change this setting for this browser at any time.
           </p>
+          <AnalyticsPreference />
           <ul className="mb-4 list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-[var(--text-tertiary)]">
             <li>
               <strong className="text-[var(--text-primary)]">Google Analytics 4:</strong> Configured with{" "}
               <code className="text-xs">allow_google_signals: false</code> and{" "}
-              <code className="text-xs">allow_ad_personalization_signals: false</code>, and loaded after page interaction.
+              <code className="text-xs">allow_ad_personalization_signals: false</code>, and loaded only if you enable analytics below.
               You can opt out using the{" "}
               <a
                 href="https://tools.google.com/dlpage/gaoptout"
@@ -124,13 +125,30 @@ export default function PrivacyPage() {
         <section className="mb-7">
           <h2 className={sectionTitle}>
             <span className={badge}>5</span>
-            Advertising &amp; Future Consent
+            Advertising &amp; Your Choices
           </h2>
           <p className={body}>
-            SquarePic currently does not serve third-party display advertisements. If advertising (such as Google AdSense)
-            is enabled in the future, third-party vendors may use cookies to serve ads based on prior visits. Before any
-            advertising scripts go live, this policy will be updated and visitors in applicable regions (including the EEA,
-            UK, and Switzerland) will be presented with a consent banner to manage ad cookie preferences.
+            SquarePic does not currently display ads or load Google AdSense. The analytics described above
+            operate separately from advertising.
+          </p>
+          <p className={body}>
+            If we introduce AdSense, Google and other advertising partners may receive your IP address,
+            browser information and the address of the page you visit. They may use cookies, web beacons
+            and similar identifiers to deliver ads, measure performance and prevent fraud. Where permitted,
+            Google and its partners may use advertising cookies to personalize ads based on your visits
+            to SquarePic and other websites. Learn{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" className="text-[var(--accent)] hover:underline">
+              how Google uses data from partner sites
+            </a>.
+          </p>
+          <p className={body}>
+            Before we enable ads in the European Economic Area, the UK or Switzerland, we will offer
+            visitors there a choice to accept, decline or manage consent through a Google-certified
+            consent platform. Visitors will be able to change or withdraw consent from the site footer.
+            You can also turn off personalized Google ads in{" "}
+            <a href="https://myadcenter.google.com/" className="text-[var(--accent)] hover:underline">My Ad Center</a>{" "}
+            or manage preferences for participating vendors at{" "}
+            <a href="https://optout.aboutads.info/" className="text-[var(--accent)] hover:underline">YourAdChoices</a>.
           </p>
         </section>
 

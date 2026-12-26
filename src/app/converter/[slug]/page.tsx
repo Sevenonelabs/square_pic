@@ -66,7 +66,7 @@ export default async function FormatToFormatPage({ params }: Props) {
         { name: "Image Converter", url: `${SITE}/converter` },
         { name, url },
       ]} />
-      <WebAppSchema name={`${name} Converter`} url={url} description={guide.description} dateModified="2026-12-12" />
+      <WebAppSchema name={`${name} Converter`} url={url} description={guide.description} dateModified="2026-12-26" />
       <FAQPageSchema questions={[{ question: guide.question, answer: guide.answer }]} />
       <ConverterTool
         key={slug}

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { VectorizerTool } from "@/components/vectorizer/vectorizer-tool";
-import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
+import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
@@ -17,37 +17,6 @@ const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 
 const codeBlock = "bg-black/50 border border-[var(--border)] rounded-xl p-3.5 font-mono text-xs text-[var(--text-secondary)] overflow-x-auto my-3";
 
 
-const questions = [
-  {
-    question: "What is an SVG vectorizer and how does it work?",
-    answer: "An SVG vectorizer (or raster-to-vector tracer) converts bitmap pixel grids (PNG, JPG, WebP) into mathematical Bezier curve paths. Using the open-source Potrace algorithm, it detects high-contrast edges and fits optimal cubic splines so the graphic can be scaled infinitely to billboard sizes without pixelation.",
-  },
-  {
-    question: "What types of images vectorize best?",
-    answer: "Logos, black-and-white silhouettes, icons, line art, company marks, signatures, stamps, and geometric graphics vectorize with pinpoint accuracy. Complex photographic images with subtle gradients will be converted into posterized artistic shapes.",
-  },
-  {
-    question: "What is the Potrace algorithm?",
-    answer: "Potrace is the industry-standard vectorization algorithm developed by Peter Selinger. It analyzes a binary bitmap, extracts polygonal path boundaries, and optimizes them into minimal, smooth Bezier curves with adjustable corner smoothness and speckle suppression.",
-  },
-  {
-    question: "How does multi-color vectorization work?",
-    answer: "SquarePic applies Median-Cut color quantization to segment the image into 2, 4, 8, or 16 dominant palette colors. Each color layer is traced independently into smooth SVG paths with its true hexadecimal color, producing multi-layered vector graphics.",
-  },
-  {
-    question: "Can I open the exported SVG in Adobe Illustrator, Figma, or Inkscape?",
-    answer: "Yes. SquarePic outputs 100% standard W3C compliant SVG files containing `<path>` and `viewBox` coordinates. You can import them directly into Adobe Illustrator, Figma, CorelDRAW, Inkscape, or embed them into HTML/CSS web code.",
-  },
-  {
-    question: "Can I export high-res PNG rasters from the vector?",
-    answer: "Yes. In addition to downloading standard SVG files, you can export a 4K (3840px) high-resolution PNG rasterized directly from the clean vector curves for print and presentation needs.",
-  },
-  {
-    question: "Is my artwork uploaded to any remote server or cloud?",
-    answer: "Never. All edge tracing, Otsu thresholding, color quantization, and Bezier curve fitting occur entirely inside your browser using client-side JavaScript. Your intellectual property, proprietary logos, and private sketches never leave your machine.",
-  },
-];
-
 export default function ImageToSvgPage() {
   return (
     <>
@@ -63,7 +32,6 @@ export default function ImageToSvgPage() {
         description="Convert raster PNG and JPG images into scalable SVG vectors using the Potrace algorithm with customizable threshold, smoothing, and multi-color palette layers."
         dateModified="2026-12-12"
       />
-      <FAQPageSchema questions={questions} />
 
       <VectorizerTool />
 

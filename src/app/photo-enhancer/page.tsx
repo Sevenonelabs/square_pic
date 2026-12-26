@@ -1,7 +1,7 @@
 import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { PhotoEnhancerTool } from "@/components/enhancer/photo-enhancer-tool";
-import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
+import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
@@ -16,33 +16,6 @@ export const metadata = pageMetadata({
 const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
 const subHeading = "text-[1.05rem] font-bold text-[var(--text-primary)] mt-6 mb-2";
 
-const questions = [
-  {
-    question: "What is a non-AI photo enhancer?",
-    answer: "A non-AI photo enhancer uses algorithmic image processing—such as dynamic range auto-levels, unsharp masking, and color balance curves—to improve contrast, texture clarity, and color richness without generating synthetic AI artifacts or hallucinated details.",
-  },
-  {
-    question: "Why should I enhance photos without AI?",
-    answer: "Generative AI enhancers often alter authentic facial features, turn skin plastic and waxy, garble legible text or logos, and send your private photos to remote cloud servers. SquarePic enhances photos 100% locally on your computer with complete photographic fidelity and strict privacy.",
-  },
-  {
-    question: "Does this photo enhancer change image dimensions?",
-    answer: "No. Unlike image upscalers that multiply resolution, the photo enhancer retains your exact original width and height while boosting micro-contrast, edge sharpness, and tonal clarity. If you do want to increase resolution to 4K, use our 4K Image Upscaler.",
-  },
-  {
-    question: "Are my photos uploaded to a server?",
-    answer: "Never. All adjustments and pixel processing execute locally in your web browser using HTML5 Canvas. Your photos never leave your device.",
-  },
-  {
-    question: "Can I export as lossless PNG or high-res JPG?",
-    answer: "Yes. You can export your enhanced image as a lossless PNG, a compressed WebP, or an optimized JPEG with customizable compression quality.",
-  },
-  {
-    question: "Is this photo enhancer free?",
-    answer: "Yes, it is 100% free with unlimited uses, no account registration, and no watermarks.",
-  },
-];
-
 export default function PhotoEnhancerPage() {
   return (
     <>
@@ -53,7 +26,6 @@ export default function PhotoEnhancerPage() {
         description="Enhance photo quality, clarity, and colors free without AI. Fast, private client-side image enhancement."
         dateModified="2026-12-12"
       />
-      <FAQPageSchema questions={questions} />
 
       <PhotoEnhancerTool />
       <WorkedExample tool="photo-enhancer" />

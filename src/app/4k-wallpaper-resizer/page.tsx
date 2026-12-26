@@ -1,7 +1,7 @@
 import { WorkedExample } from "@/components/guides/worked-example";
 import { pageMetadata } from "@/lib/seo";
 import { WallpaperTool } from "@/components/wallpaper/wallpaper-tool";
-import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
+import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { ToolLinks } from "@/components/layout/tool-links";
 import { ToolSynergyBanner } from "@/components/layout/tool-synergy-banner";
@@ -14,29 +14,6 @@ export const metadata = pageMetadata({
 });
 
 const heading = "text-[1.25rem] font-extrabold text-[var(--text-primary)] mt-10 mb-3";
-
-const questions = [
-  {
-    question: "What is the exact resolution of a 4K desktop wallpaper?",
-    answer: "Standard 4K Ultra HD (UHD) desktop resolution is 3840 × 2160 pixels with a 16:9 widescreen aspect ratio. Cinema 4K (DCI) is 4096 × 2160 pixels (17:9 aspect ratio).",
-  },
-  {
-    question: "What resolution do I need for a 21:9 Ultrawide wallpaper?",
-    answer: "Most 34-inch curved ultrawide monitors use 3440 × 1440 pixels (UW-QHD). Super ultrawide 49-inch dual monitors use 5120 × 1440 pixels (32:9 aspect ratio).",
-  },
-  {
-    question: "How does Blur Background Fill work for wallpapers?",
-    answer: "If your source image doesn't match a widescreen 16:9 or 21:9 ratio (such as a square Instagram photo or vertical portrait), Blur Background Fill fits your entire photo in the center while generating a smooth, blurred, color-matched ambient background behind it. This eliminates harsh black pillarboxes while keeping desktop icons readable.",
-  },
-  {
-    question: "Will setting a lower resolution photo as a 4K wallpaper make it blurry?",
-    answer: "If you stretch a 1080p image across a 4K monitor, pixels get enlarged 4x which can look soft. We recommend upscaling your photo first with our free non-AI 4K Image Upscaler to sharpen fine edge details before creating your wallpaper.",
-  },
-  {
-    question: "Which export format is best for desktop wallpapers?",
-    answer: "PNG is recommended for high-end OLED and retina monitors because it offers 100% lossless pixel fidelity without JPEG compression artifacts or color banding. High-quality JPEG (95%) is also supported for smaller file sizes.",
-  },
-];
 
 export default function WallpaperResizerPage() {
   return (
@@ -53,7 +30,6 @@ export default function WallpaperResizerPage() {
         description="One-click crop, resize, and fit photos for 4K UHD, Ultrawide, and smartphone wallpapers with ambient blur background fill."
         dateModified="2026-12-12"
       />
-      <FAQPageSchema questions={questions} />
 
       <WallpaperTool />
       <WorkedExample tool="4k-wallpaper-resizer" />

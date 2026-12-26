@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Navbar, TopHeader } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -53,10 +50,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: sidebarInitScript }} />
       </head>
       <body className="min-h-dvh">
-        <DeferredGoogleAnalytics />
-        <Script id="ga-config" strategy="afterInteractive" dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9TTBK0ZDM5',{allow_google_signals:false,allow_ad_personalization_signals:false});`,
-        }} />
+        <DeferredGoogleAnalytics vercel={process.env.VERCEL === "1"} />
         <OrgSchema />
         <a href="#main-content" className="skip-link">Skip to image tools and content</a>
         <Navbar />
@@ -67,8 +61,6 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
-        {process.env.VERCEL === "1" && <Analytics />}
-        {process.env.VERCEL === "1" && <SpeedInsights />}
       </body>
     </html>
   );

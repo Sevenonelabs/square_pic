@@ -29,7 +29,7 @@ export const GUIDES: Guide[] = [
   })),
   {
     path: "/guides/square-image-size",
-    title: "Square Image Sizes in Pixels: 1080×1080, 1200×1200 & More",
+    title: "Square Image Size in Pixels and 1:1 Aspect Ratio",
     description: "Calculate square padding, crop loss and enlargement for your photo. Compare pixel dimensions and print sizes.",
     date: "2026-10-09",
     category: "Photo Editing",

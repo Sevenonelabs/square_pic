@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   path: PATH,
   image: "/og/og-upscaler.png",
   article: true,
-  publishedTime: "2026-11-28", modifiedTime: "2026-12-24",
+  publishedTime: "2026-11-28", modifiedTime: "2026-12-26",
 });
 
 export default function BulkUpscaleGuide() {
@@ -37,7 +37,7 @@ export default function BulkUpscaleGuide() {
         url={`${SITE_URL}${PATH}`}
         imageUrl={`${SITE_URL}/og/og-upscaler.png`}
         datePublished="2026-11-28"
-        dateModified="2026-12-24"
+        dateModified="2026-12-26"
         authorName="SevenOneLabs"
         authorUrl={`${SITE_URL}/author/sevenonelabs`}
       />
@@ -49,7 +49,7 @@ export default function BulkUpscaleGuide() {
           {TITLE}
         </h1>
         <p className="mb-6">
-          Published November 28, 2026 · Updated December 24, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
+          Published November 28, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link>
         </p>
 
         <p className="mb-6">
@@ -61,7 +61,7 @@ export default function BulkUpscaleGuide() {
 
         <TableOfContents
           items={[
-            { id: "e-commerce-requirements", label: "Marketplace Image Requirements (Shopify, Amazon, Etsy)", level: 2 },
+            { id: "e-commerce-requirements", label: "Choosing a size for product listings", level: 2 },
             { id: "batch-challenges", label: "Challenges of Bulk Image Processing", level: 2 },
             { id: "aspect-ratio-handling", label: "Handling Mixed Aspect Ratios", level: 2 },
             { id: "step-by-step", label: "Step-by-Step Bulk Upscaling Workflow", level: 2 },
@@ -72,25 +72,22 @@ export default function BulkUpscaleGuide() {
         />
 
         <h2 id="e-commerce-requirements" className={heading}>
-          Marketplace Image Requirements (Shopify, Amazon, Etsy)
+          Choosing a size for product listings
         </h2>
         <p>
-          Leading e-commerce platforms require high-resolution imagery to enable deep customer zoom features:
+          Check whether the listing form specifies a minimum width, a minimum long edge or a square canvas.
+          These give different results for a portrait. A 900 × 1200 image enlarged 2× reaches 2400 px on
+          the long edge, but its width is still only 1800 px. For a minimum width of 2000 px, choose 3×.
+          For a square listing, check the crop after enlargement so the product label stays visible.
         </p>
-        <ul className="list-disc pl-5 space-y-2 mt-3 mb-5">
-          <li><strong>Amazon:</strong> Recommends at least 2000 × 2000 pixels on the longest side to activate the hover zoom loupe. Low-res supplier photos under 1000px fail to qualify.</li>
-          <li><strong>Shopify:</strong> Supports up to 4472 × 4472 pixels (20 megapixels). 2048 × 2048 is standard for crisp retina displays.</li>
-          <li><strong>Etsy:</strong> Recommends a minimum width of 2000 pixels for listing carousels.</li>
-        </ul>
 
         <h2 id="batch-challenges" className={heading}>
           Challenges of Bulk Image Processing
         </h2>
         <p>
-          Most cloud-based AI tools charge between 10¢ and 50¢ per image credit and process each frame sequentially on remote servers. A batch of 40 photos can cost $15 to $20 and take upwards of 15 minutes of uploading and downloading individual files.
-        </p>
-        <p className="mt-3">
-          Client-side batch upscaling runs directly inside your web browser using HTML5 Canvas. Because processing occurs on your computer&apos;s CPU and GPU, you avoid credit paywalls, file upload wait times, and server queues entirely.
+          A 3840 × 2560 image needs about 37.5 MiB for one four-channel, 8-bit canvas. Two simultaneous
+          renders can use 75 MiB for their output canvases alone. The original photos, sharpening buffers
+          and finished downloads require additional memory. Test a small group first on a phone.
         </p>
 
         <h2 id="aspect-ratio-handling" className={heading}>
@@ -115,10 +112,10 @@ export default function BulkUpscaleGuide() {
             Open the <Link href="/batch-upscaler" className={link}>SquarePic Batch Image Upscaler</Link>.
           </li>
           <li>
-            Select or drag-and-drop up to 50 image files (PNG, JPG, WebP) into the drop zone.
+            Select or drag-and-drop one or more image files (PNG, JPG, WebP) into the drop zone.
           </li>
           <li>
-            Choose your target magnification (2x HD, 3x, 4x Super, or 4K UHD) and select your sharpening preference (Off, Subtle, Crisp, or Ultra).
+            Choose your target magnification (2x HD, 3x, 4x, or 4K UHD) and select your sharpening preference (Off, Subtle, Crisp, or Ultra).
           </li>
           <li>
             Select your preferred output format (PNG for lossless graphics or JPEG with quality tuning for web listings).
@@ -135,12 +132,12 @@ export default function BulkUpscaleGuide() {
           Optimizing Format & File Sizes After Upscaling
         </h2>
         <p>
-          Scaling photos to 4K multiplies total pixel count by up to 16x. If you plan to deploy these images to a website, pass them through the <Link href="/compressor" className={link}>SquarePic Image Compressor</Link> to reduce file size by 50% to 70% while retaining full 4K sharpness.
+          Doubling both dimensions gives four times as many pixels. Check the encoded file size before uploading. If you need to meet a byte limit, use the <Link href="/compressor" className={link}>image compressor</Link> and confirm the resulting dimensions because a tight limit can force a smaller image.
         </p>
 
         <h2 id="planning-batches" className={heading}>Planning batches that stay within browser memory</h2>
         <p>
-          Because every file is decoded and redrawn in your browser, the practical limit for one batch depends on your device rather than on a server quota. A laptop with plenty of free memory can handle larger groups than a phone or a low-memory tablet. The batch tool accepts up to 50 images at a time, but a sensible approach for a large catalog is to sort files into groups with similar source dimensions and target scaling before you begin.
+          Group files by source dimensions, output format and intended scale. Splitting a large catalog into smaller groups also makes it easier to retry a failed photo without repeating the whole job.
         </p>
         <p className="mt-3">
           SquarePic caps output at 40 million pixels and 16,384 pixels along either edge. A 4000 x 3000 source already holds 12 million pixels; enlarging it 2x would ask for 48 million and fail the cap. Check each group against that limit. Mixed folders are easier to handle by splitting small thumbnails, medium web images and large camera files into separate runs. Process one group, download the ZIP, and close or reload the tab before starting the next to release memory.

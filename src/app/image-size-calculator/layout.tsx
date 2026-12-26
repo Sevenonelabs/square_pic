@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
-  "title": "Image Size Calculator: Pixels & Aspect Ratios",
-  "description": "Use this calculator to find pixel dimensions, aspect ratios and megapixels. Calculate proportional resize dimensions and matching social media presets.",
+  "title": "Image Size Calculator: Aspect Ratio and Resizing",
+  "description": "Enter width and height in pixels to calculate aspect ratio and megapixels. Set a new width to find the matching height without stretching your photo.",
   "path": "/image-size-calculator",
   "image": "/og/og-social-media-image-sizes.png"
 });

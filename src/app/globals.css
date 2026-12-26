@@ -208,6 +208,7 @@ html[data-sidebar="hidden"] .app-sidebar {
   visibility: hidden;
 }
 .app-main {
+  --footer-height: 36px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -464,7 +465,7 @@ body { padding-top: 0 !important; }
 /* ---------- Editor workspace ---------- */
 .image-editor-workspace { --editor-header: var(--site-header); scroll-margin-top: 8px; }
 .image-editor-workspace[data-loaded="true"] .editor-shell {
-  height: calc(100dvh - var(--editor-header) - 24px - env(safe-area-inset-bottom));
+  height: calc(100dvh - var(--footer-height) - var(--editor-header) - 24px - env(safe-area-inset-bottom));
   min-height: 30rem;
   display: flex;
   flex-direction: column;
@@ -501,7 +502,7 @@ body { padding-top: 0 !important; }
 
 @media (max-width: 767px), (max-height: 500px) {
   .image-editor-workspace[data-loaded="true"] .editor-shell {
-    height: calc(100dvh - var(--editor-header) - 32px - env(safe-area-inset-bottom));
+    height: calc(100dvh - var(--footer-height) - var(--editor-header) - 32px - env(safe-area-inset-bottom));
     min-height: 0;
   }
   .image-editor-workspace .editor-controls {
@@ -591,7 +592,7 @@ body { -webkit-tap-highlight-color: transparent; }
 
   .tool-workspace > :nth-child(-n+2), .tool-options {
     min-width: 0;
-    max-height: calc(100dvh - var(--site-header) - 48px);
+    max-height: calc(100dvh - var(--footer-height) - var(--site-header) - 48px);
     overflow: auto;
     scrollbar-width: thin;
   }

@@ -8,10 +8,10 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
 
 const PATH = "/guides/square-image-size";
-const TITLE = "Square Image Sizes in Pixels: 1080×1080, 1200×1200 & More";
+const TITLE = "Square Image Size in Pixels and 1:1 Aspect Ratio";
 const PUBLISHED = "2026-10-09";
-const MODIFIED = "2026-12-01";
-const DESCRIPTION = "Choose a square image size in pixels. Calculate padding, crop loss and enlargement for your photo, then compare square dimensions and print sizes.";
+const MODIFIED = "2026-12-26";
+const DESCRIPTION = "A square image has a 1:1 ratio. Compare 1080 × 1080 and 1200 × 1200 pixels, check print sizes and calculate how much of your photo a square crop removes.";
 const link = "text-[var(--accent)] hover:underline";
 const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
@@ -25,8 +25,9 @@ export default function SquareImageSizeGuide() {
       <article className="max-w-[680px] w-full mx-auto px-4 py-8 text-base text-[var(--text-tertiary)] leading-relaxed">
         <Link href="/guides" className={`inline-flex min-h-11 items-center ${link}`}>&larr; All guides</Link>
         <h1 className="text-[1.8rem] font-extrabold text-[var(--text-primary)] tracking-tight mt-4 mb-3">{TITLE}</h1>
-        <p className="mb-6">Published October 9, 2026 · Updated December 12, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
-        <p className="mb-6">A square image size has equal width and height. Both 400 × 400 and 1200 × 1200 pixels are square because they have a 1:1 aspect ratio. There is no single standard pixel size for every square photo. Choose the dimensions your destination asks for, then check whether your original has enough detail.</p>
+        <p className="mb-6">Published October 9, 2026 · Updated December 26, 2026 · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
+        <p className="mb-6"><strong>1080 × 1080 pixels</strong> is a useful starting point for a square photo online. Any equal width and height give you a 1:1 aspect ratio. If a site asks for a 1200-pixel square, export 1200 × 1200 pixels.</p>
+        <p className="mb-6">For a 1200 × 800 photo, a square crop keeps at most 800 × 800 original pixels. To keep the full photo at its original resolution, add 200 pixels above and below. <a className={link} href="#planner">Calculate the crop or padding for your photo</a>.</p>
 
         <h2 id="pixels" className={heading}>Square sizes in pixels</h2>
         <div className="overflow-x-auto my-4">

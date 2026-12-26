@@ -67,6 +67,22 @@ const TIPS: Record<string, string> = {
 };
 
 // Worked examples use the editor's centered crop and working canvases.
+const CROP_QUESTIONS: Record<keyof typeof presets, string> = {
+  instagram: "Will a portrait headline survive a square crop?",
+  facebook: "Which part of a link image fits inside a Page cover?",
+  twitter: "Where should the subject sit in a wide X header?",
+  linkedin: "Can I reuse a personal banner for a company Page?",
+  tiktok: "How much of a square image fits inside a vertical post?",
+  youtube: "Can a thumbnail double as channel art?",
+  pinterest: "Should I crop or pad a square product shot for a Pin?",
+  snapchat: "Where will a Story sticker land in a profile picture?",
+  whatsapp: "How do I keep everyone in a group profile photo?",
+  twitch: "Will my banner lettering fit inside a panel?",
+  reddit: "How much of a post image survives a community banner crop?",
+  telegram: "Will fine strokes survive the smaller channel preset?",
+  discord: "Can one background work for server banners and invites?",
+};
+
 const EXAMPLES: Record<keyof typeof presets, string> = {
   instagram: "A 1080 × 1350 portrait loses 135 px at the top and bottom in a square crop. If a headline sits in that strip, use Solid at zero padding to keep it. The photo will occupy 864 × 1080 px inside the square.",
   facebook: "Try a 1200 × 630 link image as an 851 × 315 Page cover. A centered crop keeps about 444 of the original 630 rows. A title in the top 90 rows will disappear. Move it toward the center before checking the mobile preview.",
@@ -114,16 +130,14 @@ export default async function PlatformPage({ params }: Props) {
   const siteUrl = SITE_URL;
   const pageUrl = `${siteUrl}/resize/${platform}`;
 
-  const profile = p.types.profile;
+
   const faqQuestions = [
+    ...(key === "twitter" ? [{
+      question: "What is the recommended Twitter profile picture size?",
+      answer: "X recommends 400 × 400 pixels for a profile picture. Choose the Profile Picture preset in SquarePic, center your subject for the circular preview, then download a JPG or PNG.",
+    }] : []),
     {
-      question: key === "twitter" ? "What is the recommended Twitter profile picture size?" : `How do I fit a full photo into the ${p.label} profile preset?`,
-      answer: key === "twitter"
-        ? "X recommends 400 × 400 pixels for a profile picture. Choose the Profile Picture preset in SquarePic, center your subject for the circular preview, then download a JPG or PNG."
-        : `Choose the ${profile.w} × ${profile.h} profile preset and set Zoom to 100%. Use Solid or Blur to keep the whole photo. Add padding if a circular preview clips the corners.`,
-    },
-    {
-      question: `How do I check my ${p.label} export?`,
+      question: CROP_QUESTIONS[key as keyof typeof presets],
       answer: EXAMPLES[key as keyof typeof presets],
     },
   ];
@@ -131,7 +145,7 @@ export default async function PlatformPage({ params }: Props) {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", url: siteUrl }, { name: `${p.label} Image Sizes`, url: pageUrl }]} />
-      <WebAppSchema name={`SquarePic - ${p.label} Image Sizes`} url={pageUrl} description={`Resize still images with ${p.label} presets, preview and download on this page.`} dateModified="2026-12-12" />
+      <WebAppSchema name={`SquarePic - ${p.label} Image Sizes`} url={pageUrl} description={`Resize still images with ${p.label} presets, preview and download on this page.`} dateModified="2026-12-26" />
       <FAQPageSchema questions={faqQuestions} />
       <div id="resizer">
         <ResizeTool
