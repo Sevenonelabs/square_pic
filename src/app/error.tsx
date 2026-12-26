@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowClockwiseIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 export default function Error({
   reset,
@@ -10,6 +11,11 @@ export default function Error({
 }) {
   return (
     <div className="max-w-[680px] w-full mx-auto px-5 py-20 text-center">
+      <div className="mb-4 flex justify-center">
+        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+          <WarningCircleIcon size={24} aria-hidden="true" />
+        </span>
+      </div>
       <h1 className="text-[1.5rem] font-semibold tracking-tight mb-2 text-[var(--text-primary)]">
         The editor stopped unexpectedly
       </h1>
@@ -20,8 +26,9 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="min-h-11 bg-[var(--primary)] text-[var(--primary-fg)] border-none px-5 py-2.5 font-semibold text-sm cursor-pointer transition-colors hover:bg-[var(--primary-hover)]"
+          className="inline-flex min-h-11 items-center gap-2 bg-[var(--primary)] text-[var(--primary-fg)] border-none px-5 py-2.5 font-semibold text-sm cursor-pointer transition-colors hover:bg-[var(--primary-hover)]"
         >
+          <ArrowClockwiseIcon size={16} aria-hidden="true" />
           Reload the editor
         </button>
         <Link

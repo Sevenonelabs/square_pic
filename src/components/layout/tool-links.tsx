@@ -2,11 +2,26 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  ArrowsLeftRightIcon,
+  CheckIcon,
+  CropIcon,
+  MagnifyingGlassIcon,
+  ShareNetworkIcon,
+  SparkleIcon,
+  SquaresFourIcon,
+} from "@phosphor-icons/react";
 import { TOOL_CATALOG, TOOL_CATEGORIES, type ToolCategoryId } from "@/data/tool-catalog";
 import { RESIZE_LINKS, CONVERT_LINKS } from "@/data/tool-navigation";
 import { PlatformIcon } from "@/components/platform-icon";
 import { ToolGlyph } from "@/components/tool-glyph";
+
+const CATEGORY_ICONS: Record<ToolCategoryId, typeof CropIcon> = {
+  edit: CropIcon,
+  optimize: ArrowsLeftRightIcon,
+  enhance: SparkleIcon,
+};
 
 export function ToolLinks({ current }: { current?: string }) {
   const [query, setQuery] = useState("");
@@ -52,21 +67,26 @@ export function ToolLinks({ current }: { current?: string }) {
           type="button"
           aria-pressed={category === "all"}
           onClick={() => setCategory("all")}
-          className="inline-flex h-9 items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)] aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-[var(--accent)]/25"
+          className="inline-flex h-9 items-center gap-1.5 px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)] aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-[var(--accent)]/25"
         >
+          <SquaresFourIcon aria-hidden="true" size={15} />
           All
         </button>
-        {TOOL_CATEGORIES.map((group) => (
-          <button
-            key={group.id}
-            type="button"
-            aria-pressed={category === group.id}
-            onClick={() => setCategory(group.id)}
-            className="inline-flex h-9 items-center px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)] aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-[var(--accent)]/25"
-          >
-            {group.label}
-          </button>
-        ))}
+        {TOOL_CATEGORIES.map((group) => {
+          const CatIcon = CATEGORY_ICONS[group.id];
+          return (
+            <button
+              key={group.id}
+              type="button"
+              aria-pressed={category === group.id}
+              onClick={() => setCategory(group.id)}
+              className="inline-flex h-9 items-center gap-1.5 px-3.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)] aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-[var(--accent)]/25"
+            >
+              <CatIcon aria-hidden="true" size={15} />
+              {group.label}
+            </button>
+          );
+        })}
       </div>
 
       {groups.length === 0 && (
@@ -113,7 +133,10 @@ export function ToolLinks({ current }: { current?: string }) {
       {showResources && (
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div id="resize-images" className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Resize for a platform</h3>
+            <h3 className="m-0 flex items-center gap-2 text-[15px] font-semibold text-[var(--text-primary)]">
+              <ShareNetworkIcon aria-hidden="true" size={17} className="text-[var(--accent)]" />
+              Resize for a platform
+            </h3>
             <p className="mb-4 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">Pick a platform, then choose the exact post, profile or banner size.</p>
             <div className="flex flex-wrap gap-2">
               {RESIZE_LINKS.map((platform) => (
@@ -129,18 +152,26 @@ export function ToolLinks({ current }: { current?: string }) {
             </div>
           </div>
           <div id="convert-images" className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Convert a format</h3>
+            <h3 className="m-0 flex items-center gap-2 text-[15px] font-semibold text-[var(--text-primary)]">
+              <ArrowsLeftRightIcon aria-hidden="true" size={17} className="text-[var(--accent)]" />
+              Convert a format
+            </h3>
             <p className="mb-4 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">Jump straight to a pair conversion for photos, transparent art or icons.</p>
             <div className="flex flex-wrap gap-2">
-              {CONVERT_LINKS.map((format) => (
-                <Link
-                  key={format.href}
-                  href={format.href}
-                  className="inline-flex min-h-10 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                >
-                  {format.label}
-                </Link>
-              ))}
+              {CONVERT_LINKS.map((format) => {
+                const [from, to] = format.label.split(" to ");
+                return (
+                  <Link
+                    key={format.href}
+                    href={format.href}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  >
+                    <span>{from}</span>
+                    <ArrowRightIcon aria-hidden="true" size={12} className="text-[var(--accent)]" />
+                    <span>{to}</span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

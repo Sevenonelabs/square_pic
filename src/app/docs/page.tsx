@@ -9,13 +9,14 @@ import {
   LockKeyIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
+  WarningCircleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL as SITE } from "@/lib/constants";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
 import { getDocsByCategory, TOOL_DOCS } from "@/data/tool-docs";
-import { TOOL_CATALOG } from "@/data/tool-catalog";
 import { DocsIndexClient } from "@/components/docs/docs-index-client";
+import { ToolIconByHref } from "@/components/tool-glyph";
 
 const DESCRIPTION =
   "Complete documentation for all 14 SquarePic browser image tools: how each tool works, supported formats, controls, and step-by-step usage.";
@@ -166,10 +167,6 @@ const VISUAL_SHOWCASE = [
 
 export default function DocsIndexPage() {
   const categories = getDocsByCategory();
-  const iconMap: Record<string, string> = {};
-  for (const tool of TOOL_CATALOG) {
-    iconMap[tool.href] = tool.icon;
-  }
 
   return (
     <>
@@ -241,7 +238,7 @@ export default function DocsIndexPage() {
           </div>
         </section>
 
-        <DocsIndexClient categories={categories} iconMap={iconMap} />
+        <DocsIndexClient categories={categories} />
 
         <section aria-labelledby="visual-showcase-heading" className="mt-14 border-t border-[var(--border-subtle)] pt-10">
           <div className="mb-5 flex items-center gap-2.5">
@@ -329,8 +326,9 @@ export default function DocsIndexPage() {
                   <tr key={row.docHref} className="hover:bg-[var(--bg-elevated)]/60">
                     <td className="px-4 py-3 text-[var(--text-secondary)]">{row.goal}</td>
                     <td className="px-4 py-3 font-medium">
-                      <Link href={row.toolHref} className="text-[var(--text-primary)] no-underline hover:text-[var(--accent)] hover:underline">
-                        {row.toolName}
+                      <Link href={row.toolHref} className="inline-flex items-center gap-2 text-[var(--text-primary)] no-underline hover:text-[var(--accent)] hover:underline">
+                        <ToolIconByHref href={row.toolHref} size={16} className="shrink-0 text-[var(--accent)]" />
+                        <span>{row.toolName}</span>
                       </Link>
                     </td>
                     <td className="px-4 py-3 text-xs text-[var(--text-tertiary)]">{row.output}</td>
@@ -379,12 +377,19 @@ export default function DocsIndexPage() {
         </section>
 
         <section aria-labelledby="troubleshooting-heading" className="mt-12 border-t border-[var(--border-subtle)] pt-10">
-          <h2 id="troubleshooting-heading" className="m-0 mb-2 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-            Common errors and fixes
-          </h2>
-          <p className="m-0 mb-4 text-sm text-[var(--text-tertiary)]">
-            Quick solutions for browser memory caps, transparency changes, DPI headers, and compression scaling.
-          </p>
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+              <WarningCircleIcon size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="troubleshooting-heading" className="m-0 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                Common errors and fixes
+              </h2>
+              <p className="m-0 text-sm text-[var(--text-tertiary)]">
+                Quick solutions for browser memory caps, transparency changes, DPI headers, and compression scaling.
+              </p>
+            </div>
+          </div>
           <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>

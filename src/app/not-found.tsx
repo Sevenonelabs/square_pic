@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIconByHref } from "@/components/tool-glyph";
 
 export const metadata: Metadata = {
   title: "Page Not Found (404) | SquarePic",
@@ -17,13 +18,16 @@ export default function NotFound() {
           The link you followed might be broken, or the page may have been moved. Try one of our free tools below instead.
         </p>
         <div className="flex gap-4 justify-center flex-wrap">
-          <Link href="/" className="inline-flex items-center justify-center bg-[var(--primary)] text-[var(--primary-fg)] px-8 py-3 rounded-md text-base font-extrabold no-underline shadow-[var(--shadow-sm)] transition-all hover:brightness-110">
+          <Link href="/" className="inline-flex items-center justify-center gap-2 bg-[var(--primary)] text-[var(--primary-fg)] px-7 py-3 rounded-md text-base font-extrabold no-underline shadow-[var(--shadow-sm)] transition-all hover:brightness-110">
+            <ToolIconByHref href="/" size={18} />
             Square Image Editor
           </Link>
-          <Link href="/converter" className="inline-flex items-center justify-center bg-[var(--hover)] text-[var(--text-tertiary)] px-8 py-3 rounded-md text-base font-semibold border border-[var(--border-subtle)] no-underline transition-all hover:text-[var(--text-primary)] hover:bg-[var(--hover-strong)]">
+          <Link href="/converter" className="inline-flex items-center justify-center gap-2 bg-[var(--hover)] text-[var(--text-tertiary)] px-7 py-3 rounded-md text-base font-semibold border border-[var(--border-subtle)] no-underline transition-all hover:text-[var(--text-primary)] hover:bg-[var(--hover-strong)]">
+            <ToolIconByHref href="/converter" size={18} />
             Image Converter
           </Link>
-          <Link href="/compressor" className="inline-flex items-center justify-center bg-[var(--hover)] text-[var(--text-tertiary)] px-8 py-3 rounded-md text-base font-semibold border border-[var(--border-subtle)] no-underline transition-all hover:text-[var(--text-primary)] hover:bg-[var(--hover-strong)]">
+          <Link href="/compressor" className="inline-flex items-center justify-center gap-2 bg-[var(--hover)] text-[var(--text-tertiary)] px-7 py-3 rounded-md text-base font-semibold border border-[var(--border-subtle)] no-underline transition-all hover:text-[var(--text-primary)] hover:bg-[var(--hover-strong)]">
+            <ToolIconByHref href="/compressor" size={18} />
             Image Compressor
           </Link>
         </div>

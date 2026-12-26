@@ -1,4 +1,5 @@
-import { PlatformTitle } from "@/components/platform-icon";
+import { BookOpenTextIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlatformIcon, PlatformTitle } from "@/components/platform-icon";
 import Link from "next/link";
 import { GUIDES } from "@/data/guides";
 
@@ -48,14 +49,24 @@ export function RelatedGuides({ current }: { current: string }) {
         <Link href="/guides/social-media-image-sizes-2027" className="text-[var(--accent)] underline">social media image sizes and PDF cheat sheet</Link>.
       </p>}
       <section aria-label="Related guides" className="border-t border-[var(--border-subtle)] pt-8 mt-8">
-        <h2 className="text-[1.1rem] font-extrabold text-[var(--text-primary)] mb-4">Related guides</h2>
+        <h2 className="flex items-center gap-2 text-[1.1rem] font-extrabold text-[var(--text-primary)] mb-4">
+          <BookOpenTextIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Related guides
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {related.map((guide) => (
-            <Link key={guide.path} href={guide.path} className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
-              <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors"><PlatformTitle title={guide.title} /></h3>
-              <p className="text-[0.875rem] text-[var(--text-tertiary)] leading-relaxed m-0">{guide.description}</p>
-            </Link>
-          ))}
+          {related.map((guide) => {
+            const hasPlatform = ["Instagram", "Facebook", "Twitter", "LinkedIn", "TikTok", "YouTube", "Pinterest", "Snapchat", "WhatsApp", "Twitch", "Reddit", "Telegram", "Discord"].includes(guide.category);
+            return (
+              <Link key={guide.path} href={guide.path} className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
+                <span className="mb-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  {hasPlatform ? <PlatformIcon platform={guide.category} className="size-3.5 shrink-0" /> : <BookOpenTextIcon size={13} aria-hidden="true" />}
+                  {guide.category}
+                </span>
+                <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors"><PlatformTitle title={guide.title} /></h3>
+                <p className="text-[0.875rem] text-[var(--text-tertiary)] leading-relaxed m-0">{guide.description}</p>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </>

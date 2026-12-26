@@ -1,5 +1,13 @@
 import { ResizeExample } from "@/components/guides/worked-example";
 import Link from "next/link";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BookOpenTextIcon,
+  CheckCircleIcon,
+  ShieldCheckIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { CheatSheetPreview } from "@/components/guides/cheat-sheet-preview";
 import { ArticleSchema, BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
 import { ShareButtons } from "@/components/guides/share-buttons";
 import { PlacementPlanner } from "@/components/guides/placement-planner";
@@ -34,30 +42,49 @@ export function SocialMediaGuide() {
     <ArticleSchema title={title} description={`Image dimensions for 13 platforms with official source links and a downloadable ${year} PDF.`} url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${previewImage}`} datePublished={reference.updated} dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: `Social media image size guides ${year}`, itemListElement: spokes.map((guide, index) => ({ "@type": "ListItem", position: index + 1, name: guide.title, url: `${SITE_URL}${guide.path}` })) }} />
     <article id="top" className="max-w-[880px] w-full mx-auto px-4 py-8">
-      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center mb-4`}>&larr; All guides</Link>
+      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center gap-1.5 mb-4 no-underline hover:underline`}>
+        <ArrowLeftIcon size={15} aria-hidden="true" />
+        All guides
+      </Link>
       <h1 className="text-[clamp(1.8rem,4vw,2.5rem)] font-extrabold tracking-tight mb-3">{title}</h1>
       <p className="text-sm text-[var(--text-secondary)] mb-5">Published October 9, 2026 · Updated <time dateTime="2026-12-12">December 12, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
       <p className="text-base text-[var(--text-secondary)] leading-relaxed">Compare post, profile and banner sizes across 13 social platforms. Each row says whether it comes from platform documentation or is a SquarePic working canvas. All dimensions are in pixels, width first.</p>
-      <section aria-labelledby="download-heading" className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)]/5 p-6 my-8">
-        <h2 id="download-heading" className="text-xl font-bold mb-2">Keep the {year} cheat sheet</h2>
-        <p className="text-base text-[var(--text-secondary)] mb-4">A six-page printable SquarePic PDF with clear dimension tables, aspect-ratio diagrams, placement notes and clickable platform sources. Squarepic.io and the full guide URL appear on every page. PDF updated October 9, 2026. Free download, no sign-up.</p>
-        <a href={`/downloads/squarepic-social-media-image-sizes-${year}-cheat-sheet.pdf`} download={`squarepic-social-media-image-sizes-${year}-cheat-sheet.pdf`} type="application/pdf" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--primary)] px-5 py-3 font-bold text-[var(--primary-fg)] hover:opacity-90">Download {year} cheat sheet (PDF)</a>
-        <p className="mt-4 text-sm"><a className={link} href="/downloads/squarepic-social-media-image-sizes-2026-cheat-sheet.pdf" download>Download the archived 2026 PDF</a></p>
-      </section>
+      <CheatSheetPreview year={year} />
       <section aria-labelledby="review-heading" className="mb-8">
-        <h2 id="review-heading" className="text-xl font-bold mb-3">How we checked the sizes</h2>
+        <h2 id="review-heading" className="flex items-center gap-2 text-xl font-bold mb-3">
+          <ShieldCheckIcon size={20} className="text-[var(--accent)]" aria-hidden="true" />
+          How we checked the sizes
+        </h2>
         <p className="text-base leading-relaxed text-[var(--text-secondary)]">We compared dimensions with the official help and business documentation linked under each platform on October 9, 2026. A recommendation is a suggested upload size; a minimum is a lower bound. Ad specifications apply to the named ad placement. Working canvases are useful export sizes, not platform requirements. Instagram and Facebook Help restricted access during this check, so those rows remain labeled as working canvases.</p>
         <p className="text-base leading-relaxed text-[var(--text-secondary)] mt-3">For 2027 campaigns, retain your original artwork and make separate exports for each placement. Start with the sizes below, then recheck the platform source when scheduling a campaign. This edition does not predict unannounced 2027 changes.</p>
       </section>
       <PlacementPlanner />
       <ResizeExample platform="pinterest" tutorial />
-      <nav aria-label="Jump to platform" className="flex flex-wrap gap-x-5 gap-y-2 mb-8">{reference.platforms.map((platform) => <a key={platform.id} href={`#${platform.id}`} className={`${link} inline-flex min-h-11 items-center`}>{platform.name}</a>)}</nav>
+      <nav aria-label="Jump to platform" className="flex flex-wrap gap-2 mb-8">
+        {reference.platforms.map((platform) => (
+          <a
+            key={platform.id}
+            href={`#${platform.id}`}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <PlatformIcon platform={platform.id} className="size-4 shrink-0" />
+            {platform.name}
+          </a>
+        ))}
+      </nav>
       {reference.platforms.map((platform) => <section key={platform.id} id={platform.id} className="mb-10 scroll-mt-20">
-        <h2 className="text-2xl font-bold mb-2"><PlatformIcon platform={platform.id} /> {platform.name} image sizes</h2>
+        <h2 className="flex items-center gap-2 text-2xl font-bold mb-2"><PlatformIcon platform={platform.id} size={24} /> {platform.name} image sizes</h2>
         <PlatformReference platform={platform} />
         <div className="flex flex-wrap gap-4">
-          <Link href={`/resize/${platform.tool}`} className={`${link} inline-flex min-h-11 items-center`}>Resize for {platform.name}</Link>
-          {"guide" in platform && <Link href={`/guides/${platform.guide}-${year}`} className={`${link} inline-flex min-h-11 items-center`}>Full {platform.name} guide for {year}</Link>}
+          <Link href={`/resize/${platform.tool}`} className={`${link} inline-flex min-h-11 items-center gap-1.5`}>
+            <PlatformIcon platform={platform.id} className="size-4 shrink-0" />
+            Resize for {platform.name}
+            <ArrowRightIcon size={14} aria-hidden="true" />
+          </Link>
+          {"guide" in platform && <Link href={`/guides/${platform.guide}-${year}`} className={`${link} inline-flex min-h-11 items-center gap-1.5`}>
+            <BookOpenTextIcon size={16} aria-hidden="true" />
+            Full {platform.name} guide for {year}
+          </Link>}
         </div>
         {platform.id === "instagram" && <p className="text-base text-[var(--text-secondary)] mt-3">For vertical artwork, follow the <Link href="/guides/instagram-reels-stories-guide" className={link}>Instagram Reels and Stories dimensions guide</Link> to check the 9:16 canvas and overlay previews.</p>}
       </section>)}
@@ -67,7 +94,10 @@ export function SocialMediaGuide() {
         <p className="text-base text-[var(--text-secondary)] leading-relaxed mt-3">If the source is smaller than the intended export, read <Link href="/guides/how-to-enlarge-a-photo" className={link}>how to enlarge a photo</Link> before increasing its dimensions. Extra pixels do not restore missing detail. Use the <Link href="/image-size-calculator" className={link}>image size calculator</Link> to compare aspect ratios before choosing a preset.</p>
       </section>
       <section className="border-t border-[var(--border)] pt-6 mb-8">
-        <h2 className="text-xl font-bold mb-3">Before you publish</h2>
+        <h2 className="flex items-center gap-2 text-xl font-bold mb-3">
+          <CheckCircleIcon size={20} className="text-[var(--accent)]" aria-hidden="true" />
+          Before you publish
+        </h2>
         <ul className="list-disc pl-5 space-y-2 text-base text-[var(--text-secondary)]">
           <li>Preview on desktop and mobile. A correctly sized upload can still be cropped.</li>
           <li>Keep text and faces away from edges, profile-photo overlaps and app controls.</li>

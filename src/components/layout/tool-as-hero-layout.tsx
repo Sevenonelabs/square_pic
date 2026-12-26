@@ -2,7 +2,7 @@
 
 import { PlatformIcon } from "@/components/platform-icon";
 import { useState, useCallback, useEffect, useRef, useId } from "react";
-import { ArrowArcLeftIcon, ArrowArcRightIcon, ImagesIcon, PaletteIcon, SquareIcon, ShareNetworkIcon, SlidersHorizontalIcon, CaretDownIcon, ImageSquareIcon, ShieldCheckIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowArcLeftIcon, ArrowArcRightIcon, CopyIcon, DownloadSimpleIcon, ImagesIcon, LinkSimpleIcon, PaletteIcon, SquareIcon, ShareNetworkIcon, SlidersHorizontalIcon, CaretDownIcon, ImageSquareIcon, ShieldCheckIcon, XIcon } from "@phosphor-icons/react";
 import { EditorCanvas, type EditorCanvasHandle } from "@/components/editor/canvas";
 import { DropZone } from "@/components/editor/drop-zone";
 import { getExportDimensions, MAX_EXPORT_EDGE, type EditorState } from "@/lib/editor-renderer";
@@ -822,13 +822,15 @@ export function ToolAsHeroLayout({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="h-11 w-full rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-fg)] transition-colors hover:bg-[var(--primary-hover)]"
                 >
+                  <DownloadSimpleIcon aria-hidden="true" size={17} weight="bold" />
                   Download {exportFormat.toUpperCase()}
                 </button>
 
                 {canShareImage && <button type="button" onClick={handleShareNative}
-                  className="h-11 w-full rounded-full border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]">
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]">
+                  <ShareNetworkIcon aria-hidden="true" size={16} />
                   Share image
                 </button>}
                 <p className="m-0 px-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{canShareImage
@@ -841,12 +843,12 @@ export function ToolAsHeroLayout({
                   onClick={handleCopyImage}
                   className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--hover)]"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
+                  <CopyIcon aria-hidden="true" size={16} />
                   Copy Image
                 </button>
 
                 <div className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-1.5 pl-3.5 pr-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--text-tertiary)]"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
+                  <LinkSimpleIcon aria-hidden="true" size={15} className="shrink-0 text-[var(--text-tertiary)]" />
                   <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--text-tertiary)]" title={typeof window !== "undefined" ? window.location.href : "squarepic.io"}>
                     {typeof window !== "undefined" ? window.location.href : "squarepic.io"}
                   </span>

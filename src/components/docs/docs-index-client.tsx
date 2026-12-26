@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon, MagnifyingGlassIcon, StackIcon } from "@phosphor-icons/react";
 import type { ToolDoc } from "@/data/tool-docs";
 import type { ToolCategoryId } from "@/data/tool-catalog";
-import { ToolGlyph } from "@/components/tool-glyph";
+import { ToolIconByHref } from "@/components/tool-glyph";
 
 interface DocCategoryGroup {
   id: ToolCategoryId;
@@ -16,10 +16,9 @@ interface DocCategoryGroup {
 
 interface DocsIndexClientProps {
   categories: DocCategoryGroup[];
-  iconMap: Record<string, string>;
 }
 
-export function DocsIndexClient({ categories, iconMap }: DocsIndexClientProps) {
+export function DocsIndexClient({ categories }: DocsIndexClientProps) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ToolCategoryId | "all">("all");
 
@@ -145,7 +144,7 @@ export function DocsIndexClient({ categories, iconMap }: DocsIndexClientProps) {
                       <div className="mb-3 flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5">
                           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
-                            <ToolGlyph path={iconMap[doc.toolHref] ?? ""} size={18} />
+                            <ToolIconByHref href={doc.toolHref} size={18} />
                           </span>
                           <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">
                             {doc.title}

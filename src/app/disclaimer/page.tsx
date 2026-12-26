@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlatformIcon } from "@/components/platform-icon";
 import { BreadcrumbSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 
@@ -67,6 +68,11 @@ export default function DisclaimerPage() {
             frequently update their display ratios, safe zones, and compression behavior without notice; always preview
             your final upload inside the destination platform before publishing.
           </p>
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            {["instagram", "linkedin", "youtube", "tiktok", "facebook", "twitter", "pinterest", "discord"].map((key) => (
+              <PlatformIcon key={key} platform={key} size={20} />
+            ))}
+          </div>
         </section>
 
         <section className="mb-7">

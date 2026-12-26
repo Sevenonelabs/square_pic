@@ -3,9 +3,10 @@ import { ResizeTool } from "../resize-tool";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRightIcon, BookOpenTextIcon, CalculatorIcon, QuestionIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlatformIcon } from "@/components/platform-icon";
 import presets from "@/data/social-presets.json";
 import reference from "@/data/social-image-reference.json";
-import { PLATFORM_ICONS } from "@/data/social-icons";
 import { pageMetadata } from "@/lib/seo";
 import { PLATFORM_SEO } from "@/data/platform-seo";
 import { SITE_URL } from "@/lib/constants";
@@ -209,9 +210,7 @@ export default async function PlatformPage({ params }: Props) {
       )}
 
       <div className="flex items-center gap-2 mb-4">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="shrink-0 text-[var(--accent)]">
-          <path d={PLATFORM_ICONS[key] || "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"} />
-        </svg>
+        <PlatformIcon platform={key} size={20} className="shrink-0" />
         <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">{p.label} editor presets</h2>
       </div>
 
@@ -238,9 +237,7 @@ export default async function PlatformPage({ params }: Props) {
       </div>
 
       <div className="flex items-center gap-2 mb-4">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
+        <QuestionIcon size={19} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
         <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">Frequently Asked Questions</h2>
       </div>
 
@@ -267,45 +264,57 @@ export default async function PlatformPage({ params }: Props) {
       </div>
 
       <div className="flex items-center gap-2 mb-4">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-        </svg>
+        <BookOpenTextIcon size={19} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
         <h2 className="text-[1rem] font-extrabold text-[var(--text-primary)]">Related Resources</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         {source?.guide && !["discord", "instagram", "linkedin"].includes(key) && (
-          <Link href={`/guides/${source.guide}-2027`} className="block rounded-xl border border-[var(--border)] p-4 text-[var(--accent)] hover:underline">
-            Compare {p.label} placements and calculate your crop
+          <Link href={`/guides/${source.guide}-2027`} className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] p-4 text-[var(--accent)] no-underline hover:bg-[var(--hover)]">
+            <PlatformIcon platform={key} size={18} className="shrink-0" />
+            <span>Compare {p.label} placements and calculate your crop</span>
           </Link>
         )}
-        {key === "discord" && <Link href="/guides/discord-image-sizes-2027" className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
-          Discord server banner dimensions and invite splash troubleshooting
+        {key === "discord" && <Link href="/guides/discord-image-sizes-2027" className="flex items-center gap-2.5 border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] no-underline hover:bg-[var(--hover)]">
+          <PlatformIcon platform="discord" size={18} className="shrink-0" />
+          <span>Discord server banner dimensions and invite splash troubleshooting</span>
         </Link>}
         {(key === "instagram" || key === "linkedin") && (
           <Link href={key === "instagram" ? "/guides/instagram-reels-stories-guide" : "/guides/linkedin-image-sizes-2027"}
-            className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
-            {key === "instagram" ? "Reels vs Stories: dimensions and text placement" : "LinkedIn banners, profiles, and posts: detailed guide"}
+            className="flex items-center gap-2.5 border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] no-underline hover:bg-[var(--hover)]">
+            <PlatformIcon platform={key} size={18} className="shrink-0" />
+            <span>{key === "instagram" ? "Reels vs Stories: dimensions and text placement" : "LinkedIn banners, profiles, and posts: detailed guide"}</span>
           </Link>
         )}
-        {key === "instagram" && <Link href="/guides/instagram-feed-sizes-2027" className="block border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] hover:underline">
-          Instagram feed, portrait and profile image sizes
+        {key === "instagram" && <Link href="/guides/instagram-feed-sizes-2027" className="flex items-center gap-2.5 border border-[var(--border)] rounded-xl p-4 text-[var(--accent)] no-underline hover:bg-[var(--hover)]">
+          <PlatformIcon platform="instagram" size={18} className="shrink-0" />
+          <span>Instagram feed, portrait and profile image sizes</span>
         </Link>}
-        <Link href="/guides/social-media-image-sizes-2027" className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
-          <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
-            {p.label} Image Sizes - Complete Guide
-          </h3>
-          <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
-            Compare crop loss and padding for your photo across 13 platforms.
-          </p>
+        <Link href="/guides/social-media-image-sizes-2027" className="group flex items-start gap-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+            <BookOpenTextIcon size={17} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+              {p.label} Image Sizes - Complete Guide
+            </h3>
+            <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
+              Compare crop loss and padding for your photo across 13 platforms.
+            </p>
+          </div>
         </Link>
-        <Link href="/image-size-calculator" className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
-          <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
-            Image Size Calculator
-          </h3>
-          <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
-            Calculate aspect ratios, megapixels, and proportional resize dimensions from width and height.
-          </p>
+        <Link href="/image-size-calculator" className="group flex items-start gap-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 no-underline transition-all duration-300 hover:bg-[var(--hover)] hover:border-[var(--border)] hover:-translate-y-0.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+            <CalculatorIcon size={17} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+              Image Size Calculator
+            </h3>
+            <p className="text-base text-[var(--text-tertiary)] leading-relaxed m-0">
+              Calculate aspect ratios, megapixels, and proportional resize dimensions from width and height.
+            </p>
+          </div>
         </Link>
       </div>
 
@@ -313,10 +322,7 @@ export default async function PlatformPage({ params }: Props) {
         <a href="#resizer" className="inline-flex items-center gap-3 bg-[var(--primary)] text-[var(--primary-fg)] px-8 py-3.5 rounded-md text-base font-extrabold no-underline transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 shadow-[var(--shadow-sm)]">
           Resize Your {p.label} Image Free
           <span className="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-black/15 transition-transform duration-300">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <ArrowRightIcon size={14} weight="bold" aria-hidden="true" />
           </span>
         </a>
       </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PlatformIcon } from "@/components/platform-icon";
 import presets from "@/data/social-presets.json";
 
 type Platform = keyof typeof presets;
@@ -28,7 +29,10 @@ export function PlacementPlanner({ platform }: { platform?: Platform }) {
 
   return (
     <section aria-label="Photo framing calculator" className="my-8 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 sm:p-5 text-base text-[var(--text-secondary)]">
-      <h2 className="!mt-0 text-xl font-bold text-[var(--text-primary)]">How much of your photo will fit?</h2>
+      <h2 className="!mt-0 flex items-center gap-2 text-xl font-bold text-[var(--text-primary)]">
+        <PlatformIcon platform={key} size={22} className="shrink-0" />
+        How much of your photo will fit?
+      </h2>
       <p className="mt-2">Enter the pixel dimensions of your original. Compare a centered crop with fitting the entire photo at 100% zoom and zero padding.</p>
       <div className="my-4 grid grid-cols-2 gap-3 text-sm font-semibold">
         {!platform && <label className="col-span-2">Platform

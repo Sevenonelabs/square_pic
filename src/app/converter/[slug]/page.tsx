@@ -2,6 +2,7 @@ import { ConversionExample } from "@/components/guides/worked-example";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbSchema, WebAppSchema, FAQPageSchema } from "@/components/schema-scripts";
 import { ConverterTool } from "@/components/converter/converter-tool";
@@ -89,10 +90,21 @@ export default async function FormatToFormatPage({ params }: Props) {
             : <Link className={link} href="/compressor">Compress an image to a file size target</Link>}
         </p>
         <h2 className={heading}>Other conversions from {label(from)}</h2>
-        <div className="flex flex-wrap gap-5">
-          {Object.keys(CONVERSIONS).filter((other) => other !== slug && other.startsWith(`${from}-`)).map((other) => (
-            <Link key={other} className={link} href={`/converter/${other}`}>{pairName(other)}</Link>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          {Object.keys(CONVERSIONS).filter((other) => other !== slug && other.startsWith(`${from}-`)).map((other) => {
+            const [f, t] = other.split("-to-").map(label);
+            return (
+              <Link
+                key={other}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                href={`/converter/${other}`}
+              >
+                <span>{f}</span>
+                <ArrowRightIcon size={12} className="text-[var(--accent)]" aria-hidden="true" />
+                <span>{t}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <ToolLinks current="/converter" />

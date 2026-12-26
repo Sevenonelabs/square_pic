@@ -1,3 +1,12 @@
+import {
+  CalculatorIcon,
+  CalendarBlankIcon,
+  ClockIcon,
+  FileImageIcon,
+  ShareNetworkIcon,
+  SlidersHorizontalIcon,
+  SquaresFourIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { PlatformIcon, PlatformTitle } from "@/components/platform-icon";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -14,6 +23,21 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const ALL_CATEGORIES = ["All", "Photo Editing", "Formats & Specs", "Social Media", "Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok", "Pinterest", "Discord"] as const;
+
+function GuideCategoryIcon({ category, className = "size-4 shrink-0" }: { category: string; className?: string }) {
+  switch (category) {
+    case "All":
+      return <SquaresFourIcon aria-hidden="true" className={className} />;
+    case "Photo Editing":
+      return <SlidersHorizontalIcon aria-hidden="true" className={className} />;
+    case "Formats & Specs":
+      return <FileImageIcon aria-hidden="true" className={className} />;
+    case "Social Media":
+      return <ShareNetworkIcon aria-hidden="true" className={className} />;
+    default:
+      return <PlatformIcon platform={category} className={className} />;
+  }
+}
 
 function categorySlug(cat: string): string {
   return cat.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-");
@@ -47,20 +71,35 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
         </div>
 
         <div className="grid sm:grid-cols-3 gap-2.5 sm:gap-3.5 mb-2.5 sm:mb-3.5 shrink-0">
-          <Link href="/guides/social-media-image-sizes-2027" className="border border-[var(--accent)]/25 bg-[var(--accent)]/5 p-3.5 sm:p-4 rounded-lg hover:bg-[var(--accent)]/10 transition-colors">
-            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Find your image size</span>
-            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Social media sizes &amp; PDF</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">13 platforms, source links, and update date.</p>
+          <Link href="/guides/social-media-image-sizes-2027" className="border border-[var(--accent)]/25 bg-[var(--accent)]/5 p-3.5 sm:p-4 rounded-lg no-underline hover:bg-[var(--accent)]/10 transition-colors">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <ShareNetworkIcon size={16} aria-hidden="true" />
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Find your image size</span>
+            </div>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1 text-[var(--text-primary)]">Social media sizes &amp; PDF</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] m-0">13 platforms, source links, and update date.</p>
           </Link>
-          <Link href="/guides/png-vs-jpg-vs-webp-vs-svg" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg hover:bg-[var(--hover)] transition-colors">
-            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Pick a format</span>
-            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">PNG vs JPG vs WebP vs SVG</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">Compare transparency, size, and print rules.</p>
+          <Link href="/guides/png-vs-jpg-vs-webp-vs-svg" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg no-underline hover:bg-[var(--hover)] transition-colors">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <FileImageIcon size={16} aria-hidden="true" />
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Pick a format</span>
+            </div>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1 text-[var(--text-primary)]">PNG vs JPG vs WebP vs SVG</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] m-0">Compare transparency, size, and print rules.</p>
           </Link>
-          <Link href="/image-size-calculator" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg hover:bg-[var(--hover)] transition-colors">
-            <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Run the math</span>
-            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1">Image size calculator</h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">Ratios, proportional resize, and 300 PPI print.</p>
+          <Link href="/image-size-calculator" className="border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 sm:p-4 rounded-lg no-underline hover:bg-[var(--hover)] transition-colors">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <CalculatorIcon size={16} aria-hidden="true" />
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-[var(--accent)]">Run the math</span>
+            </div>
+            <h2 className="text-base sm:text-lg font-bold mt-0.5 mb-1 text-[var(--text-primary)]">Image size calculator</h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] m-0">Ratios, proportional resize, and 300 PPI print.</p>
           </Link>
         </div>
 
@@ -79,7 +118,8 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
                     : "text-[var(--text-tertiary)] bg-[var(--hover)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)] hover:border-[var(--border)]"
                 }`}
               >
-                <PlatformIcon platform={cat} />{cat}
+                <GuideCategoryIcon category={cat} className="size-4 shrink-0" />
+                {cat}
               </Link>
             );
           })}
@@ -98,17 +138,24 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
             >
               <div className="flex flex-col gap-3">
                 <div className="min-w-0">
-                  <span className="text-[1rem] font-bold tracking-[0.12em] text-[var(--accent)] bg-[var(--accent)]/8 border border-[var(--accent)]/15 px-2 py-0.5 rounded-sm">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--accent)] bg-[var(--accent)]/8 border border-[var(--accent)]/15 px-2 py-0.5 rounded-sm">
+                    <GuideCategoryIcon category={g.category} className="size-3.5 shrink-0" />
                     {g.category}
                   </span>
-                  <h2 className="text-xl font-extrabold text-[var(--text-primary)] mt-2 mb-1.5 group-hover:text-[var(--accent)] transition-colors">
+                  <h2 className="text-xl font-extrabold text-[var(--text-primary)] mt-2.5 mb-1.5 group-hover:text-[var(--accent)] transition-colors">
                     <PlatformTitle title={g.title} />
                   </h2>
                   <p className="text-[1rem] text-[var(--text-tertiary)] leading-relaxed m-0">{g.description}</p>
                 </div>
                 <div className="flex items-center justify-between gap-2 pt-1 text-xs text-[var(--text-secondary)]">
-                  <span className="font-semibold">{g.readTime} read</span>
-                  <time dateTime={g.date}>Updated {g.date}</time>
+                  <span className="inline-flex items-center gap-1 font-semibold">
+                    <ClockIcon aria-hidden="true" size={13} />
+                    {g.readTime} read
+                  </span>
+                  <time dateTime={g.date} className="inline-flex items-center gap-1">
+                    <CalendarBlankIcon aria-hidden="true" size={13} />
+                    Updated {g.date}
+                  </time>
                 </div>
               </div>
             </Link>

@@ -1,5 +1,7 @@
 import { ResizeExample } from "@/components/guides/worked-example";
 import Link from "next/link";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlatformIcon } from "@/components/platform-icon";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
 import { PlacementPlanner } from "@/components/guides/placement-planner";
 import { PlatformReference } from "@/components/guides/platform-reference";
@@ -25,8 +27,11 @@ export function YouTubeGuide() {
     <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: title, url: `${SITE_URL}${path}` }]} />
     <ArticleSchema title={title} description="YouTube thumbnail and banner dimensions, safe areas and upload limits with official sources." url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${previewImage}`} datePublished={reference.updated} dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
     <article className="max-w-[800px] w-full mx-auto px-4 py-8 text-[var(--text-secondary)] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:mt-8 [&_h2]:mb-3">
-      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center mb-4`}>&larr; All guides</Link>
-      <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-4">{title}</h1>
+      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center gap-1.5 mb-4 no-underline hover:underline`}>
+        <ArrowLeftIcon size={15} aria-hidden="true" />
+        All guides
+      </Link>
+      <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-4"><PlatformIcon platform="youtube" className="mr-2 size-[0.95em] align-[-0.1em]" />{title}</h1>
       <p>Updated <time dateTime="2026-12-12">December 12, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
       <p>Use a different export for your channel banner and each video thumbnail. YouTube&apos;s current thumbnail recommendation is larger than the older 1280 x 720 preset still found in many guides.</p>
       <h2>YouTube image sizes at a glance</h2>

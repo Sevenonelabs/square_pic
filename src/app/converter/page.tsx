@@ -1,6 +1,7 @@
 import { FormatBenchmark } from "@/components/guides/format-benchmark";
 import { CONVERSIONS } from "./[slug]/converter-data";
 import Link from "next/link";
+import { ArrowRightIcon, ArrowsLeftRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { pageMetadata } from "@/lib/seo";
 import { ConverterTool } from "@/components/converter/converter-tool";
 import { BreadcrumbSchema, WebAppSchema } from "@/components/schema-scripts";
@@ -39,8 +40,26 @@ export default function ConverterPage() {
         <li>Click Convert All and compare the input and output file sizes. Change quality and convert again if needed, then download the result.</li>
       </ol>
       <p className="mb-5">Conversion keeps one still frame of an animated input and does not preserve animation or source metadata. Converting JPEG to PNG does not restore lost detail or remove a background. Images stay on your device; the site also uses analytics as described in our <Link href="/privacy" className="text-[var(--accent)] underline">privacy policy</Link>.</p>
-      <h2 className="text-xl font-bold text-[var(--text-primary)] mb-3">Start with a selected conversion</h2>
-      <div className="flex flex-wrap gap-3">{Object.keys(CONVERSIONS).map((slug) => <Link key={slug} href={`/converter/${slug}`} className="text-[var(--accent)] underline">{slug.replace("-to-", " to ").toUpperCase()}</Link>)}</div>
+      <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--text-primary)] mb-3">
+        <ArrowsLeftRightIcon size={20} className="text-[var(--accent)]" aria-hidden="true" />
+        Start with a selected conversion
+      </h2>
+      <div className="flex flex-wrap gap-2">
+        {Object.keys(CONVERSIONS).map((slug) => {
+          const [from, to] = slug.split("-to-").map((f) => f.toUpperCase());
+          return (
+            <Link
+              key={slug}
+              href={`/converter/${slug}`}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            >
+              <span>{from}</span>
+              <ArrowRightIcon size={12} className="text-[var(--accent)]" aria-hidden="true" />
+              <span>{to}</span>
+            </Link>
+          );
+        })}
+      </div>
     </section>
   </>;
 }

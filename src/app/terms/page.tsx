@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlatformIcon } from "@/components/platform-icon";
 import { BreadcrumbSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 
@@ -90,8 +91,9 @@ export default function TermsPage() {
               href="https://github.com/Sevenonelabs/square_pic"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent)] hover:underline"
+              className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
             >
+              <PlatformIcon platform="github" className="size-3.5 shrink-0" />
               GitHub
             </a>{" "}
             is governed by its repository license.
@@ -132,6 +134,11 @@ export default function TermsPage() {
             We are not affiliated with or endorsed by those platforms, and we are not responsible for external websites
             or changes they make to their image requirements.
           </p>
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-[var(--text-secondary)]">
+            {["instagram", "linkedin", "youtube", "github"].map((key) => (
+              <PlatformIcon key={key} platform={key} size={20} />
+            ))}
+          </div>
         </section>
 
         <section className="mb-7">

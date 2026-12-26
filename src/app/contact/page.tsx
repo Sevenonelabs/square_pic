@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { ContactForm } from "@/components/contact-form";
 import { BreadcrumbSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
@@ -21,6 +22,11 @@ export default function ContactPage() {
         ]}
       />
       <div className="max-w-[680px] w-full mx-auto px-4 py-8">
+        <div className="mb-3 flex justify-center">
+          <span className="grid size-11 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <EnvelopeSimpleIcon size={22} aria-hidden="true" />
+          </span>
+        </div>
         <h1 className="text-center text-[2rem] font-extrabold tracking-tight mb-3">Contact SquarePic</h1>
         <p className="text-center text-base text-[var(--text-tertiary)] mb-8">
           Questions, corrections and bug reports reach the SevenOneLabs team by email.
@@ -39,7 +45,8 @@ export default function ContactPage() {
         </section>
 
         <section aria-labelledby="contact-form-heading" className="rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 sm:p-6">
-          <h2 id="contact-form-heading" className="text-xl font-bold text-[var(--text-primary)] mb-4">
+          <h2 id="contact-form-heading" className="flex items-center gap-2 text-xl font-bold text-[var(--text-primary)] mb-4">
+            <EnvelopeSimpleIcon size={20} className="text-[var(--accent)]" aria-hidden="true" />
             Send a message
           </h2>
           <ContactForm />

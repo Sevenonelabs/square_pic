@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { ToolIconByHref } from "@/components/tool-glyph";
 
 interface SynergyItem {
   href: string;
@@ -156,11 +158,17 @@ export function ToolSynergyBanner({ current }: { current: string }) {
               href={item.href}
               className="group flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--hover)]"
             >
-              <span className="text-xs font-medium text-[var(--accent)]">{item.badge}</span>
-              <span className="mt-1 text-[15px] font-medium text-[var(--text-primary)]">{item.title}</span>
+              <div className="mb-2 flex items-center gap-2.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <ToolIconByHref href={item.href} size={17} />
+                </span>
+                <span className="text-xs font-medium text-[var(--accent)]">{item.badge}</span>
+              </div>
+              <span className="text-[15px] font-medium text-[var(--text-primary)]">{item.title}</span>
               <span className="mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{item.desc}</span>
               <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
-                {item.cta}
+                {item.cta.replace(/\s*→$/, "")}
+                <ArrowRightIcon aria-hidden="true" size={14} />
               </span>
             </Link>
           ))}

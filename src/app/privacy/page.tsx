@@ -2,6 +2,7 @@ import { AnalyticsPreference } from "@/components/layout/deferred-google-analyti
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlatformIcon } from "@/components/platform-icon";
 import { BreadcrumbSchema } from "@/components/schema-scripts";
 import { SITE_URL as SITE } from "@/lib/constants";
 
@@ -100,24 +101,30 @@ export default function PrivacyPage() {
             Optional analytics are off by default. You can change this setting for this browser at any time.
           </p>
           <AnalyticsPreference />
-          <ul className="mb-4 list-disc space-y-2 pl-5 text-[0.95rem] leading-relaxed text-[var(--text-tertiary)]">
-            <li>
-              <strong className="text-[var(--text-primary)]">Google Analytics 4:</strong> Configured with{" "}
-              <code className="text-xs">allow_google_signals: false</code> and{" "}
-              <code className="text-xs">allow_ad_personalization_signals: false</code>, and loaded only if you enable analytics below.
-              You can opt out using the{" "}
-              <a
-                href="https://tools.google.com/dlpage/gaoptout"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--accent)] hover:underline"
-              >
-                Google Analytics Opt-out Browser Add-on
-              </a>.
+          <ul className="mb-4 list-none space-y-2.5 pl-0 text-[0.95rem] leading-relaxed text-[var(--text-tertiary)]">
+            <li className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+              <PlatformIcon platform="google" size={20} className="mt-0.5 shrink-0" />
+              <span>
+                <strong className="text-[var(--text-primary)]">Google Analytics 4:</strong> Configured with{" "}
+                <code className="text-xs">allow_google_signals: false</code> and{" "}
+                <code className="text-xs">allow_ad_personalization_signals: false</code>, and loaded only if you enable analytics below.
+                You can opt out using the{" "}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent)] hover:underline"
+                >
+                  Google Analytics Opt-out Browser Add-on
+                </a>.
+              </span>
             </li>
-            <li>
-              <strong className="text-[var(--text-primary)]">Vercel Analytics &amp; Speed Insights:</strong> Privacy-focused
-              hosting and performance telemetry used to monitor page load speed and uptime.
+            <li className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+              <PlatformIcon platform="vercel" size={18} className="mt-0.5 shrink-0 text-[var(--text-primary)]" />
+              <span>
+                <strong className="text-[var(--text-primary)]">Vercel Analytics &amp; Speed Insights:</strong> Privacy-focused
+                hosting and performance telemetry used to monitor page load speed and uptime.
+              </span>
             </li>
           </ul>
         </section>

@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  ArrowLeftIcon,
+  CameraIcon,
+  FlaskIcon,
+  MagnifyingGlassIcon,
+  PencilSimpleIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { PlatformIcon } from "@/components/platform-icon";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
 import { pageMetadata } from "@/lib/seo";
 import { FOUNDER_NAME, FOUNDER_URL, SITE_URL } from "@/lib/constants";
@@ -16,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const link = "text-[var(--accent)] underline";
-const heading = "text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
+const heading = "flex items-center gap-2 text-xl font-extrabold text-[var(--text-primary)] mt-8 mb-3";
 
 export default function EditorialStandardsPage() {
   return (
@@ -39,8 +49,9 @@ export default function EditorialStandardsPage() {
         }}
       />
       <article className="max-w-[680px] w-full mx-auto px-4 py-10 text-base text-[var(--text-tertiary)] leading-relaxed [&_a]:text-[var(--accent)] [&_a]:underline">
-        <Link href="/about" className={`inline-flex min-h-11 items-center ${link}`}>
-          &larr; About SquarePic
+        <Link href="/about" className={`inline-flex min-h-11 items-center gap-1.5 ${link} !no-underline hover:!underline`}>
+          <ArrowLeftIcon size={15} aria-hidden="true" />
+          About SquarePic
         </Link>
         <h1 className="text-3xl text-[var(--text-primary)] font-extrabold tracking-tight mt-2 mb-4">
           Editorial standards and testing
@@ -51,15 +62,21 @@ export default function EditorialStandardsPage() {
           errors are corrected.
         </p>
 
-        <h2 className={heading}>Who writes and builds SquarePic</h2>
+        <h2 className={heading}>
+          <UsersIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Who writes and builds SquarePic
+        </h2>
         <p>
           SquarePic is built and maintained by <Link href="/author/sevenonelabs">SevenOneLabs</Link>, managed by{" "}
           {FOUNDER_NAME} (<a href={FOUNDER_URL} target="_blank" rel="noopener noreferrer">{FOUNDER_URL.replace("https://www.", "").replace("https://", "")}</a>).
           The tools are open source, so the drawing, encoding and export code can be inspected in the{" "}
-          <a href="https://github.com/Sevenonelabs/square_pic" target="_blank" rel="noopener noreferrer">SquarePic repository</a>.
+          <a href="https://github.com/Sevenonelabs/square_pic" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1"><PlatformIcon platform="github" className="size-3.5 shrink-0" />SquarePic repository</a>.
         </p>
 
-        <h2 className={heading}>How tools are tested</h2>
+        <h2 className={heading}>
+          <FlaskIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          How tools are tested
+        </h2>
         <p>
           Each image tool runs in the browser and is checked against real exported files rather than screenshots alone.
           We upload sample images, export every supported format, reopen the downloads and compare dimensions, alpha
@@ -73,18 +90,24 @@ export default function EditorialStandardsPage() {
           editor.
         </p>
 
-        <h2 className={heading}>Where the example photos come from</h2>
+        <h2 className={heading}>
+          <CameraIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Where the example photos come from
+        </h2>
         <p>
           Our fit-and-crop examples use a{" "}
           <a href="https://unsplash.com/photos/woman-in-white-crew-neck-shirt-smiling-IF9TK5Uy-KI">portrait by Jake Nackos</a> and a{" "}
           <a href="https://unsplash.com/photos/unpaired-red-nike-sneaker-164_6wVEHfI">sneaker photo by Ryan Waring</a>,
-          both published under the <a href="https://unsplash.com/license">Unsplash License</a>.
+          both published under the <a href="https://unsplash.com/license" className="inline-flex items-center gap-1"><PlatformIcon platform="unsplash" className="size-3.5 shrink-0" />Unsplash License</a>.
           For the ten-photo conversion test, the <Link href="/converter#sources">credits beside the measurements</Link>{" "}
           identify the creator or source and the usage terms for each original. The downloadable exports let you compare
           the edited images with those originals.
         </p>
 
-        <h2 className={heading}>How guides are researched</h2>
+        <h2 className={heading}>
+          <MagnifyingGlassIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          How guides are researched
+        </h2>
         <ul className="list-disc pl-5 space-y-2 mt-3">
           <li>
             <strong className="text-[var(--text-primary)]">Primary sources first.</strong> Platform dimensions, file
@@ -106,7 +129,10 @@ export default function EditorialStandardsPage() {
           </li>
         </ul>
 
-        <h2 className={heading}>Corrections and updates</h2>
+        <h2 className={heading}>
+          <PencilSimpleIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Corrections and updates
+        </h2>
         <p>
           When a platform changes a specification or a reader reports a mistake, we verify the current source, correct
           the page and update its review date. Substantial changes are recorded on the{" "}
@@ -117,7 +143,10 @@ export default function EditorialStandardsPage() {
           documents; a public sample file or a short description is enough.
         </p>
 
-        <h2 className={heading}>Advertising and independence</h2>
+        <h2 className={heading}>
+          <ShieldCheckIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Advertising and independence
+        </h2>
         <p>
           SquarePic does not display ads. If advertising is introduced later, placements will be labelled
           &ldquo;Advertisement&rdquo;, stay outside the editing canvas and never change tool results, guide

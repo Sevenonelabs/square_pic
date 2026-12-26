@@ -1,5 +1,7 @@
 import { ResizeExample } from "@/components/guides/worked-example";
 import Link from "next/link";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlatformIcon } from "@/components/platform-icon";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/schema-scripts";
 import { PlacementPlanner } from "@/components/guides/placement-planner";
 import { PlatformReference } from "@/components/guides/platform-reference";
@@ -63,8 +65,11 @@ export function PlatformPlanningGuide({ id }: { id: PlanningPlatform }) {
     <BreadcrumbSchema items={[{ name: "Home", url: SITE_URL }, { name: "Guides", url: `${SITE_URL}/guides` }, { name: page.title, url: `${SITE_URL}${path}` }]} />
     <ArticleSchema title={page.title} description={page.description} url={`${SITE_URL}${path}`} imageUrl={`${SITE_URL}${page.image}`} datePublished={reference.updated} dateModified="2026-12-12" authorName="SevenOneLabs" authorUrl={`${SITE_URL}/author/sevenonelabs`} />
     <article className="max-w-[800px] w-full mx-auto px-4 py-8 text-[var(--text-secondary)] leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h2]:mt-8 [&_h2]:mb-3">
-      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center mb-4`}>&larr; All guides</Link>
-      <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-4">{page.title}</h1>
+      <Link href="/guides" className={`${link} inline-flex min-h-11 items-center gap-1.5 mb-4 no-underline hover:underline`}>
+        <ArrowLeftIcon size={15} aria-hidden="true" />
+        All guides
+      </Link>
+      <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mb-4"><PlatformIcon platform={id} className="mr-2 size-[0.95em] align-[-0.1em]" />{page.title}</h1>
       <p>Updated <time dateTime="2026-12-12">December 12, 2026</time> · By <Link href="/author/sevenonelabs" className={link}>SevenOneLabs</Link></p>
       <p>{page.description}</p>
       <h2>{platform.name} image sizes for 2027 planning</h2>

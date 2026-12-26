@@ -1,4 +1,13 @@
 import Link from "next/link";
+import {
+  ArrowRightIcon,
+  DownloadSimpleIcon,
+  FileTextIcon,
+  ShareNetworkIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+  UploadSimpleIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { SquareImageTool } from "@/components/editor/square-image-tool";
 import { ShareButtons } from "@/components/guides/share-buttons";
 import { ToolLinks } from "@/components/layout/tool-links";
@@ -37,14 +46,19 @@ export default function Home() {
         {/* How it works — concise 3-step summary */}
         <div className="mb-10 grid grid-cols-1 gap-6 border-y border-[var(--border-subtle)] py-7 md:grid-cols-3">
           {[
-            { step: "1", title: "Select Your Photo", desc: "Drop a JPEG, PNG, or WebP file up to 20 MB. Everything stays in your browser." },
-            { step: "2", title: "Pick Fit or Crop", desc: "Use Blur, Solid, or Transparent padding to keep the whole photo, or Crop to fill 1:1." },
-            { step: "3", title: "Export Locally", desc: "Download PNG, JPEG, or WebP at your chosen square size with no watermarks." },
-          ].map((c) => (
-            <div key={c.step}>
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Step {c.step}</span>
-              <h2 className="mb-1 text-[15px] font-semibold text-[var(--text-primary)]">{c.title}</h2>
-              <p className="m-0 text-sm leading-relaxed text-[var(--text-tertiary)]">{c.desc}</p>
+            { step: "1", Icon: UploadSimpleIcon, title: "Select Your Photo", desc: "Drop a JPEG, PNG, or WebP file up to 20 MB. Everything stays in your browser." },
+            { step: "2", Icon: SlidersHorizontalIcon, title: "Pick Fit or Crop", desc: "Use Blur, Solid, or Transparent padding to keep the whole photo, or Crop to fill 1:1." },
+            { step: "3", Icon: DownloadSimpleIcon, title: "Export Locally", desc: "Download PNG, JPEG, or WebP at your chosen square size with no watermarks." },
+          ].map(({ step, Icon, title, desc }) => (
+            <div key={step} className="flex items-start gap-3">
+              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Step {step}</span>
+                <h2 className="mb-1 text-[15px] font-semibold text-[var(--text-primary)]">{title}</h2>
+                <p className="m-0 text-sm leading-relaxed text-[var(--text-tertiary)]">{desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -53,7 +67,7 @@ export default function Home() {
         <div className="mb-10 grid items-center gap-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 md:grid-cols-[auto_1fr]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/founder-shivam.jpg"
+            src="/images/founder-shivam.png"
             alt="Shivam, founder of SevenOneLabs and creator of SquarePic"
             width={96}
             height={96}
@@ -72,14 +86,14 @@ export default function Home() {
               open-source code.
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium">
-              <Link href="/about" className="text-[var(--accent)] no-underline hover:underline">
-                Read our story &amp; vision &rarr;
+              <Link href="/about" className="inline-flex items-center gap-1 text-[var(--accent)] no-underline hover:underline">
+                Read our story &amp; vision <ArrowRightIcon size={14} aria-hidden="true" />
               </Link>
-              <Link href="/docs" className="text-[var(--text-secondary)] no-underline hover:text-[var(--text-primary)] hover:underline">
-                Tool documentation &rarr;
+              <Link href="/docs" className="inline-flex items-center gap-1 text-[var(--text-secondary)] no-underline hover:text-[var(--text-primary)] hover:underline">
+                Tool documentation <ArrowRightIcon size={14} aria-hidden="true" />
               </Link>
-              <Link href="/guides/make-image-square-without-cropping" className="text-[var(--text-secondary)] no-underline hover:text-[var(--text-primary)] hover:underline">
-                Square image guide &rarr;
+              <Link href="/guides/make-image-square-without-cropping" className="inline-flex items-center gap-1 text-[var(--text-secondary)] no-underline hover:text-[var(--text-primary)] hover:underline">
+                Square image guide <ArrowRightIcon size={14} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -89,28 +103,43 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/docs"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
+            className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
           >
-            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Tool Documentation</h3>
-            <p className="m-0 mt-1 text-sm text-[var(--text-tertiary)]">
+            <div className="mb-2.5 flex items-center gap-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <FileTextIcon size={17} aria-hidden="true" />
+              </span>
+              <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">Tool Documentation</h3>
+            </div>
+            <p className="m-0 text-sm text-[var(--text-tertiary)]">
               Detailed guides for all 14 tools, supported formats, and controls.
             </p>
           </Link>
           <Link
             href="/guides/social-media-image-sizes-2027"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
+            className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
           >
-            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">Social Image Sizes</h3>
-            <p className="m-0 mt-1 text-sm text-[var(--text-tertiary)]">
+            <div className="mb-2.5 flex items-center gap-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <ShareNetworkIcon size={17} aria-hidden="true" />
+              </span>
+              <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">Social Image Sizes</h3>
+            </div>
+            <p className="m-0 text-sm text-[var(--text-tertiary)]">
               Checked dimensions for Instagram, LinkedIn, YouTube, and TikTok.
             </p>
           </Link>
           <Link
             href="/faq"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
+            className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--border-strong)]"
           >
-            <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)]">FAQ &amp; Privacy</h3>
-            <p className="m-0 mt-1 text-sm text-[var(--text-tertiary)]">
+            <div className="mb-2.5 flex items-center gap-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <ShieldCheckIcon size={17} aria-hidden="true" />
+              </span>
+              <h3 className="m-0 text-[15px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)]">FAQ &amp; Privacy</h3>
+            </div>
+            <p className="m-0 text-sm text-[var(--text-tertiary)]">
               Common questions on local processing, quality, and export formats.
             </p>
           </Link>

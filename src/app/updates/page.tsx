@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeftIcon, ClockCounterClockwiseIcon, FlagIcon } from "@phosphor-icons/react/dist/ssr";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/constants";
@@ -158,12 +159,18 @@ export default function UpdatesPage() {
         }}
       />
       <article className="max-w-[680px] w-full mx-auto px-4 py-10 text-base text-[var(--text-tertiary)] leading-relaxed [&_a]:text-[var(--accent)] [&_a]:underline">
-        <Link href="/about" className={`inline-flex min-h-11 items-center ${link}`}>
-          &larr; About SquarePic
+        <Link href="/about" className={`inline-flex min-h-11 items-center gap-1.5 ${link} !no-underline hover:!underline`}>
+          <ArrowLeftIcon size={15} aria-hidden="true" />
+          About SquarePic
         </Link>
-        <h1 className="text-3xl text-[var(--text-primary)] font-extrabold tracking-tight mt-2 mb-4">
-          Site updates and corrections
-        </h1>
+        <div className="mt-2 mb-4 flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+            <ClockCounterClockwiseIcon size={20} aria-hidden="true" />
+          </span>
+          <h1 className="m-0 text-3xl text-[var(--text-primary)] font-extrabold tracking-tight">
+            Site updates and corrections
+          </h1>
+        </div>
         <p className="mb-6">
           This log records meaningful changes to SquarePic tools, guides and specifications. For how tools and guides
           are checked before publishing, read the <Link href="/editorial-standards">editorial standards</Link>.
@@ -184,7 +191,10 @@ export default function UpdatesPage() {
           ))}
         </ol>
 
-        <h2 className={heading}>Report a correction</h2>
+        <h2 className={`${heading} flex items-center gap-2`}>
+          <FlagIcon size={19} className="text-[var(--accent)]" aria-hidden="true" />
+          Report a correction
+        </h2>
         <p>
           Found a size that changed or a result that does not match? Send the page URL, browser and expected result
           through the <Link href="/support#contact-form">support contact form</Link>. Confirmed corrections are applied

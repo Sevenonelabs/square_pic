@@ -2,7 +2,17 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getImageProps, type ImageProps } from "next/image";
+import {
+  ArrowRightIcon,
+  ArrowSquareOutIcon,
+  ChartBarIcon,
+  CheckIcon,
+  ClockCounterClockwiseIcon,
+  EyeIcon,
+  ShieldCheckIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { BreadcrumbSchema, JsonLd } from "@/components/schema-scripts";
+import { PlatformIcon } from "@/components/platform-icon";
 import { ToolGlyph } from "@/components/tool-glyph";
 import { SquareOutputExample } from "@/components/guides/square-output-example";
 import { TOOL_CATALOG } from "@/data/tool-catalog";
@@ -190,18 +200,7 @@ export default function AboutPage() {
             <ul className="m-0 mt-8 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[13px] text-[var(--text-secondary)]">
               {["Runs in your browser", "Open source", "Free, no sign-up"].map((fact) => (
                 <li key={fact} className="flex items-center gap-2">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="size-3.5 shrink-0 text-[var(--accent)]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M3 8.5l3 3 7-7" />
-                  </svg>
+                  <CheckIcon aria-hidden="true" size={14} weight="bold" className="shrink-0 text-[var(--accent)]" />
                   {fact}
                 </li>
               ))}
@@ -296,19 +295,7 @@ export default function AboutPage() {
           className="grid gap-5 border border-[var(--border)] bg-[var(--bg-surface)] p-6 md:grid-cols-[auto_1fr] md:gap-6 md:p-8"
         >
           <span className="grid size-12 place-items-center bg-[var(--accent-soft)] text-[var(--accent)]">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="M8.5 12l2.5 2.5 4.5-5" />
-            </svg>
+            <ShieldCheckIcon aria-hidden="true" size={26} />
           </span>
           <div>
             <h2 id="privacy-title" className={`${h2} mb-3`}>
@@ -334,7 +321,10 @@ export default function AboutPage() {
         <section id="vision" aria-labelledby="vision-title" className="border-b border-[var(--border-subtle)] py-12">
           <div className="grid gap-8 md:grid-cols-2">
             <div>
-              <p className={eyebrow}>Our Vision</p>
+              <p className={`${eyebrow} flex items-center gap-1.5`}>
+                <EyeIcon aria-hidden="true" size={14} />
+                Our Vision
+              </p>
               <h2 id="vision-title" className={`${h2} mt-3`}>
                 Fast, private image tools that respect your device
               </h2>
@@ -384,7 +374,7 @@ export default function AboutPage() {
             <p className={eyebrow}>Who builds it</p>
             <div className="mt-5 flex items-center gap-4">
               <ExampleImage
-                src="/images/founder-shivam.jpg"
+                src="/images/founder-shivam.png"
                 alt="Shivam, founder of SevenOneLabs and creator of SquarePic"
                 width={64}
                 height={64}
@@ -418,9 +408,11 @@ export default function AboutPage() {
                 href="https://github.com/Sevenonelabs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent)] no-underline hover:underline"
+                className="inline-flex items-center gap-1.5 text-[var(--accent)] no-underline hover:underline"
               >
-                GitHub ↗
+                <PlatformIcon platform="github" className="size-4 shrink-0" />
+                GitHub
+                <ArrowSquareOutIcon aria-hidden="true" size={13} />
               </a>
             </div>
           </div>
@@ -429,15 +421,28 @@ export default function AboutPage() {
             <h2 className={`${h2} mb-6`}>How to check our results</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {PROOF_LINKS.map((item) => {
+                const icon =
+                  item.href === "/converter#benchmark" ? (
+                    <ChartBarIcon size={17} aria-hidden="true" />
+                  ) : item.href === "/editorial-standards" ? (
+                    <ShieldCheckIcon size={17} aria-hidden="true" />
+                  ) : item.external ? (
+                    <PlatformIcon platform="github" size={17} />
+                  ) : (
+                    <ClockCounterClockwiseIcon size={17} aria-hidden="true" />
+                  );
                 const inner = (
                   <>
-                    <h3 className="m-0 flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
-                      {item.title}
-                      <span aria-hidden="true" className="text-[var(--accent)] transition-transform group-hover:translate-x-0.5">
-                        &rarr;
+                    <div className="mb-2 flex items-center gap-2.5">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                        {icon}
                       </span>
-                    </h3>
-                    <p className="m-0 mt-1 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{item.desc}</p>
+                      <h3 className="m-0 flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                        {item.title}
+                        <ArrowRightIcon aria-hidden="true" size={13} className="text-[var(--accent)] transition-transform group-hover:translate-x-0.5" />
+                      </h3>
+                    </div>
+                    <p className="m-0 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{item.desc}</p>
                   </>
                 );
                 return item.external ? (
