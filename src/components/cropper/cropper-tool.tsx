@@ -509,6 +509,7 @@ export function CropperTool() {
       {!image ? (
         <div className="mx-auto w-full max-w-[660px] pb-10">
           <UploadComposer
+            showSamples
             inputRef={fileInputRef}
             accept="image/*"
             onFiles={(files) => { if (files[0]) handleFile(files[0]); }}
@@ -517,16 +518,16 @@ export function CropperTool() {
           />
         </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12">
+        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12 tool-workspace">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:max-w-[700px] flex-1 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start"
+            className="w-full lg:max-w-[700px] flex-1 tool-preview self-start"
           >
             <div
               ref={containerRef}
-              className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] will-change-transform"
+              className="relative mx-auto lg:max-w-[calc(100dvh-112px)] aspect-square overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] will-change-transform"
               onPointerDown={handleCanvasPointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}

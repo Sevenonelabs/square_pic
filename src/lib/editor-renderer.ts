@@ -6,6 +6,9 @@ export interface EditorState {
   blurAmount: number;
   paddingPercent: number;
   imageScale: number;
+  // Fractions of the output frame, independent of display resolution.
+  offsetX?: number;
+  offsetY?: number;
   cornerRadius: number;
   backgroundColor: string;
   targetWidth: number;
@@ -21,6 +24,27 @@ export function getExportDimensions(state: EditorState, maxSize = MAX_EXPORT_EDG
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)), limited: scale < 1 };
 }
 
+export function imagePlacement(state: EditorState, width: number, height: number) {
+  const image = state.image!;
+  const crop = state.mode === "crop";
+  const fit = crop ? Math.max : Math.min;
+  const padding = crop ? 1 : 1 - state.paddingPercent / 50;
+  const scale = fit(width / image.width, height / image.height) * padding
+    * Math.max(crop ? 100 : 50, state.imageScale) / 100;
+  const dw = image.width * scale;
+  const dh = image.height * scale;
+  // Keep the center reachable in fit modes and prevent gaps in crop mode.
+  const clamp = (value: number, ratio: number) => {
+    const limit = crop ? Math.max(0, (ratio - 1) / 2) : 0.5;
+    return Math.min(limit, Math.max(-limit, value));
+  };
+  return {
+    dw, dh,
+    offsetX: clamp(state.offsetX ?? 0, dw / width),
+    offsetY: clamp(state.offsetY ?? 0, dh / height),
+  };
+}
+
 export function renderToCanvas(
   ctx: CanvasRenderingContext2D,
   canvas: HTMLCanvasElement,
@@ -32,8 +56,6 @@ export function renderToCanvas(
     image,
     mode,
     blurAmount,
-    paddingPercent,
-    imageScale,
     cornerRadius,
     backgroundColor,
     targetWidth,
@@ -86,49 +108,11 @@ export function renderToCanvas(
   } else if (mode === "solid") {
     ctx.fillStyle = backgroundColor;
     ctx.fillRect(0, 0, canvasW, canvasH);
-  } else if (mode === "crop") {
-    const targetAspect = canvasW / canvasH;
-    const imgAspect = image.width / image.height;
-    let sx: number, sy: number, sw: number, sh: number;
-    if (imgAspect > targetAspect) {
-      sh = image.height;
-      sw = image.height * targetAspect;
-      sx = (image.width - sw) / 2;
-      sy = 0;
-    } else {
-      sw = image.width;
-      sh = image.width / targetAspect;
-      sx = 0;
-      sy = (image.height - sh) / 2;
-    }
-    ctx.drawImage(image, sx, sy, sw, sh, 0, 0, canvasW, canvasH);
-    if (radiusPx > 0) ctx.restore();
-    return;
   }
 
-  // Draw main image centered
-  const aspect = image.width / image.height;
-  let dw = canvasW;
-  let dh = canvasW / aspect;
-  if (dh > canvasH) {
-    dh = canvasH;
-    dw = canvasH * aspect;
-  }
-
-  const paddingPx = (minDim * paddingPercent) / 100;
-  const paddedW = canvasW - paddingPx * 2;
-  const paddedH = canvasH - paddingPx * 2;
-  const paddingScale = Math.min(paddedW / canvasW, paddedH / canvasH);
-
-  dw *= paddingScale;
-  dh *= paddingScale;
-
-  const userScaleFactor = imageScale / 100;
-  dw *= userScaleFactor;
-  dh *= userScaleFactor;
-
-  const dx = (canvasW - dw) / 2;
-  const dy = (canvasH - dh) / 2;
+  const { dw, dh, offsetX, offsetY } = imagePlacement(state, canvasW, canvasH);
+  const dx = (canvasW - dw) / 2 + offsetX * canvasW;
+  const dy = (canvasH - dh) / 2 + offsetY * canvasH;
 
   ctx.drawImage(image, 0, 0, image.width, image.height, dx, dy, dw, dh);
 

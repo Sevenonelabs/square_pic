@@ -1,5 +1,6 @@
 "use client";
 
+import { ShieldCheckIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Ref } from "react";
@@ -33,7 +34,12 @@ export function ToolPageHeader({
   const docHref = resolveDocHref(pathname);
 
   return (
-    <header className="mx-auto mb-7 flex max-w-[720px] flex-col items-center text-center">
+    <header className="relative isolate mx-auto mb-7 flex max-w-[1080px] flex-col items-center pt-4 text-center">
+      <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-x-0 top-0 -bottom-40 -z-10" />
+      <span className="mb-5 inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-[var(--shadow-sm)]">
+        <ShieldCheckIcon aria-hidden="true" size={15} weight="fill" className="text-[var(--accent)]" />
+        100% in your browser. No uploads. Free.
+      </span>
       {backLink && (
         <Link
           href={backLink.href}
@@ -52,7 +58,7 @@ export function ToolPageHeader({
         <h1
           ref={headingRef}
           tabIndex={headingTabIndex}
-          className="m-0 text-balance text-[clamp(1.75rem,3.2vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)] outline-none"
+          className="m-0 max-w-[760px] text-balance text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] outline-none"
         >
           {title}
         </h1>

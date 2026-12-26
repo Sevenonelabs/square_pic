@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolPageHeader } from "@/components/ui/tool-page-header";
 import PRESETS from "@/data/social-presets.json";
 import { PlatformIcon } from "@/components/platform-icon";
 import { useRef, useState } from "react";
@@ -77,13 +78,10 @@ export default function ImageSizeCalculatorPage() {
       ]} />
       <WebAppSchema name="SquarePic - Image Size Calculator" url={`${SITE}/image-size-calculator`} description="Calculate aspect ratio, megapixels and proportional resize dimensions, then open a matching image preset." dateModified="2026-12-12" />
       <section className="max-w-[800px] w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
-        <div className="shrink-0 mb-3 text-center sm:text-left">
-          <h1 className="text-[1.6rem] sm:text-[1.8rem] font-extrabold tracking-tight mb-1.5">Image Size Calculator & Aspect Ratios</h1>
-          <p className="text-[0.85rem] sm:text-[0.9rem] text-[var(--text-tertiary)] leading-relaxed">
-            Enter width and height in pixels to calculate aspect ratio and megapixels. Set a new width to find
-            the proportional height, then open a matching image preset. This calculates dimensions, not compressed file size.
-          </p>
-        </div>
+        <ToolPageHeader
+          title="Image Size Calculator & Aspect Ratios"
+          description="Enter pixel dimensions to find the aspect ratio and megapixels. Choose a new width to calculate the proportional height or find a matching preset."
+        />
 
         <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 sm:p-5">
           <h2 className="text-[0.875rem] font-extrabold text-[var(--text-primary)] mb-3">Search by Dimensions</h2>

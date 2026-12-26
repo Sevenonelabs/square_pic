@@ -5,7 +5,6 @@ import { useImageLoader } from "@/lib/use-image-loader";
 import { useRef, useState, useCallback, useEffect } from "react";
 import { canvasBlob, downloadImage } from "@/lib/image-export";
 import { trackToolEvent } from "@/lib/analytics";
-import { ImageSquareIcon } from "@phosphor-icons/react";
 import { ToolPageHeader } from "@/components/ui/tool-page-header";
 import { UploadComposer } from "@/components/ui/upload-composer";
 import {
@@ -133,21 +132,6 @@ export function SharpenTool() {
     [loadImage, options, runSharpening]
   );
 
-  const handleTrySample = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    setError("");
-    loadImage(
-      "/examples/portrait-source.webp",
-      (img) => {
-        setFileName("sample-portrait.webp");
-        setImage(img);
-        setOriginalDataUrl(img.src);
-        runSharpening(img, options);
-      },
-      () => setError("Failed to load sample image.")
-    );
-  }, [loadImage, options, runSharpening]);
-
   const selectPreset = useCallback(
     (newPreset: SharpenPresetKey) => {
       setPreset(newPreset);
@@ -238,25 +222,18 @@ export function SharpenTool() {
       {!image ? (
         <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
           <UploadComposer
+            showSamples
             inputRef={fileInputRef}
             accept="image/png,image/jpeg,image/webp"
             onFiles={(files) => { if (files[0]) handleFile(files[0]); }}
             title="Upload a blurry photo or scan"
             hint="PNG, JPG or WebP · processed locally in your browser"
           />
-          <button
-            type="button"
-            onClick={handleTrySample}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
-          >
-            <ImageSquareIcon aria-hidden="true" size={16} />
-            Try with a sample photo
-          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start pt-2 pb-12 tool-workspace">
           {/* Preview Panel */}
-          <div className="lg:col-span-2 min-w-0 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start">
+          <div className="lg:col-span-2 min-w-0 flex flex-col gap-3 tool-preview self-start">
             <div className="flex flex-wrap gap-2 items-center justify-between bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 rounded-xl shrink-0">
               <div className="flex items-center gap-2 text-sm text-[var(--text-primary)] truncate max-w-[280px]">
                 <span className="font-semibold truncate">{fileName}</span>

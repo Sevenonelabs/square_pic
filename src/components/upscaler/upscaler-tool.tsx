@@ -3,7 +3,6 @@ import { isImageFile } from "@/lib/image-input";
 import { useImageLoader } from "@/lib/use-image-loader";
 
 import { useRef, useState, useCallback, useEffect } from "react";
-import { ImageSquareIcon } from "@phosphor-icons/react";
 import { ToolPageHeader } from "@/components/ui/tool-page-header";
 import { UploadComposer } from "@/components/ui/upload-composer";
 import { canvasBlob, downloadImage } from "@/lib/image-export";
@@ -121,23 +120,6 @@ export function UpscalerTool() {
     [loadImage]
   );
 
-  const handleTrySample = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    setError("");
-    loadImage(
-      "/examples/portrait-source.webp",
-      (img) => {
-        setFileName("sample-portrait.webp");
-        setFileSize(94188);
-        setImage(img);
-        setResult(null);
-        setResultDataUrl("");
-        setDisplayMode("original");
-      },
-      () => setError("Failed to load sample image.")
-    );
-  }, [loadImage]);
-
   async function handleUpscale() {
     if (!image || warning) return;
     setProcessing(true);
@@ -238,27 +220,20 @@ export function UpscalerTool() {
       {!image ? (
         <div className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-4 pb-10">
           <UploadComposer
+            showSamples
             inputRef={fileInputRef}
             onFiles={(files) => handleFile(files[0])}
             title="Upload a photo to sharpen or upscale"
             hint="PNG, JPG or WebP · up to 30 MB · processed locally"
           />
-          <button
-            type="button"
-            onClick={handleTrySample}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--text-primary)]"
-          >
-            <ImageSquareIcon aria-hidden="true" size={16} />
-            Try with a sample photo
-          </button>
         </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12">
+        <div className="flex flex-col lg:flex-row gap-6 items-start pt-2 pb-12 tool-workspace">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:max-w-[720px] flex-1 flex flex-col justify-center lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start"
+            className="w-full lg:max-w-[720px] flex-1 flex flex-col justify-center tool-preview self-start"
           >
             <div className="relative bg-[var(--bg-stage)] border border-[var(--border)] rounded-xl overflow-hidden p-1 shadow-[var(--shadow-md)] flex-1 min-h-0 flex items-center justify-center">
               {processing ? (

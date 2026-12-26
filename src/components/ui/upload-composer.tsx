@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState, type DragEvent, type KeyboardEvent, type RefObject } from "react";
 import { ImageSquareIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
@@ -13,6 +14,7 @@ interface UploadComposerProps {
   buttonLabel?: string;
   className?: string;
   disabled?: boolean;
+  showSamples?: boolean;
 }
 
 /**
@@ -29,6 +31,7 @@ export function UploadComposer({
   buttonLabel = "Choose image",
   className = "",
   disabled = false,
+  showSamples = false,
 }: UploadComposerProps) {
   const fallbackId = useId();
   const internalRef = useRef<HTMLInputElement>(null);
@@ -60,13 +63,13 @@ export function UploadComposer({
     }
   };
 
-  return (
+  const upload = (
     <div
       role="button"
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled || undefined}
       aria-label={buttonLabel}
-      className={`upload-composer group flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left sm:px-4 ${dragging ? "is-dragging" : ""} ${disabled ? "cursor-not-allowed opacity-60" : ""} ${className}`}
+      className={`upload-composer group flex w-full cursor-pointer items-center gap-3.5 px-4 py-4 text-left sm:px-5 ${dragging ? "is-dragging" : ""} ${disabled ? "cursor-not-allowed opacity-60" : ""} ${className}`}
       onKeyDown={handleKeyDown}
       onDragEnter={(event) => { event.preventDefault(); if (!disabled) setDragging(true); }}
       onDragOver={(event) => event.preventDefault()}
@@ -98,6 +101,60 @@ export function UploadComposer({
         disabled={disabled}
         onChange={handleChange}
       />
+    </div>
+  );
+
+  if (!showSamples) return upload;
+  return (
+    <div className="w-full">
+      {upload}
+      <SamplePhotos onFiles={onFiles} disabled={disabled} />
+    </div>
+  );
+}
+
+const photos = [
+  ["Portrait", "portrait-source.webp"],
+  ["Sneaker", "product-sneaker-source.webp"],
+  ["Coffee", "lab/coffee.png"],
+] as const;
+
+function SamplePhotos({ onFiles, disabled }: Pick<UploadComposerProps, "onFiles" | "disabled">) {
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function openSample(name: string) {
+    setLoading(true);
+    setFailed(false);
+    try {
+      const response = await fetch(`/examples/${name}`);
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      const selection = new DataTransfer();
+      selection.items.add(new File([blob], name.split("/").pop()!, { type: blob.type }));
+      onFiles(selection.files);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto mt-5 max-w-[380px] text-center">
+      <p className="mb-3 text-sm text-[var(--text-secondary)]" role="status">
+        {failed ? "Could not load the sample. Try again." : loading ? "Opening photo…" : "Or try a sample photo"}
+      </p>
+      <div className="grid grid-cols-3 gap-3">
+        {photos.map(([label, name]) => (
+          <button key={name} type="button" disabled={disabled || loading} onClick={() => openSample(name)}
+            className="group text-[13px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] disabled:opacity-60">
+            <Image src={`/examples/${name}`} alt="" width={240} height={180}
+              className="mb-1.5 aspect-[4/3] w-full border border-[var(--border-subtle)] object-cover group-hover:border-[var(--accent)]" />
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

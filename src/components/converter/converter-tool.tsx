@@ -179,6 +179,7 @@ export function ConverterTool({
       {files.length === 0 && (
         <div className="mx-auto w-full max-w-[660px] pb-10">
           <UploadComposer
+            showSamples={!inputFormat}
             inputRef={inputRef}
             multiple
             accept={inputFormat ? `image/${inputFormat === "jpg" ? "jpeg" : inputFormat}` : "image/*"}

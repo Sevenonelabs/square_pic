@@ -261,9 +261,9 @@ export function DpiConverterTool() {
         </div>
       ) : (
         /* Workspace Editor */
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12 tool-workspace">
           {/* Left Column: Visual Mockup & Print Preview - STICKY */}
-          <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start flex flex-col gap-4">
+          <div className="lg:col-span-7 tool-preview self-start flex flex-col gap-4">
             <div className="flex items-center justify-between border border-[var(--border)] bg-[var(--bg-elevated)] rounded-xl px-4 py-3">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-400" />

@@ -333,7 +333,7 @@ export function PixelArtTool() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 pb-12 tool-workspace">
           {/* Controls Column */}
           <div className="lg:col-span-5 bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl p-6 space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-[var(--border)]">
@@ -601,8 +601,8 @@ export function PixelArtTool() {
           </div>
 
           {/* Interactive Preview Viewport */}
-          <div className="lg:col-span-7 lg:sticky lg:top-[calc(var(--site-header)+12px)] self-start space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="lg:col-span-7 tool-preview self-start space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-medium text-[var(--text-tertiary)]">
                   Preview Comparison
@@ -661,7 +661,7 @@ export function PixelArtTool() {
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
-              className={`relative overflow-hidden rounded-2xl border border-[var(--border)] min-h-[440px] max-h-[640px] flex items-center justify-center select-none ${
+              className={`relative overflow-hidden rounded-2xl border border-[var(--border)] min-h-[440px] max-h-[640px] lg:min-h-0 lg:h-[clamp(240px,100dvh-300px,640px)] flex items-center justify-center select-none ${
                 background === "transparent"
                   ? "bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-[var(--bg-elevated)]"
                   : background === "dark"
@@ -676,7 +676,7 @@ export function PixelArtTool() {
               >
                 <canvas
                   ref={sharpCanvasRef}
-                  className="max-w-full max-h-[560px] object-contain shadow-[var(--shadow-md)] rounded"
+                  className="max-w-full max-h-[560px] lg:max-h-[clamp(208px,100dvh-332px,608px)] object-contain shadow-[var(--shadow-md)] rounded"
                   style={{ imageRendering: "pixelated" }}
                 />
               </div>
@@ -690,7 +690,7 @@ export function PixelArtTool() {
                   >
                     <canvas
                       ref={blurCanvasRef}
-                      className="max-w-full max-h-[560px] object-contain shadow-[var(--shadow-md)] rounded"
+                      className="max-w-full max-h-[560px] lg:max-h-[clamp(208px,100dvh-332px,608px)] object-contain shadow-[var(--shadow-md)] rounded"
                       style={{ transform: `scale(${viewportZoom})` }}
                     />
                   </div>

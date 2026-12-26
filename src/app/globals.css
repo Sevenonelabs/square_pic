@@ -1,6 +1,10 @@
 /* Only application files contribute utilities, not saved audit HTML/reports. */
 @import "tailwindcss" source("../");
 
+@custom-variant compact-editor {
+  @media (max-width: 767px), (max-height: 500px) { @slot; }
+}
+
 /* Global design rule: no rounded corners anywhere.
    Unlayered rules win over Tailwind's @layer utilities, so this zeroes
    every rounded-* utility and arbitrary radius like rounded-[10px]. */
@@ -495,24 +499,52 @@ body { padding-top: 0 !important; }
 .editor-settings details > summary .chevron { transition: transform 0.2s var(--ease-out); }
 .editor-settings details[open] > summary .chevron { transform: rotate(180deg); }
 
-@media (max-width: 767px) {
-  .image-editor-workspace[data-loaded="true"] .editor-shell { height: auto; min-height: 0; }
-  .image-editor-workspace[data-loaded="true"] .editor-stage {
-    display: grid;
-    grid-template-rows: minmax(260px, 46dvh) minmax(0, 1fr);
+@media (max-width: 767px), (max-height: 500px) {
+  .image-editor-workspace[data-loaded="true"] .editor-shell {
+    height: calc(100dvh - var(--editor-header) - 32px - env(safe-area-inset-bottom));
+    min-height: 0;
   }
-  .image-editor-workspace[data-loaded="true"] .editor-controls { height: auto; width: 100%; }
-  .image-editor-workspace[data-loaded="true"] .editor-settings { max-height: none; overflow: visible; }
+  .image-editor-workspace .editor-controls {
+    width: 100%;
+    height: auto;
+    max-height: 74%;
+    gap: 4px;
+  }
+  .image-editor-workspace .editor-settings { flex: 0 1 auto; gap: 4px; padding: 0; }
+  .editor-settings > * { flex-shrink: 0; }
+  .editor-settings .setting-label.mb-2 { display: none; }
+  .editor-controls .editor-settings button.background-swatch { min-height: 32px; aspect-ratio: auto; }
+  .editor-settings .grid:has(.background-swatch) { gap: 2px; }
+  .editor-settings details > div { gap: 2px; padding: 2px; }
+  .editor-settings input[type="range"] { display: block; }
+  .editor-export > button { padding-inline: 2px; }
   .editor-controls button { min-height: 44px; }
   .editor-controls input[type="color"] { min-height: 44px; }
   .editor-controls input[type="range"] { min-height: 28px; }
 }
 
+@media (max-width: 767px) and (max-height: 600px), (max-height: 500px) {
+  .editor-settings .grid:has(.background-swatch) { gap: 1px; }
+  .editor-controls .editor-settings button.background-swatch { min-height: 28px; }
+  .editor-settings div:has(> input[type="range"]) {
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    align-items: center;
+    gap: 6px;
+  }
+  .editor-settings p:has(+ div > input[type="color"]) { display: none; }
+}
+
 /* Short landscape screens share the same height between preview and controls. */
-@media (min-width: 440px) and (max-width: 767px) and (max-height: 599px) and (orientation: landscape) {
-  .image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 13rem; }
+@media (min-width: 440px) and (max-width: 767px) and (max-height: 599px) and (orientation: landscape), (min-width: 768px) and (max-height: 500px) {
+  .image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 13rem; padding: 2px; }
+  .image-editor-workspace .editor-controls { gap: 1px; padding-top: 0; }
+  .editor-settings .setting-label + .grid + p { display: none; }
+  .editor-settings #square-edge-help { margin-top: 0; line-height: 1; }
+  .editor-settings .grid:has(.background-swatch) { margin: 0; }
+  .editor-controls .editor-settings button.background-swatch { min-height: 26px; }
   .image-editor-workspace[data-loaded="true"] .editor-stage { display: flex; flex-direction: row; }
-  .image-editor-workspace[data-loaded="true"] .editor-controls { width: 240px; max-width: 48%; }
+  .image-editor-workspace[data-loaded="true"] .editor-controls { width: 300px; max-width: 48%; height: 100%; max-height: none; }
 }
 
 /* ---------- Guides and long-form content ---------- */
@@ -544,3 +576,27 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 /* Legacy editor hooks kept for narrow screens and export bars. */
 .editor-stage, .editor-controls, .editor-export { min-width: 0; }
 body { -webkit-tap-highlight-color: transparent; }
+
+/* Keep both desktop columns below the sticky header, including on short screens. */
+@media (min-width: 1024px) {
+  html:has(.image-editor-workspace[data-loaded="true"]) { scroll-padding-top: var(--site-header); }
+  .image-editor-workspace[data-loaded="true"] .editor-shell { min-height: 0; }
+  .editor-controls .editor-export {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .editor-export > div { margin-bottom: 0; }
+
+  .tool-workspace > :nth-child(-n+2), .tool-options {
+    min-width: 0;
+    max-height: calc(100dvh - var(--site-header) - 48px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .tool-preview, .tool-options {
+    position: sticky;
+    top: calc(var(--site-header) + 12px);
+  }
+}

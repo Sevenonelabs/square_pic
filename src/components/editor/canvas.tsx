@@ -14,14 +14,13 @@ import { canvasBlob } from "@/lib/image-export";
 import { isImageFile } from "@/lib/image-input";
 import { useImageLoader } from "@/lib/use-image-loader";
 import { trackToolEvent } from "@/lib/analytics";
-import { getExportDimensions, renderToCanvas, type EditorState } from "@/lib/editor-renderer";
+import { getExportDimensions, imagePlacement, renderToCanvas, type EditorState } from "@/lib/editor-renderer";
 import { DropZone } from "./drop-zone";
 
 interface Props {
   state: EditorState;
   onStateChange: (update: Partial<EditorState>) => void;
   onError: (message: string | null) => void;
-  onRequestNewImage?: () => void;
   toolName?: "square" | "resizer";
 }
 
@@ -45,8 +44,8 @@ function computeDisplaySize(
 }
 
 const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
-  function EditorCanvasInner({ state, onStateChange, onError, onRequestNewImage, toolName = "square" }, ref) {
-    const { loadImage, clearImage } = useImageLoader();
+  function EditorCanvasInner({ state, onStateChange, onError, toolName = "square" }, ref) {
+    const { loadImage } = useImageLoader();
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const hasImage = state.image !== null;
@@ -182,19 +181,38 @@ const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
       [onStateChange, onError, toolName, loadImage],
     );
 
-    const handleReset = useCallback(() => {
-      onError(null);
-      if (onRequestNewImage) {
-        onRequestNewImage();
-        return;
-      }
-      clearImage();
-      const s = renderState.current;
-      if (s.image) {
-        URL.revokeObjectURL(s.image.src);
-      }
-      onStateChange({ image: null });
-    }, [onRequestNewImage, onStateChange, onError, clearImage]);
+    const pointers = useRef(new Map<number, { x: number; y: number }>());
+    function gesture() {
+      const [a, b = a] = pointers.current.values();
+      return {
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2,
+        span: Math.hypot(a.x - b.x, a.y - b.y),
+      };
+    }
+
+    function move(event: React.PointerEvent<HTMLCanvasElement>) {
+      if (!pointers.current.has(event.pointerId)) return;
+      const before = gesture();
+      pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const after = gesture();
+      const rect = event.currentTarget.getBoundingClientRect();
+      const current = renderState.current;
+      const placement = imagePlacement(current, rect.width, rect.height);
+      const min = current.mode === "crop" ? 100 : 50;
+      const zoom = Math.max(min, current.imageScale);
+      const imageScale = before.span > 1
+        ? Math.max(min, Math.min(200, zoom * after.span / before.span)) : zoom;
+      // Keep the image point beneath the pinch midpoint fixed while scaling.
+      const shift = (offset: number, start: number, end: number, length: number) =>
+        end / length - 0.5 - (start / length - 0.5 - offset) * imageScale / zoom;
+      const offsetX = shift(placement.offsetX, before.x - rect.left, after.x - rect.left, rect.width);
+      const offsetY = shift(placement.offsetY, before.y - rect.top, after.y - rect.top, rect.height);
+      const next = imagePlacement({ ...current, imageScale, offsetX, offsetY }, rect.width, rect.height);
+      const update = { imageScale, offsetX: next.offsetX, offsetY: next.offsetY };
+      renderState.current = { ...current, ...update };
+      onStateChange(update);
+    }
 
     return (
       <div
@@ -209,18 +227,17 @@ const EditorCanvasInner = forwardRef<EditorCanvasHandle, Props>(
         )}
         <canvas
           ref={canvasRef}
-          className={`${hasImage ? "block" : "hidden"} max-h-full max-w-full object-contain shadow-[var(--shadow-md)] ${state.mode === "transparent" ? "transparency-grid" : ""}`}
+          aria-label="Image preview. Drag to position or pinch to zoom."
+          onPointerDown={event => {
+            if (event.button !== 0 || pointers.current.size >= 2) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+          }}
+          onPointerMove={move}
+          onLostPointerCapture={event => pointers.current.delete(event.pointerId)}
+          className={`${hasImage ? "block" : "hidden"} touch-none cursor-grab active:cursor-grabbing max-h-full max-w-full object-contain shadow-[var(--shadow-md)] ${state.mode === "transparent" ? "transparency-grid" : ""}`}
         />
         {!hasImage && !loading && <DropZone onFile={handleFile} />}
-        {hasImage && (
-          <button
-            type="button"
-            onClick={handleReset}
-            className="absolute right-3 top-3 z-20 inline-flex h-11 items-center border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors hover:bg-[var(--hover)] md:h-9"
-          >
-            New Image
-          </button>
-        )}
       </div>
     );
   },

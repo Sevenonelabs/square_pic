@@ -227,6 +227,7 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
       {files.length === 0 && (
         <div className="mx-auto w-full max-w-[660px] pb-10">
           <UploadComposer
+            showSamples
             inputRef={inputRef}
             multiple
             onFiles={(list) => { if (list.length) addFiles(list); }}
@@ -270,7 +271,7 @@ export function CompressorTool({ exampleSrc, children }: { exampleSrc: string; c
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:sticky md:top-[calc(var(--site-header)+12px)]"
+              className="self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 tool-options"
             >
               <div className="setting-label mb-3">Settings</div>
 
