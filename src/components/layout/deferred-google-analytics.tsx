@@ -56,7 +56,22 @@ export function DeferredGoogleAnalytics({ vercel }: { vercel: boolean }) {
 
   if (!enabled) return null;
   return <>
-    <Script id="ga-config" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9TTBK0ZDM5',{allow_google_signals:false,allow_ad_personalization_signals:false});`}</Script>
+    <Script id="ga-config" strategy="afterInteractive">{`
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-9TTBK0ZDM5', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    `}</Script>
     <Script src="https://www.googletagmanager.com/gtag/js?id=G-9TTBK0ZDM5" strategy="afterInteractive" />
     {vercel && <><Analytics beforeSend={event => optedIn() ? event : null} /><SpeedInsights beforeSend={event => optedIn() ? event : null} /></>}
   </>;
